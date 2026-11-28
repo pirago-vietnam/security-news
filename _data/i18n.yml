@@ -1,5 +1,7 @@
 vi:
   site_description: "Cổng thông tin & Báo cáo an ninh mạng nội bộ PiraGo"
+  hero_title: "Báo cáo bảo mật"
+  hero_sub: "Tổng hợp báo cáo sự cố an ninh mạng và lỗ hổng kỹ thuật định kỳ: <strong>Hạ tầng</strong> (AWS, GCP) · <strong>Ngôn ngữ</strong> (NodeJS, PHP, Java, .NET, JavaScript) · <strong>Framework</strong> (Next.js, Nuxt, Quasar, Laravel, Spring Boot)."
   home: "Trang chủ"
   home_title: "Trang chủ PiraGo Security News"
   monthly: "Báo cáo tháng"
@@ -63,6 +65,8 @@ vi:
   copied: "Đã sao chép!"
 ja:
   site_description: "PiraGo 社内向けセキュリティ情報・レポートポータル"
+  hero_title: "セキュリティレポート"
+  hero_sub: "サイバーセキュリティインシデントおよび技術的脆弱性に関する定期レポートの総まとめ: <strong>インフラ</strong> (AWS, GCP) · <strong>言語</strong> (NodeJS, PHP, Java, .NET, JavaScript) · <strong>フレームワーク</strong> (Next.js, Nuxt, Quasar, Laravel, Spring Boot)。"
   home: "ホーム"
   home_title: "PiraGo Security News ホーム"
   monthly: "月次レポート"

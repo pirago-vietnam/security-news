@@ -12,10 +12,14 @@ permalink: pretty
 exclude:
   - README.md
   - RULES.md
+  - AGENTS.md
+  - CLAUDE.md
+  - featured/RULES.md
   - monthly/RULES.md
   - _templates
   - Gemfile
   - Gemfile.lock
+  - mise.toml
 
 plugins:
   - jekyll-redirect-from

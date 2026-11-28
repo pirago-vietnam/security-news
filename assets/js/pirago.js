@@ -34,9 +34,11 @@
   // Lắng nghe thay đổi hệ thống nếu chưa chọn thủ công
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (!localStorage.getItem('pirago_theme')) {
-        applyTheme(e.matches ? 'dark' : 'light');
-      }
+      try {
+        if (!localStorage.getItem('pirago_theme')) {
+          applyTheme(e.matches ? 'dark' : 'light');
+        }
+      } catch (err) {}
     });
   }
 

@@ -72,52 +72,6 @@
       label: {vi: "Khuyến cáo", ja: "推奨事項"}
       text: {vi: "<strong>Không cần đổi Master Password</strong>; kiểm tra thông báo từ 1Password, cảnh giác phishing qua email/link mời/khôi phục và bật 2FA cứng (passkey/FIDO2) cho GitHub tổ chức.", ja: "<strong>マスターパスワード変更は不要</strong>。公式通知を確認しフィッシングに警戒するとともに、組織 GitHub のハードウェア 2FA/パスキーを徹底。"}
 
-# disclosed: 2026-11-26
-- id: sap-github-nov-2026
-  category: incident
-  month: "2026-11"
-  path: "featured/incidents/sap-github-nov-2026/incident_report/"
-  icon: "🔑"
-  accent: true
-  badge: {sev: high, text: "INCIDENT"}
-  nav: {vi: "SAP GitHub (11/2026)", ja: "SAP GitHub (11/2026)"}
-  title: {vi: "SAP GitHub \"Project Granite\" (11/2026) — Xâm nhập qua token nhân viên & xoay vòng khóa ký mã nguồn", ja: "SAP GitHub 侵害「Project Granite」（2026年11月）— 従業員トークン悪用とコード署名鍵ローテーション"}
-  date: {vi: "Công bố 2026-11-26 (Der Spiegel) · SAP xác nhận 2026-11-27 · Der Spiegel / BleepingComputer", ja: "2026年11月26日報道 · 11月27日 SAP 公式確認 · Der Spiegel / BleepingComputer"}
-  link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
-  items:
-    - sev: high
-      label: {vi: "Nguyên nhân", ja: "原因"}
-      text: {vi: "Kẻ tấn công dùng token xác thực GitHub bị đánh cắp của nhân viên truy cập môi trường phát triển SAP, sao chép và có nguy cơ chỉnh sửa mã nguồn.", ja: "盗まれた従業員の GitHub 認証トークンを用いて SAP の開発環境に侵入し、ソースコードの複製・改ざんの恐れ。"}
-    - sev: med
-      label: {vi: "Ứng phó", ja: "対応"}
-      text: {vi: "SAP kích hoạt chiến dịch \"Project Granite\", hạn chế truy cập GitHub, tạm dừng quy trình phát triển tự động và xoay vòng khóa ký mã nguồn.", ja: "SAP は「Project Granite」を発動し、GitHub 制限・自動開発ワークフロー停止・コード署名鍵ローテーションを実施。"}
-    - sev: low
-      label: {vi: "Dữ liệu KH", ja: "顧客データ"}
-      text: {vi: "SAP cho biết chưa có bằng chứng dữ liệu kinh doanh của khách hàng bị truy cập (tính đến 27/11/2026).", ja: "11/27時点で顧客の業務データへのアクセス証拠は確認されていないと表明。"}
-
-# disclosed: 2026-11-26
-- id: plaid-karte-2026-11
-  category: incident
-  month: "2026-11"
-  path: "featured/incidents/plaid-karte-2026-11/incident_report/"
-  icon: "🧩"
-  accent: true
-  badge: {sev: crit, text: "CRITICAL INCIDENT"}
-  nav: {vi: "Chuỗi cung ứng PLAID KARTE", ja: "プレイド KARTE 流出"}
-  title: {vi: "PLAID \"KARTE\" (11/2026) — Làn sóng rò rỉ >19 triệu bản ghi tại Peach (~9,44M), Nikkei (5,40M) & RIZAP (4,31M)", ja: "プレイド「KARTE」サプライチェーン流出 — ピーチ約944万件・日経540万件・RIZAP431万件が相次ぎ確定"}
-  date: {vi: "Công bố hàng loạt 26–27/11/2026 (PLAID phát hiện 13/11) · Cập nhật 2026-11-28", ja: "2026年11月26〜27日一斉公表（プレイド検知 11/13）· 11月28日時点"}
-  link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
-  items:
-    - sev: crit
-      label: {vi: "Quy mô", ja: "規模"}
-      text: {vi: "Peach Aviation (~9,44M bản ghi lũy kế), Nikkei (5.399.986 Nikkei ID), RIZAP (4.308.174 ZAP ID), Shueisha (~700K), MUFG eSmart (~209K) &amp; SMBC Trust Bank.", ja: "ピーチ（延べ約944万件）、日本経済新聞社（5,399,986件）、RIZAP（4,308,174件）、集英社（約70万件）、三菱UFJ eスマート証券（約20.9万件）等。"}
-    - sev: high
-      label: {vi: "Lỗ hổng quản trị", ja: "運用上の問題"}
-      text: {vi: "Peach đã chấm dứt hợp đồng KARTE từ 31/08/2025 nhưng dữ liệu 2019–2023 vẫn bị lưu giữ trên hệ thống PLAID do sai sót quản lý và bị rò rỉ.", ja: "ピーチは 2025/8/31 に契約終了済みだったが、プレイド側の管理不備により 2019〜2023年データが残存し流出。"}
-    - sev: low
-      label: {vi: "Khuyến cáo", ja: "推奨事項"}
-      text: {vi: "Yêu cầu xóa sạch &amp; lấy xác nhận hủy dữ liệu khi kết thúc hợp đồng SaaS; không đồng bộ PII nhạy cảm vào công cụ analytics.", ja: "SaaS 解約時の完全消去と削除証明書の取得を徹底し、解析基盤への個人情報連携を最小化。"}
-
 # disclosed: 2026-11-25
 - id: java-maven-supply-chain-2026-11
   category: vulnerability
