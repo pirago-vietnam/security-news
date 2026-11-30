@@ -1565,3 +1565,135 @@ pre code.hljs { background: transparent; padding: 0; }
   min-width: 0;
   word-break: break-word;
 }
+
+/* 404 Page */
+.pirago-404 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 0 64px;
+}
+
+.pirago-404-card {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 48px 32px;
+}
+
+.pirago-404-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--crit);
+  background: var(--crit-bg);
+  border: 1px solid var(--crit-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 16px;
+}
+
+.pirago-404-code {
+  font-family: var(--font-mono);
+  font-size: clamp(64px, 12vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--pirago-navy);
+  margin-bottom: 16px;
+}
+
+html[data-theme="dark"] .pirago-404-code {
+  color: var(--pirago-blue);
+}
+
+.pirago-404-title {
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.pirago-404-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0 auto 28px;
+  max-width: 480px;
+}
+
+.pirago-404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pirago-404-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pirago-404-btn:hover {
+  border-color: var(--pirago-blue);
+  color: var(--pirago-blue);
+}
+
+.pirago-404-btn--primary {
+  background: var(--pirago-navy);
+  border-color: var(--pirago-navy);
+  color: #ffffff;
+}
+
+.pirago-404-btn--primary:hover {
+  background: var(--pirago-navy-light);
+  border-color: var(--pirago-navy-light);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .pirago-404-btn--primary {
+  background: var(--pirago-blue);
+  border-color: var(--pirago-blue);
+  color: #0a0b1c;
+}
+
+html[data-theme="dark"] .pirago-404-btn--primary:hover {
+  background: var(--pirago-red-hover);
+  border-color: var(--pirago-red-hover);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .pirago-404 {
+    padding: 24px 0 40px;
+  }
+
+  .pirago-404-card {
+    padding: 36px 20px;
+  }
+
+  .pirago-404-actions {
+    flex-direction: column;
+  }
+
+  .pirago-404-btn {
+    justify-content: center;
+    width: 100%;
+  }
+}

@@ -1,0 +1,18 @@
+{% assign lang = page.lang | default: "vi" %}{% assign t = site.data.i18n[lang] %}{% if lang == 'ja' %}{% assign home_url = '/ja/' %}{% else %}{% assign home_url = '/' %}{% endif %}
+<section class="pirago-404" aria-labelledby="not-found-heading">
+  <div class="pirago-404-card">
+    <span class="pirago-404-badge">{{ t.not_found.badge }}</span>
+    <div class="pirago-404-code" aria-hidden="true">404</div>
+    <h1 id="not-found-heading" class="pirago-404-title">{{ t.not_found.heading }}</h1>
+    <p class="pirago-404-desc">{{ t.not_found.desc }}</p>
+    <div class="pirago-404-actions">
+      <a href="{{ home_url | relative_url }}" class="pirago-404-btn pirago-404-btn--primary">
+        <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        {{ t.not_found.home_btn }}
+      </a>
+      <a href="{{ home_url | append: 'incidents/' | relative_url }}" class="pirago-404-btn">{{ t.not_found.incidents_btn }}</a>
+      <a href="{{ home_url | append: 'vulnerabilities/' | relative_url }}" class="pirago-404-btn">{{ t.not_found.vulns_btn }}</a>
+      <a href="{{ home_url | append: '#monthly' | relative_url }}" class="pirago-404-btn">{{ t.not_found.monthly_btn }}</a>
+    </div>
+  </div>
+</section>

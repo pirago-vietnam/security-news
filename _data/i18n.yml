@@ -63,6 +63,14 @@ vi:
   share_line: "Chia sẻ qua LINE"
   copy_link: "Sao chép liên kết"
   copied: "Đã sao chép!"
+  not_found:
+    badge: "HTTP 404 · NOT FOUND"
+    heading: "Không tìm thấy trang bạn yêu cầu"
+    desc: "Liên kết có thể đã bị thay đổi, xoá hoặc địa chỉ URL chưa chính xác."
+    home_btn: "Về trang chủ"
+    incidents_btn: "Sự cố an ninh"
+    vulns_btn: "Lỗ hổng & CVE"
+    monthly_btn: "Báo cáo tháng"
 ja:
   site_description: "PiraGo 社内向けセキュリティ情報・レポートポータル"
   hero_title: "セキュリティレポート"
@@ -128,3 +136,11 @@ ja:
   share_line: "LINE で共有"
   copy_link: "リンクをコピー"
   copied: "コピーしました!"
+  not_found:
+    badge: "HTTP 404 · NOT FOUND"
+    heading: "お探しのページが見つかりませんでした"
+    desc: "URLが変更または削除されたか、入力されたアドレスが正しくない可能性があります。"
+    home_btn: "ホームへ戻る"
+    incidents_btn: "セキュリティインシデント"
+    vulns_btn: "脆弱性・CVE"
+    monthly_btn: "月次レポート"

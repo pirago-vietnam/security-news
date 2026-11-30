@@ -53,9 +53,9 @@
 
   <main class="pirago-main-content {% if page.full_width %}full-width{% endif %}">
     <div class="pirago-container">
-      {% include share-buttons.html position="top" %}
+      {% unless page.no_share %}{% include share-buttons.html position="top" %}{% endunless %}
       {{ content }}
-      {% include share-buttons.html %}
+      {% unless page.no_share %}{% include share-buttons.html %}{% endunless %}
     </div>
   </main>
 
