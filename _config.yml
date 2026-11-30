@@ -10,12 +10,11 @@ permalink: pretty
 
 # Exclude files from Jekyll processing
 exclude:
-  - README.md
-  - RULES.md
-  - AGENTS.md
-  - CLAUDE.md
-  - featured/RULES.md
-  - monthly/RULES.md
+  - .claude
+  - .agents
+  - .git
+  - .playwright-mcp
+  - "*.md"
   - _templates
   - Gemfile
   - Gemfile.lock
