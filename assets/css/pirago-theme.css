@@ -1697,3 +1697,209 @@ html[data-theme="dark"] .pirago-404-btn--primary:hover {
     width: 100%;
   }
 }
+
+/* Mobile Vertical Diagrams (<figure class="fig">) */
+.fig-mobile-view {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .fig.fig--has-mobile > svg {
+    display: none;
+  }
+
+  .fig.fig--has-mobile > .fig-mobile-view {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .fig.fig--scroll-mobile {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fig.fig--scroll-mobile > svg {
+    min-width: 560px;
+  }
+
+  .fig-m-sec-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 8px 0 2px;
+  }
+
+  .fig-m-sec-title:first-child {
+    margin-top: 0;
+  }
+
+  .fig-m-card {
+    position: relative;
+    background: var(--card);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .fig-m-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .fig-m-card-title {
+    display: inline;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .fig-m-card-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-top: 3px;
+  }
+
+  .fig-m-card-sub.is-muted {
+    color: var(--text-muted);
+  }
+
+  .fig-m-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 2px 0;
+  }
+
+  .fig-m-arrow-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .fig-m-arrow-label {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+
+  .fig-m-branch {
+    padding-left: 14px;
+    margin-top: -2px;
+  }
+
+  .fig-m-branch-pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-left-width: 3px;
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+
+  .fig-m-banner {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--low);
+    background: var(--bg-subtle);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .fig-m-rows {
+    gap: 8px;
+  }
+
+  .fig-m-row-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+
+  .fig-m-row-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .fig-m-row-status {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .fig-m-timeline {
+    position: relative;
+    padding-left: 20px;
+    gap: 12px;
+  }
+
+  .fig-m-timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--line-strong);
+  }
+
+  .fig-m-tl-item {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .fig-m-tl-dot {
+    position: absolute;
+    left: -19px;
+    top: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+  }
+
+  .fig-m-tl-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .fig-m-tl-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+}
