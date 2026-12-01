@@ -11,6 +11,17 @@
   <h1>{{ r.h1[lang] }}</h1>
   <p class="sub">{{ r.sub[lang] | replace: '@home@', home }}</p>
 </div>
+{%- if r.tldr %}
+<div class="callout">
+  {%- if r.tldr.title[lang] %}<strong>{{ r.tldr.title[lang] }}</strong>{% endif %}
+  {%- if r.tldr.summary[lang] %}<p style="margin:6px 0 8px;">{{ r.tldr.summary[lang] | replace: '@home@', home }}</p>{% endif %}
+  {%- if r.tldr.points %}<ul>
+  {%- for pt in r.tldr.points %}
+    <li>{{ pt[lang] | replace: '@home@', home }}</li>
+  {%- endfor %}
+  </ul>{% endif %}
+</div>
+{%- endif %}
 
 <div class="table-filter-bar">
   <input type="text" id="tableFilterInput" class="table-filter-input" placeholder="{{ r.placeholder[lang] }}" aria-label="{{ t.filter_label }}">

@@ -22,6 +22,20 @@ placeholder:
 scope:
   vi: <strong>Phạm vi rà soát:</strong> Hạ tầng (AWS, GCP) · Ngôn ngữ (NodeJS, PHP, Java, .NET, JavaScript) · Framework (Next.js, Nuxt, Quasar, Laravel, Spring Boot).
   ja: <strong>調査範囲:</strong> インフラ（AWS, GCP） · 言語（NodeJS, PHP, Java, .NET, JavaScript） · フレームワーク（Next.js, Nuxt, Quasar, Laravel, Spring Boot）。
+tldr:
+  title:
+    vi: 'TL;DR — Đánh giá chung tháng 10/2026'
+    ja: 'TL;DR — 2026年10月 総括評価'
+  summary:
+    vi: 'Tháng 10/2026 chứng kiến nhiều lỗ hổng <strong>RCE nghiêm trọng trên stack ứng dụng web phổ biến</strong> cùng sự cố tin cậy chứng chỉ CA và lỗ hổng nhân Linux:'
+    ja: '2026年10月は、主要 Web スタックにおける <strong>重大な RCE 脆弱性</strong>に加え、CA 証明書信頼インシデントと Linux カーネル脆弱性が重なりました：'
+  points:
+  - vi: '<strong>PHP, Next.js &amp; Laravel (Ưu tiên cao nhất):</strong> <strong>PHP2Shell</strong> (<code>CVE-2026-109618/-109619</code>, CVSS 9.2 RCE) + cảnh báo <code>CVE-2026-115560</code> (nâng lên <code>8.5.12/8.4.27/8.3.36/8.2.35</code>, đặt <code>session.upload_progress.enabled=0</code>); <strong>Next.js</strong> 2 lỗi RCE (<code>16.4.1 / 15.5.28</code>); <strong>Laravel</strong> giả danh không cần token trên MySQL/MariaDB (<code>CVE-2026-114509</code>, lên <code>13.38.0 / 12.70.1</code>).'
+    ja: '<strong>PHP・Next.js・Laravel（最優先）：</strong> <strong>PHP2Shell</strong>（<code>CVE-2026-109618/-109619</code>、CVSS 9.2 RCE）＋ <code>CVE-2026-115560</code>（<code>8.5.12〜8.2.35</code> へ更新、<code>session.upload_progress.enabled=0</code>）、<strong>Next.js</strong> RCE 2件（<code>16.4.1 / 15.5.28</code>）、<strong>Laravel</strong> MySQL/MariaDB なりすまし（<code>CVE-2026-114509</code>、<code>13.38.0 / 12.70.1</code>）。'
+  - vi: '<strong>Node.js, Nuxt &amp; Linux Kernel:</strong> <strong>Node.js</strong> vá lỗi ghi ngoài vùng nhớ Brotli (<code>CVE-2026-111497</code>) và bypass TLS ở <code>26.12.1 / 24.22.1 / 22.23.4</code>; <strong>Nuxt</strong> lên <code>4.6.2</code> (Nuxt 3 đã EOL); <strong>Linux kernel</strong> vá <code>CVE-2026-98432</code> (TCP IPv4 UAF, CVSS 9.8 CNA).'
+    ja: '<strong>Node.js・Nuxt・Linux カーネル：</strong> <strong>Node.js</strong> は Brotli 境界外書込（<code>CVE-2026-111497</code>）と TLS 検証回避を修正（<code>26.12.1 / 24.22.1 / 22.23.4</code>）；<strong>Nuxt</strong> <code>4.6.2</code>（Nuxt 3 は EOL）；<strong>Linux カーネル</strong> <code>CVE-2026-98432</code>（TCP IPv4 UAF、CVSS 9.8 CNA）。'
+  - vi: '<strong>AWS/GCP, Java, .NET &amp; Chrome:</strong> Thay chứng chỉ &amp; cập nhật trust bundle cho sự cố rò rỉ khóa intermediate CA <strong>eMudhra</strong> (<code>CVE-2026-111943</code>); cập nhật <strong>Java</strong> (Oracle CPU 10-20), <strong>.NET</strong> (Patch Tuesday 10-13) và <strong>Chrome</strong> <code>155.x</code>.'
+    ja: '<strong>AWS/GCP・Java・.NET・Chrome：</strong> <strong>eMudhra</strong> 中間 CA 鍵漏えい（<code>CVE-2026-111943</code>）に伴う証明書交換とトラストバンドル更新；<strong>Java</strong>（10/20 CPU）、<strong>.NET</strong>（10/13 Patch Tuesday）、<strong>Chrome</strong> <code>155.x</code> を適用。'
 card:
   title:
     vi: Báo cáo tháng 10/2026

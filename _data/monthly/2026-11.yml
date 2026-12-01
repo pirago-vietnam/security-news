@@ -2,8 +2,8 @@ title:
   vi: Báo cáo bảo mật tháng 11/2026
   ja: 2026年11月 セキュリティレポート
 description:
-  vi: 'Tổng hợp các rủi ro, lỗ hổng bảo mật và việc cần làm tháng 11/2026: Lỗ hổng thoát sandbox Chrome (CVE-2026-134401), đợt phát hành bảo mật PostgreSQL với 52 CVEs (CVE-2026-6460 RCE, PostgreSQL 14 EOL), Apache HTTP Server RCE (CVE-2026-119618), Visual Studio Code RCE (CVE-2026-120779), Zero-Day Google Chrome (CVE-2026-125350), Microsoft Patch Tuesday cho .NET & Visual Studio, Apache Tomcat, Next.js, Linux kernel TCP UAF, nghiên cứu RCE engine cơ sở dữ liệu (PostgreSQL, MySQL, Oracle, ClickHouse), cảnh báo FBI FLASH-20261113-001 về AI agent tấn công ARTEX và tổng hợp sự cố/xâm nhập giữa tháng 11 (RIKEN Fugaku, Equinor, Microsoft 365, FAA, Chase, NSANet).'
-  ja: '2026年11月のリスク、脆弱性、対応事項のまとめ：Google Chrome サンドボックス脱出脆弱性（CVE-2026-134401）、PostgreSQL 52件の脆弱性修正（型混乱RCE CVE-2026-6460、PostgreSQL 14 EOL）、Apache HTTP Server RCE（CVE-2026-119618）、Visual Studio Code RCE（CVE-2026-120779）、Google Chrome ゼロデイ（CVE-2026-125350）、Microsoft Patch Tuesday（.NET & Visual Studio）、Apache Tomcat、Next.js、Linux kernel TCP UAF、データベースエンジン RCE 研究（PostgreSQL、MySQL、Oracle、ClickHouse）、FBI FLASH-20261113-001（AI攻撃エージェント ARTEX）および11月中旬の障害・侵入事案（RIKEN富岳・Equinor・Microsoft 365・FAA・Chase・NSANet）。'
+  vi: 'Tổng kết các rủi ro, lỗ hổng bảo mật và việc cần làm tháng 11/2026: RabbitMQ OAuth2 (GHSA-cfvg-5q96-8mhm), Ruby ruby2ßhell (CVE-2026-132825), npm cross-spawn trên Windows (CVE-2026-137199), thoát sandbox Chrome (CVE-2026-134401), PostgreSQL 52 CVEs, Apache HTTP Server (CVE-2026-119618), nginx2root (CVE-2026-123007), PHP 17 CVEs, Java4Shell, Linux kernel (CVE-2026-99676, 99362, 99312, 98432), nghiên cứu DB RCE, chuỗi cung ứng SaaS/GitHub (PLAID KARTE, SAP Project Granite, 1Password), làn sóng rò rỉ dữ liệu Nhật Bản (Rakuten Securities, Tower Records, Cuenote FC, Payどん) và sự cố Microsoft 365 (EX1550543).'
+  ja: '2026年11月総括レポート：RabbitMQ OAuth2（GHSA-cfvg-5q96-8mhm）、Ruby ruby2ßhell（CVE-2026-132825）、Windows 版 npm cross-spawn（CVE-2026-137199）、Chrome サンドボックス脱出（CVE-2026-134401）、PostgreSQL 52件修正、Apache HTTP Server（CVE-2026-119618）、nginx2root（CVE-2026-123007）、PHP 17件修正、Java4Shell、Linux カーネル（CVE-2026-99676/99362/99312/98432）、DB エンジン RCE 研究、SaaS/GitHub サプライチェーン侵害（プレイド KARTE、SAP Project Granite、1Password）、日本国内の大規模情報流出（楽天証券、タワーレコード、Cuenote FC、Payどん）、Microsoft 365 障害（EX1550543）を網羅。'
 nav:
   vi: Tháng 11/2026
   ja: 2026年11月
@@ -14,23 +14,70 @@ h1:
   vi: Báo cáo bảo mật tháng 11/2026
   ja: 2026年11月 セキュリティレポート
 sub:
-  vi: 'Số liệu tính đến <strong>2026-11-26</strong> (cập nhật sự cố xâm nhập backend <strong>1Password</strong> công bố 25-11, phân tích chuỗi cung ứng Java/Maven/Gradle từ Safeguard, công cụ bảo vệ runtime Linux bằng eBPF <strong>Shirudo</strong> từ OpenAI &amp; Cisco, lỗ hổng Critical thoát sandbox Chrome CVE-2026-134401 trên Chrome 158.0.8127.88/.89, lỗ hổng Linux kernel Net refcount ordering CVE-2026-99676, lỗ hổng Linux kernel NFSD CVE-2026-99362, cảnh báo FBI FLASH-20261113-001 về ARTEX &amp; sự cố/xâm nhập giữa tháng 11, lỗ hổng Linux KVM AMD CVE-2026-99312, nghiên cứu RCE engine cơ sở dữ liệu PostgreSQL/MySQL/Oracle/ClickHouse, đợt phát hành bảo mật PostgreSQL 52 CVEs, Patch Tuesday Microsoft, Chrome Zero-Day, Apache HTTP Server 2.4.71 và các bản tin an ninh định kỳ).'
-  ja: '<strong>2026年11月26日</strong>時点の情報です（11/25公表の <strong>1Password</strong> バックエンド侵入インシデント、Safeguard による Java/Maven/Gradle サプライチェーン調査、OpenAI・Cisco による eBPF ベース Linux ランタイム防御ツール <strong>Shirudo</strong> の公開、Google Chrome の Critical サンドボックス脱出脆弱性 CVE-2026-134401・Chrome 158.0.8127.88/.89 修正、Linux カーネル Net refcount 順序脆弱性 CVE-2026-99676、Linux カーネル NFSD 脆弱性 CVE-2026-99362、FBI FLASH-20261113-001（ARTEX）および11月中旬の障害・侵入事案、Linux KVM AMD 脆弱性 CVE-2026-99312、データベースエンジン RCE 研究（PostgreSQL/MySQL/Oracle/ClickHouse）、PostgreSQL 52件の脆弱性修正リリース、Microsoft Patch Tuesday、Chrome ゼロデイ緊急リリース、Apache HTTP Server 2.4.71 および定期セキュリティ情報に対応）。'
+  vi: 'Tổng kết tháng 11/2026 — Số liệu tính đến <strong>2026-11-30</strong> (bổ sung RabbitMQ OAuth2 <code>GHSA-cfvg-5q96-8mhm</code>, Ruby <code>CVE-2026-132825</code>, npm <code>cross-spawn</code> Windows <code>CVE-2026-137199</code>, sự cố GitHub <strong>SAP Project Granite</strong>, chuỗi cung ứng <strong>PLAID KARTE</strong>, làn sóng rò rỉ dữ liệu Nhật Bản <strong>Rakuten Securities / Tower Records / Cuenote FC / Payどん</strong>, PIR cuối cùng <strong>Microsoft 365 EX1550543</strong>, cùng sự cố 1Password, chuỗi cung ứng Java/Maven, Shirudo, Chrome CVE-2026-134401, Linux kernel, PostgreSQL 52 CVEs, Apache, nginx, PHP và Patch Tuesday).'
+  ja: '2026年11月総括 — <strong>2026年11月30日</strong>時点の情報です（RabbitMQ OAuth2 <code>GHSA-cfvg-5q96-8mhm</code>、Ruby <code>CVE-2026-132825</code>、Windows 版 npm <code>cross-spawn</code> <code>CVE-2026-137199</code>、<strong>SAP Project Granite</strong> GitHub 侵害、<strong>プレイド KARTE</strong> サプライチェーン流出、日本国内の大規模流出事案（<strong>楽天証券・タワーレコード・Cuenote FC・Payどん</strong>）、<strong>Microsoft 365 EX1550543</strong> 最終 PIR、1Password 事案、Java/Maven サプライチェーン、Shirudo、Chrome CVE-2026-134401、Linux カーネル、PostgreSQL 52件、Apache、nginx、PHP、Patch Tuesday を統合）。'
 placeholder:
-  vi: '🔍 Tìm kiếm CVE, framework, thư viện (vd: PostgreSQL, MySQL, Oracle, VS Code, Chrome, .NET, Tomcat, Next.js, Maven, AWS, ARTEX)...'
-  ja: '🔍 CVE、フレームワーク、ライブラリで検索（例: PostgreSQL, MySQL, Oracle, VS Code, Chrome, .NET, Tomcat, Next.js, Maven, AWS, ARTEX）...'
+  vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: RabbitMQ, Ruby, cross-spawn, SAP, KARTE, Rakuten, PostgreSQL, Chrome, .NET, Linux)...'
+  ja: '🔍 CVE、フレームワーク、インシデントで検索（例: RabbitMQ, Ruby, cross-spawn, SAP, KARTE, 楽天証券, PostgreSQL, Chrome, .NET, Linux）...'
 scope:
-  vi: '<strong>Phạm vi rà soát:</strong> Cơ sở dữ liệu (PostgreSQL, MySQL, Oracle, ClickHouse) · Công cụ &amp; Môi trường phát triển (VS Code, Visual Studio, GitHub Actions) · Trình duyệt (Chrome/V8) · Ngôn ngữ &amp; Runtimes (.NET, Linux, NodeJS, PHP, Java) · Frameworks (Next.js, Nuxt, Laravel, Spring Boot, Tomcat, Quasar) · Hạ tầng, Chuỗi cung ứng &amp; AI Agent (AWS, GCP, npm, PyPI, Composer, Maven/Gradle, ARTEX) · Sự cố vận hành &amp; Xâm nhập (Microsoft 365, RIKEN Fugaku, Equinor).'
-  ja: '<strong>調査範囲:</strong> データベース（PostgreSQL、MySQL、Oracle、ClickHouse） · 開発ツール・IDE環境（VS Code、Visual Studio、GitHub Actions） · ブラウザ（Chrome/V8） · 言語・ランタイム（.NET、Linux、NodeJS、PHP、Java） · フレームワーク（Next.js、Nuxt、Laravel、Spring Boot、Tomcat、Quasar） · クラウド・サプライチェーン・AIエージェント（AWS、GCP、npm、PyPI、Composer、Maven/Gradle、ARTEX） · 障害・侵入事案（Microsoft 365、RIKEN富岳、Equinor）。'
+  vi: '<strong>Phạm vi rà soát:</strong> Cơ sở dữ liệu &amp; Message Broker (PostgreSQL, MySQL, Oracle, ClickHouse, RabbitMQ) · Công cụ &amp; IDE (VS Code, Visual Studio, GitHub Actions) · Trình duyệt (Chrome/V8) · Ngôn ngữ &amp; Runtimes (.NET, Linux, Ruby, NodeJS, PHP, Java) · Frameworks (Next.js, Nuxt, Laravel, Spring Boot, Tomcat, Quasar) · Hạ tầng, Chuỗi cung ứng &amp; AI Agent (AWS, GCP, K8s Submariner, npm, PyPI, Composer, Maven/Gradle, ARTEX) · Sự cố vận hành &amp; Xâm nhập (SAP, PLAID KARTE, 1Password, Rakuten Securities, Tower Records, Microsoft 365, RIKEN Fugaku, Equinor).'
+  ja: '<strong>調査範囲:</strong> データベース・メッセージブローカー（PostgreSQL、MySQL、Oracle、ClickHouse、RabbitMQ） · 開発ツール・IDE（VS Code、Visual Studio、GitHub Actions） · ブラウザ（Chrome/V8） · 言語・ランタイム（.NET、Linux、Ruby、NodeJS、PHP、Java） · フレームワーク（Next.js、Nuxt、Laravel、Spring Boot、Tomcat、Quasar） · クラウド・サプライチェーン・AI（AWS、GCP、K8s Submariner、npm、PyPI、Composer、Maven/Gradle、ARTEX） · 障害・侵入事案（SAP、プレイド KARTE、1Password、楽天証券、タワーレコード、Microsoft 365、RIKEN富岳、Equinor）。'
+
+tldr:
+  title:
+    vi: 'TL;DR — Đánh giá chung tháng 11/2026'
+    ja: 'TL;DR — 2026年11月 総括評価'
+  summary:
+    vi: 'Tháng 11/2026 ghi nhận mật độ lỗ hổng <strong>Critical/RCE</strong> và <strong>sự cố chuỗi cung ứng</strong> đặc biệt cao trên cả hạ tầng, runtime, trình duyệt lẫn nhà cung cấp SaaS tại Nhật Bản. Các team kỹ thuật &amp; PM cần ưu tiên xử lý theo 4 nhóm trọng tâm:'
+    ja: '2026年11月は、インフラ・ランタイム・ブラウザの <strong>Critical/RCE 脆弱性</strong>と、日本国内を含む <strong>SaaS/GitHub サプライチェーン侵害</strong>が極めて集中した月となりました。エンジニア・PM は以下の4領域を優先対応してください：'
+  points:
+  - vi: '<strong>Web Server, Runtime &amp; DB:</strong> Vá khẩn cấp <strong>Apache</strong> (<code>CVE-2026-119618</code>), <strong>nginx</strong> (<code>CVE-2026-123007</code>), <strong>PHP</strong> (17 CVEs), <strong>Ruby</strong> (<code>CVE-2026-132825</code>), <strong>Java</strong> (<code>CVE-2026-114938</code>), <strong>Spring Security</strong> (<code>CVE-2026-59273</code>), <strong>RabbitMQ OAuth2</strong> (<code>GHSA-cfvg-5q96-8mhm</code>) và <strong>PostgreSQL</strong> (52 CVEs; PG 14 chính thức EOL) kèm các lỗi DB RCE quyền thấp.'
+    ja: '<strong>Webサーバー・ランタイム・DB：</strong> <strong>Apache</strong>（<code>CVE-2026-119618</code>）、<strong>nginx</strong>（<code>CVE-2026-123007</code>）、<strong>PHP</strong>（17件）、<strong>Ruby</strong>（<code>CVE-2026-132825</code>）、<strong>Java</strong>（<code>CVE-2026-114938</code>）、<strong>Spring Security</strong>（<code>CVE-2026-59273</code>）、<strong>RabbitMQ OAuth2</strong>（<code>GHSA-cfvg-5q96-8mhm</code>）、<strong>PostgreSQL</strong>（52件・PG 14 EOL）および低権限 DB RCE を最優先で更新。'
+  - vi: '<strong>Linux Kernel &amp; Cloud:</strong> Trọng tâm là 4 lỗi kernel nguy cơ cao (<code>CVE-2026-99676</code> ARM64/POWER, <code>CVE-2026-99362</code> NFSD, <code>CVE-2026-99312</code> KVM AMD nested, <code>CVE-2026-98432</code> TCP UAF); kiểm tra reboot EC2/custom image trên AWS/GCP và cấu hình PSK trên K8s Submariner.'
+    ja: '<strong>Linux カーネル・クラウド：</strong> 4件の重要カーネル脆弱性（ARM64/POWER <code>CVE-2026-99676</code>、NFSD <code>CVE-2026-99362</code>、KVM AMD <code>CVE-2026-99312</code>、TCP <code>CVE-2026-98432</code>）を軸に更新・再起動し、AWS/GCP イメージ更新と K8s Submariner PSK を点検。'
+  - vi: '<strong>Máy trạm Dev &amp; Chuỗi cung ứng Package:</strong> Cập nhật ngay <strong>Chrome</strong> (<code>158.0.8127.88/.89+</code>), <strong>VS Code</strong> (<code>1.145.3+</code>) và npm <code>cross-spawn</code> trên Windows (<code>6.0.8+ / 7.1.1+</code>); siết kiểm duyệt gói MCP/AI agent và rà soát Maven/Gradle bằng <code>osv-scanner</code>.'
+    ja: '<strong>開発端末・パッケージ供給網：</strong> <strong>Chrome</strong>（<code>158.0.8127.88/.89+</code>）、<strong>VS Code</strong>（<code>1.145.3+</code>）、Windows 版 npm <code>cross-spawn</code>（<code>6.0.8+ / 7.1.1+</code>）を即時更新し、MCP/AI 関連パッケージ審査と <code>osv-scanner</code> による Maven/Gradle 監査を徹底。'
+  - vi: '<strong>Chuỗi cung ứng GitHub/SaaS &amp; Dữ liệu khách hàng Nhật:</strong> Siết 2FA cứng/FIDO2 và loại bỏ PAT dài hạn (bài học <strong>1Password</strong> &amp; <strong>SAP Project Granite</strong>); cấm dùng dữ liệu thật chưa che ở môi trường test (<strong>Rakuten Securities</strong>) và yêu cầu chứng nhận xóa dữ liệu khi hủy SaaS (<strong>PLAID KARTE</strong>). Lưu ý hạn nộp SLA credit <strong>Microsoft 365</strong> (<code>EX1550543</code>) trước <strong>31-12-2026</strong>.'
+    ja: '<strong>GitHub/SaaS 供給網・日本向けデータ保護：</strong> ハードウェア 2FA/FIDO2 徹底と長期 PAT 廃止（<strong>1Password</strong>・<strong>SAP Project Granite</strong> 教訓）、テスト環境での非マスク本番データ禁止（<strong>楽天証券</strong>）、SaaS 解約時の削除証明取得（<strong>プレイド KARTE</strong>）を実施。<strong>Microsoft 365</strong>（<code>EX1550543</code>）の SLA クレジット申請期限は <strong>2026-12-31</strong>。'
 
 card:
   title:
     vi: Báo cáo tháng 11/2026
     ja: 2026年11月レポート
   date:
-    vi: Cập nhật đến 2026-11-26 · Định kỳ hàng tháng
-    ja: 2026年11月26日 時点 · 月次定期レポート
+    vi: Cập nhật đến 2026-11-30 · Tổng kết tháng 11/2026
+    ja: 2026年11月30日 時点 · 11月総括レポート
   items:
+  - sev: crit
+    label: RabbitMQ OAuth2 (GHSA-cfvg-5q96-8mhm)
+    text:
+      vi: 'CVSS 4.0: 9.1 — thiếu xác thực trong luồng đăng nhập OAuth2 giao diện quản trị, cho phép người chưa xác thực nhận token đặc quyền khi bật <code>management.oauth_client_secret</code> và mở cổng quản trị. Nâng cấp lên <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> hoặc gỡ secret / đặt xác thực trước cổng quản trị. Xem <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">phân tích</a>.'
+      ja: 'CVSS 4.0: 9.1 — 管理UIの OAuth2 ログインにおける認証欠如。<code>management.oauth_client_secret</code> 有効かつ管理ポート到達可能な場合に未認証で特権トークンが発行される恐れ。<strong>4.4.1 / 4.3.8 / 4.2.13+</strong> へ更新、またはシークレット削除・管理ポート前の認証強制を。<a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">分析</a>を参照。'
+  - sev: crit
+    label: Ruby (CVE-2026-132825 / ruby2ßhell)
+    text:
+      vi: 'CVSS 9.8 (RH) / 8.1 (AL): tràn heap 1 byte khi viết hoa <code>ß</code> trong 14 bảng mã 1-byte cũ (Rails/Sinatra bị ảnh hưởng mặc định qua <code>Rack::MethodOverride</code>). Nâng lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong> (và GitLab/Mastodon/Discourse) hoặc chặn charset <code>iso-8859-/windows-125</code> ở WAF/nginx. Xem <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">phân tích</a>.'
+      ja: 'CVSS 9.8（RH）/ 8.1（AL）：14種類の旧1バイト文字セットで <code>ß</code> の大文字化時に1バイトヒープオーバーフロー（Rails/Sinatra は標準で影響）。<strong>3.3.14 / 3.4.13 / 4.0.10</strong> へ更新、または WAF/nginx で <code>iso-8859-/windows-125</code> を遮断。<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>を参照。'
+  - sev: crit
+    label: npm cross-spawn (Windows)
+    text:
+      vi: 'Công bố 28–30/11: <strong>CVE-2026-137199</strong> (Critical, CVSS 4.0: 9.2), <strong>CVE-2026-137198</strong> (High) &amp; <strong>CVE-2026-137197</strong> (High, 8.1) gây command/argument injection qua <code>cmd.exe</code> trên Windows (Linux/macOS không bị). Cập nhật <code>cross-spawn</code> lên <strong>6.0.8+ / 7.1.1+</strong>.'
+      ja: '11/28〜30公開：<strong>CVE-2026-137199</strong>（Critical、CVSS 4.0: 9.2）、<strong>CVE-2026-137198</strong>（High）、<strong>CVE-2026-137197</strong>（High、8.1）。Windows 上の <code>cmd.exe</code> 経由でコマンド/引数インジェクション（Linux/macOS は対象外）。<code>cross-spawn</code> を <strong>6.0.8+ / 7.1.1+</strong> へ更新。'
+  - sev: crit
+    label: Chuỗi cung ứng PLAID "KARTE"
+    text:
+      vi: 'Rò rỉ &gt;19 triệu bản ghi từ nền tảng CX KARTE (phát hiện 13-11, công bố hàng loạt 26–27/11): Peach Aviation (~9,44M dù đã hủy hợp đồng từ 31-08-2025), Nikkei (5,40M), RIZAP (4,31M), New Balance Japan (~3,74M), Shueisha (~700K), MUFG eSmart (~209K). Yêu cầu xóa sạch &amp; xác nhận hủy dữ liệu khi chấm dứt SaaS. Xem <a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">báo cáo</a>.'
+      ja: 'CX 基盤 KARTE から1,900万件超が流出（11/13検知、11/26〜27一斉公表）：ピーチ（解約済みなのに残存し約944万件）、日経（540万件）、RIZAP（431万件）、ニューバランス（約374万件）、集英社（約70万件）等。SaaS 解約時の完全消去と削除証明取得を徹底。<a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">報告</a>を参照。'
+  - sev: high
+    label: SAP GitHub "Project Granite"
+    text:
+      vi: 'Công bố 26–27/11: kẻ tấn công dùng token GitHub nhân viên bị đánh cắp để truy cập môi trường phát triển SAP, sao chép và có nguy cơ sửa mã nguồn. SAP tạm dừng CI/CD và xoay vòng khóa ký mã nguồn (chưa có bằng chứng lộ dữ liệu KH). Rà soát advisory SAP trước khi nâng cấp SDK; bỏ PAT dài hạn. Xem <a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">báo cáo</a>.'
+      ja: '11/26〜27公表：盗まれた従業員 GitHub トークンで SAP 開発環境に侵入しソースコードを複製・改ざんの恐れ。SAP は CI/CD 停止と署名鍵ローテーションを実施（顧客データ侵害の証拠は未確認）。SAP SDK 更新前に公式通知を確認し長期 PAT を廃止。<a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">報告</a>を参照。'
+  - sev: crit
+    label: Rò rỉ dữ liệu Nhật Bản (11/2026)
+    text:
+      vi: '<strong>Rakuten Securities</strong> (~11,98M tài khoản, ~4,41M hồ sơ cá nhân từ môi trường test chứa dữ liệu thật; xem <a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">báo cáo</a>) và làn sóng 20–21/11 tại <strong>Tower Records</strong> (~11M), <strong>Ymirlink Cuenote FC / Peach</strong> (47,86M tổng / 9,00M Peach) &amp; <strong>Infcurion / Payどん</strong> (251K; xem <a href="@home@featured/incidents/japan-data-breaches-2026-11/incident_report/">báo cáo</a>).'
+      ja: '<strong>楽天証券</strong>（テスト環境の非マスク本番データから約1,198万口座・約441万個人情報流出、<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">報告</a>）および11/20〜21の<strong>タワーレコード</strong>（約1,100万件）・<strong>ユミルリンク Cuenote FC / ピーチ</strong>（計4,786万件）・<strong>インフキュリオン / Payどん</strong>（25.1万件、<a href="@home@featured/incidents/japan-data-breaches-2026-11/incident_report/">報告</a>）。'
   - sev: crit
     label: Linux kernel Net (CVE-2026-99676)
     text:
@@ -94,8 +141,8 @@ card:
   - sev: high
     label: ARTEX (FBI FLASH) &amp; Sự cố 11/2026
     text:
-      vi: 'FBI FLASH-20261113-001 cảnh báo framework AI tấn công ARTEX (chiếm quyền đặc quyền &lt;3 giờ, nhắm hệ thống ngoại vi &amp; AI agent); RIKEN Fugaku và Equinor bị xâm nhập thật, còn các sự cố Microsoft 365, FAA, Chase, NSANet, Apple (12–17/11) đều là lỗi nội bộ/nâng cấp, không phải tấn công mạng.'
-      ja: 'FBI FLASH-20261113-001 が AI 攻撃フレームワーク ARTEX を警告（3時間未満で特権奪取、周辺システム・AI エージェントを標的）。RIKEN富岳と Equinor は実侵害であった一方、Microsoft 365・FAA・Chase・NSANet・Apple（11/12〜17）の障害はいずれも内部変更や不具合によるものでサイバー攻撃ではない。'
+      vi: 'FBI FLASH-20261113-001 cảnh báo framework AI tấn công ARTEX (chiếm quyền đặc quyền &lt;3 giờ, nhắm hệ thống ngoại vi &amp; AI agent); RIKEN Fugaku và Equinor bị xâm nhập thật, còn các sự cố <strong>Microsoft 365</strong> (<code>EX1550543</code>/<code>MO1550821</code>, PIR "triple failure", hạn SLA credit 31-12; xem <a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">chi tiết</a>), FAA, Chase, NSANet, Apple (12–17/11) đều là lỗi nội bộ/nâng cấp, không phải tấn công mạng.'
+      ja: 'FBI FLASH-20261113-001 が AI 攻撃フレームワーク ARTEX を警告（3時間未満で特権奪取）。RIKEN富岳と Equinor は実侵害であった一方、<strong>Microsoft 365</strong>（<code>EX1550543</code>/<code>MO1550821</code>、最終 PIR「三重障害」、SLA クレジット申請期限 12/31；<a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">詳細</a>）・FAA・Chase・NSANet・Apple（11/12〜17）はいずれも内部起因でありサイバー攻撃ではない。'
   - sev: high
     label: 1Password (Sự cố 25-11)
     text:
@@ -108,6 +155,27 @@ sections:
     ja: 1. 今すぐ対応すべき事項
   type: actions
   rows:
+  - task:
+      vi: 'Vá <strong>RabbitMQ</strong> lên <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> (lỗi <strong>GHSA-cfvg-5q96-8mhm</strong>, CVSS 4.0: 9.1, OAuth2 quản trị), hoặc tạm gỡ <code>management.oauth_client_secret</code> / đặt xác thực trước cổng quản trị. Xem <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">phân tích</a>'
+      ja: '<strong>RabbitMQ</strong> を <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> へ更新（<strong>GHSA-cfvg-5q96-8mhm</strong>、CVSS 4.0: 9.1、管理 OAuth2）、困難時は <code>management.oauth_client_secret</code> 削除または管理ポート前で認証強制（<a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">分析</a>）'
+    sev: crit
+    due:
+      vi: Ngay lập tức (nếu bật OAuth2 quản trị với client secret)
+      ja: 即時（管理UIで OAuth2＋クライアントシークレット利用時）
+  - task:
+      vi: 'Vá <strong>Ruby</strong> lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong> (<strong>CVE-2026-132825</strong> / ruby2ßhell; nâng nhánh &le; 3.2 EOL) và cập nhật GitLab/Mastodon/Discourse/Chatwoot; tạm thời chặn charset <code>iso-8859-</code>/<code>windows-125</code> ở WAF/nginx. Xem <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">phân tích</a>'
+      ja: '<strong>Ruby</strong> を <strong>3.3.14 / 3.4.13 / 4.0.10</strong> へ更新（<strong>CVE-2026-132825</strong> / ruby2ßhell、3.2以前は EOL）および GitLab/Mastodon/Discourse/Chatwoot 更新；暫定で WAF/nginx により <code>iso-8859-</code>/<code>windows-125</code> を遮断（<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>）'
+    sev: crit
+    due:
+      vi: Ngay lập tức (ưu tiên Rails/Sinatra mở internet)
+      ja: 即時（外部公開 Rails/Sinatra 優先）
+  - task:
+      vi: 'Cập nhật npm <code>cross-spawn</code> lên <strong>6.0.8+ / 7.1.1+</strong> cho máy dev &amp; CI/CD chạy <strong>Windows</strong> (vá <strong>CVE-2026-137199 / 137198 / 137197</strong>)'
+      ja: '<strong>Windows</strong> 上の開発端末・CI/CD で npm <code>cross-spawn</code> を <strong>6.0.8+ / 7.1.1+</strong> へ更新（<strong>CVE-2026-137199 / 137198 / 137197</strong> 修正）'
+    sev: crit
+    due:
+      vi: Ngay lập tức (trên máy &amp; runner Windows)
+      ja: 即時（Windows 端末・ランナー）
   - task:
       vi: 'Vá kernel <strong>Linux ARM64/Graviton &amp; POWER</strong> (≥ 5.5 / 5.4.208+) lên <strong>6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2</strong> (Debian <code>DSA-6652-1</code>) cho <strong>CVE-2026-99676</strong> và reboot. Xem <a href="@home@featured/vulnerabilities/linux-cve-2026-99676/analysis/">phân tích</a>'
       ja: '<strong>Linux ARM64/Graviton・POWER</strong>（5.5+ / 5.4.208+）を <strong>6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2</strong>（Debian <code>DSA-6652-1</code>）へ更新し再起動（<strong>CVE-2026-99676</strong>、<a href="@home@featured/vulnerabilities/linux-cve-2026-99676/analysis/">分析</a>）'
@@ -255,6 +323,27 @@ sections:
     due:
       vi: Ngay lập tức (cảnh giác phishing; rà soát GitHub/CI trước 30-11-2026)
       ja: 即時（フィッシング警戒；GitHub/CI 監査は 2026-11-30 まで）
+  - task:
+      vi: 'Theo dõi advisory chính thức của <strong>SAP</strong> ("Project Granite", <a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">báo cáo</a>) trước khi tự động nâng cấp SAP SDK/gói; loại bỏ PAT GitHub dài hạn, tách khóa ký mã nguồn và bật FIDO2/branch protection'
+      ja: '<strong>SAP</strong> 公式アドバイザリ（"Project Granite"、<a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">報告</a>）を確認してから SAP SDK 等を更新；長期 GitHub PAT 廃止・署名鍵分離・FIDO2/ブランチ保護を徹底'
+    sev: high
+    due:
+      vi: Ngay lập tức (trước khi nâng cấp gói SAP; rà soát GitHub trước 05-12-2026)
+      ja: 即時（SAP パッケージ更新前；GitHub 監査は 2026-12-05 まで）
+  - task:
+      vi: 'Kiểm tra dự án khách hàng Nhật dùng <strong>PLAID KARTE</strong> (nghĩa vụ APPI) và rà soát toàn bộ SaaS đã kết thúc hợp đồng để yêu cầu xóa sạch + cấp xác nhận hủy dữ liệu (bài học Peach Aviation, <a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">báo cáo</a>)'
+      ja: '日本案件での <strong>PLAID KARTE</strong> 利用有無（APPI 対応）を確認し、契約終了済み SaaS のデータ完全消去と削除証明取得を点検（ピーチ事例教訓、<a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">報告</a>）'
+    sev: high
+    due:
+      vi: Trước 05-12-2026 (ngay lập tức với dự án dùng KARTE)
+      ja: 2026-12-05 まで（KARTE 利用案件は即時）
+  - task:
+      vi: 'Với sự cố <strong>Microsoft 365</strong> (<code>EX1550543</code>/<code>MO1550821</code>): rà soát tenant bị ảnh hưởng 12–13/11 để nộp yêu cầu SLA credit và cảnh giác phishing mạo danh <code>EX1550543</code>. Xem <a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">báo cáo</a>'
+      ja: '<strong>Microsoft 365</strong> 障害（<code>EX1550543</code>/<code>MO1550821</code>）：11/12〜13の影響テナントで SLA クレジットを申請し、<code>EX1550543</code> 悪用フィッシングに警戒（<a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">報告</a>）'
+    sev: med
+    due:
+      vi: Trước 31-12-2026 (hạn nộp yêu cầu SLA credit)
+      ja: 2026-12-31 まで（SLA クレジット申請期限）
 
 - title:
     vi: 2. Công cụ phát triển &amp; Môi trường IDE (Development Tools)
@@ -311,6 +400,17 @@ sections:
     fix:
       vi: 'Cập nhật lên <strong>158.0.8127.88/.89</strong> (Ext <strong>156.0.8078.114</strong>, Android <strong>158.0.8127.92</strong>) và <strong>Relaunch</strong>. Xem <a href="@home@featured/vulnerabilities/chrome-cve-2026-134401/analysis/">phân tích</a>.'
       ja: '<strong>158.0.8127.88/.89</strong>（Ext <strong>156.0.8078.114</strong>、Android <strong>158.0.8127.92</strong>）へ更新し <strong>Relaunch</strong>。<a href="@home@featured/vulnerabilities/chrome-cve-2026-134401/analysis/">分析</a>参照。'
+  - name: npm (cross-spawn trên Windows)
+    sev: crit
+    summary:
+      vi: '<strong>CVE-2026-137199</strong> (Critical, CVSS 4.0: 9.2), <strong>CVE-2026-137198</strong> (High) &amp; <strong>CVE-2026-137197</strong> (High, CVSS 8.1), công bố 28–30/11: command/argument injection khi gọi batch file/lệnh qua <code>cmd.exe</code> trên Windows (Linux/macOS không bị).'
+      ja: '<strong>CVE-2026-137199</strong>（Critical、CVSS 4.0: 9.2）、<strong>CVE-2026-137198</strong>（High）、<strong>CVE-2026-137197</strong>（High、CVSS 8.1）、11/28〜30公開：Windows 上で <code>cmd.exe</code> 経由のバッチ/コマンド実行時にコマンド・引数インジェクション（Linux/macOS は対象外）。'
+    impact:
+      vi: 'Dự án Node.js/npm chạy trên máy dev hoặc CI/CD runner <strong>Windows</strong> dùng <code>cross-spawn</code> &lt; <code>6.0.8</code> hoặc <code>7.0.0–7.1.0</code>.'
+      ja: '<code>cross-spawn</code> <code>6.0.8</code> 未満または <code>7.0.0〜7.1.0</code> を利用する <strong>Windows</strong> 上の Node.js 開発端末・CI/CD ランナー。'
+    fix:
+      vi: 'Nâng cấp <code>cross-spawn</code> lên <strong>6.0.8+</strong> hoặc <strong>7.1.1+</strong> (chạy <code>npm audit fix</code> / cập nhật lockfile).'
+      ja: '<code>cross-spawn</code> を <strong>6.0.8+</strong> または <strong>7.1.1+</strong> へ更新（<code>npm audit fix</code> / ロックファイル更新）。'
   - name: npm &amp; PyPI (AI Coding Agent Supply Chain)
     sev: high
     summary:
@@ -322,6 +422,17 @@ sections:
     fix:
       vi: 'Khóa dependency bằng lockfile (<code>npm ci</code>); rà soát nguồn MCP/package trước khi cài; dùng Socket.dev / Dependency Review.'
       ja: 'ロックファイル固定（<code>npm ci</code>）を徹底し、MCP・パッケージ導入前に出所監査や Socket.dev 等で検証。'
+  - name: Ruby (ruby2ßhell)
+    sev: crit
+    summary:
+      vi: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong> (CVSS 9.8 Red Hat / 8.1 AL / 7.4 NVD): tràn heap 1 byte khi viết hoa/case-fold ký tự <code>ß</code> trong 14 bảng mã 1-byte cũ (<code>ISO-8859-*</code>, <code>Windows-125*</code>; UTF-8 không bị), kèm 6 lỗi String/Regexp khác.'
+      ja: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong>（CVSS 9.8 Red Hat / 8.1 AL / 7.4 NVD）：14種類の旧1バイト文字セット（<code>ISO-8859-*</code>、<code>Windows-125*</code>、UTF-8 は対象外）で <code>ß</code> の大文字化時に1バイトヒープオーバーフロー。他6件の String/Regexp 不具合も修正。'
+    impact:
+      vi: 'Ruby <code>2.4.0–3.3.13</code>, <code>3.4.0–3.4.12</code>, <code>4.0.0–4.0.9</code> (&le; 3.2 đã EOL); Rails &amp; Sinatra mặc định bị ảnh hưởng qua <code>Rack::MethodOverride</code>; GitLab, Mastodon, Discourse, Chatwoot, OpenProject.'
+      ja: 'Ruby <code>2.4.0〜3.3.13</code>、<code>3.4.0〜3.4.12</code>、<code>4.0.0〜4.0.9</code>（3.2以前は EOL）。Rails・Sinatra は <code>Rack::MethodOverride</code> により既定で影響；GitLab・Mastodon・Discourse・Chatwoot・OpenProject 等。'
+    fix:
+      vi: 'Nâng Ruby lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong> (GitLab <code>19.6.1/19.5.8/19.4.10</code>, Discourse <code>2.0.20261119-0203</code>, Mastodon <code>4.7.6+</code>, Chatwoot <code>4.20.1</code>); tạm chặn header <code>Content-Type</code> chứa <code>charset=(iso-8859-|windows-125)</code>. Xem <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">phân tích</a>.'
+      ja: 'Ruby を <strong>3.3.14 / 3.4.13 / 4.0.10</strong>（GitLab <code>19.6.1/19.5.8/19.4.10</code>、Discourse <code>2.0.20261119-0203</code>、Mastodon <code>4.7.6+</code>、Chatwoot <code>4.20.1</code>）へ更新。暫定で <code>charset=(iso-8859-|windows-125)</code> を遮断。<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>参照。'
   - name: PHP Composer
     sev: high
     summary:
@@ -370,8 +481,8 @@ sections:
       vi: 'Linux kernel &ge; <code>3.16</code> bật <code>nfsd</code> NFSv4.1+ (cổng TCP/UDP 2049).'
       ja: 'NFSv4.1+ 有効で <code>nfsd</code> 稼働の Linux <code>3.16+</code>（TCP/UDP 2049番）。'
     fix:
-      vi: 'Vá kernel <strong>6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1</strong> (Debian <code>DLA-4927-1</code>) và reboot; tạm thời siết cổng 2049 hoặc tắt NFSv4.1+. Xem <a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">phân tích</a>.'
-      ja: '<strong>6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1</strong>（Debian <code>DLA-4927-1</code>）へ更新・再起動、暫定で2049番制限または NFSv4.1+ 無効化。<a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">分析</a>参照。'
+      vi: 'Vá kernel <strong>6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1</strong> (Debian <code>DLA-4927-1</code>, RHEL 8 / Rocky / Alma <code>RHSA-2026:103817</code> ngày 26-11) và reboot; tạm thời siết cổng 2049 hoặc tắt NFSv4.1+. Xem <a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">phân tích</a>.'
+      ja: '<strong>6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1</strong>（Debian <code>DLA-4927-1</code>、RHEL 8 / Rocky / Alma <code>RHSA-2026:103817</code> 11/26公開）へ更新・再起動、暫定で2049番制限または NFSv4.1+ 無効化。<a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">分析</a>参照。'
   - name: Linux kernel KVM (AMD)
     sev: high
     summary:
@@ -416,6 +527,17 @@ sections:
     fix:
       vi: 'Chạy bản LTS được hỗ trợ, chạy định kỳ <code>npm audit</code> và khóa phiên bản bằng lockfile.'
       ja: 'サポート対象 LTS を維持し、定期的な <code>npm audit</code> とロックファイル固定を実施。'
+  - name: Ruby (ruby2ßhell)
+    sev: crit
+    summary:
+      vi: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong> (CVSS 9.8 Red Hat / 8.1 AL / 7.4 NVD): tràn heap 1 byte khi viết hoa/case-fold ký tự <code>ß</code> trong 14 bảng mã 1-byte cũ (<code>ISO-8859-*</code>, <code>Windows-125*</code>; UTF-8 không bị), kèm 6 lỗi String/Regexp khác.'
+      ja: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong>（CVSS 9.8 Red Hat / 8.1 AL / 7.4 NVD）：14種類の旧1バイト文字セット（<code>ISO-8859-*</code>、<code>Windows-125*</code>、UTF-8 は対象外）で <code>ß</code> の大文字化時に1バイトヒープオーバーフロー。他6件の String/Regexp 不具合も修正。'
+    impact:
+      vi: 'Ruby <code>2.4.0–3.3.13</code>, <code>3.4.0–3.4.12</code>, <code>4.0.0–4.0.9</code> (&le; 3.2 đã EOL); Rails &amp; Sinatra mặc định bị ảnh hưởng qua <code>Rack::MethodOverride</code>; GitLab, Mastodon, Discourse, Chatwoot, OpenProject.'
+      ja: 'Ruby <code>2.4.0〜3.3.13</code>、<code>3.4.0〜3.4.12</code>、<code>4.0.0〜4.0.9</code>（3.2以前は EOL）。Rails・Sinatra は <code>Rack::MethodOverride</code> により既定で影響；GitLab・Mastodon・Discourse・Chatwoot・OpenProject 等。'
+    fix:
+      vi: 'Nâng Ruby lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong> (GitLab <code>19.6.1/19.5.8/19.4.10</code>, Discourse <code>2.0.20261119-0203</code>, Mastodon <code>4.7.6+</code>, Chatwoot <code>4.20.1</code>); tạm chặn header <code>Content-Type</code> chứa <code>charset=(iso-8859-|windows-125)</code>. Xem <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">phân tích</a>.'
+      ja: 'Ruby を <strong>3.3.14 / 3.4.13 / 4.0.10</strong>（GitLab <code>19.6.1/19.5.8/19.4.10</code>、Discourse <code>2.0.20261119-0203</code>、Mastodon <code>4.7.6+</code>、Chatwoot <code>4.20.1</code>）へ更新。暫定で <code>charset=(iso-8859-|windows-125)</code> を遮断。<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>参照。'
   - name: PHP
     sev: high
     summary:
@@ -464,8 +586,8 @@ sections:
       vi: 'Ứng dụng Laravel dùng <code>TokenGuard</code> với MySQL/MariaDB (CVE-2026-114509) và mọi ứng dụng dùng middleware mặc định <code>TrimStrings</code> (GHSA-8h64-cpq2-9h2g).'
       ja: 'MySQL/MariaDB で <code>TokenGuard</code> を使用する Laravel（CVE-2026-114509）、および標準の <code>TrimStrings</code> を用いる全 Laravel アプリ（GHSA-8h64-cpq2-9h2g）。'
     fix:
-      vi: 'Nâng cấp Laravel lên <strong>13.39.0+</strong> (tối thiểu <strong>13.38.0</strong>) hoặc <strong>12.74.0+</strong> (11.x đã EOL, chưa vá GHSA-8h64). Phân tích: <a href="/featured/vulnerabilities/laravel-cve-2026-114509/analysis/">CVE-2026-114509</a> · <a href="/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/">GHSA-8h64-cpq2-9h2g</a>'
-      ja: 'Laravel を <strong>13.39.0+</strong>（最低 <strong>13.38.0</strong>）または <strong>12.74.0+</strong> へ更新（11.x は EOL のため GHSA-8h64 未修正）。詳細：<a href="/ja/featured/vulnerabilities/laravel-cve-2026-114509/analysis/">CVE-2026-114509</a>・<a href="/ja/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/">GHSA-8h64-cpq2-9h2g</a>'
+      vi: 'Nâng cấp Laravel lên <strong>13.39.0+</strong> (tối thiểu <strong>13.38.0</strong>) hoặc <strong>12.74.0+</strong> (11.x đã EOL, chưa vá GHSA-8h64). Phân tích: <a href="@home@featured/vulnerabilities/laravel-cve-2026-114509/analysis/">CVE-2026-114509</a> · <a href="@home@featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/">GHSA-8h64-cpq2-9h2g</a>'
+      ja: 'Laravel を <strong>13.39.0+</strong>（最低 <strong>13.38.0</strong>）または <strong>12.74.0+</strong> へ更新（11.x は EOL のため GHSA-8h64 未修正）。詳細：<a href="@home@featured/vulnerabilities/laravel-cve-2026-114509/analysis/">CVE-2026-114509</a>・<a href="@home@featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/">GHSA-8h64-cpq2-9h2g</a>'
   - name: Spring Security (ELRequestMatcher)
     sev: crit
     summary:
@@ -545,10 +667,21 @@ sections:
       ja: '<code>@quasar/app-vite</code> を <strong>v3.3.0</strong>、Quasar コアを <strong>v2.32.2+</strong> へ更新。'
 
 - title:
-    vi: '6. Cơ sở dữ liệu (Databases: PostgreSQL, MySQL, Oracle, ClickHouse)'
-    ja: '6. データベース（Databases: PostgreSQL、MySQL、Oracle、ClickHouse）'
+    vi: '6. Cơ sở dữ liệu &amp; Message Broker (Databases &amp; Messaging)'
+    ja: '6. データベース・メッセージブローカー（Databases &amp; Messaging）'
   type: component
   rows:
+  - name: RabbitMQ (OAuth2 Management UI)
+    sev: crit
+    summary:
+      vi: '<strong>GHSA-cfvg-5q96-8mhm</strong> (CVSS 4.0: <strong>9.1</strong>, CWE-306, công bố 27-11): thiếu xác thực trong luồng đăng nhập OAuth2 giao diện quản trị, cho phép người chưa xác thực nhận token đặc quyền (quyền thực tế phụ thuộc cấu hình IdP).'
+      ja: '<strong>GHSA-cfvg-5q96-8mhm</strong>（CVSS 4.0: <strong>9.1</strong>、CWE-306、11/27公表）：管理UIの OAuth2 ログインにおける認証欠如により、未認証ユーザーに特権トークンが発行される恐れ（実際の権限は IdP 設定に依存）。'
+    impact:
+      vi: 'RabbitMQ <code>4.4.0</code>, <code>4.3.3–4.3.7</code>, <code>4.2.9–4.2.12</code> bật management plugin + OAuth2 + <code>management.oauth_client_secret</code> và mở cổng quản trị.'
+      ja: 'management プラグイン＋OAuth2＋<code>management.oauth_client_secret</code> 有効かつ管理ポート到達可能な RabbitMQ <code>4.4.0</code>、<code>4.3.3〜4.3.7</code>、<code>4.2.9〜4.2.12</code>。'
+    fix:
+      vi: 'Nâng lên <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> và kiểm tra từng node; tạm thời gỡ <code>management.oauth_client_secret</code> hoặc đặt xác thực trước cổng quản trị. Xem <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">phân tích</a>.'
+      ja: '<strong>4.4.1 / 4.3.8 / 4.2.13+</strong> へ更新し全ノードを確認；暫定で <code>management.oauth_client_secret</code> 削除または管理ポート前で認証強制。<a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">分析</a>参照。'
   - name: PostgreSQL (RDBMS)
     sev: high
     summary:
@@ -602,14 +735,25 @@ sections:
   - name: AWS
     sev: high
     summary:
-      vi: '<strong>CVE-2026-98433</strong>: side-channel trên Nitro thế hệ cũ (EC2 multi-tenant); AWS đã vá tự động hypervisor/firmware và hoàn tất vá host RDS/Aurora cho lỗi TCP.'
-      ja: '<strong>CVE-2026-98433</strong>：旧世代 Nitro 環境のサイドチャネル脆弱性。AWS はハイパーバイザー・RDS/Aurora ホスト層の自動パッチを完了。'
+      vi: '<strong>CVE-2026-98433</strong> (side-channel Nitro thế hệ cũ; AWS đã vá tự động hypervisor &amp; host RDS/Aurora); ngoài ra <strong>2026-204-AWS / CVE-2026-137930</strong> (30-11, Medium): rò rỉ header <code>X-API-Key</code> khi redirect chéo host trong <em>Strands Agents Tools</em> (&lt; 0.8.8).'
+      ja: '<strong>CVE-2026-98433</strong>（旧世代 Nitro サイドチャネル；AWS が自動パッチ完了）；また <strong>2026-204-AWS / CVE-2026-137930</strong>（11/30、Medium）：<em>Strands Agents Tools</em>（0.8.8未満）のクロスホストリダイレクト時における <code>X-API-Key</code> 漏えい。'
     impact:
-      vi: 'EC2 instance chạy lâu chưa reboot có thông báo bảo trì; NLB TCP pass-through.'
-      ja: 'メンテナンス通知対象の未再起動 EC2、NLB TCP パススルー環境。'
+      vi: 'EC2 instance chạy lâu chưa reboot có thông báo bảo trì; NLB TCP pass-through; dự án AI agent dùng <code>strands-agents-tools</code> &lt; 0.8.8.'
+      ja: 'メンテナンス通知対象の未再起動 EC2、NLB TCP パススルー環境、<code>strands-agents-tools</code> 0.8.8 未満を利用する AI エージェント。'
     fix:
-      vi: 'Kiểm tra AWS Health Dashboard để reboot instance có thông báo; dùng CloudFront / ALB kết thúc TCP ở tầng biên.'
-      ja: 'AWS Health Dashboard を確認し対象インスタンスを再起動。エッジ層に CloudFront / ALB を配置。'
+      vi: 'Kiểm tra AWS Health Dashboard để reboot instance có thông báo; dùng CloudFront / ALB kết thúc TCP; nâng cấp hoặc chuyển sang Strands Agents SDK.'
+      ja: 'AWS Health Dashboard を確認し対象インスタンスを再起動。エッジ層に CloudFront / ALB を配置し、Strands Agents SDK へ移行。'
+  - name: Kubernetes (Submariner / RHACM)
+    sev: high
+    summary:
+      vi: '<strong>CVE-2026-66784</strong> (CVSS 8.7, công bố 26-11): chế độ shared IPsec PSK mặc định trong Submariner cho phép giả mạo Endpoint CR và tấn công MITM liên cụm.'
+      ja: '<strong>CVE-2026-66784</strong>（CVSS 8.7、11/26公開）：Submariner の既定共有 IPsec PSK モードで Endpoint CR なりすましおよびクラスタ間 MITM の恐れ。'
+    impact:
+      vi: 'Cụm Kubernetes đa cụm dùng Submariner hoặc Red Hat Advanced Cluster Management (<code>submariner-operator</code>, <code>submariner-gateway</code>) với PSK mặc định.'
+      ja: '既定 PSK を用いる Submariner または Red Hat Advanced Cluster Management（RHACM）のマルチクラスタ Kubernetes。'
+    fix:
+      vi: 'Áp dụng bản vá từ Red Hat/upstream và thay đổi cấu hình khỏi shared IPsec PSK mặc định.'
+      ja: 'Red Hat・upstream の修正を適用し、既定の共有 IPsec PSK 設定から移行。'
   - name: GCP
     sev: high
     summary:
@@ -627,6 +771,50 @@ sections:
     ja: 8. インフラ障害・侵入事案・脅威アドバイザリ・防御ツール（Incidents, Advisories &amp; Defense Tools）
   type: provider
   rows:
+  - name: PLAID "KARTE" (Chuỗi cung ứng SaaS 11/2026)
+    sev: crit
+    summary:
+      vi: 'Công bố hàng loạt 26–27/11 (PLAID phát hiện 13-11): lỗ hổng server + đánh cắp thông tin xác thực trên nền tảng CX KARTE gây rò rỉ &gt;19 triệu bản ghi tại Nhật — <strong>Peach Aviation</strong> (~9,44M dù đã chấm dứt hợp đồng từ 31-08-2025), <strong>Nikkei</strong> (5,40M), <strong>RIZAP</strong> (4,31M), <strong>New Balance Japan</strong> (~3,74M), <strong>Shueisha</strong> (~700K), <strong>MUFG eSmart</strong> (~209K) &amp; SMBC Trust Bank.'
+      ja: '11/26〜27一斉公表（プレイド検知 11/13）：CX 基盤 KARTE のサーバー脆弱性＋認証情報窃取により日本国内で1,900万件超が流出 — <strong>ピーチ</strong>（2025/8/31解約済みもデータ残存し約944万件）、<strong>日経</strong>（540万件）、<strong>RIZAP</strong>（431万件）、<strong>ニューバランス</strong>（約374万件）、<strong>集英社</strong>（約70万件）、<strong>三菱UFJ eスマート</strong>（約20.9万件）等。'
+    impact:
+      vi: 'Doanh nghiệp Nhật (~570 tổ chức) tích hợp KARTE và các dự án dùng SaaS analytics lưu PII khách hàng.'
+      ja: 'KARTE を導入する日本企業（約570組織）および PII を連携する SaaS 解析基盤利用案件。'
+    fix:
+      vi: 'Kiểm tra dự án dùng KARTE (nghĩa vụ APPI); yêu cầu xóa sạch &amp; cấp xác nhận hủy dữ liệu khi chấm dứt hợp đồng SaaS; chỉ đồng bộ ID ẩn danh. Xem <a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">báo cáo sự cố</a>.'
+      ja: 'KARTE 利用案件の APPI 対応を確認；SaaS 解約時の完全消去・削除証明書取得を義務化し、連携データを最小化。<a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">詳細報告</a>参照。'
+  - name: SAP SE ("Project Granite" — GitHub 11/2026)
+    sev: high
+    summary:
+      vi: 'Công bố 26-11 (SAP xác nhận 27-11): kẻ tấn công dùng token GitHub bị đánh cắp của nhân viên để truy cập môi trường phát triển SAP, sao chép và có nguy cơ chỉnh sửa mã nguồn. SAP tạm dừng CI/CD, hạn chế GitHub và xoay vòng khóa ký mã nguồn (chưa có bằng chứng lộ dữ liệu khách hàng).'
+      ja: '11/26報道（11/27 SAP 確認）：盗まれた従業員の GitHub トークンで SAP 開発環境に侵入しソースコードを複製・改ざんの恐れ。SAP は CI/CD 停止・アクセス制限・コード署名鍵ローテーションを実施（顧客データアクセスの証拠は未確認）。'
+    impact:
+      vi: 'Chuỗi cung ứng phát triển phần mềm/SDK SAP và bài học bảo mật GitHub tổ chức (PAT dài hạn, khóa ký release).'
+      ja: 'SAP 製 SDK・パッケージのサプライチェーンおよび組織の GitHub 防御（長期 PAT・署名鍵管理）。'
+    fix:
+      vi: 'Theo dõi advisory chính thức của SAP trước khi nâng cấp gói SAP; bỏ PAT dài hạn (dùng GitHub App/OIDC), bật FIDO2, branch protection và tách khóa ký release. Xem <a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">báo cáo sự cố</a>.'
+      ja: 'SAP パッケージ更新前に公式アドバイザリを確認；長期 PAT 廃止・FIDO2・ブランチ保護・署名鍵分離を実施。<a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">詳細報告</a>参照。'
+  - name: Làn sóng rò rỉ dữ liệu Nhật Bản (20–21/11)
+    sev: crit
+    summary:
+      vi: '<strong>Tower Records Online</strong> (~11M bản ghi, gồm 10,21M login + hash mật khẩu); <strong>Ymirlink Cuenote FC</strong> (47,86M bản ghi tổng, gồm <strong>Peach Aviation</strong> 9,00M, Furusato Choice 4,40M); <strong>Infcurion Wallet Station / Payどん</strong> (251K tài khoản, tạm dừng dịch vụ để reset mật khẩu/ngân hàng).'
+      ja: '<strong>タワーレコード</strong>（約1,100万件、ログイン1,021万件＋ハッシュ化PW）；<strong>ユミルリンク Cuenote FC</strong>（総計4,786万件、<strong>ピーチ</strong> 900万件・ふるさとチョイス440万件等）；<strong>インフキュリオン / Payどん</strong>（25.1万件、PW・口座再設定のため一時停止）。'
+    impact:
+      vi: 'Hệ thống TMĐT, nền tảng gửi email/CDP bên thứ ba và ví điện tử phục vụ thị trường Nhật Bản.'
+      ja: '日本市場向け EC、第三者メール配信/CDP 基盤、決済・ウォレットサービス。'
+    fix:
+      vi: 'Rà soát nhà cung cấp gửi email/CDP, tách tài khoản hỗ trợ/QA khỏi dữ liệu sản xuất và bật MFA bắt buộc. Xem <a href="@home@featured/incidents/japan-data-breaches-2026-11/incident_report/">báo cáo tổng hợp</a>.'
+      ja: 'メール配信/CDP 委託先の監査、サポート/QA 権限と本番データの分離、MFA 必須化を実施。<a href="@home@featured/incidents/japan-data-breaches-2026-11/incident_report/">詳細報告</a>参照。'
+  - name: Rakuten Securities (Rò rỉ dữ liệu 11/2026)
+    sev: crit
+    summary:
+      vi: 'Công bố 17-11 (báo cáo lần 2 ngày 24-11 xác nhận): dữ liệu sản xuất chưa che (unmasked) đưa vào môi trường test bị truy cập trái phép — lộ ~<strong>11,98M</strong> tài khoản, ~<strong>4,41M</strong> hồ sơ cá nhân và ~<strong>1,68M</strong> dữ liệu tài sản (lệnh báo cáo từ FSA 19-11; chuẩn bị khởi kiện tập thể &gt;70K người).'
+      ja: '11/17公表（11/24第2報で確定）：テスト環境に配置された非マスク本番データへ不正アクセス — 約<strong>1,198万</strong>口座、約<strong>441万</strong>件の個人情報、約<strong>168万</strong>件の資産情報が流出（金融庁が報告命令、集団訴訟準備7万人超）。'
+    impact:
+      vi: 'Mọi dự án sử dụng dữ liệu thật cho môi trường dev/staging/test (vi phạm nguyên tắc tách dữ liệu &amp; masking).'
+      ja: 'dev/staging/test 環境で本番データを利用する全開発プロジェクト（データ分離・マスキング原則違反）。'
+    fix:
+      vi: 'Tuyệt đối không dùng dữ liệu sản xuất chưa che/giả lập trên môi trường test; kiểm tra phân quyền &amp; cô lập mạng môi trường phi sản xuất. Xem <a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">báo cáo sự cố</a>.'
+      ja: 'テスト環境への非マスク本番データ投入を全面禁止し、非本番環境の権限・ネットワーク分離を徹底。<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">詳細報告</a>参照。'
   - name: 1Password (Sự cố GitHub / Backend 11/2026)
     sev: high
     summary:
@@ -682,17 +870,17 @@ sections:
     fix:
       vi: 'Duy trì phân tách mạng IT/OT, giám sát bất thường và diễn tập cô lập nhanh.'
       ja: 'IT/OT 分離を維持し、異常監視と迅速な隔離手順を確認。'
-  - name: Microsoft 365, Apple, Chase, FAA, NSANet
+  - name: Microsoft 365 (EX1550543 / MO1550821), Apple, Chase, FAA, NSANet
     sev: low
     summary:
-      vi: 'Các sự cố gián đoạn diện rộng 12–17/11 đều do <strong>lỗi nội bộ / nâng cấp vận hành</strong> (Microsoft 365, FAA, Chase, NSANet, Apple), <strong>không phải tấn công mạng</strong>.'
-      ja: '11/12〜17 の一連の大規模障害（M365、FAA、Chase、NSANet、Apple）はいずれも<strong>内部変更・運用起因</strong>であり<strong>サイバー攻撃ではない</strong>。'
+      vi: 'Các sự cố gián đoạn diện rộng 12–17/11 đều do <strong>lỗi nội bộ / nâng cấp vận hành</strong>, <strong>không phải tấn công mạng</strong>. PIR cuối cùng (21-11) của <strong>Microsoft 365</strong> (<code>EX1550543</code>/<code>MO1550821</code>) xác nhận "triple failure" (&gt;80% gateway tại 74+ quốc gia sập ~24–30 giờ; memo "Code Red" 24-11); ghi nhận chiến dịch phishing mạo danh <code>EX1550543</code> qua SendGrid.'
+      ja: '11/12〜17の一連の大規模障害はいずれも<strong>内部変更・運用起因</strong>であり<strong>サイバー攻撃ではない</strong>。<strong>Microsoft 365</strong>（<code>EX1550543</code>/<code>MO1550821</code>）の最終 PIR（11/21）は「三重障害」（74カ国超で80%以上のゲートウェイが24〜30時間停止；11/24「Code Red」メモ）を確認。<code>EX1550543</code> を悪用した SendGrid 経由のフィッシングも観測。'
     impact:
-      vi: 'Đội ngũ vận hành cloud, on-premise và dịch vụ phụ thuộc lịch bảo trì/nâng cấp.'
-      ja: 'クラウド・オンプレミスおよび保守スケジュールに依存する全運用チーム。'
+      vi: 'Đội ngũ vận hành cloud, tenant Microsoft 365 bị ảnh hưởng 12–13/11 và dịch vụ phụ thuộc lịch bảo trì/nâng cấp.'
+      ja: 'クラウド運用チーム、11/12〜13に影響を受けた Microsoft 365 テナントおよび保守依存サービス。'
     fix:
-      vi: 'Không đánh đồng với tấn công mạng; áp dụng staging, freeze window và cơ chế rollback rõ ràng.'
-      ja: '攻撃と混同せず、ステージング検証・フリーズ期間・ロールバック手順を徹底。'
+      vi: 'Không đánh đồng với tấn công mạng; nộp yêu cầu SLA credit Microsoft 365 trước <strong>31-12-2026</strong>, cảnh giác phishing <code>EX1550543</code> và áp dụng staging/rollback. Xem <a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">báo cáo sự cố</a>.'
+      ja: '攻撃と混同せず、Microsoft 365 の SLA クレジット申請を <strong>2026-12-31</strong> までに実施し <code>EX1550543</code> フィッシングを警戒。<a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">詳細報告</a>参照。'
 
 - title:
     vi: 9. Ghi chú về độ tin cậy &amp; Nguồn tham khảo
@@ -727,5 +915,7 @@ sections:
     ja: '<strong>Java / Maven サプライチェーン調査（Safeguard.sh、2026年11月25日 18:10 UTC）:</strong> Safeguard.sh の記事 <em>Java Malware Today: Malicious Maven Packages</em> および GitHub Advisory Database（<code>GHSA-9c6j-xrpw-g32x</code>、<code>GHSA-5f38-2pgv-jhg6</code>）・OSV（<code>MAL-2025-2552</code>、<code>MAL-2025-191470</code>）の公開識別子と照合。2件の悪性 Maven パッケージはいずれも2025年登録（OSV 初出 2025-03-19 / 2025-11-26、GitHub 取込 2026-07-13）で、調査時点では2026年新規の公開 Maven マルウェア記録はありません。'
   - vi: '<strong>Đối chiếu thông cáo chính thức 1Password (công bố 25-11-2026):</strong> 1Password phát hiện sự cố ngày 19-11-2026 và công bố ngày 25-11-2026. Theo xác nhận chính thức, kẻ tấn công chiếm quyền tài khoản GitHub công ty của một nhân viên, truy cập repo mã nguồn riêng tư &amp; hệ thống CI/CD và đẩy mã độc lên backend để tải dữ liệu hành chính của một nhóm khách hàng. Dữ liệu vault, khóa mã hóa vault, Master Password, Secret Key và recovery key không bị truy cập; chưa ghi nhận bằng chứng chiếm đoạt tài khoản nào qua các token bị lộ.'
     ja: '<strong>1Password 公式発表との照合済み（2026年11月25日公表）:</strong> 1Password は2026年11月19日に検知・調査を開始し、11月25日に公表。公式発表によれば、攻撃者は従業員の企業 GitHub アカウントを侵害し、非公開リポジトリおよび CI/CD に侵入してバックエンドへ悪性コードを投入、一部顧客の管理レコードを取得しました。顧客の Vault、Vault 暗号鍵、マスターパスワード、Secret Key、復旧鍵へのアクセスはなく、露出したトークンによるアカウント乗っ取りの証拠も確認されていません。'
-  - vi: '<strong>Liên kết tham khảo:</strong> <a href="https://www.postgresql.org/about/news/" target="_blank" rel="noopener noreferrer">PostgreSQL Release Announcement</a> · <a href="https://www.helpnetsecurity.com/2026/11/13/postgresql-security-update-november-2026/" target="_blank" rel="noopener noreferrer">Help Net Security PostgreSQL Advisory</a> · <a href="@home@featured/vulnerabilities/postgresql-cve-2026-6460/analysis/">PiraGo Analysis: PostgreSQL Security Update Nov 2026</a> · <a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">Apache HTTP Server 2.4 Security</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-119618" target="_blank" rel="noopener noreferrer">CVE-2026-119618</a> · <a href="https://msrc.microsoft.com/update-guide" target="_blank" rel="noopener noreferrer">Microsoft MSRC Update Guide</a> · <a href="https://chromereleases.googleblog.com/" target="_blank" rel="noopener noreferrer">Chrome Releases Blog</a> · <a href="https://spring.io/security/cve" target="_blank" rel="noopener noreferrer">Spring Security Advisories</a> · <a href="https://tomcat.apache.org/security.html" target="_blank" rel="noopener noreferrer">Apache Tomcat Security</a> · <a href="@home@featured/vulnerabilities/apache-cve-2026-119618/analysis/">PiraGo Analysis: Apache CVE-2026-119618</a> · <a href="@home@featured/vulnerabilities/java-cve-2026-114938/analysis/">PiraGo Analysis: Java CVE-2026-114938</a> · <a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">PiraGo Analysis: Linux CVE-2026-98432</a> · <a href="@home@featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/">PiraGo Guide: PHP2Shell</a> · <a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" target="_blank" rel="noopener noreferrer">The Hacker News: Database RCE (PostgreSQL, MySQL, Oracle)</a> · <a href="https://depthfirst.com/research/narrow-grants-wide-engines" target="_blank" rel="noopener noreferrer">Depthfirst: Narrow Grants, Wide Engines</a> · <a href="https://www.postgresql.org/support/security/CVE-2026-116331/" target="_blank" rel="noopener noreferrer">PostgreSQL CVE-2026-116331</a> · <a href="https://dev.mysql.com/community/security/advisories/2026-10-20/" target="_blank" rel="noopener noreferrer">MySQL Security Advisory 2026-10-20</a> · <a href="https://www.oracle.com/security-alerts/cspunov2026.html" target="_blank" rel="noopener noreferrer">Oracle CSPU November 2026</a> · <a href="https://www.oracle.com/security-alerts/cpuoct2026.html" target="_blank" rel="noopener noreferrer">Oracle CPU October 2026</a> · <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">PiraGo Analysis: Database engine RCE (Narrow Grants)</a> · <a href="https://ibl.ai/blog/november-2026-outages-artex-government-ai-resilience" target="_blank" rel="noopener noreferrer">ibl.ai: November 2026 Outages &amp; ARTEX (FBI FLASH-20261113-001)</a> · <a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">PiraGo Analysis: Linux NFSD CVE-2026-99362</a> · <a href="https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html" target="_blank" rel="noopener noreferrer">The Hacker News: OpenAI &amp; Cisco Shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">OpenAI: Introducing Shirudo</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco / Isovalent: Shirudo</a> · <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">GitHub: shirudo-dev/shirudo</a> · <a href="https://safeguard.sh/resources/blog/java-malware-today" target="_blank" rel="noopener noreferrer">Safeguard: Java Malware Today (25 Nov 2026)</a> · <a href="https://osv.dev/vulnerability/MAL-2025-2552" target="_blank" rel="noopener noreferrer">OSV MAL-2025-2552</a> · <a href="https://osv.dev/vulnerability/MAL-2025-191470" target="_blank" rel="noopener noreferrer">OSV MAL-2025-191470</a> · <a href="https://github.com/advisories?query=type%3Amalware+ecosystem%3Amaven" target="_blank" rel="noopener noreferrer">GitHub Maven Malware Advisories</a> · <a href="@home@featured/incidents/1password-nov-2026/incident_report/">PiraGo Incident Report: 1Password (11/2026)</a> · <a href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" rel="noopener noreferrer">1Password: Nov 2026 Security Incident</a> · <a href="https://techcrunch.com/2026/11/25/1password-said-hackers-broke-into-its-internal-systems-but-customer-passwords-are-safe/" target="_blank" rel="noopener noreferrer">TechCrunch: 1Password Incident</a> · <a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" target="_blank" rel="noopener noreferrer">The Hacker News: 1Password</a> · <a href="https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/" target="_blank" rel="noopener noreferrer">BleepingComputer: 1Password</a>.'
-    ja: '<strong>参考リンク:</strong> <a href="https://www.postgresql.org/about/news/" target="_blank" rel="noopener noreferrer">PostgreSQL Release Announcement</a> · <a href="https://www.helpnetsecurity.com/2026/11/13/postgresql-security-update-november-2026/" target="_blank" rel="noopener noreferrer">Help Net Security PostgreSQL Advisory</a> · <a href="@home@featured/vulnerabilities/postgresql-cve-2026-6460/analysis/">PiraGo Analysis: PostgreSQL Security Update Nov 2026</a> · <a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">Apache HTTP Server 2.4 Security</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-119618" target="_blank" rel="noopener noreferrer">CVE-2026-119618</a> · <a href="https://msrc.microsoft.com/update-guide" target="_blank" rel="noopener noreferrer">Microsoft MSRC Update Guide</a> · <a href="https://chromereleases.googleblog.com/" target="_blank" rel="noopener noreferrer">Chrome Releases Blog</a> · <a href="https://spring.io/security/cve" target="_blank" rel="noopener noreferrer">Spring Security Advisories</a> · <a href="https://tomcat.apache.org/security.html" target="_blank" rel="noopener noreferrer">Apache Tomcat Security</a> · <a href="@home@featured/vulnerabilities/apache-cve-2026-119618/analysis/">PiraGo Analysis: Apache CVE-2026-119618</a> · <a href="@home@featured/vulnerabilities/java-cve-2026-114938/analysis/">PiraGo Analysis: Java CVE-2026-114938</a> · <a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">PiraGo Analysis: Linux CVE-2026-98432</a> · <a href="@home@featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/">PiraGo Guide: PHP2Shell</a> · <a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" target="_blank" rel="noopener noreferrer">The Hacker News: Database RCE (PostgreSQL, MySQL, Oracle)</a> · <a href="https://depthfirst.com/research/narrow-grants-wide-engines" target="_blank" rel="noopener noreferrer">Depthfirst: Narrow Grants, Wide Engines</a> · <a href="https://www.postgresql.org/support/security/CVE-2026-116331/" target="_blank" rel="noopener noreferrer">PostgreSQL CVE-2026-116331</a> · <a href="https://dev.mysql.com/community/security/advisories/2026-10-20/" target="_blank" rel="noopener noreferrer">MySQL Security Advisory 2026-10-20</a> · <a href="https://www.oracle.com/security-alerts/cspunov2026.html" target="_blank" rel="noopener noreferrer">Oracle CSPU November 2026</a> · <a href="https://www.oracle.com/security-alerts/cpuoct2026.html" target="_blank" rel="noopener noreferrer">Oracle CPU October 2026</a> · <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">PiraGo Analysis: Database engine RCE (Narrow Grants)</a> · <a href="https://ibl.ai/blog/november-2026-outages-artex-government-ai-resilience" target="_blank" rel="noopener noreferrer">ibl.ai: November 2026 Outages &amp; ARTEX (FBI FLASH-20261113-001)</a> · <a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">PiraGo Analysis: Linux NFSD CVE-2026-99362</a> · <a href="@home@featured/vulnerabilities/linux-cve-2026-99676/analysis/">PiraGo Analysis: Linux Net CVE-2026-99676</a> · <a href="@home@featured/vulnerabilities/chrome-cve-2026-134401/analysis/">PiraGo Analysis: Chrome CVE-2026-134401</a> · <a href="https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html" target="_blank" rel="noopener noreferrer">Chrome Releases: Stable 158.0.8127.88/.89</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-134401" target="_blank" rel="noopener noreferrer">NVD CVE-2026-134401</a> · <a href="https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html" target="_blank" rel="noopener noreferrer">The Hacker News: OpenAI &amp; Cisco Shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">OpenAI: Introducing Shirudo</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco / Isovalent: Shirudo</a> · <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">GitHub: shirudo-dev/shirudo</a> · <a href="https://safeguard.sh/resources/blog/java-malware-today" target="_blank" rel="noopener noreferrer">Safeguard: Java Malware Today (25 Nov 2026)</a> · <a href="https://osv.dev/vulnerability/MAL-2025-2552" target="_blank" rel="noopener noreferrer">OSV MAL-2025-2552</a> · <a href="https://osv.dev/vulnerability/MAL-2025-191470" target="_blank" rel="noopener noreferrer">OSV MAL-2025-191470</a> · <a href="https://github.com/advisories?query=type%3Amalware+ecosystem%3Amaven" target="_blank" rel="noopener noreferrer">GitHub Maven Malware Advisories</a> · <a href="@home@featured/incidents/1password-nov-2026/incident_report/">PiraGo インシデント報告: 1Password (11/2026)</a> · <a href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" rel="noopener noreferrer">1Password: Nov 2026 Security Incident</a> · <a href="https://techcrunch.com/2026/11/25/1password-said-hackers-broke-into-its-internal-systems-but-customer-passwords-are-safe/" target="_blank" rel="noopener noreferrer">TechCrunch: 1Password Incident</a> · <a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" target="_blank" rel="noopener noreferrer">The Hacker News: 1Password</a> · <a href="https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/" target="_blank" rel="noopener noreferrer">BleepingComputer: 1Password</a>.'
+  - vi: '<strong>Tổng kết cuối tháng (26–30/11/2026):</strong> <strong>RabbitMQ</strong> (<code>GHSA-cfvg-5q96-8mhm</code>, CVSS 4.0: 9.1, công bố 27-11; chưa xác nhận PoC/khai thác thực tế/KEV); <strong>Ruby</strong> (<code>CVE-2026-132825</code>, công bố 18-11, chưa có trong KEV tính đến 25-11); <strong>npm cross-spawn</strong> (<code>CVE-2026-137199/98/97</code>, GHSA 28-11 &amp; NVD 30-11, chỉ ảnh hưởng Windows); <strong>SAP Project Granite</strong> (Der Spiegel 26-11, SAP xác nhận 27-11); <strong>PLAID KARTE</strong> (công bố hàng loạt 26–27/11, cập nhật New Balance Japan 26-11); <strong>Làn sóng rò rỉ Nhật Bản &amp; Rakuten Securities</strong> (20–24/11); <strong>Microsoft 365 PIR</strong> (<code>EX1550543</code>/<code>MO1550821</code>, 21–24/11).'
+    ja: '<strong>月末総括追加分（2026年11月26〜30日）:</strong> <strong>RabbitMQ</strong>（<code>GHSA-cfvg-5q96-8mhm</code>、CVSS 4.0: 9.1、11/27公開、PoC・悪用・KEV は未確認）、<strong>Ruby</strong>（<code>CVE-2026-132825</code>、11/18公開、11/25時点で KEV 未掲載）、<strong>npm cross-spawn</strong>（<code>CVE-2026-137199/98/97</code>、GHSA 11/28・NVD 11/30、Windows 限定）、<strong>SAP Project Granite</strong>（11/26報道・11/27 SAP確認）、<strong>プレイド KARTE</strong>（11/26〜27一斉公表）、<strong>日本国内流出事案・楽天証券</strong>（11/20〜24）、<strong>Microsoft 365 最終 PIR</strong>（<code>EX1550543</code>/<code>MO1550821</code>、11/21〜24）を統合。'
+  - vi: '<strong>Liên kết tham khảo:</strong> <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">PiraGo: RabbitMQ GHSA-cfvg-5q96-8mhm</a> · <a href="https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm" target="_blank" rel="noopener noreferrer">RabbitMQ GHSA-cfvg-5q96-8mhm</a> · <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">PiraGo: Ruby CVE-2026-132825</a> · <a href="https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m" target="_blank" rel="noopener noreferrer">cross-spawn GHSA-ghv9-86vm-4v8m</a> · <a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">PiraGo: SAP Project Granite</a> · <a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">PiraGo: PLAID KARTE</a> · <a href="@home@featured/incidents/japan-data-breaches-2026-11/incident_report/">PiraGo: Làn sóng rò rỉ Nhật Bản</a> · <a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">PiraGo: Rakuten Securities</a> · <a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">PiraGo: Microsoft 365 EX1550543</a> · <a href="https://www.postgresql.org/about/news/" target="_blank" rel="noopener noreferrer">PostgreSQL Release Announcement</a> · <a href="https://www.helpnetsecurity.com/2026/11/13/postgresql-security-update-november-2026/" target="_blank" rel="noopener noreferrer">Help Net Security PostgreSQL Advisory</a> · <a href="@home@featured/vulnerabilities/postgresql-cve-2026-6460/analysis/">PiraGo Analysis: PostgreSQL Security Update Nov 2026</a> · <a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">Apache HTTP Server 2.4 Security</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-119618" target="_blank" rel="noopener noreferrer">CVE-2026-119618</a> · <a href="https://msrc.microsoft.com/update-guide" target="_blank" rel="noopener noreferrer">Microsoft MSRC Update Guide</a> · <a href="https://chromereleases.googleblog.com/" target="_blank" rel="noopener noreferrer">Chrome Releases Blog</a> · <a href="https://spring.io/security/cve" target="_blank" rel="noopener noreferrer">Spring Security Advisories</a> · <a href="https://tomcat.apache.org/security.html" target="_blank" rel="noopener noreferrer">Apache Tomcat Security</a> · <a href="@home@featured/vulnerabilities/apache-cve-2026-119618/analysis/">PiraGo Analysis: Apache CVE-2026-119618</a> · <a href="@home@featured/vulnerabilities/java-cve-2026-114938/analysis/">PiraGo Analysis: Java CVE-2026-114938</a> · <a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">PiraGo Analysis: Linux CVE-2026-98432</a> · <a href="@home@featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/">PiraGo Guide: PHP2Shell</a> · <a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" target="_blank" rel="noopener noreferrer">The Hacker News: Database RCE (PostgreSQL, MySQL, Oracle)</a> · <a href="https://depthfirst.com/research/narrow-grants-wide-engines" target="_blank" rel="noopener noreferrer">Depthfirst: Narrow Grants, Wide Engines</a> · <a href="https://www.postgresql.org/support/security/CVE-2026-116331/" target="_blank" rel="noopener noreferrer">PostgreSQL CVE-2026-116331</a> · <a href="https://dev.mysql.com/community/security/advisories/2026-10-20/" target="_blank" rel="noopener noreferrer">MySQL Security Advisory 2026-10-20</a> · <a href="https://www.oracle.com/security-alerts/cspunov2026.html" target="_blank" rel="noopener noreferrer">Oracle CSPU November 2026</a> · <a href="https://www.oracle.com/security-alerts/cpuoct2026.html" target="_blank" rel="noopener noreferrer">Oracle CPU October 2026</a> · <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">PiraGo Analysis: Database engine RCE (Narrow Grants)</a> · <a href="https://ibl.ai/blog/november-2026-outages-artex-government-ai-resilience" target="_blank" rel="noopener noreferrer">ibl.ai: November 2026 Outages &amp; ARTEX (FBI FLASH-20261113-001)</a> · <a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">PiraGo Analysis: Linux NFSD CVE-2026-99362</a> · <a href="https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html" target="_blank" rel="noopener noreferrer">The Hacker News: OpenAI &amp; Cisco Shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">OpenAI: Introducing Shirudo</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco / Isovalent: Shirudo</a> · <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">GitHub: shirudo-dev/shirudo</a> · <a href="https://safeguard.sh/resources/blog/java-malware-today" target="_blank" rel="noopener noreferrer">Safeguard: Java Malware Today (25 Nov 2026)</a> · <a href="https://osv.dev/vulnerability/MAL-2025-2552" target="_blank" rel="noopener noreferrer">OSV MAL-2025-2552</a> · <a href="https://osv.dev/vulnerability/MAL-2025-191470" target="_blank" rel="noopener noreferrer">OSV MAL-2025-191470</a> · <a href="https://github.com/advisories?query=type%3Amalware+ecosystem%3Amaven" target="_blank" rel="noopener noreferrer">GitHub Maven Malware Advisories</a> · <a href="@home@featured/incidents/1password-nov-2026/incident_report/">PiraGo Incident Report: 1Password (11/2026)</a> · <a href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" rel="noopener noreferrer">1Password: Nov 2026 Security Incident</a> · <a href="https://techcrunch.com/2026/11/25/1password-said-hackers-broke-into-its-internal-systems-but-customer-passwords-are-safe/" target="_blank" rel="noopener noreferrer">TechCrunch: 1Password Incident</a> · <a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" target="_blank" rel="noopener noreferrer">The Hacker News: 1Password</a> · <a href="https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/" target="_blank" rel="noopener noreferrer">BleepingComputer: 1Password</a>.'
+    ja: '<strong>参考リンク:</strong> <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">PiraGo: RabbitMQ GHSA-cfvg-5q96-8mhm</a> · <a href="https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm" target="_blank" rel="noopener noreferrer">RabbitMQ GHSA-cfvg-5q96-8mhm</a> · <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">PiraGo: Ruby CVE-2026-132825</a> · <a href="https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m" target="_blank" rel="noopener noreferrer">cross-spawn GHSA-ghv9-86vm-4v8m</a> · <a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">PiraGo: SAP Project Granite</a> · <a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">PiraGo: プレイド KARTE</a> · <a href="@home@featured/incidents/japan-data-breaches-2026-11/incident_report/">PiraGo: 日本国内情報流出事案</a> · <a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">PiraGo: 楽天証券</a> · <a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">PiraGo: Microsoft 365 EX1550543</a> · <a href="https://www.postgresql.org/about/news/" target="_blank" rel="noopener noreferrer">PostgreSQL Release Announcement</a> · <a href="https://www.helpnetsecurity.com/2026/11/13/postgresql-security-update-november-2026/" target="_blank" rel="noopener noreferrer">Help Net Security PostgreSQL Advisory</a> · <a href="@home@featured/vulnerabilities/postgresql-cve-2026-6460/analysis/">PiraGo Analysis: PostgreSQL Security Update Nov 2026</a> · <a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">Apache HTTP Server 2.4 Security</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-119618" target="_blank" rel="noopener noreferrer">CVE-2026-119618</a> · <a href="https://msrc.microsoft.com/update-guide" target="_blank" rel="noopener noreferrer">Microsoft MSRC Update Guide</a> · <a href="https://chromereleases.googleblog.com/" target="_blank" rel="noopener noreferrer">Chrome Releases Blog</a> · <a href="https://spring.io/security/cve" target="_blank" rel="noopener noreferrer">Spring Security Advisories</a> · <a href="https://tomcat.apache.org/security.html" target="_blank" rel="noopener noreferrer">Apache Tomcat Security</a> · <a href="@home@featured/vulnerabilities/apache-cve-2026-119618/analysis/">PiraGo Analysis: Apache CVE-2026-119618</a> · <a href="@home@featured/vulnerabilities/java-cve-2026-114938/analysis/">PiraGo Analysis: Java CVE-2026-114938</a> · <a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">PiraGo Analysis: Linux CVE-2026-98432</a> · <a href="@home@featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/">PiraGo Guide: PHP2Shell</a> · <a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" target="_blank" rel="noopener noreferrer">The Hacker News: Database RCE (PostgreSQL, MySQL, Oracle)</a> · <a href="https://depthfirst.com/research/narrow-grants-wide-engines" target="_blank" rel="noopener noreferrer">Depthfirst: Narrow Grants, Wide Engines</a> · <a href="https://www.postgresql.org/support/security/CVE-2026-116331/" target="_blank" rel="noopener noreferrer">PostgreSQL CVE-2026-116331</a> · <a href="https://dev.mysql.com/community/security/advisories/2026-10-20/" target="_blank" rel="noopener noreferrer">MySQL Security Advisory 2026-10-20</a> · <a href="https://www.oracle.com/security-alerts/cspunov2026.html" target="_blank" rel="noopener noreferrer">Oracle CSPU November 2026</a> · <a href="https://www.oracle.com/security-alerts/cpuoct2026.html" target="_blank" rel="noopener noreferrer">Oracle CPU October 2026</a> · <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">PiraGo Analysis: Database engine RCE (Narrow Grants)</a> · <a href="https://ibl.ai/blog/november-2026-outages-artex-government-ai-resilience" target="_blank" rel="noopener noreferrer">ibl.ai: November 2026 Outages &amp; ARTEX (FBI FLASH-20261113-001)</a> · <a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">PiraGo Analysis: Linux NFSD CVE-2026-99362</a> · <a href="@home@featured/vulnerabilities/linux-cve-2026-99676/analysis/">PiraGo Analysis: Linux Net CVE-2026-99676</a> · <a href="@home@featured/vulnerabilities/chrome-cve-2026-134401/analysis/">PiraGo Analysis: Chrome CVE-2026-134401</a> · <a href="https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html" target="_blank" rel="noopener noreferrer">Chrome Releases: Stable 158.0.8127.88/.89</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-134401" target="_blank" rel="noopener noreferrer">NVD CVE-2026-134401</a> · <a href="https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html" target="_blank" rel="noopener noreferrer">The Hacker News: OpenAI &amp; Cisco Shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">OpenAI: Introducing Shirudo</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco / Isovalent: Shirudo</a> · <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">GitHub: shirudo-dev/shirudo</a> · <a href="https://safeguard.sh/resources/blog/java-malware-today" target="_blank" rel="noopener noreferrer">Safeguard: Java Malware Today (25 Nov 2026)</a> · <a href="https://osv.dev/vulnerability/MAL-2025-2552" target="_blank" rel="noopener noreferrer">OSV MAL-2025-2552</a> · <a href="https://osv.dev/vulnerability/MAL-2025-191470" target="_blank" rel="noopener noreferrer">OSV MAL-2025-191470</a> · <a href="https://github.com/advisories?query=type%3Amalware+ecosystem%3Amaven" target="_blank" rel="noopener noreferrer">GitHub Maven Malware Advisories</a> · <a href="@home@featured/incidents/1password-nov-2026/incident_report/">PiraGo インシデント報告: 1Password (11/2026)</a> · <a href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" rel="noopener noreferrer">1Password: Nov 2026 Security Incident</a> · <a href="https://techcrunch.com/2026/11/25/1password-said-hackers-broke-into-its-internal-systems-but-customer-passwords-are-safe/" target="_blank" rel="noopener noreferrer">TechCrunch: 1Password Incident</a> · <a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" target="_blank" rel="noopener noreferrer">The Hacker News: 1Password</a> · <a href="https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/" target="_blank" rel="noopener noreferrer">BleepingComputer: 1Password</a>.'

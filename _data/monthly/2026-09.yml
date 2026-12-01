@@ -22,6 +22,20 @@ placeholder:
 scope:
   vi: <strong>Phạm vi rà soát:</strong> AWS, GCP · NodeJS, PHP, Java, .NET, JavaScript · Next.js, Nuxt, Quasar, Laravel, Spring Boot. Các lỗi tháng 9 có thể đã có bản vá mới hơn, xem thêm <a href="@home@monthly/2026-10/">báo cáo tháng 10/2026</a>.
   ja: <strong>調査範囲:</strong> AWS, GCP · NodeJS, PHP, Java, .NET, JavaScript · Next.js, Nuxt, Quasar, Laravel, Spring Boot。9月の脆弱性にはその後さらに新しい修正版が出ている場合があります。<a href="@home@monthly/2026-10/">2026年10月のレポート</a>もご確認ください。
+tldr:
+  title:
+    vi: 'TL;DR — Đánh giá chung tháng 09/2026'
+    ja: 'TL;DR — 2026年9月 総括評価'
+  summary:
+    vi: 'Tháng 09/2026 tập trung vào các lỗ hổng <strong>Critical ở tầng Web/Framework</strong>, một <strong>zero-day trình duyệt đang bị khai thác</strong> và cảnh báo hạ tầng đám mây:'
+    ja: '2026年9月は <strong>Web/フレームワーク層の Critical 脆弱性</strong>、<strong>悪用中のブラウザゼロデイ</strong>、およびクラウド基盤の警告が中心でした：'
+  points:
+  - vi: '<strong>Framework &amp; RCE/Auth Bypass:</strong> <strong>Next.js</strong> có lỗ hổng RCE qua <code>next/og</code> (<code>CVE-2026-94545</code>, CVSS 9.5) cùng 7 lỗi cache/SSRF cuối tháng (lên <code>16.3.6+</code>); <strong>Spring Boot / Tomcat</strong> có lỗi bỏ qua ràng buộc WebSocket (<code>CVE-2026-76183</code>, CVSS 9.8, nâng Tomcat lên <code>10.1.60 / 9.0.122</code>).'
+    ja: '<strong>フレームワーク・RCE/認証回避：</strong> <strong>Next.js</strong> に <code>next/og</code> 経由の RCE（<code>CVE-2026-94545</code>、CVSS 9.5）と7件のキャッシュ/SSRF 修正（<code>16.3.6+</code> へ更新）；<strong>Spring Boot / Tomcat</strong> に WebSocket 制約回避（<code>CVE-2026-76183</code>、CVSS 9.8、Tomcat <code>10.1.60 / 9.0.122</code> へ更新）。'
+  - vi: '<strong>Trình duyệt &amp; Chuỗi cung ứng npm:</strong> <strong>Chrome</strong> vá zero-day V8 thứ 7 trong năm đang bị khai thác (<code>CVE-2026-87491</code>, bản <code>153.x</code>); ghi nhận chiến dịch <code>MALFEX</code> trên npm nhắm vào Windows.'
+    ja: '<strong>ブラウザ・npm 供給網：</strong> <strong>Chrome</strong> で今年7件目の悪用中 V8 ゼロデイ（<code>CVE-2026-87491</code>、<code>153.x</code> で修正）；Windows 標的の npm キャンペーン <code>MALFEX</code> を観測。'
+  - vi: '<strong>Ngôn ngữ &amp; Cloud:</strong> Vá <strong>PHP</strong> (11 advisory ở <code>8.5.11 / 8.4.26</code>), <strong>.NET</strong> (<code>8.0.31 / 9.0.20 / 10.0.12</code>), <strong>GCP GKE Multi-Cloud</strong> (<code>GCP-2026-058</code>, Critical), và rà soát <strong>AWS SSM Agent / EKS Network Policy Agent</strong>.'
+    ja: '<strong>言語・クラウド：</strong> <strong>PHP</strong>（<code>8.5.11 / 8.4.26</code> で11件修正）、<strong>.NET</strong>（<code>8.0.31 / 9.0.20 / 10.0.12</code>）、<strong>GCP GKE Multi-Cloud</strong>（<code>GCP-2026-058</code>、Critical）、<strong>AWS SSM Agent / EKS Network Policy Agent</strong> を確認。'
 card:
   title:
     vi: Báo cáo tháng 09/2026
