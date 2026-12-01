@@ -49,44 +49,12 @@ permalink: /ja/featured/<type>/<case-slug>/<page-name>/
 
 ---
 
-## 3. Khối `<style>` nội bộ & Design Tokens
+## 3. CSS dùng chung & Design Tokens
 
-Trang con kế thừa `_layouts/default.html` và `assets/css/pirago-theme.css`. Ngay sau Front Matter, khai báo `<style>` cục bộ cho các thành phần đặc thù của bài phân tích:
+`_layouts/default.html` tự nạp `assets/css/featured.css` cho mọi trang có nguồn trong `featured/`, kể cả bản Nhật. Tệp này dùng các token từ `assets/css/pirago-theme.css` và định nghĩa chung `.an-nav`, `.an-sec`, `.kpi-grid`, `.kpi-card`, `.fig` cùng kiểu đánh số, bullet, bảng và khối lệnh. Không thêm `<style>` riêng vào từng bài hay sao chép CSS giữa hai ngôn ngữ; nếu cần biến thể, đặt trong cùng stylesheet và giới hạn selector theo class thành phần hoặc `data-featured-case`.
 
-```html
-<style>
-  .an-nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 24px; }
-  .an-nav a { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--line); color: var(--text-muted); }
-  .an-nav a:hover { color: var(--pirago-blue); border-color: var(--pirago-blue); text-decoration: none; }
-  .an-sec { margin: 0 0 40px; }
-  .an-sec h2 { font-size: 21px; margin: 24px 0 12px; scroll-margin-top: 90px; }
-  .an-sec h3 { font-size: 17px; margin: 20px 0 8px; scroll-margin-top: 90px; }
-  .an-sec h4 { font-size: 15px; margin: 18px 0 6px; }
-  .an-sec pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: var(--radius-md); overflow-x: auto; font-size: 13px; }
-  .an-sec pre code { background: none; border: 0; padding: 0; color: inherit; }
-  .an-sec ul, .an-sec ol { padding-left: 22px; }
-  .an-sec li { margin: 4px 0; }
-  .an-sec .table-wrap { overflow-x: auto; margin: 14px 0 20px; }
-  .an-sec td code { white-space: nowrap; }
-  .an-sec td, .an-sec th { overflow-wrap: normal; word-break: keep-all; }
-
-  /* KPI cards (khuyến nghị cho trang Sự cố) */
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0 24px; }
-  .kpi-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow-sm); }
-  .kpi-num { font-size: 22px; font-weight: 800; font-family: var(--font-mono); color: var(--pirago-navy); line-height: 1.2; margin-bottom: 4px; }
-  html[data-theme="dark"] .kpi-num { color: #5ab0e8; }
-  .kpi-num.crit { color: var(--crit); }
-  .kpi-num.high { color: var(--high); }
-  .kpi-label { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
-
-  /* Sơ đồ SVG */
-  .fig { margin: 16px 0 22px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); }
-  .fig svg { width: 100%; height: auto; display: block; color: var(--text); font-family: inherit; }
-  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; }
-  .fig .mut { fill: var(--text-muted); }
-  .fig .box { fill: var(--bg-subtle); stroke: var(--line); }
-</style>
-```
+- Đối chiếu mỗi sơ đồ với một bài cùng loại: cam cho bước kiểm tra/cảnh báo, đỏ cho rủi ro, xanh cho bản vá/xác minh. Dùng nhãn chữ bên cạnh màu. Phân biệt bố cục chuỗi rủi ro, hàng trạng thái bản vá, nhánh Có/Không và quy trình vá có số bước/hộp tạm thời nét đứt.
+- Dùng `<ul>` cho gạch đầu dòng và một `<ol class="featured-steps">` cho toàn bộ quy trình có thứ tự; đặt khối lệnh trong đúng `<li>`. Số và thứ tự bước phải khớp sơ đồ, dấu đầu dòng phải nhìn rõ và không bị cắt trên mobile.
 
 > **Lưu ý CSS variables:** Luôn dùng biến trong `pirago-theme.css` (`--crit`, `--high`, `--med`, `--low`, `--text`, `--text-muted`, `--bg-subtle`, `--card`, `--line`, `--pirago-blue`, `--pirago-navy`, `--radius-md`, `--font-mono`) để hỗ trợ đồng thời Light/Dark mode.
 

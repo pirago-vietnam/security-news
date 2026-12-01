@@ -9,40 +9,6 @@ permalink: /ja/featured/incidents/microsoft-365-outage-2026-11/incident_report/
 redirect_from:
   - /ja/featured/microsoft-365-outage-2026-11/incident_report/
 ---
-<style>
-  .an-nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 24px; }
-  .an-nav a { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--line); color: var(--text-muted); }
-  .an-nav a:hover { color: var(--pirago-blue); border-color: var(--pirago-blue); text-decoration: none; }
-  .an-sec { margin: 0 0 40px; }
-  .an-sec h2 { font-size: 21px; margin: 28px 0 14px; scroll-margin-top: 90px; }
-  .an-sec h3 { font-size: 17px; margin: 20px 0 8px; }
-  .an-sec ul, .an-sec ol { padding-left: 22px; }
-  .an-sec li { margin: 6px 0; }
-  .an-sec .table-wrap { overflow-x: auto; margin: 14px 0 20px; }
-  .an-sec code { word-break: break-all; }
-
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0 24px; }
-  .kpi-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow-sm); }
-  .kpi-num { font-size: 22px; font-weight: 800; font-family: var(--font-mono); color: var(--pirago-navy); line-height: 1.2; margin-bottom: 4px; }
-  html[data-theme="dark"] .kpi-num { color: #5ab0e8; }
-  .kpi-num.crit { color: var(--crit); }
-  .kpi-num.high { color: var(--high); }
-  .kpi-label { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
-  .fig { margin: 16px 0 22px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); }
-  .fig svg { width: 100%; height: auto; display: block; color: var(--text); font-family: inherit; }
-  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; }
-  .fig .mut { fill: var(--text-muted); }
-  .fig .box { fill: var(--bg-subtle); stroke: var(--line); }
-  .fig .box[style*="--crit"] { fill: var(--crit-bg); }
-  .fig .box[style*="--high"] { fill: var(--high-bg); }
-  .fig rect[stroke="var(--low)"] { fill: var(--low-bg); }
-  .fig rect[fill="var(--line)"] { fill: #cbd5e1; }
-  html[data-theme="dark"] .fig .box[style*="--crit"] { fill: rgba(239,68,68,.32); }
-  html[data-theme="dark"] .fig .box[style*="--high"] { fill: rgba(245,158,11,.32); }
-  html[data-theme="dark"] .fig rect[stroke="var(--low)"] { fill: rgba(16,185,129,.28); }
-  html[data-theme="dark"] .fig rect[fill="var(--line)"] { fill: #64748b; }
-</style>
-
 <div class="report-header">
   <h1>Microsoft 365（2026年11月12〜14日）— ネットワークゲートウェイの「三重障害」による約24〜30時間の大規模障害</h1>
   <p class="sub">発生・公開日：<strong>2026-11-12</strong> · <strong>2026年11月25日</strong>時点：Microsoft が11月21日に公表した<strong>最終ポストインシデントレポート（Final PIR・13項目の再発防止策）</strong>、11月24日の Reuters 独占報道による社内<strong>「Code Red」メモ</strong>（グローバル復旧1時間目標・AI 診断導入）、<strong>SLA クレジット申請期限（2026年12月31日）</strong>、および Microsoft Threat Intelligence の便乗フィッシング警告を整理。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月セキュリティレポート</a>。</p>

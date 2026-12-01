@@ -1,0 +1,121 @@
+{%- assign rows = include.labels | split: '|' -%}
+{%- assign kind = include.kind -%}
+{%- assign arrow = 'rmq-' | append: kind | append: '-arrow' -%}
+{%- case kind -%}
+  {%- when 'scope' -%}{%- assign height = 152 -%}
+  {%- when 'check' -%}{%- assign height = 194 -%}
+  {%- when 'mechanism' -%}{%- assign height = 144 -%}
+  {%- when 'remediation' -%}{%- assign height = 188 -%}
+  {%- else -%}{%- assign height = 150 -%}
+{%- endcase -%}
+{% comment %}The matching mobile view is rendered below; skip auto-generation in fig-mobile.js.{% endcomment %}
+<figure class="fig fig--has-mobile" data-fig-processed="1">
+  <svg viewBox="0 0 740 {{ height }}" role="img" aria-label="{{ include.caption | escape }}">
+    {% unless kind == 'scope' %}
+      <defs><marker id="{{ arrow }}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--text-muted)"/></marker></defs>
+    {% endunless %}
+    {% case kind %}
+    {% when 'scope' %}
+      <text x="18" y="15" class="mut" font-size="12" font-weight="700">{{ include.branch | escape }}</text>
+      <text x="220" y="15" class="mut" font-size="12" font-weight="700">{{ include.affected | escape }}</text>
+      <text x="514" y="15" class="mut" font-size="12" font-weight="700">{{ include.fixed | escape }}</text>
+      {% for row in rows %}
+        {% assign cells = row | split: '~' %}
+        {% assign y = forloop.index0 | times: 42 | plus: 23 %}
+        {% assign baseline = y | plus: 23 %}
+        <rect class="box" x="2" y="{{ y }}" width="736" height="36" rx="6"/>
+        <rect x="2" y="{{ y }}" width="6" height="36" rx="3" fill="var(--low)"/>
+        <text x="18" y="{{ baseline }}" fill="currentColor" font-size="14" font-weight="700">{{ cells[0] | escape }}</text>
+        <text x="220" y="{{ baseline }}" fill="currentColor" font-size="14">{{ cells[1] | escape }}</text>
+        <text x="514" y="{{ baseline }}" fill="var(--low)" font-size="14" font-weight="700">{{ cells[2] | escape }}</text>
+      {% endfor %}
+    {% when 'mechanism' %}
+      {% for row in rows %}
+        {% assign cells = row | split: '~' %}
+        {% assign tone = 'crit' %}
+        {% unless forloop.first %}{% assign tone = 'low' %}{% endunless %}
+        {% assign y = forloop.index0 | times: 70 | plus: 5 %}
+        {% assign mid = y | plus: 30 %}
+        <rect x="2" y="{{ y }}" width="736" height="60" rx="8" fill="var(--{{ tone }})" opacity=".12"/>
+        <rect x="2" y="{{ y }}" width="6" height="60" rx="3" fill="var(--{{ tone }})"/>
+        <text x="18" y="{{ mid | plus: 5 }}" fill="currentColor" font-size="14" font-weight="700">{{ cells[0] | escape }}</text>
+        <rect class="box rmq-outline" x="202" y="{{ y | plus: 10 }}" width="223" height="40" rx="7" style="--rmq-accent: var(--{{ tone }})"/>
+        <text x="313.5" y="{{ mid | plus: 5 }}" text-anchor="middle" fill="currentColor" font-size="13">{{ cells[1] | escape }}</text>
+        <line x1="426" y1="{{ mid }}" x2="462" y2="{{ mid }}" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#{{ arrow }})"/>
+        <rect class="box rmq-outline" x="465" y="{{ y | plus: 10 }}" width="260" height="40" rx="7" style="--rmq-accent: var(--{{ tone }})"/>
+        <text x="595" y="{{ mid | plus: 5 }}" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">{{ cells[2] | escape }}</text>
+      {% endfor %}
+    {% else %}
+      {% for row in rows %}
+        {% assign cells = row | split: '~' %}
+        {% assign x = forloop.index0 | times: 190 | plus: 2 %}
+        {% assign center = x | plus: 83 %}
+        <rect class="box rmq-outline" x="{{ x }}" y="17" width="166" height="70" rx="8" style="--rmq-accent: var(--{{ cells[2] }})"/>
+        {% if kind == 'remediation' %}
+          <g class="rmq-step rmq-step--{{ cells[2] }}" style="--rmq-accent: var(--{{ cells[2] }})">
+            <circle cx="{{ x | plus: 17 }}" cy="17" r="11"/>
+            <text x="{{ x | plus: 17 }}" y="21" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">{{ forloop.index }}</text>
+          </g>
+        {% endif %}
+        <text x="{{ center }}" y="48" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">{{ cells[0] | escape }}</text>
+        <text x="{{ center }}" y="68" text-anchor="middle" class="mut" font-size="12">{{ cells[1] | escape }}</text>
+        {% unless forloop.last %}
+          <line x1="{{ x | plus: 167 }}" x2="{{ x | plus: 187 }}" y1="53" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#{{ arrow }})"/>
+          {% if kind == 'check' %}
+            <text x="{{ x | plus: 178 }}" y="41" text-anchor="middle" class="mut" font-size="10" font-weight="700">{{ include.yes | escape }}</text>
+            <line x1="{{ center }}" x2="{{ center }}" y1="89" y2="132" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#{{ arrow }})"/>
+            <text x="{{ center | plus: 12 }}" y="115" class="mut" font-size="11" font-weight="700">{{ include.no | escape }}</text>
+          {% endif %}
+        {% endunless %}
+      {% endfor %}
+      {% if kind == 'check' %}
+        <rect class="box rmq-outline" x="2" y="136" width="546" height="49" rx="8" style="--rmq-accent: var(--low)"/>
+        <text x="275" y="157" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">{{ include.note_title | escape }}</text>
+        <text x="275" y="174" text-anchor="middle" class="mut" font-size="11.5">{{ include.note | escape }}</text>
+      {% elsif kind == 'remediation' %}
+        <rect x="2" y="113" width="736" height="66" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="18" y="139" fill="currentColor" font-size="14" font-weight="700">{{ include.note_title | escape }}</text>
+        <text x="18" y="161" class="mut" font-size="12.5">{{ include.note | escape }}</text>
+      {% else %}
+        <rect x="2" y="106" width="736" height="38" rx="8" fill="var(--low)" opacity=".14"/>
+        <text x="370" y="130" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">{{ include.note | escape }}</text>
+      {% endif %}
+    {% endcase %}
+  </svg>
+  <div class="fig-mobile-view">
+    {% for row in rows %}
+      {% assign cells = row | split: '~' %}
+      {% case kind %}
+      {% when 'scope' %}
+        <div class="fig-m-card rmq-scope-card">
+          <div class="fig-m-card-title">{{ cells[0] | escape }}</div>
+          <div class="fig-m-card-sub">{{ include.affected | escape }}: {{ cells[1] | escape }}</div>
+          <div class="fig-m-card-sub"><strong class="rmq-fixed">{{ include.fixed | escape }}: {{ cells[2] | escape }}</strong></div>
+        </div>
+      {% when 'mechanism' %}
+        {% assign tone = 'crit' %}
+        {% unless forloop.first %}{% assign tone = 'low' %}{% endunless %}
+        <div class="fig-m-card rmq-outline" style="--rmq-accent: var(--{{ tone }})">
+          <div class="fig-m-card-title">{{ cells[0] | escape }}</div>
+          <div class="fig-m-card-sub">{{ cells[1] | escape }} → {{ cells[2] | escape }}</div>
+        </div>
+      {% else %}
+        <div class="fig-m-card rmq-outline" style="--rmq-accent: var(--{{ cells[2] }})">
+          <div class="fig-m-card-title">{% if kind == 'remediation' %}<span class="rmq-step rmq-step-chip rmq-step--{{ cells[2] }}">{{ forloop.index }}</span>{% endif %}{{ cells[0] | escape }}</div>
+          <div class="fig-m-card-sub">{{ cells[1] | escape }}</div>
+        </div>
+        {% unless forloop.last %}
+          {% if kind == 'check' %}
+            <div class="fig-m-branch"><span class="fig-m-branch-pill">{{ include.yes | escape }} ↓</span><span class="fig-m-branch-pill">{{ include.no | escape }} → {{ include.note_title | escape }}</span></div>
+          {% else %}
+            <div class="fig-m-arrow" aria-hidden="true"><span class="fig-m-arrow-icon">↓</span></div>
+          {% endif %}
+        {% endunless %}
+      {% endcase %}
+    {% endfor %}
+    {% if include.note %}
+      <div class="fig-m-banner rmq-note rmq-note--{{ kind }}">{% if include.note_title %}<strong>{{ include.note_title | escape }}</strong><br>{% endif %}{{ include.note | escape }}</div>
+    {% endif %}
+  </div>
+  <figcaption>{{ include.caption | escape }}</figcaption>
+</figure>

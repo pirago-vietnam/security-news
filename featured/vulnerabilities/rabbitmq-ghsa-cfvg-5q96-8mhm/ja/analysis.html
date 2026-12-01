@@ -1,0 +1,130 @@
+---
+layout: default
+lang: ja
+title: "RabbitMQ OAuth2（GHSA-cfvg-5q96-8mhm）— 管理インターフェースの認証回避"
+description: "特定の管理画面設定で、未認証の利用者に特権 OAuth2 トークンが発行される可能性があります。修正版は 4.4.1、4.3.8、4.2.13 です。"
+image: "/featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/rabbitmq-oauth2-og.png"
+category: "脆弱性分析"
+permalink: /ja/featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/
+---
+{% assign versions = '4.4.x~4.4.0~4.4.1|4.3.x~4.3.3 – 4.3.7~4.3.8|4.2.x~4.2.9 – 4.2.12~4.2.13' %}
+
+<div class="report-header">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="sub">公開日：<strong>2026-11-27</strong> · <strong>2026-12-01</strong> 時点 · RabbitMQ Security Advisory · <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月の月報</a> · <span class="badge crit">緊急</span> CVSS 4.0: 9.1</p>
+</div>
+
+<blockquote class="callout"><strong>最初に：</strong>該当系列の 4.4.1、4.3.8、4.2.13 以降に更新してください。すぐに更新できない場合は、ログインへの影響を確認した上で <code>management.oauth_client_secret</code> を削除するか、管理ポートの手前で認証を必須にします。本ページには攻撃コードは含まれません。</blockquote>
+
+<dl class="kpi-grid kpi-grid--terms">
+  <div class="kpi-card"><dt class="kpi-label">CVSS 4.0（RabbitMQ）</dt><dd class="kpi-num crit">9.1</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">確認すべき設定</dt><dd class="kpi-num">管理画面の OAuth2</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">4.4 / 4.3 の修正版</dt><dd class="kpi-num low">4.4.1 / 4.3.8</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">4.2 の修正版</dt><dd class="kpi-num low">4.2.13</dd></div>
+</dl>
+
+<nav class="an-nav" aria-label="目次"><a href="#tldr">概要</a><a href="#summary">仕組み</a><a href="#scope">影響範囲</a><a href="#check">点検</a><a href="#remediation">対策</a><a href="#confidence">確認状況</a><a href="#sources">情報源</a></nav>
+
+<section class="an-sec">
+  <h2 id="tldr">TL;DR（かんたん解説）</h2>
+  <ul>
+    <li><strong>何の問題？</strong> RabbitMQ はアプリ間でメッセージを中継します。問題は管理画面の OAuth2 ログイン機能にあり、すべての RabbitMQ 環境が対象ではありません。</li>
+    <li><strong>どのような危険がある？</strong> 未ログインの利用者にトークンが発行される可能性があります。認証基盤（IdP）が与える権限によっては、データの不正な閲覧やリソースの変更、管理操作が可能になります。</li>
+    <li><strong>自分たちの環境は対象？</strong> バージョン、管理画面の OAuth2、クライアントシークレットの設定を確認します。管理ポートが信頼済みネットワークの外部から到達可能な環境を優先します。</li>
+    <li><strong>PM がやることは？</strong> 担当者と更新日を決め、全ノードのバージョン、ログイン、メッセージ送受信の確認結果を受け取ります。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="summary">1. 技術概要</h2>
+  {% include rabbitmq-analysis-figure.html kind='impact' labels='1. ネットワーク経由~管理ポートに到達~high|2. 認証の欠落~OAuth2 の処理~crit|3. トークン発行~権限は IdP に依存~crit|4. 影響~不正アクセス~crit' note='恒久対策：該当系列の修正版に更新する。' caption='リスクの流れ：アドバイザリで示された構成の環境が対象です。' %}
+  {% include rabbitmq-analysis-figure.html kind='mechanism' labels='影響を受ける版~未認証の要求~トークンが発行され得る|必要な防御~利用者を認証~未認証の要求を拒否' caption='信頼境界：IdP で OAuth クライアントに与えた権限は、要求元の利用者の認証を代替しません。' %}
+  <ul>
+    <li><strong>GHSA-cfvg-5q96-8mhm / CWE-306：</strong>重要な機能で認証が欠落しています。更新時点でアドバイザリに CVE の記載はありません。</li>
+    <li><strong>影響条件：</strong>対象バージョンで管理プラグインと OAuth2 認証バックエンドが有効で、リソースサーバー、IdP、管理用 OAuth クライアントシークレットが設定され、管理ポートに到達できる場合です。</li>
+    <li><strong>権限の範囲：</strong>管理権限の完全な奪取やサーバー上でのコード実行を一律に意味するものではありません。影響は発行されたトークンの権限に依存します。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="scope">2. 影響範囲と修正状況</h2>
+  {% include rabbitmq-analysis-figure.html kind='scope' labels=versions branch='系列' affected='影響を受ける版' fixed='最初の修正版' caption='RabbitMQ Server の対象バージョン。「最初の修正版」は最新版とは限りません。' %}
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">系列</th><th scope="col">影響範囲</th><th scope="col">修正版</th><th scope="col">運用上の注意</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">4.4.x</th><td>4.4.0</td><td>4.4.1</td><td>サポート対象系列の最新パッチを優先。</td></tr>
+      <tr><th scope="row">4.3.x</th><td>4.3.3–4.3.7</td><td>4.3.8</td><td>クラスタ内の全ノードを点検。</td></tr>
+      <tr><th scope="row">4.2.x</th><td>4.2.9–4.2.12</td><td>4.2.13</td><td>利用中の配布元で修正版が入手できない場合は、ベンダーに確認するか、サポートされた手順で別系列へ移行。</td></tr>
+    </tbody>
+  </table></div>
+  <p>マネージドサービスや修正がバックポートされたパッケージは、表示されるバージョン番号だけで判断せず、この GHSA への対応状況を提供元に確認してください。</p>
+</section>
+
+<section class="an-sec">
+  <h2 id="check">3. サーバーの簡易点検</h2>
+  {% include rabbitmq-analysis-figure.html kind='check' labels='対象バージョン？~全ノードを確認~high|管理用 OAuth2？~バックエンドも確認~high|シークレットあり？~有無だけ確認~high|影響あり~修正・アクセス制限~crit' yes='はい' no='いいえ' note_title='今回の対象外' note='理由を記録し、残りのノードを確認する。' caption='判定フロー：イメージタグだけでなく、稼働中のバージョンと構成を確認します。' %}
+  <pre><code class="language-bash">sudo rabbitmq-diagnostics server_version
+sudo rabbitmq-plugins list -e -m
+sudo rabbitmq-diagnostics listeners
+# Docker：各コンテナで実行
+docker exec "$CONTAINER" rabbitmq-diagnostics server_version
+# Kubernetes：各 Pod で実行し、必要に応じてコンテナ名を指定
+kubectl -n "$NS" exec "$POD" -c rabbitmq -- rabbitmq-diagnostics server_version</code></pre>
+  <p>Secret やオペレーターから生成されたファイルも含め、実際の構成を確認してください。管理画面で OAuth2 が有効か、どの IdP とリソースサーバーを使用し、<code>management.oauth_client_secret</code> が設定されているかを確認します。シークレットやトークンの値はログやチケットに出力しないでください。</p>
+</section>
+
+<section class="an-sec">
+  <h2 id="remediation">4. 恒久対策・暫定対策</h2>
+  {% include rabbitmq-analysis-figure.html kind='remediation' labels='棚卸し~バージョンと構成~high|準備~バックアップ・定足数~high|順次更新~同期を待って次へ~high|確認~バージョン・疎通~low' note_title='すぐに更新できない場合（暫定対策）' note='シークレットを削除するか、管理ポートの手前で認証を必須にする。' caption='更新の流れ：次のノードへ進む前に、正常性とクォーラムを維持できることを確認します。' %}
+  <h3>方法1 — 更新、再起動、確認</h3>
+  <ol class="featured-steps">
+    <li><strong>棚卸し：</strong>全ノードの稼働バージョンと管理画面の OAuth2 構成を確認します。系列ごとに承認済みの修正版を選び、先に点検する環境を決めます。</li>
+    <li><strong>準備：</strong><a href="https://www.rabbitmq.com/docs/backup" target="_blank" rel="noopener noreferrer">RabbitMQ の手順</a>に従ってバックアップを取り、Erlang との互換性、機能フラグ、サポートされる更新経路を確認します。複数ノードを同時に止めず、クォーラムの事前チェックが失敗した場合は作業を中断します。</li>
+    <li><strong>順次更新：</strong>環境に合う手順を選び、レプリカが同期してから次のノードへ進みます。
+      <ul>
+        <li><strong>APT を使う VM：</strong><code>PKG_VERSION</code> に承認済みリポジトリの修正済みパッケージの完全なバージョンを設定します。自動再起動されず、旧版が稼働したままの場合のみ手動で再起動します。
+          <pre><code class="language-bash">apt-cache madison rabbitmq-server
+sudo rabbitmq-diagnostics check_if_node_is_quorum_critical &amp;&amp;
+  sudo apt-get install "rabbitmq-server=${PKG_VERSION:?}"
+# 旧版が稼働したままの場合のみ：
+# sudo systemctl restart rabbitmq-server
+sudo rabbitmq-diagnostics server_version
+sudo rabbitmq-diagnostics check_running
+sudo rabbitmq-diagnostics check_local_alarms
+sudo rabbitmqctl cluster_status</code></pre>
+        </li>
+        <li><strong>コンテナ / Kubernetes：</strong>承認済みの修正イメージに切り替え（可能ならダイジェスト固定）、データ用ボリュームを維持します。次の Compose コマンドは単一ノード用です。複数ノードはクラスタの手順で順次更新します。RabbitMQ Cluster Operator の場合はマニフェストの <code>spec.image</code> を変更し、GitOps またはオペレーター経由で反映します。生成された StatefulSet は直接編集しません。
+          <pre><code class="language-bash"># 単一ノードの Compose：先に compose.yaml でイメージを更新
+docker compose pull rabbitmq
+docker compose up -d --no-deps rabbitmq
+docker compose exec -T rabbitmq rabbitmq-diagnostics server_version
+# Kubernetes：マニフェスト反映後、StatefulSet の更新状況を確認
+kubectl -n "$NS" rollout status "statefulset/$STS"
+kubectl -n "$NS" exec "$POD" -c rabbitmq -- rabbitmq-diagnostics check_running</code></pre>
+        </li>
+      </ul>
+    </li>
+    <li><strong>確認：</strong>各ノードで稼働バージョン、クラスタの状態、レプリカの同期を確認します。正規のテストアカウントでログイン・更新・権限境界を確認し、テストキューでアプリから送受信できることも確かめます。旧版の再起動やキャッシュ削除では修正されません。</li>
+  </ol>
+  <h3>方法2 — すぐ更新できない場合</h3>
+  <blockquote class="callout"><strong>RabbitMQ の推奨：</strong>配備元の設定から <code>management.oauth_client_secret</code> を削除するか、管理ポートの手前で認証を必須にします。IdP がシークレットを要求する場合、削除するとログインやトークン更新ができなくなる可能性があります。事前にテストし、管理者用の代替経路を安全に確保してください。</blockquote>
+  <p><strong>追加の防御：</strong>管理ポートは認証付きのリバースプロキシか信頼済み管理ネットワークからのみ接続可能とし、ファイアウォールや NetworkPolicy で直接アクセスを遮断します。プロキシ経由では、未認証アクセスが拒否され、正規管理者がログインできることを確認します。TLS やパターン照合だけの WAF ルールは認証の代わりになりません。</p>
+  <p><strong>更新後の調査：</strong>IdP、プロキシ、RabbitMQ のログを照合し、不審なトークン発行、新規アカウントや権限、予定外のリソース変更を調べます。侵害の兆候があればログを保全し、関連トークンを失効させ、アカウントと権限を点検します。更新だけでは以前の変更は取り消されません。</p>
+</section>
+
+<section class="an-sec">
+  <h2 id="confidence">5. 情報の確度と悪用状況</h2>
+  <ul>
+    <li><strong>確認済み：</strong>公開日、影響範囲、修正版、CVSS は RabbitMQ のアドバイザリに基づきます。</li>
+    <li><strong>未確認：</strong>公開 PoC、実環境での悪用、CISA KEV への掲載有無は確認できていません。アドバイザリに CVE の記載がないことは、修正の優先度を下げる理由にはなりません。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="sources">6. 参考情報</h2>
+  <ul>
+    <li><a href="https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm" target="_blank" rel="noopener noreferrer">RabbitMQ — GHSA-cfvg-5q96-8mhm</a>（一次情報）</li>
+    <li><a href="https://www.rabbitmq.com/docs/upgrade" target="_blank" rel="noopener noreferrer">RabbitMQ — アップグレードガイド</a> · <a href="https://www.rabbitmq.com/docs/management" target="_blank" rel="noopener noreferrer">管理インターフェースの設定</a></li>
+    <li><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank" rel="noopener noreferrer">The Hacker News — 関連記事</a>（二次情報。影響範囲と修正版は RabbitMQ の情報を参照）</li>
+  </ul>
+</section>

@@ -1,0 +1,128 @@
+---
+layout: default
+title: "RabbitMQ OAuth2 (GHSA-cfvg-5q96-8mhm) — Vượt xác thực giao diện quản trị"
+description: "RabbitMQ có thể cấp token OAuth2 đặc quyền cho người chưa xác thực trong một số cấu hình quản trị. Bản vá: 4.4.1, 4.3.8 và 4.2.13."
+image: "/featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/rabbitmq-oauth2-og.png"
+category: "Phân tích lỗ hổng"
+---
+{% assign versions = '4.4.x~4.4.0~4.4.1|4.3.x~4.3.3 – 4.3.7~4.3.8|4.2.x~4.2.9 – 4.2.12~4.2.13' %}
+
+<div class="report-header">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="sub">Công bố: <strong>2026-11-27</strong> · Cập nhật đến <strong>2026-12-01</strong> · RabbitMQ Security Advisory · <a href="{{ '/monthly/2026-11/' | relative_url }}">Bản tin 11/2026</a> · <span class="badge crit">NGHIÊM TRỌNG</span> CVSS 4.0: 9,1</p>
+</div>
+
+<blockquote class="callout"><strong>Đọc trước:</strong> Vá lên 4.4.1, 4.3.8 hoặc 4.2.13 theo nhánh. Nếu chưa thể vá, bỏ <code>management.oauth_client_secret</code> sau khi kiểm tra luồng đăng nhập, hoặc đặt xác thực bắt buộc trước cổng quản trị. Trang này không chứa mã khai thác.</blockquote>
+
+<dl class="kpi-grid kpi-grid--terms">
+  <div class="kpi-card"><dt class="kpi-label">CVSS 4.0 (RabbitMQ)</dt><dd class="kpi-num crit">9,1</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Điều kiện cần kiểm tra</dt><dd class="kpi-num">OAuth2 quản trị</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Bản vá 4.4 / 4.3</dt><dd class="kpi-num low">4.4.1 / 4.3.8</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Bản vá 4.2</dt><dd class="kpi-num low">4.2.13</dd></div>
+</dl>
+
+<nav class="an-nav" aria-label="Mục lục"><a href="#tldr">Đọc nhanh</a><a href="#summary">Cơ chế</a><a href="#scope">Phạm vi</a><a href="#check">Kiểm tra</a><a href="#remediation">Khắc phục</a><a href="#confidence">Xác minh</a><a href="#sources">Nguồn</a></nav>
+
+<section class="an-sec">
+  <h2 id="tldr">TL;DR (dễ hiểu)</h2>
+  <ul>
+    <li><strong>Là gì?</strong> RabbitMQ chuyển thông điệp giữa các ứng dụng. Lỗi nằm ở luồng đăng nhập OAuth2 của giao diện quản trị, không phải ở mọi cụm RabbitMQ.</li>
+    <li><strong>Nguy hiểm thế nào?</strong> Người chưa đăng nhập có thể được cấp token. Tùy quyền mà nhà cung cấp danh tính (IdP) cấp cho token, người đó có thể đọc dữ liệu hoặc thay đổi tài nguyên RabbitMQ trái phép, kể cả thao tác quản trị nếu token có quyền tương ứng.</li>
+    <li><strong>Dự án có bị ảnh hưởng không?</strong> Kiểm tra phiên bản, OAuth2 của giao diện quản trị và cấu hình client secret. Ưu tiên cụm có cổng quản trị mở ra ngoài mạng tin cậy.</li>
+    <li><strong>PM cần làm gì?</strong> Chỉ định người phụ trách, chốt lịch vá và yêu cầu xác nhận phiên bản trên từng node, cùng kết quả kiểm tra đăng nhập và luồng thông điệp sau triển khai.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="summary">1. Tóm tắt kỹ thuật</h2>
+  {% include rabbitmq-analysis-figure.html kind='impact' labels='1. Qua mạng~Tới cổng quản trị~high|2. Thiếu xác thực~Trong luồng OAuth2~crit|3. Token được cấp~Quyền phụ thuộc IdP~crit|4. Tác động~Truy cập trái phép~crit' note='Chặn từ gốc: nâng cấp lên bản đã vá theo nhánh.' caption='Chuỗi rủi ro: chỉ những triển khai có cấu hình bị ảnh hưởng mới nằm trong phạm vi khuyến cáo.' %}
+  {% include rabbitmq-analysis-figure.html kind='mechanism' labels='Bản bị lỗi~Yêu cầu chưa xác thực~Vẫn có thể nhận token|Kiểm soát cần có~Kiểm tra danh tính~Chặn yêu cầu chưa xác thực' caption='Ranh giới tin cậy: quyền của OAuth client tại IdP không thay thế việc xác thực người gửi yêu cầu.' %}
+  <ul>
+    <li><strong>GHSA-cfvg-5q96-8mhm / CWE-306:</strong> Thiếu xác thực ở chức năng nhạy cảm. Advisory chưa liệt kê mã CVE tại thời điểm cập nhật.</li>
+    <li><strong>Điều kiện:</strong> Bản lỗi, plugin quản trị và backend OAuth2 đang hoạt động, có resource server và IdP đã cấu hình, có management OAuth client secret, và kẻ tấn công truy cập được cổng quản trị.</li>
+    <li><strong>Phạm vi quyền:</strong> Không mặc định là chiếm toàn bộ quyền quản trị hay thực thi mã trên máy chủ; quyền thực tế do token được cấp quyết định.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="scope">2. Phạm vi ảnh hưởng &amp; trạng thái bản vá</h2>
+  {% include rabbitmq-analysis-figure.html kind='scope' labels=versions branch='Nhánh' affected='Bản bị ảnh hưởng' fixed='Bản vá đầu tiên' caption='Phiên bản RabbitMQ Server theo khuyến cáo; “bản vá đầu tiên” không nhất thiết là bản mới nhất.' %}
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Nhánh</th><th scope="col">Bị ảnh hưởng</th><th scope="col">Đã vá từ</th><th scope="col">Ghi chú triển khai</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">4.4.x</th><td>4.4.0</td><td>4.4.1</td><td>Ưu tiên bản vá mới nhất trong nhánh được hỗ trợ.</td></tr>
+      <tr><th scope="row">4.3.x</th><td>4.3.3–4.3.7</td><td>4.3.8</td><td>Kiểm tra từng node trong cụm.</td></tr>
+      <tr><th scope="row">4.2.x</th><td>4.2.9–4.2.12</td><td>4.2.13</td><td>Nếu kênh hiện tại không cung cấp bản vá, hỏi nhà cung cấp hoặc lên lịch chuyển nhánh theo lộ trình hỗ trợ.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Với RabbitMQ do bên thứ ba quản lý hoặc gói có bản vá backport, yêu cầu nhà cung cấp xác nhận bản vá cho GHSA này; không kết luận chỉ từ số phiên bản hiển thị.</p>
+</section>
+
+<section class="an-sec">
+  <h2 id="check">3. Kiểm tra nhanh trên máy chủ</h2>
+  {% include rabbitmq-analysis-figure.html kind='check' labels='Bản bị lỗi?~Kiểm tra từng node~high|OAuth2 quản trị?~Backend và plugin~high|Có client secret?~Chỉ kiểm tra có/không~high|Có nguy cơ~Vá và hạn chế truy cập~crit' yes='Có' no='Không' note_title='Không thuộc phạm vi này' note='Ghi nhận lý do và kiểm tra các node còn lại.' caption='Cây quyết định: dùng phiên bản và cấu hình đang chạy, không chỉ dựa vào image tag.' %}
+  <pre><code class="language-bash">sudo rabbitmq-diagnostics server_version
+sudo rabbitmq-plugins list -e -m
+sudo rabbitmq-diagnostics listeners
+# Docker: chạy với từng container
+docker exec "$CONTAINER" rabbitmq-diagnostics server_version
+# Kubernetes: chạy với từng Pod, chọn container RabbitMQ nếu cần
+kubectl -n "$NS" exec "$POD" -c rabbitmq -- rabbitmq-diagnostics server_version</code></pre>
+  <p>Đối chiếu cấu hình đang triển khai, kể cả file sinh từ Secret hoặc operator: OAuth2 quản trị có bật không, IdP/resource server nào được dùng, và có cấu hình <code>management.oauth_client_secret</code> hay không. Không in giá trị secret hoặc token ra log/ticket.</p>
+</section>
+
+<section class="an-sec">
+  <h2 id="remediation">4. Khắc phục triệt để &amp; biện pháp tạm thời</h2>
+  {% include rabbitmq-analysis-figure.html kind='remediation' labels='Kiểm kê~Phiên bản và cấu hình~high|Chuẩn bị~Sao lưu; kiểm quorum~high|Vá từng node~Đợi replica đồng bộ~high|Xác minh~Đăng nhập và queue~low' note_title='Chưa vá được ngay (tạm thời)' note='Bỏ client secret hoặc yêu cầu xác thực trước cổng quản trị.' caption='Quy trình vá: kiểm tra sức khỏe và khả năng giữ quorum trước khi chuyển sang node tiếp theo.' %}
+  <h3>Cách 1 — Nâng cấp, khởi động lại và xác minh</h3>
+  <ol class="featured-steps">
+    <li><strong>Kiểm kê:</strong> Xác nhận phiên bản đang chạy và cấu hình OAuth2 quản trị trên từng node. Chọn bản vá đã được phê duyệt cho từng nhánh và xác định cụm cần ưu tiên.</li>
+    <li><strong>Chuẩn bị:</strong> Sao lưu theo <a href="https://www.rabbitmq.com/docs/backup" target="_blank" rel="noopener noreferrer">hướng dẫn RabbitMQ</a>; kiểm tra tương thích Erlang, feature flags và lộ trình nâng cấp được hỗ trợ. Không dừng nhiều node cùng lúc; nếu kiểm tra quorum không đạt, dừng quy trình.</li>
+    <li><strong>Vá từng node:</strong> Chọn cách nâng cấp phù hợp và chờ replica đồng bộ trước khi chuyển sang node tiếp theo.
+      <ul>
+        <li><strong>VM dùng APT:</strong> Đặt <code>PKG_VERSION</code> bằng phiên bản gói đầy đủ của bản đã vá từ kho được duyệt. Chỉ restart thủ công nếu gói chưa tự khởi động lại và tiến trình vẫn chạy bản cũ.
+          <pre><code class="language-bash">apt-cache madison rabbitmq-server
+sudo rabbitmq-diagnostics check_if_node_is_quorum_critical &amp;&amp;
+  sudo apt-get install "rabbitmq-server=${PKG_VERSION:?}"
+# Chỉ chạy nếu tiến trình vẫn dùng bản cũ:
+# sudo systemctl restart rabbitmq-server
+sudo rabbitmq-diagnostics server_version
+sudo rabbitmq-diagnostics check_running
+sudo rabbitmq-diagnostics check_local_alarms
+sudo rabbitmqctl cluster_status</code></pre>
+        </li>
+        <li><strong>Container / Kubernetes:</strong> Đổi sang image đã vá được duyệt (ưu tiên pin digest), giữ nguyên volume dữ liệu. Lệnh Compose dưới đây dùng cho triển khai một node. Với RabbitMQ Cluster Operator, sửa <code>spec.image</code> trong manifest rồi triển khai qua GitOps/operator; không sửa StatefulSet do operator quản lý.
+          <pre><code class="language-bash"># Compose một node: cập nhật image trong compose.yaml trước
+docker compose pull rabbitmq
+docker compose up -d --no-deps rabbitmq
+docker compose exec -T rabbitmq rabbitmq-diagnostics server_version
+# Kubernetes: theo dõi StatefulSet của cụm sau khi cập nhật manifest
+kubectl -n "$NS" rollout status "statefulset/$STS"
+kubectl -n "$NS" exec "$POD" -c rabbitmq -- rabbitmq-diagnostics check_running</code></pre>
+        </li>
+      </ul>
+    </li>
+    <li><strong>Xác minh:</strong> Xác nhận bản đang chạy, trạng thái cluster và replica đồng bộ trên từng node; dùng tài khoản thử nghiệm hợp lệ để kiểm tra đăng nhập/refresh và ranh giới quyền. Xác nhận ứng dụng vẫn gửi/nhận thông điệp trong queue thử nghiệm. Không coi việc xoá cache hay khởi động lại trên bản lỗi là đã vá.</li>
+  </ol>
+  <h3>Cách 2 — Giảm rủi ro nếu chưa vá được</h3>
+  <blockquote class="callout"><strong>RabbitMQ khuyến cáo:</strong> Gỡ cấu hình <code>management.oauth_client_secret</code> khỏi nguồn cấu hình đang triển khai hoặc bắt buộc xác thực trước cổng quản trị. Nếu IdP yêu cầu secret, gỡ secret có thể làm hỏng đăng nhập/refresh; kiểm thử trước và giữ đường quản trị dự phòng được kiểm soát.</blockquote>
+  <p><strong>Phòng thủ bổ sung:</strong> Chỉ cho reverse proxy đã bật xác thực hoặc mạng quản trị tin cậy kết nối đến cổng quản trị; chặn đường đi trực tiếp qua firewall/NetworkPolicy. Nếu dùng proxy, xác minh yêu cầu chưa đăng nhập bị chặn và người quản trị hợp lệ vẫn đăng nhập được. TLS hoặc quy tắc WAF chỉ lọc mẫu không thay thế xác thực.</p>
+  <p><strong>Rà soát sau vá:</strong> Đối chiếu log IdP, proxy và RabbitMQ để tìm lần cấp token bất thường, tài khoản/quyền mới hoặc thay đổi tài nguyên ngoài lịch. Nếu có dấu hiệu xâm nhập, bảo toàn log, thu hồi token liên quan và rà tài khoản/quyền trước khi đóng sự cố; bản vá không hoàn tác thay đổi cũ.</p>
+</section>
+
+<section class="an-sec">
+  <h2 id="confidence">5. Độ tin cậy &amp; trạng thái khai thác</h2>
+  <ul>
+    <li><strong>Đã xác minh:</strong> Ngày công bố, phạm vi, phiên bản vá và CVSS lấy từ advisory của RabbitMQ.</li>
+    <li><strong>Chưa xác minh:</strong> Không kết luận về PoC công khai, khai thác thực tế hoặc trạng thái CISA KEV. Advisory chưa liệt kê CVE; điều đó không làm giảm mức ưu tiên vá.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="sources">6. Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm" target="_blank" rel="noopener noreferrer">RabbitMQ — GHSA-cfvg-5q96-8mhm</a> (nguồn chính)</li>
+    <li><a href="https://www.rabbitmq.com/docs/upgrade" target="_blank" rel="noopener noreferrer">RabbitMQ — Hướng dẫn nâng cấp</a> · <a href="https://www.rabbitmq.com/docs/management" target="_blank" rel="noopener noreferrer">Cấu hình giao diện quản trị</a></li>
+    <li><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank" rel="noopener noreferrer">The Hacker News — Bài tin liên quan</a> (nguồn thứ cấp; đối chiếu phạm vi và bản vá với RabbitMQ)</li>
+  </ul>
+</section>

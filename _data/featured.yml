@@ -3,6 +3,29 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-11-27
+- id: rabbitmq-ghsa-cfvg-5q96-8mhm
+  category: vulnerability
+  month: "2026-11"
+  path: "featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/"
+  icon: "🐇"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 9.1"}
+  nav: {vi: "RabbitMQ OAuth2", ja: "RabbitMQ OAuth2"}
+  title: {vi: "RabbitMQ OAuth2 (GHSA-cfvg-5q96-8mhm) — Vượt xác thực giao diện quản trị", ja: "RabbitMQ OAuth2（GHSA-cfvg-5q96-8mhm）— 管理インターフェースの認証回避"}
+  date: {vi: "Công bố 2026-11-27 · RabbitMQ · CVSS 4.0: 9,1", ja: "2026年11月27日公開 · RabbitMQ · CVSS 4.0: 9.1"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・修正手順を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "Người chưa xác thực có thể nhận token đặc quyền nếu RabbitMQ dùng OAuth2 quản trị với client secret và cổng quản trị có thể truy cập.", ja: "管理画面で OAuth2 とクライアントシークレットを使用し、管理ポートに到達できる場合、未認証の利用者に特権トークンが発行される可能性。"}
+    - sev: med
+      label: {vi: "Tạm thời", ja: "暫定対策"}
+      text: {vi: "Bỏ management OAuth client secret nếu luồng đăng nhập cho phép, hoặc bắt buộc xác thực trước cổng quản trị.", ja: "ログインに支障がなければ管理用 OAuth クライアントシークレットを削除するか、管理ポートの手前で認証を必須にする。"}
+    - sev: low
+      label: {vi: "Triệt để", ja: "恒久対策"}
+      text: {vi: "Nâng cấp lên 4.4.1, 4.3.8 hoặc 4.2.13 trở lên trong nhánh tương ứng, rồi xác minh từng node.", ja: "該当系列の 4.4.1、4.3.8、4.2.13 以降に更新し、全ノードを確認。"}
+
 # disclosed: 2026-11-26
 - id: sap-github-nov-2026
   category: incident

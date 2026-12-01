@@ -14,6 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/pirago-theme.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% if page.path contains 'featured/' %}
+    {% assign featured_case = page.path | split: '/' | slice: 2 | first %}
+    <link rel="stylesheet" href="{{ '/assets/css/featured.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% endif %}
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" integrity="sha512-rO+olRTkcf304DQBxSWxln8JXCzTHlKnIdnMUwYvQa9/Jd4cQaNkItIUj6Z4nvW1dqK0SKXLbn9h4KwZTNtAyw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Script phòng ngừa chớp màu (FOUC) khi tải trang -->
@@ -51,7 +55,7 @@
   </div>
   {% endif %}
 
-  <main class="pirago-main-content {% if page.full_width %}full-width{% endif %}">
+  <main class="pirago-main-content {% if page.full_width %}full-width{% endif %}"{% if featured_case %} data-featured-case="{{ featured_case | escape }}"{% endif %}>
     <div class="pirago-container">
       {% unless page.no_share %}{% include share-buttons.html position="top" %}{% endunless %}
       {{ content }}

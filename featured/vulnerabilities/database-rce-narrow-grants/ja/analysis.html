@@ -9,26 +9,6 @@ permalink: /ja/featured/vulnerabilities/database-rce-narrow-grants/analysis/
 redirect_from:
   - /ja/featured/database-rce-narrow-grants/analysis/
 ---
-<style>
-  .an-nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 24px; }
-  .an-nav a { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--border); }
-  .an-sec { margin: 0 0 40px; }
-  .an-sec h2 { font-size: 21px; margin: 24px 0 12px; scroll-margin-top: 90px; }
-  .an-sec h3 { font-size: 17px; margin: 24px 0 8px; }
-  .an-sec pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: var(--radius-md); overflow-x: auto; font-size: 13px; }
-  .an-sec pre code { background: none; border: 0; padding: 0; color: inherit; }
-  .an-sec ul, .an-sec ol { padding-left: 22px; }
-  .an-sec li { margin: 4px 0; }
-  .an-sec .table-wrap { overflow-x: auto; }
-  .an-sec td code { white-space: nowrap; }
-  .an-sec td, .an-sec th { overflow-wrap: normal; word-break: keep-all; }
-  .fig { margin: 16px 0 22px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); }
-  .fig svg { width: 100%; height: auto; display: block; color: var(--text); font-family: inherit; }
-  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; }
-  .fig .mut { fill: var(--text-muted); }
-  .fig .box { fill: var(--bg-subtle); stroke: var(--line); }
-</style>
-
 <div class="report-header">
   <h1>権限の低い DB アカウントだけでサーバー乗っ取りが可能に — PostgreSQL・MySQL・Oracle・ClickHouse の脆弱性</h1>
   <p class="sub">公開日：<strong>2026-11-18</strong> · <strong>2026年11月19日</strong> 時点（Zheng Yu／Depthfirst の研究「Narrow Grants, Wide Engines」11月18日公開、The Hacker News 11月19日、PostgreSQL・MySQL・Oracle の advisory に基づく）。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>（Oracle Text の CVSS 9.9、および研究者が認証不要と説明する ORDS 経由の連鎖による）。</p>

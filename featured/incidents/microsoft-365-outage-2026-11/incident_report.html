@@ -7,40 +7,6 @@ category: "Sự cố vận hành"
 redirect_from:
   - /featured/microsoft-365-outage-2026-11/incident_report/
 ---
-<style>
-  .an-nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 24px; }
-  .an-nav a { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--line); color: var(--text-muted); }
-  .an-nav a:hover { color: var(--pirago-blue); border-color: var(--pirago-blue); text-decoration: none; }
-  .an-sec { margin: 0 0 40px; }
-  .an-sec h2 { font-size: 21px; margin: 28px 0 14px; scroll-margin-top: 90px; }
-  .an-sec h3 { font-size: 17px; margin: 20px 0 8px; }
-  .an-sec ul, .an-sec ol { padding-left: 22px; }
-  .an-sec li { margin: 6px 0; }
-  .an-sec .table-wrap { overflow-x: auto; margin: 14px 0 20px; }
-  .an-sec code { word-break: break-all; }
-
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0 24px; }
-  .kpi-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow-sm); }
-  .kpi-num { font-size: 22px; font-weight: 800; font-family: var(--font-mono); color: var(--pirago-navy); line-height: 1.2; margin-bottom: 4px; }
-  html[data-theme="dark"] .kpi-num { color: #5ab0e8; }
-  .kpi-num.crit { color: var(--crit); }
-  .kpi-num.high { color: var(--high); }
-  .kpi-label { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
-  .fig { margin: 16px 0 22px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); }
-  .fig svg { width: 100%; height: auto; display: block; color: var(--text); font-family: inherit; }
-  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; }
-  .fig .mut { fill: var(--text-muted); }
-  .fig .box { fill: var(--bg-subtle); stroke: var(--line); }
-  .fig .box[style*="--crit"] { fill: var(--crit-bg); }
-  .fig .box[style*="--high"] { fill: var(--high-bg); }
-  .fig rect[stroke="var(--low)"] { fill: var(--low-bg); }
-  .fig rect[fill="var(--line)"] { fill: #cbd5e1; }
-  html[data-theme="dark"] .fig .box[style*="--crit"] { fill: rgba(239,68,68,.32); }
-  html[data-theme="dark"] .fig .box[style*="--high"] { fill: rgba(245,158,11,.32); }
-  html[data-theme="dark"] .fig rect[stroke="var(--low)"] { fill: rgba(16,185,129,.28); }
-  html[data-theme="dark"] .fig rect[fill="var(--line)"] { fill: #64748b; }
-</style>
-
 <div class="report-header">
   <h1>Microsoft 365 (12–14/11/2026) — Sự cố gián đoạn toàn cầu gần 24–30 giờ do "triple failure" tại gateway mạng</h1>
   <p class="sub">Xảy ra / Công bố: <strong>2026-11-12</strong> · Cập nhật đến <strong>2026-11-25</strong>: Tổng hợp từ <strong>Final Post-Incident Report (PIR)</strong> ngày 21/11 (13 bước khắc phục), tiết lộ độc quyền của Reuters ngày 24/11 về các bản ghi nhớ nội bộ <strong>"Code Red"</strong> (mục tiêu xử lý sự cố toàn cầu trong 1 giờ, dùng AI hỗ trợ chẩn đoán), hạn nộp yêu cầu bồi thường SLA (<strong>31/12/2026</strong>) và cảnh báo phishing từ Microsoft Threat Intelligence. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>.</p>
