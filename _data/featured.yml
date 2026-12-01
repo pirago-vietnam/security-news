@@ -3,6 +3,29 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-11-30
+- id: mysql2-cve-2026-139877
+  category: vulnerability
+  month: "2026-11"
+  path: "featured/vulnerabilities/mysql2-cve-2026-139877/analysis/"
+  icon: "🐬"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 9.1"}
+  nav: {vi: "mysql2 CVE-2026-139877", ja: "mysql2 CVE-2026-139877"}
+  title: {vi: "mysql2 (CVE-2026-139877) — SQL Injection qua placeholder khi bật NO_BACKSLASH_ESCAPES", ja: "mysql2（CVE-2026-139877）— NO_BACKSLASH_ESCAPES 有効時の SQL インジェクション"}
+  date: {vi: "Công bố 2026-11-30 · mysql2 (npm) · CVSS 4.0: 9.1 (CNA) / 3.1: 7.4 (GH)", ja: "2026年11月30日公開 · mysql2 (npm) · CVSS 4.0: 9.1 (CNA) / 3.1: 7.4 (GH)"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・修正手順を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<code>mysql2 &le; 3.24.6</code> luôn escape bằng dấu <code>\\</code> bất kể <code>sql_mode</code>; khi MySQL bật <code>NO_BACKSLASH_ESCAPES</code>, kẻ tấn công có thể chèn SQL qua <code>connection.query()</code>.", ja: "<code>mysql2 &le; 3.24.6</code> は <code>sql_mode</code> に関わらず <code>\\</code> でエスケープするため、MySQL で <code>NO_BACKSLASH_ESCAPES</code> 有効時に <code>connection.query()</code> 経由で SQL 注入の恐れ。"}
+    - sev: med
+      label: {vi: "Tạm thời", ja: "暫定対策"}
+      text: {vi: "Chuyển truy vấn chứa dữ liệu người dùng sang <code>connection.execute()</code> (prepared statements) hoặc gỡ <code>NO_BACKSLASH_ESCAPES</code> khỏi <code>sql_mode</code>.", ja: "外部入力を含む処理を <code>connection.execute()</code>（プリペアドステートメント）へ切替、または <code>sql_mode</code> から <code>NO_BACKSLASH_ESCAPES</code> を解除。"}
+    - sev: low
+      label: {vi: "Triệt để", ja: "恒久対策"}
+      text: {vi: "Nâng cấp <code>mysql2</code> lên <strong>3.25.0 trở lên</strong> (npm mới nhất: <code>3.26.0</code>), build lại và khởi động lại dịch vụ Node.js.", ja: "<code>mysql2</code> を <strong>3.25.0 以降</strong>（npm 最新：<code>3.26.0</code>）へ更新し、再ビルド・再起動を実施。"}
+
 # disclosed: 2026-11-27
 - id: rabbitmq-ghsa-cfvg-5q96-8mhm
   category: vulnerability
