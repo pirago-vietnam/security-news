@@ -112,7 +112,7 @@ Tham khảo chuẩn: `featured/microsoft-365-outage-2026-11/incident_report.html
 | 2 | `#root-cause` | **2. Nguyên nhân kỹ thuật / Cơ chế** | SVG sơ đồ nguyên nhân/chuỗi xâm nhập + phân tích từng yếu tố kỹ thuật hoặc quản trị (tách bạch rõ phần đã xác nhận và phần phân tích bên thứ ba). |
 | 3 | `#timeline` | **3. Diễn biến & Khôi phục** | SVG dòng thời gian (timeline) + bảng mốc thời gian chi tiết (`Thời điểm`, `Diễn biến chính`, kèm cột `Độ tin cậy` nếu nhiều nguồn chưa thống nhất) + giải thích lý do kéo dài (nếu có). |
 | 4 | `#impact` / `#secondary-risk` | **4. Tác động / Rủi ro thứ cấp** *(tùy sự cố)* | Thiệt hại tài chính, lệnh cơ quan quản lý (FSA, PPC, tòa án...), hoặc rủi ro ăn theo (ví dụ: chiến dịch phishing giả mạo sự cố, IoCs). |
-| 5 | `#recommendations` | **5. Khuyến cáo cho PiraGo** | SVG tóm tắt các trụ cột phòng ngừa/ứng phó + checklist hành động cụ thể cho đội ngũ kỹ thuật, vận hành và người dùng. |
+| 5 | `#recommendations` | **5. Khuyến nghị** | SVG tóm tắt các trụ cột phòng ngừa/ứng phó + checklist hành động cụ thể cho đội ngũ kỹ thuật, vận hành và người dùng. |
 | 6 | `#sources` | **6. Nguồn tham khảo** | Tổng hợp nguồn chính thức (PIR, thông cáo báo chí, cơ quan quản lý) và nguồn thứ cấp; ghi chú rõ độ tin cậy bằng badge (`<span class="badge low|med|high">`) khi cần. |
 
 ---

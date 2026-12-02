@@ -9,7 +9,7 @@ permalink: /ja/featured/incidents/1password-nov-2026/incident_report/
 ---
 <div class="report-header">
   <h1>1Password セキュリティインシデント（2026年11月）— 従業員 GitHub 侵害とバックエンドへの悪性コード投入</h1>
-  <p class="sub">発生・公開日：<strong>2026-11-25</strong>（検知・調査開始 <strong>2026-11-19</strong>） · <strong>2026-11-26</strong> 時点 · 出典：1Password 公式ブログ、TechCrunch、The Hacker News、BleepingComputer · 状況：<strong>封じ込め・クリーン版復旧済み、顧客 Vault への影響なし</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。</p>
+  <p class="sub">発生・公開日：<strong>2026-11-25</strong>（検知・調査開始 <strong>2026-11-19</strong>） · <strong>2026-12-01</strong> 時点 · 出典：1Password 公式ブログ、TechCrunch、The Hacker News、BleepingComputer · 状況：<strong>影響顧客への通知完了（12/1）、詳細 RCA 公開待ち・顧客 Vault 影響なし</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。</p>
 </div>
 
 <blockquote class="callout">
@@ -45,7 +45,7 @@ permalink: /ja/featured/incidents/1password-nov-2026/incident_report/
   <a href="#attack-chain">1. 攻撃チェーン</a>
   <a href="#data-scope">2. 流出情報と安全だった情報</a>
   <a href="#timeline">3. 経緯と 1Password の対処</a>
-  <a href="#recommendations">4. PiraGo 向け推奨事項</a>
+  <a href="#recommendations">4. 推奨事項</a>
   <a href="#sources">5. 参考情報</a>
 </nav>
 
@@ -162,11 +162,12 @@ permalink: /ja/featured/incidents/1password-nov-2026/incident_report/
       <li>GitHub・CI/CD・エンドポイントの制御強化と検知ルール追加、外部セキュリティ専門家による検証実施。</li>
     </ul>
   </li>
+  <li><strong>2026-12-01：</strong>影響を受けた全顧客への<strong>通知を完了</strong>したと公式更新で報告。詳細な根本原因分析（RCA）は調査完了後に公開予定。</li>
 </ul>
 </section>
 
 <section class="an-sec">
-<h2 id="recommendations">4. PiraGo 向け推奨事項</h2>
+<h2 id="recommendations">4. 推奨事項</h2>
 <ol>
   <li><strong>1Password を利用中のチーム・担当者向け：</strong>
     <ul>

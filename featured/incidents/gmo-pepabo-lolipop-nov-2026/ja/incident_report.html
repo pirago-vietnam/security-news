@@ -1,0 +1,158 @@
+---
+layout: default
+lang: ja
+title: "GMOペパボ / ロリポップ！（2026年11月）— データ分析基盤経由で51万6,564件・平文パスワード11万8,100件流出の恐れ"
+description: "2026年11月27日公表の GMOペパボ不正アクセス事案（11月24日検知）：社内データ分析基盤経由でロリポップ！等の顧客情報516,564件および平文保存されていたパスワード118,100件が外部へ持ち出された可能性。"
+image: "/featured/incidents/gmo-pepabo-lolipop-nov-2026/gmo-pepabo-lolipop-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>GMOペパボ / ロリポップ！（2026年11月）— データ分析基盤経由で51万6,564件・平文パスワード11万8,100件流出の恐れ</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-27</strong>（検知 <strong>2026-11-24</strong>） · <strong>2026-12-02</strong> 時点 · 出典：GMOペパボ、ITmedia、Impress Watch · 状況：<strong>侵入経路遮断・118,100件のパスワード強制リセット完了</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> 2026年11月27日、<strong>GMOペパボ株式会社</strong>は社内システムへの不正アクセスにより、「<strong>ロリポップ！レンタルサーバー</strong>」等の顧客情報が流出した可能性があると公表しました。</p>
+  <ul>
+    <li><strong>何が起きた？：</strong> 攻撃者が社内システムへ侵入し、社内の<strong>データ分析基盤</strong>を経由して顧客データを外部へ持ち出しました。</li>
+    <li><strong>規模と深刻な点：</strong> 顧客基本情報 <strong>516,564件</strong>（システム不整合で残存していた退会者含む）に加え、<strong>平文（暗号化なし）で保存されていたパスワード計 118,100件</strong>（Basic 認証、FTP/WebDAV・ユーザーページ初期 PW）が対象となりました。</li>
+    <li><strong>安全だった情報：</strong> クレジットカード情報および銀行口座情報は<strong>含まれていません</strong>。利用者が自身で変更した後の FTP/WebDAV・ユーザーページ PW も対象外です。</li>
+    <li><strong>やること：</strong> 顧客案件でロリポップ！の Basic 認証や初期 FTP/WebDAV を利用している場合、公式通知を確認し、11月25日に強制リセットされた認証情報の再設定と使い回し PW の変更を行う。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">516,564件</div>
+    <div class="kpi-label">ロリポップ！関連サービスの顧客基本情報（退会者含む）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">118,100件</div>
+    <div class="kpi-label">平文保存パスワード（Basic 認証・FTP/WebDAV・初期 PW）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">4サービス</div>
+    <div class="kpi-label">レンタルサーバー・デプロイナウ・AI ホームページ・AI エージェント</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">カード・口座 0</div>
+    <div class="kpi-label">決済情報への影響なし · 11/25までに強制リセット済み</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・平文保存の問題</a>
+  <a href="#timeline">3. 経緯と対処</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<p>対象サービスは「ロリポップ！レンタルサーバー」「ロリポップ！デプロイナウ」「ロリポップ！AIホームページ」「ロリポップ！AIエージェントクラウド」の4サービスです。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象データ区分</th><th>件数</th><th>詳細・状況</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>顧客基本情報</strong></td>
+      <td><strong>516,564件</strong></td>
+      <td>氏名、郵便番号、都道府県（市区町村以下なし）、メール、一部生年月日（2014/8以前契約またはムームードメイン経由）。システム不整合により残存していた過去の退会者データも含む。</td>
+    </tr>
+    <tr>
+      <td><strong>Basic 認証 ID・パスワード（平文）</strong></td>
+      <td><strong>105,608件</strong></td>
+      <td>アクセス制限機能で利用者が設定した Basic 認証の ID・パスワードが平文保存されていた。</td>
+    </tr>
+    <tr>
+      <td><strong>FTP・WebDAV 初期パスワード（平文）</strong></td>
+      <td><strong>8,322件</strong></td>
+      <td>申込時に同社が仮設定したパスワード（利用者が変更済みのものは対象外）。</td>
+    </tr>
+    <tr>
+      <td><strong>ユーザー専用ページ初期 PW（平文）</strong></td>
+      <td><strong>4,170件</strong></td>
+      <td>ムームードメイン経由の申込時に仮設定された初期ログインパスワード（変更済みは対象外）。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因：社内データ分析基盤と平文パスワード保存</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 165" role="img" aria-label="GMOペパボのデータ分析基盤経由流出の構造">
+  <defs>
+    <marker id="arr-gmo-p-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="25" width="165" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="92" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">1. 社内システム侵入</text>
+  <text x="92" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">GMOペパボ社内へ</text>
+  <text x="92" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">第三者が不正アクセス</text>
+
+  <line x1="175" y1="68" x2="203" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-gmo-p-ja)"/>
+
+  <rect x="206" y="25" width="165" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="288" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--high)">2. 分析基盤を経由</text>
+  <text x="288" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">社内データ分析基盤から</text>
+  <text x="288" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">顧客データを外部持ち出し</text>
+
+  <line x1="371" y1="68" x2="399" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-gmo-p-ja)"/>
+
+  <rect x="402" y="25" width="160" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="482" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">3. 平文 PW・退会者</text>
+  <text x="482" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">118,100件の平文 PW ＆</text>
+  <text x="482" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">残存退会者データが含まれる</text>
+
+  <line x1="562" y1="68" x2="590" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-gmo-p-ja)"/>
+
+  <rect x="593" y="25" width="137" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="661" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--low)">4. 遮断・リセット</text>
+  <text x="661" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">11/24 遮断・11/25 PW</text>
+  <text x="661" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">強制リセット＆総務省報告</text>
+
+  <text x="10" y="142" font-size="11.5" class="mut">認証情報（平文 PW）の分析基盤連携と、退会済みアカウントデータの削除漏れが被害を拡大させました。</text>
+</svg>
+<figcaption>GMOペパボ社内データ分析基盤を経由した顧客情報・平文パスワード流出の構造。</figcaption>
+</figure>
+<ul>
+  <li><strong>持ち出し経路：</strong>社内のデータ分析基盤を経由して顧客情報が外部に持ち出されました（詳細な侵入経路はセキュリティ上非公開）。</li>
+  <li><strong>平文保存とガバナンス課題：</strong>118,100件ものパスワードが平文保存されていた点、および退会者データがシステム不整合で残存していた点を受け、同社および GMO インターネットグループ全体でガバナンス・保存方式の点検が進められています。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 経緯と対処</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な出来事</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026/11/24</strong></td><td>社内システムへの不正アクセスを検知。侵入経路を遮断し、関連トークンを失効。</td></tr>
+    <tr><td><strong>2026/11/25</strong></td><td>対象となる 118,100件のパスワード強制リセットを完了（旧パスワードでのログイン不可化）、総務省へ報告。</td></tr>
+    <tr><td><strong>2026/11/27</strong></td><td>公式発表を実施し、影響顧客へ個別メール通知を開始。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>ロリポップ！利用案件の確認：</strong>開発・検証サイト等でロリポップ！の Basic 認証や初期 FTP/WebDAV を利用している案件がないか確認し、リセット後の再設定を実施する。</li>
+  <li><strong>平文パスワードの排除と BI/DWH 連携制御：</strong>Basic 認証や仮パスワードを含め、すべての認証情報は Argon2id/bcrypt 等でハッシュ化または専用暗号化し、分析基盤（DWH）の ETL パイプラインからは完全に除外する。</li>
+  <li><strong>退会時データ削除の整合性監査：</strong>退会・解約処理時に分析基盤やバックアップ側からも確実に削除されるデータライフサイクル管理を徹底する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li>GMOペパボ株式会社 — ロリポップ！等への不正アクセスに関するお知らせ（2026年11月27日）：<a href="https://pepabo.com/" target="_blank" rel="noopener noreferrer">GMOペパボ</a> / <a href="https://lolipop.jp/" target="_blank" rel="noopener noreferrer">ロリポップ！</a></li>
+  <li>ITmedia・Impress Watch — 516,564件流出および平文パスワード 118,100件の詳細報道（2026年11月27日）</li>
+</ul>
+</section>

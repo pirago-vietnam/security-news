@@ -1,0 +1,159 @@
+---
+layout: default
+lang: ja
+title: "ZOZOTOWN / WEAR by ZOZO（2026年11月）— 開発環境からの本番侵入、最大約594万人分流出の恐れ"
+description: "2026年11月27日公表の ZOZOTOWN 不正アクセス事案（10月21日発生）：開発環境の脆弱性を悪用し、管理ページの認証情報から本番環境（クラウド・自社DB）へ侵入。最大約594万人分に流出の恐れ。"
+image: "/featured/incidents/zozotown-nov-2026/zozotown-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/zozotown-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>ZOZOTOWN / WEAR by ZOZO（2026年11月）— 開発環境からの本番侵入、最大約594万人分流出の恐れ</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-27</strong>（発生 <strong>2026-10-21</strong>） · <strong>2026-12-02</strong> 時点 · 出典：ZOZO 公式発表、ITmedia、Impress Watch · 状況：<strong>調査および顧客への個別通知を実施中</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> 2026年11月27日、株式会社 <strong>ZOZO</strong> は「<strong>ZOZOTOWN</strong>」および「<strong>WEAR by ZOZO</strong>」への不正アクセス事案を公表しました（<em>11月20日公表の外部サービス「KARTE」経由の流出とは別件</em>）。</p>
+  <ul>
+    <li><strong>何が起きた？：</strong> 第三者が<strong>開発環境</strong>の脆弱性を悪用して DB を閲覧・取得し、さらに開発環境の管理ページから得た認証情報を使って<strong>本番環境の一部（クラウドおよび自社 DB）</strong>へ侵入しました。</li>
+    <li><strong>規模：</strong> 開発環境で最大<strong>約594万人分</strong>（退会者含む）、本番クラウド上のギフトメッセージカード画像最大<strong>約45万6,000人分</strong>、本番自社 DB で<strong>1名分</strong>の流出確定、WEAR 検証環境で最大<strong>2,020人分</strong>に流出の恐れ。</li>
+    <li><strong>安全だった情報：</strong> クレジットカード情報、銀行口座情報、パスワードは<strong>含まれていません</strong>。開発環境のデータは氏名や連絡先がマスク処理されており、単体では個人特定不可と説明されています。</li>
+    <li><strong>やること：</strong> 開発・検証環境と本番環境の<strong>ネットワーク・認証情報の完全分離</strong>を点検し、開発環境への本番データ複製（一部マスク含む）を廃止する。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">約594万人</div>
+    <div class="kpi-label">ZOZOTOWN 開発環境の流出懸念（退会者含む）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">約45.6万人</div>
+    <div class="kpi-label">本番クラウド上のギフト画像データの流出懸念</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">2,020人</div>
+    <div class="kpi-label">WEAR by ZOZO 検証環境の流出懸念</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">カード・PW 0</div>
+    <div class="kpi-label">クレジットカード・銀行口座・パスワードは対象外</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 侵入経路（Dev → Prod）</a>
+  <a href="#timeline">3. 経緯</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<p>2026年11月27日の ZOZO 発表によると、2026年10月21日に自社システム（開発環境および本番環境の一部）への不正アクセスが発生しました。なお、11月20日公表のプレイド「KARTE」事案とは独立したインシデントです。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象環境</th><th>規模</th><th>対象データ・補足</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>ZOZOTOWN 開発環境</strong></td>
+      <td>最大 <strong>約594万人分</strong>（流出の恐れ）</td>
+      <td>過去の本番データを複製・マスクしたもの：注文履歴・日時・金額、ポイント残高/履歴、性別、郵便番号、都道府県、靴のサイズ等（退会者含む）。単体で個人特定不可だが他データとの突合リスクあり。</td>
+    </tr>
+    <tr>
+      <td><strong>本番クラウド領域</strong></td>
+      <td>最大 <strong>約45万6,000人分</strong>（流出の恐れ）</td>
+      <td>ギフトラッピングサービスのメッセージカード添付画像データ。</td>
+    </tr>
+    <tr>
+      <td><strong>本番自社サーバー DB</strong></td>
+      <td><strong>1名分</strong>（流出確定）</td>
+      <td>ログイン名、メールアドレス、郵便番号、電話番号、登録年。</td>
+    </tr>
+    <tr>
+      <td><strong>WEAR 検証環境</strong></td>
+      <td>最大 <strong>2,020人分</strong>（流出の恐れ）</td>
+      <td>ニックネーム、プロフィール画像、WEAR ID、性別、年齢、コーディネート投稿情報。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・開発環境から本番環境への横展開</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 165" role="img" aria-label="ZOZOTOWN 開発環境から本番環境への侵入チェーン">
+  <defs>
+    <marker id="arr-zozo-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="25" width="165" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="92" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">1. 開発環境の脆弱性</text>
+  <text x="92" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">開発用システムへの</text>
+  <text x="92" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">不正アクセス・脆弱性悪用</text>
+
+  <line x1="175" y1="68" x2="203" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zozo-ja)"/>
+
+  <rect x="206" y="25" width="165" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="288" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--high)">2. DB・認証情報窃取</text>
+  <text x="288" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">約594万件の閲覧・取得</text>
+  <text x="288" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">＋管理ページ認証情報を奪取</text>
+
+  <line x1="371" y1="68" x2="399" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zozo-ja)"/>
+
+  <rect x="402" y="25" width="160" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="482" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">3. 本番環境へ横展開</text>
+  <text x="482" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">奪取した認証情報で</text>
+  <text x="482" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">本番クラウド・DBへ侵入</text>
+
+  <line x1="562" y1="68" x2="590" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zozo-ja)"/>
+
+  <rect x="593" y="25" width="137" height="86" rx="8" class="box"/>
+  <text x="661" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">4. 本番データ取得</text>
+  <text x="661" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">ギフト画像 約45.6万件</text>
+  <text x="661" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">＆ 本番 DB 1名分</text>
+
+  <text x="10" y="142" font-size="11.5" class="mut">「開発環境への本番データ複製」と「開発〜本番間の認証・アクセス境界の不備」が重なった典型的な横展開事例です。</text>
+</svg>
+<figcaption>ZOZOTOWN 開発環境の脆弱性から本番環境（クラウド・自社 DB）への侵入経路。</figcaption>
+</figure>
+<ul>
+  <li><strong>初期侵入：</strong>開発環境にあったシステムの脆弱性を悪用され、開発用 DB が閲覧・取得されました。</li>
+  <li><strong>本番への波及：</strong>開発環境の管理用ページから取得された認証情報が悪用され、本番環境のクラウドおよび自社サーバー DB へのアクセスにつながりました。</li>
+  <li><strong>開発データの肥大化：</strong>開発環境に過去の本番データが複製されていたため、影響懸念が最大約594万人規模に拡大しました。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 経緯</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な出来事</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026/10/21</strong></td><td>ZOZOTOWN 開発環境および本番環境の一部に対する不正アクセスが発生。</td></tr>
+    <tr><td><strong>2026/11/20</strong></td><td>外部サービス（プレイド「KARTE」）経由の情報流出を公表（本件とは別件）。</td></tr>
+    <tr><td><strong>2026/11/27</strong></td><td>自社システムへの不正アクセス事案を公表（開発環境約594万人・本番画像約45.6万人・本番DB 1名・WEAR 2,020人）。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>開発・検証環境と本番環境の完全分離：</strong>AWS/GCP アカウント・VPC・認証情報（パスワード、API キー、管理画面アカウント）を環境ごとに完全に分離し、開発環境から本番へ到達できない構成を徹底する。</li>
+  <li><strong>開発環境への本番データ持ち込み禁止：</strong>開発・検証にはダミーデータ（シードデータ）を使用し、やむを得ず利用する場合は不可逆な匿名化と保持期限（TTL）を設定する。</li>
+  <li><strong>開発・ステージング環境の公開制限：</strong>インターネットに直接公開せず、VPN・Zero-Trust（Cloudflare Access / Tailscale）・IP 制限の背後に配置する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li>株式会社 ZOZO — 不正アクセスに関するお知らせ（2026年11月27日）：<a href="https://corp.zozo.com/" target="_blank" rel="noopener noreferrer">ZOZO コーポレートサイト</a> / <a href="https://zozo.jp/" target="_blank" rel="noopener noreferrer">ZOZOTOWN</a></li>
+  <li>ITmedia・Impress Watch — ZOZOTOWN 開発環境からの不正アクセス報道（2026年11月27日）</li>
+</ul>
+</section>

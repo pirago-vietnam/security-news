@@ -1,0 +1,157 @@
+---
+layout: default
+title: "ZOZOTOWN / WEAR by ZOZO (11/2026) — Xâm nhập từ môi trường dev sang production, nguy cơ lộ ~5,94 triệu hồ sơ"
+description: "Báo cáo sự cố an ninh ZOZOTOWN công bố ngày 27-11-2026 (xảy ra 21-10): kẻ tấn công khai thác lỗ hổng môi trường dev, lấy credential trang quản trị dev để xâm nhập production cloud & DB on-prem; ảnh hưởng tối đa ~5,94 triệu người dùng."
+image: "/featured/incidents/zozotown-nov-2026/zozotown-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>ZOZOTOWN / WEAR by ZOZO (11/2026) — Xâm nhập từ môi trường dev sang production, nguy cơ lộ ~5,94 triệu hồ sơ</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-27</strong> (xảy ra <strong>2026-10-21</strong>) · Cập nhật đến <strong>2026-12-02</strong> · Nguồn: ZOZO, Inc., ITmedia, Impress Watch · Trạng thái: <strong>Đang điều tra &amp; thông báo khách hàng</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>27-11-2026</strong>, tập đoàn <strong>ZOZO</strong> (Nhật Bản) công bố sự cố xâm nhập nội bộ vào hệ thống <strong>ZOZOTOWN</strong> và <strong>WEAR by ZOZO</strong> (<em>riêng biệt với vụ rò rỉ qua bên thứ ba PLAID KARTE công bố ngày 20-11</em>).</p>
+  <ul>
+    <li><strong>Chuyện gì xảy ra:</strong> Kẻ tấn công khai thác lỗ hổng trong <strong>môi trường phát triển (dev)</strong>, sau đó lấy thông tin đăng nhập từ trang quản trị của môi trường dev để nhảy sang xâm nhập một phần <strong>môi trường vận hành thật (production)</strong> trên cloud và máy chủ DB nội bộ.</li>
+    <li><strong>Quy mô ảnh hưởng:</strong> Nguy cơ rò rỉ dữ liệu lịch sử của tối đa <strong>~5,94 triệu người dùng</strong> (gồm cả tài khoản đã hủy) lưu trong môi trường dev, tối đa <strong>~456.000 ảnh thiệp quà tặng</strong> trên cloud production, <strong>1 người dùng</strong> xác nhận bị lộ thông tin trên DB production và tối đa <strong>2.020 người</strong> trên môi trường kiểm thử WEAR.</li>
+    <li><strong>Dữ liệu an toàn:</strong> <strong>Không lộ</strong> thông tin thẻ tín dụng, tài khoản ngân hàng hay mật khẩu đăng nhập. Dữ liệu trong môi trường dev đã được che (mask) họ tên và thông tin liên hệ nên không thể định danh trực tiếp nếu đứng riêng lẻ.</li>
+    <li><strong>Cần làm gì?</strong> Đội ngũ kỹ thuật cần rà soát ngay việc <strong>cách ly mạng và credential giữa Dev/Staging và Production</strong>, đồng thời tuyệt đối không sao chép dữ liệu thật của khách hàng (kể cả đã mask một phần) vào môi trường dev.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">~5,94M</div>
+    <div class="kpi-label">Hồ sơ trong môi trường dev ZOZOTOWN có nguy cơ lộ (gồm user đã hủy)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">~456K</div>
+    <div class="kpi-label">Ảnh thiệp nhắn quà tặng lưu trên cloud production có nguy cơ lộ</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">2.020</div>
+    <div class="kpi-label">Hồ sơ tối đa trên môi trường kiểm thử WEAR by ZOZO</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Thẻ / MK</div>
+    <div class="kpi-label">Không lộ thẻ tín dụng, tài khoản ngân hàng hay mật khẩu</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Chuỗi xâm nhập Dev → Prod</a>
+  <a href="#timeline">3. Diễn biến chính</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<p>Theo thông cáo ngày 27-11-2026 của Công ty Cổ phần ZOZO, cuộc tấn công diễn ra vào ngày 21-10-2026 nhằm vào hạ tầng nội bộ của ZOZOTOWN và WEAR by ZOZO (không liên quan đến sự cố nhà cung cấp PLAID KARTE trước đó).</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Môi trường</th><th>Quy mô</th><th>Dữ liệu bị ảnh hưởng / Lưu ý</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Dev ZOZOTOWN</strong></td>
+      <td>Tối đa <strong>~5,94 triệu</strong> người (nguy cơ lộ)</td>
+      <td>Dữ liệu sao chép từ production quá khứ (đã mask họ tên/liên hệ): lịch sử đơn hàng, ngày đặt/giao, số tiền, điểm thưởng, giới tính, mã bưu điện, tỉnh/thành, cỡ giày (gồm người đã hủy tài khoản). Không tự định danh được nhưng có thể đối chiếu nếu kết hợp dữ liệu khác.</td>
+    </tr>
+    <tr>
+      <td><strong>Prod Cloud Storage</strong></td>
+      <td>Tối đa <strong>~456.000</strong> người (nguy cơ lộ)</td>
+      <td>Hình ảnh đính kèm thiệp nhắn của dịch vụ gói quà (gift wrapping) lưu trên vùng lưu trữ đám mây của môi trường production.</td>
+    </tr>
+    <tr>
+      <td><strong>Prod On-Prem DB</strong></td>
+      <td><strong>1 người dùng</strong> (xác nhận đã lộ)</td>
+      <td>Tên đăng nhập, email, mã bưu điện, số điện thoại và năm đăng ký trên máy chủ cơ sở dữ liệu nội bộ của ZOZO.</td>
+    </tr>
+    <tr>
+      <td><strong>Kiểm thử WEAR by ZOZO</strong></td>
+      <td>Tối đa <strong>2.020</strong> người (nguy cơ lộ)</td>
+      <td>Nickname, ảnh đại diện, WEAR ID, giới tính, tuổi và thông tin bài đăng phối đồ.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân kỹ thuật: Lỗ hổng Dev &amp; Dịch chuyển sang Production</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 165" role="img" aria-label="Chuỗi xâm nhập từ môi trường dev sang production của ZOZOTOWN">
+  <defs>
+    <marker id="arr-zozo-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="25" width="165" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="92" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">1. Lỗ hổng Dev</text>
+  <text x="92" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">Khai thác lỗi trên</text>
+  <text x="92" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">môi trường phát triển</text>
+
+  <line x1="175" y1="68" x2="203" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zozo-vi)"/>
+
+  <rect x="206" y="25" width="165" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="288" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--high)">2. Lấy DB &amp; Credential</text>
+  <text x="288" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">Đọc ~5,94M bản ghi dev</text>
+  <text x="288" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">&amp; mật khẩu trang admin</text>
+
+  <line x1="371" y1="68" x2="399" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zozo-vi)"/>
+
+  <rect x="402" y="25" width="160" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="482" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">3. Nhảy sang Prod</text>
+  <text x="482" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">Dùng credential từ dev</text>
+  <text x="482" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">vào cloud &amp; DB on-prem</text>
+
+  <line x1="562" y1="68" x2="590" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zozo-vi)"/>
+
+  <rect x="593" y="25" width="137" height="86" rx="8" class="box"/>
+  <text x="661" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">4. Trích xuất dữ liệu</text>
+  <text x="661" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">~456K ảnh thiệp &amp;</text>
+  <text x="661" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">1 hồ sơ DB thật</text>
+
+  <text x="10" y="142" font-size="11.5" class="mut">Hai sai sót kinh điển kết hợp: dùng bản sao dữ liệu thật ở môi trường dev và dùng chung/lộ thông tin xác thực sang production.</text>
+</svg>
+<figcaption>Cơ chế tấn công dịch chuyển từ môi trường phát triển (Dev) sang môi trường vận hành (Production) tại ZOZOTOWN.</figcaption>
+</figure>
+<ul>
+  <li><strong>Điểm yếu ban đầu:</strong> Kẻ tấn công khai thác một lỗ hổng phần mềm trên môi trường phát triển của ZOZOTOWN để truy cập cơ sở dữ liệu thử nghiệm.</li>
+  <li><strong>Cầu nối sang Production:</strong> Từ trang quản trị của môi trường dev, kẻ tấn công thu được thông tin xác thực cho phép truy cập một phần hệ thống cloud và cơ sở dữ liệu on-prem của môi trường production.</li>
+  <li><strong>Rủi ro dữ liệu bản sao:</strong> Môi trường dev lưu bản sao dữ liệu đơn hàng thật từ production (chỉ mask một số trường định danh), khiến quy mô hồ sơ bị phơi bày lên tới ~5,94 triệu người.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>21-10-2026</strong></td><td>Xảy ra truy cập trái phép vào môi trường phát triển ZOZOTOWN và từ đó xâm nhập một phần môi trường production.</td></tr>
+    <tr><td><strong>20-11-2026</strong></td><td>ZOZO công bố sự cố riêng biệt liên quan đến dịch vụ bên thứ ba PLAID KARTE (không liên quan vụ tấn công hệ thống nội bộ).</td></tr>
+    <tr><td><strong>27-11-2026</strong></td><td>ZOZO chính thức công bố vụ xâm nhập hệ thống nội bộ (~5,94M hồ sơ dev, ~456K ảnh quà tặng prod, 1 hồ sơ DB prod, 2.020 hồ sơ WEAR) và tiến hành thông báo khách hàng.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Tuyệt đối cách ly Dev/Staging khỏi Production:</strong> Dùng VPC/tài khoản cloud riêng biệt, không dùng chung password, API key, SSH key hay tài khoản quản trị giữa môi trường dev/staging và production.</li>
+  <li><strong>Không dump dữ liệu production vào môi trường dev:</strong> Sử dụng dữ liệu giả lập (synthetic/seed data) cho dev và staging. Nếu bắt buộc dùng dữ liệu mẫu, phải ẩn danh toàn bộ (irreversible anonymization) và áp dụng chính sách xóa định kỳ (retention TTL).</li>
+  <li><strong>Bảo vệ môi trường Dev như Production nếu có kết nối Internet:</strong> Đặt dev/staging sau VPN, Zero-Trust Access (Cloudflare Access / Tailscale) hoặc IP allowlist thay vì mở công khai ra Internet.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li>ZOZO, Inc. — Thông cáo chính thức về sự cố truy cập trái phép ZOZOTOWN (27-11-2026): <a href="https://corp.zozo.com/" target="_blank" rel="noopener noreferrer">ZOZO Corporate</a> / <a href="https://zozo.jp/" target="_blank" rel="noopener noreferrer">ZOZOTOWN</a></li>
+  <li>ITmedia Security / Impress Watch — Tổng hợp phạm vi ~5,94 triệu bản ghi và cơ chế xâm nhập từ môi trường dev (27-11-2026)</li>
+</ul>
+</section>

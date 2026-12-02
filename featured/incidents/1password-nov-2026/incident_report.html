@@ -7,7 +7,7 @@ category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>Sự cố 1Password (11/2026) — Xâm nhập tài khoản GitHub nhân viên &amp; đẩy mã độc vào backend</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>2026-11-25</strong> (phát hiện &amp; điều tra từ <strong>2026-11-19</strong>) · Cập nhật đến <strong>2026-11-26</strong> · Nguồn: 1Password Blog, TechCrunch, The Hacker News, BleepingComputer · Trạng thái: <strong>Đã cô lập &amp; khôi phục sạch; không ảnh hưởng vault khách hàng</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>.</p>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-25</strong> (phát hiện &amp; điều tra từ <strong>2026-11-19</strong>) · Cập nhật đến <strong>2026-12-01</strong> · Nguồn: 1Password Blog, TechCrunch, The Hacker News, BleepingComputer · Trạng thái: <strong>Đã hoàn tất thông báo khách hàng bị ảnh hưởng (01/12); chờ RCA đầy đủ</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>.</p>
 </div>
 
 <blockquote class="callout">
@@ -43,7 +43,7 @@ category: "Sự cố an ninh"
   <a href="#attack-chain">1. Chuỗi tấn công</a>
   <a href="#data-scope">2. Dữ liệu bị lộ vs. An toàn</a>
   <a href="#timeline">3. Diễn biến &amp; Khắc phục</a>
-  <a href="#recommendations">4. Khuyến cáo cho PiraGo</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
   <a href="#sources">5. Nguồn tham khảo</a>
 </nav>
 
@@ -160,11 +160,12 @@ category: "Sự cố an ninh"
       <li>Siết chặt kiểm soát GitHub, CI/CD, thiết bị đầu cuối và mời chuyên gia an ninh mạng độc lập xác minh.</li>
     </ul>
   </li>
+  <li><strong>01-12-2026:</strong> 1Password cập nhật xác nhận <strong>đã hoàn tất gửi thông báo</strong> tới toàn bộ khách hàng bị ảnh hưởng; báo cáo phân tích nguyên nhân gốc (RCA) đầy đủ sẽ được công bố sau khi điều tra kết thúc.</li>
 </ul>
 </section>
 
 <section class="an-sec">
-<h2 id="recommendations">4. Khuyến cáo cho PiraGo</h2>
+<h2 id="recommendations">4. Khuyến nghị</h2>
 <ol>
   <li><strong>Đối với việc sử dụng 1Password trong dự án / công ty:</strong>
     <ul>

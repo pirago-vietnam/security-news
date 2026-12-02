@@ -3,6 +3,29 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-12-01
+- id: global-japan-breach-wave-2026-12
+  category: incident
+  month: "2026-12"
+  path: "featured/incidents/global-japan-breach-wave-2026-12/incident_report/"
+  icon: "🌊"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL INCIDENT"}
+  nav: {vi: "Sóng sự cố 11–12/2026", ja: "11月末〜12月初旬事案"}
+  title: {vi: "Làn sóng sự cố an ninh cuối 11 – đầu 12/2026: Nhật Bản (NHK Cultural, IIJ, Tabechoku, Medical Note) & Toàn cầu (Cloud One, easyDNS, UK DWP, HF/GitHub)", ja: "2026年11月末〜12月初旬インシデント連鎖：国内（NHK文化・IIJ・食べチョク・メディカルノート）＆海外（Cloud One・easyDNS・英DWP・HF/GitHub）"}
+  date: {vi: "Công bố 27/11–02/12/2026 · Cập nhật đến 2026-12-02 · Nhật Bản & Toàn cầu", ja: "2026年11月27日〜12月2日公表 · 12月2日時点 · 国内＆海外"}
+  link: {vi: "Xem tổng hợp sự cố →", ja: "インシデントまとめを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nhật Bản", ja: "国内事案"}
+      text: {vi: "<strong>NHK Cultural</strong> (~1,21M hồ sơ), <strong>Medical Note</strong> (~577K ID &amp; 12.428 lịch khám), <strong>IIJ MailSaaS</strong> (13 ISP / 309.342 email+MK), <strong>Tabechoku</strong> (dump DB, đóng web), <strong>JERA</strong> &amp; <strong>Takuma</strong> (Fireworks AI).", ja: "<strong>NHKカルチャー</strong>（約121万人）、<strong>メディカルノート</strong>（約57.7万ID・予約12,428件）、<strong>IIJ MailSaaS</strong>（13 ISP・30.9万件）、<strong>食べチョク</strong>（DB流出・停止）、<strong>JERA</strong>・<strong>タクマ</strong>（Fireworks AI）。"}
+    - sev: crit
+      label: {vi: "Cloud &amp; Dev", ja: "クラウド・開発"}
+      text: {vi: "<strong>easyDNS</strong> (~100K user &amp; ~600 AWS key khách hàng bị lạm dụng), <strong>USAF Cloud One</strong> (control plane đa đám mây), <strong>3.501 HF Spaces + 1.559 GitHub repo</strong> phát tán ClickFix infostealer.", ja: "<strong>easyDNS</strong>（約10万人・顧客 AWS 鍵約600件悪用）、<strong>米空軍 Cloud One</strong>（マルチクラウド制御基盤）、<strong>HF 3,501件＋GitHub 1,559件</strong>の ClickFix マルウェア。"}
+    - sev: high
+      label: {vi: "Tấn công AI", ja: "AI 悪用攻撃"}
+      text: {vi: "<strong>UK DWP</strong>, <strong>Canada NEXCOL</strong> (125K tài liệu) &amp; <strong>College Board</strong> chịu tấn công tự động bằng AI vào cổng xác thực/portal.", ja: "<strong>英 DWP</strong>・<strong>加 NEXCOL</strong>（12.5万文書）・<strong>College Board</strong> が AI 活用の認証・窓口攻撃で停止。"}
+
 # disclosed: 2026-11-30
 - id: mysql2-cve-2026-139877
   category: vulnerability
@@ -49,6 +72,52 @@
       label: {vi: "Triệt để", ja: "恒久対策"}
       text: {vi: "Nâng cấp lên 4.4.1, 4.3.8 hoặc 4.2.13 trở lên trong nhánh tương ứng, rồi xác minh từng node.", ja: "該当系列の 4.4.1、4.3.8、4.2.13 以降に更新し、全ノードを確認。"}
 
+# disclosed: 2026-11-27
+- id: zozotown-nov-2026
+  category: incident
+  month: "2026-11"
+  path: "featured/incidents/zozotown-nov-2026/incident_report/"
+  icon: "👕"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL INCIDENT"}
+  nav: {vi: "ZOZOTOWN (11/2026)", ja: "ZOZOTOWN (11/2026)"}
+  title: {vi: "ZOZOTOWN / WEAR by ZOZO (11/2026) — Xâm nhập từ môi trường dev sang production, nguy cơ lộ ~5,94 triệu hồ sơ", ja: "ZOZOTOWN / WEAR by ZOZO（2026年11月）— 開発環境からの本番侵入、最大約594万人分流出の恐れ"}
+  date: {vi: "Công bố 2026-11-27 (xảy ra 2026-10-21) · Cập nhật 2026-12-02 · ZOZO / ITmedia", ja: "2026年11月27日公表（10月21日発生）· 12月2日時点 · ZOZO / ITmedia"}
+  link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Quy mô", ja: "規模"}
+      text: {vi: "Tối đa <strong>~5,94 triệu người</strong> trên môi trường dev (dữ liệu đã mask), <strong>~456K ảnh thiệp quà tặng</strong> trên cloud prod, 1 hồ sơ DB prod &amp; 2.020 hồ sơ WEAR. Không lộ thẻ/mật khẩu.", ja: "開発環境で最大<strong>約594万人分</strong>（マスク済み）、本番クラウドのギフト画像<strong>約45.6万人分</strong>、本番 DB 1名分、WEAR 2,020人分。カード・PW 流出なし。"}
+    - sev: high
+      label: {vi: "Nguyên nhân", ja: "原因"}
+      text: {vi: "Khai thác lỗ hổng môi trường <strong>dev</strong>, lấy credential trang quản trị dev để xâm nhập một phần <strong>production</strong> (cloud &amp; DB on-prem).", ja: "<strong>開発環境</strong>の脆弱性を悪用し、管理ページの認証情報から<strong>本番環境</strong>（クラウド・自社 DB）へ横展開。"}
+    - sev: low
+      label: {vi: "Khuyến cáo", ja: "推奨事項"}
+      text: {vi: "Cách ly hoàn toàn mạng &amp; credential giữa Dev/Staging và Production; không sao chép dữ liệu thật vào dev.", ja: "開発・本番間のネットワークと認証情報を完全分離し、開発環境への本番データ複製を廃止。"}
+
+# disclosed: 2026-11-27
+- id: gmo-pepabo-lolipop-nov-2026
+  category: incident
+  month: "2026-11"
+  path: "featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/"
+  icon: "🍭"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL INCIDENT"}
+  nav: {vi: "GMO Pepabo / Lolipop!", ja: "GMOペパボ / ロリポップ！"}
+  title: {vi: "GMO Pepabo / Lolipop! (11/2026) — Xâm nhập nền tảng phân tích dữ liệu, lộ 516.564 hồ sơ & 118.100 mật khẩu plaintext", ja: "GMOペパボ / ロリポップ！（2026年11月）— データ分析基盤経由で51万6,564件・平文PW 11万8,100件流出の恐れ"}
+  date: {vi: "Công bố 2026-11-27 (phát hiện 2026-11-24) · Cập nhật 2026-12-02 · GMO Pepabo / ITmedia", ja: "2026年11月27日公表（11月24日検知）· 12月2日時点 · GMOペパボ / ITmedia"}
+  link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Quy mô", ja: "規模"}
+      text: {vi: "<strong>516.564 hồ sơ</strong> (gồm cả user đã hủy) và <strong>118.100 mật khẩu plaintext</strong> (105.608 Basic Auth, 8.322 FTP/WebDAV, 4.170 trang user). Không lộ thẻ/tài khoản ngân hàng.", ja: "顧客情報 <strong>516,564件</strong>（退会者含む）と<strong>平文パスワード 118,100件</strong>（Basic 認証 105,608・FTP/WebDAV 8,322・初期 PW 4,170）。決済情報なし。"}
+    - sev: high
+      label: {vi: "Nguyên nhân", ja: "原因"}
+      text: {vi: "Xâm nhập hệ thống nội bộ và rút dữ liệu qua <strong>nền tảng phân tích dữ liệu</strong>; đã cưỡng chế reset toàn bộ 118.100 mật khẩu ngày 25-11.", ja: "社内システム侵入後、<strong>データ分析基盤</strong>経由で持ち出し。11/25までに 118,100件を強制リセット済み。"}
+    - sev: low
+      label: {vi: "Khuyến cáo", ja: "推奨事項"}
+      text: {vi: "Kiểm tra dự án dùng Basic Auth/FTP trên Lolipop!; cấm lưu mật khẩu plaintext và lọc bỏ credential khỏi pipeline BI/DW.", ja: "ロリポップ！案件の Basic 認証/FTP 再設定を確認し、平文 PW 保存と分析基盤への連携を禁止。"}
+
 # disclosed: 2026-11-26
 - id: sap-github-nov-2026
   category: incident
@@ -82,15 +151,15 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Chuỗi cung ứng PLAID KARTE", ja: "プレイド KARTE 流出"}
   title: {vi: "PLAID \"KARTE\" (11/2026) — Làn sóng rò rỉ >19 triệu bản ghi tại Peach (~9,44M), Nikkei (5,40M) & RIZAP (4,31M)", ja: "プレイド「KARTE」サプライチェーン流出 — ピーチ約944万件・日経540万件・RIZAP431万件が相次ぎ確定"}
-  date: {vi: "Công bố hàng loạt 26–27/11/2026 (PLAID phát hiện 13/11) · Cập nhật 2026-11-28", ja: "2026年11月26〜27日一斉公表（プレイド検知 11/13）· 11月28日時点"}
+  date: {vi: "Công bố hàng loạt 26–27/11/2026 (PLAID phát hiện 13/11) · Cập nhật 2026-12-02 (KARTE vẫn Major Outage)", ja: "2026年11月26〜27日一斉公表（プレイド検知 11/13）· 12月2日時点（KARTE 停止継続）"}
   link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
   items:
     - sev: crit
       label: {vi: "Quy mô", ja: "規模"}
-      text: {vi: "Peach Aviation (~9,44M bản ghi lũy kế), Nikkei (5.399.986 Nikkei ID), RIZAP (4.308.174 ZAP ID), Shueisha (~700K), MUFG eSmart (~209K) &amp; SMBC Trust Bank.", ja: "ピーチ（延べ約944万件）、日本経済新聞社（5,399,986件）、RIZAP（4,308,174件）、集英社（約70万件）、三菱UFJ eスマート証券（約20.9万件）等。"}
+      text: {vi: "Peach (~9,44M), Nikkei (5,40M), RIZAP (4,31M), Autobacs (~1,37M chốt 02/12), Shueisha (~700K), MUFG eSmart (~209K), Money Forward (84,8K + nhân viên), MUFG (+50K), Trial (~60K) &amp; Kobayashi (~60K).", ja: "ピーチ（約944万）、日経（540万）、RIZAP（431万）、オートバックス（約137万・12/2最終）、集英社（約70万）、MF（84,878件＋従業員）、三菱UFJ（+5万）、小林製薬（約6万）等。"}
     - sev: high
       label: {vi: "Lỗ hổng quản trị", ja: "運用上の問題"}
-      text: {vi: "Peach đã chấm dứt hợp đồng KARTE từ 31/08/2025 nhưng dữ liệu 2019–2023 vẫn bị lưu giữ trên hệ thống PLAID do sai sót quản lý và bị rò rỉ.", ja: "ピーチは 2025/8/31 に契約終了済みだったが、プレイド側の管理不備により 2019〜2023年データが残存し流出。"}
+      text: {vi: "Cả Peach (hết HĐ 08/2025) và Kobayashi Pharmaceutical (hết HĐ 12/2025) đều bị rò rỉ dữ liệu do PLAID không xóa sau khi kết thúc hợp đồng.", ja: "ピーチ（2025/8解約）に続き小林製薬（2025/12解約）でも、解約後に残存していたデータが流出。"}
     - sev: low
       label: {vi: "Khuyến cáo", ja: "推奨事項"}
       text: {vi: "Yêu cầu xóa sạch &amp; lấy xác nhận hủy dữ liệu khi kết thúc hợp đồng SaaS; không đồng bộ PII nhạy cảm vào công cụ analytics.", ja: "SaaS 解約時の完全消去と削除証明書の取得を徹底し、解析基盤への個人情報連携を最小化。"}
@@ -105,7 +174,7 @@
   badge: {sev: high, text: "INCIDENT"}
   nav: {vi: "1Password (11/2026)", ja: "1Password (11/2026)"}
   title: {vi: "Sự cố 1Password (11/2026) — Xâm nhập tài khoản GitHub nhân viên & đẩy mã độc vào backend", ja: "1Password セキュリティインシデント（2026年11月）— 従業員 GitHub 侵害とバックエンドへの悪性コード投入"}
-  date: {vi: "Công bố 2026-11-25 · Phát hiện 2026-11-19 · 1Password Blog / TechCrunch / THN / BleepingComputer", ja: "2026年11月25日公表 · 11月19日検知 · 1Password 公式 / TechCrunch / THN / BleepingComputer"}
+  date: {vi: "Công bố 2026-11-25 · Phát hiện 2026-11-19 · Cập nhật 2026-12-01 (đã hoàn tất thông báo KH)", ja: "2026年11月25日公表 · 11月19日検知 · 12月1日更新（影響顧客への通知完了）"}
   link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
   items:
     - sev: high

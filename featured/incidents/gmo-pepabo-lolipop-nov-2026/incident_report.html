@@ -1,0 +1,156 @@
+---
+layout: default
+title: "GMO Pepabo / Lolipop! (11/2026) — Xâm nhập nền tảng phân tích dữ liệu, lộ 516.564 hồ sơ & 118.100 mật khẩu plaintext"
+description: "Báo cáo sự cố GMO Pepabo công bố ngày 27-11-2026 (phát hiện 24-11): kẻ tấn công xâm nhập hệ thống nội bộ và trích xuất 516.564 hồ sơ khách hàng Lolipop! cùng 118.100 mật khẩu lưu dạng plaintext qua nền tảng phân tích dữ liệu."
+image: "/featured/incidents/gmo-pepabo-lolipop-nov-2026/gmo-pepabo-lolipop-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>GMO Pepabo / Lolipop! (11/2026) — Xâm nhập nền tảng phân tích dữ liệu, lộ 516.564 hồ sơ &amp; 118.100 mật khẩu plaintext</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-27</strong> (phát hiện <strong>2026-11-24</strong>) · Cập nhật đến <strong>2026-12-02</strong> · Nguồn: GMO Pepabo, ITmedia, Impress Watch · Trạng thái: <strong>Đã chặn đường xâm nhập &amp; cưỡng chế reset 118.100 mật khẩu</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>27-11-2026</strong>, <strong>GMO Pepabo</strong> (nhà cung cấp dịch vụ web hosting phổ biến tại Nhật Bản) thông báo hệ thống nội bộ bị xâm nhập, làm rò rỉ dữ liệu khách hàng của chuỗi dịch vụ <strong>Lolipop!</strong></p>
+  <ul>
+    <li><strong>Chuyện gì xảy ra:</strong> Kẻ tấn công xâm nhập vào hệ thống nội bộ của GMO Pepabo và rút dữ liệu khách hàng ra ngoài thông qua <strong>nền tảng phân tích dữ liệu (data analysis platform)</strong> nội bộ.</li>
+    <li><strong>Quy mô &amp; Điểm nghiêm trọng:</strong> Tổng cộng <strong>516.564 hồ sơ khách hàng</strong> (gồm cả người đã hủy dịch vụ do dữ liệu chưa được xóa đồng bộ) và đặc biệt là <strong>118.100 mật khẩu lưu ở dạng văn bản thuần (plaintext)</strong> không mã hóa (Basic Auth, FTP/WebDAV, mật khẩu ban đầu).</li>
+    <li><strong>Dữ liệu an toàn:</strong> Thẻ tín dụng và tài khoản ngân hàng <strong>không</strong> bị ảnh hưởng. Mật khẩu FTP/WebDAV hoặc trang quản trị do người dùng tự đổi sau khi đăng ký cũng không nằm trong danh sách lộ.</li>
+    <li><strong>Cần làm gì?</strong> Nếu dự án/khách hàng dùng <strong>Lolipop! Rental Server</strong> hoặc <strong>Muumuu Domain</strong>, kiểm tra email thông báo từ GMO Pepabo, cập nhật lại thông tin Basic Auth / FTP / WebDAV (đã bị cưỡng chế reset từ 25-11) và đổi mật khẩu nếu có dùng chung.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">516.564</div>
+    <div class="kpi-label">Hồ sơ khách hàng Lolipop! có nguy cơ rò rỉ (gồm cả user đã hủy)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">118.100</div>
+    <div class="kpi-label">Mật khẩu lưu dạng plaintext (Basic Auth, FTP/WebDAV, trang user)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">4 dịch vụ</div>
+    <div class="kpi-label">Rental Server, Deploy Now, AI Homepage, AI Agent Cloud</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Thẻ / Bank</div>
+    <div class="kpi-label">Không lộ thẻ tín dụng hay tài khoản ngân hàng; đã reset MK 25/11</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Rủi ro Plaintext</a>
+  <a href="#timeline">3. Diễn biến &amp; Khắc phục</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<p>Các dịch vụ bị ảnh hưởng gồm: <strong>Lolipop! Rental Server</strong>, <strong>Lolipop! Deploy Now</strong>, <strong>Lolipop! AI Homepage</strong> và <strong>Lolipop! AI Agent Cloud</strong>.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Nhóm dữ liệu</th><th>Số lượng</th><th>Chi tiết &amp; Trạng thái</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Thông tin cơ bản khách hàng</strong></td>
+      <td><strong>516.564</strong> bản ghi</td>
+      <td>Họ tên, mã bưu điện, tỉnh/thành (không gồm địa chỉ chi tiết), email; ngày sinh (với hợp đồng trước 08/2014 hoặc đăng ký qua Muumuu Domain). Bao gồm cả dữ liệu khách hàng đã hủy dịch vụ còn tồn đọng do bất nhất hệ thống.</td>
+    </tr>
+    <tr>
+      <td><strong>Basic Auth ID &amp; Mật khẩu (Plaintext)</strong></td>
+      <td><strong>105.608</strong> cặp</td>
+      <td>ID/mật khẩu giới hạn truy cập (Basic Auth) do người dùng thiết lập trên Lolipop!, lưu ở dạng plaintext.</td>
+    </tr>
+    <tr>
+      <td><strong>Mật khẩu FTP / WebDAV ban đầu (Plaintext)</strong></td>
+      <td><strong>8.322</strong> bản ghi</td>
+      <td>Mật khẩu tạm do GMO Pepabo cấp lúc đăng ký (không gồm mật khẩu đã được người dùng tự thay đổi).</td>
+    </tr>
+    <tr>
+      <td><strong>Mật khẩu trang quản trị ban đầu (Plaintext)</strong></td>
+      <td><strong>4.170</strong> bản ghi</td>
+      <td>Mật khẩu tạm trang người dùng cho khách hàng đăng ký qua Muumuu Domain (không gồm mật khẩu đã tự đổi).</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân: Nền tảng phân tích dữ liệu &amp; Lưu trữ mật khẩu Plaintext</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 165" role="img" aria-label="Cơ chế rò rỉ dữ liệu tại GMO Pepabo">
+  <defs>
+    <marker id="arr-gmo-p-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="25" width="165" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="92" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">1. Xâm nhập nội bộ</text>
+  <text x="92" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">Truy cập trái phép</text>
+  <text x="92" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">hệ thống GMO Pepabo</text>
+
+  <line x1="175" y1="68" x2="203" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-gmo-p-vi)"/>
+
+  <rect x="206" y="25" width="165" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="288" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--high)">2. Nền tảng phân tích</text>
+  <text x="288" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">Rút dữ liệu qua kho</text>
+  <text x="288" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">phân tích dữ liệu (BI/DW)</text>
+
+  <line x1="371" y1="68" x2="399" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-gmo-p-vi)"/>
+
+  <rect x="402" y="25" width="160" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="482" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">3. Lộ 118K Plaintext</text>
+  <text x="482" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">Mật khẩu chưa băm/mã hóa</text>
+  <text x="482" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">&amp; dữ liệu user đã hủy</text>
+
+  <line x1="562" y1="68" x2="590" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-gmo-p-vi)"/>
+
+  <rect x="593" y="25" width="137" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="661" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--low)">4. Ứng phó 24–27/11</text>
+  <text x="661" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">Chặn đường, reset MK</text>
+  <text x="661" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">&amp; báo Bộ Nội vụ (MIC)</text>
+
+  <text x="10" y="142" font-size="11.5" class="mut">Hai rủi ro lớn trong hạ tầng nội bộ: đồng bộ credential plaintext vào data warehouse và không xóa sạch dữ liệu người dùng đã hủy.</text>
+</svg>
+<figcaption>Cơ chế rò rỉ qua nền tảng phân tích dữ liệu nội bộ của GMO Pepabo.</figcaption>
+</figure>
+<ul>
+  <li><strong>Điểm thoát dữ liệu:</strong> Dữ liệu được trích xuất thông qua nền tảng phân tích dữ liệu (data analysis platform) nội bộ của công ty (vector xâm nhập ban đầu không được công bố chi tiết vì lý do an ninh).</li>
+  <li><strong>Lưu trữ mật khẩu plaintext:</strong> Việc 118.100 mật khẩu (đặc biệt là 105.608 mật khẩu Basic Auth và mật khẩu khởi tạo FTP/WebDAV) vẫn lưu ở dạng plaintext đã làm tăng mức độ nghiêm trọng và buộc GMO Pepabo phải kiểm tra lại cách lưu mật khẩu trên toàn bộ dịch vụ.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến &amp; Khắc phục</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>24-11-2026</strong></td><td>Phát hiện truy cập trái phép vào hệ thống nội bộ; chặn ngay đường xâm nhập và vô hiệu hóa các token liên quan.</td></tr>
+    <tr><td><strong>25-11-2026</strong></td><td>Hoàn tất cưỡng chế reset toàn bộ 118.100 mật khẩu bị ảnh hưởng (khóa đăng nhập bằng mật khẩu cũ) và báo cáo lên Bộ Nội vụ &amp; Truyền thông Nhật Bản (MIC).</td></tr>
+    <tr><td><strong>27-11-2026</strong></td><td>Công bố sự cố công khai và gửi email thông báo tới khách hàng bị ảnh hưởng.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Kiểm tra dự án dùng Lolipop! / Muumuu Domain:</strong> Xác minh xem hệ thống staging/production của khách hàng Nhật có sử dụng Basic Auth, FTP hoặc WebDAV trên Lolipop! bị reset mật khẩu hay không để cập nhật lại cấu hình deploy/truy cập.</li>
+  <li><strong>Cấm tuyệt đối lưu mật khẩu plaintext &amp; đưa credential vào Data Warehouse:</strong> Toàn bộ mật khẩu người dùng (kể cả Basic Auth hoặc mật khẩu khởi tạo tạm) phải được băm bằng Argon2id/bcrypt hoặc mã hóa chuyên dụng; pipeline ETL vào BI/Data Warehouse phải loại bỏ hoàn toàn trường nhạy cảm.</li>
+  <li><strong>Kiểm tra quy trình xóa dữ liệu khi user hủy tài khoản:</strong> Đảm bảo job xóa dữ liệu đồng bộ sang cả hệ thống backup/analytics khi khách hàng chấm dứt hợp đồng.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li>GMO Pepabo, Inc. — Thông cáo về sự cố truy cập trái phép chuỗi dịch vụ Lolipop! (27-11-2026): <a href="https://pepabo.com/" target="_blank" rel="noopener noreferrer">GMO Pepabo</a> / <a href="https://lolipop.jp/" target="_blank" rel="noopener noreferrer">Lolipop!</a></li>
+  <li>ITmedia Security / Impress Watch — Phân tích chi tiết 516.564 hồ sơ và 118.100 mật khẩu plaintext (27-11-2026)</li>
+</ul>
+</section>

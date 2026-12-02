@@ -1,0 +1,177 @@
+---
+layout: default
+lang: ja
+title: "2026年11月末〜12月初旬インシデント連鎖：国内（NHK文化・IIJ・食べチョク・メディカルノート）＆海外（Cloud One・easyDNS・英DWP・HF/GitHub）"
+description: "2026年11月27日〜12月2日に公表された国内外の主要インシデントまとめ：NHKカルチャー（約121万人）、IIJ MailSaaS（最大30.9万件）、食べチョク、メディカルノート（約57.7万件）、米空軍 Cloud One、easyDNS（AWSキー約600件）、英DWP、加NEXCOL、Hugging Face/GitHub 悪性キャンペーン。"
+image: "/featured/incidents/global-japan-breach-wave-2026-12/global-japan-breach-wave-2026-12-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/global-japan-breach-wave-2026-12/incident_report/
+---
+<div class="report-header">
+  <h1>2026年11月末〜12月初旬インシデント連鎖：国内＆海外主要事案まとめ</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-01</strong>（公表期間 <strong>2026-11-27〜2026-12-02</strong>） · <strong>2026-12-02</strong> 時点 · 出典：各社公式発表、JPCERT/CC、BleepingComputer、The Hacker News、ITmedia · 状況：<strong>各所で調査・復旧継続中</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> 2026年11月末から12月初旬にかけて、国内では <a href="{{ '/ja/featured/incidents/zozotown-nov-2026/incident_report/' | relative_url }}">ZOZOTOWN</a>・<a href="{{ '/ja/featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/' | relative_url }}">GMOペパボ</a> 以外にも大規模流出が相次ぎ、海外でもクラウド基盤・政府機関・AI/開発プラットフォームを標的とした重大事案が連続しました。</p>
+  <ul>
+    <li><strong>国内の主要事案：</strong> <strong>NHKカルチャー</strong>（約121万人流出・サイト停止）、<strong>IIJ MailSaaS</strong>（13 ISP・最大309,342件のメール/PW懸念）、<strong>食べチョク</strong>（DB外部流出・販売停止）、<strong>メディカルノート</strong>（約57.7万ID・病院予約12,428件）。</li>
+    <li><strong>海外・クラウド/開発：</strong> <strong>easyDNS</strong>（約10万人・顧客 BYOK AWS キー約600件悪用）、<strong>米空軍 Cloud One</strong>（マルチクラウド制御プレーン侵入）、<strong>Hugging Face 3,501件＋GitHub 1,559リポジトリ</strong>の偽スター悪性キャンペーン。</li>
+    <li><strong>AI を悪用した攻撃の増加：</strong> <strong>英 DWP</strong>、<strong>カナダ外務省（NEXCOL）</strong>、<strong>College Board</strong> で、AI ツールを用いた認証・ポータル攻撃によりオンライン窓口の停止が発生。</li>
+    <li><strong>やること：</strong> 外部委託先へ預けた静的 AWS キー（BYOK）の棚卸し・ローテーション、GitHub/Hugging Face での ClickFix 系コマンド実行警戒、認証・PW リセット API のレート制限強化。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">約210万人超</div>
+    <div class="kpi-label">国内主要：NHKカルチャー（121万）・メディカルノート（57.7万）・IIJ（30.9万）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">AWS鍵 約600件</div>
+    <div class="kpi-label">easyDNS：顧客所有の AWS キーが流出・悪用 ＋ 約10万人影響</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">3,501 / 1,559</div>
+    <div class="kpi-label">Hugging Face Spaces ＆ GitHub リポジトリで情報窃取型マルウェア配布</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">3つの公的/教育基盤</div>
+    <div class="kpi-label">英 DWP・加 NEXCOL（12.5万文書）・College Board が AI 攻撃で停止</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#japan">1. 国内の主要インシデント</a>
+  <a href="#global">2. 海外・クラウド/開発インシデント</a>
+  <a href="#patterns">3. 攻撃トレンドと共通点</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="japan">1. 国内の主要インシデント（2026/11/29〜12/2）</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>組織・サービス</th><th>公表日</th><th>規模・対象データ</th><th>原因・対応状況</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>NHKカルチャー</strong><br>（NHK文化センター）</td>
+      <td>2026/11/29<br><em>（11/28発生）</em></td>
+      <td><strong>約121万人分</strong>（過去5年分の全保有記録）：会員ID、氏名、住所、電話、生年月日、性別、メール等。カード・口座情報なし。</td>
+      <td>11/28夜に不正アクセスによる外部ダウンロードを確認しサイトを緊急閉鎖。なりすまし警戒を呼びかけ。</td>
+    </tr>
+    <tr>
+      <td><strong>IIJ MailSaaS for ISPs</strong><br>（インターネットイニシアティブ）</td>
+      <td>2026/11/30<br><em>（11/19端緒）</em></td>
+      <td>最大 <strong>13社の ISP/CATV</strong>・最大 <strong>309,342件</strong>のメールアドレスとパスワードの組。法人向け「IIJ Secure MX」や個人向け「IIJmio」は無影響。</td>
+      <td>MailSaaS 基盤のサーバー1台への不正アクセスを確認し 11/26 に隔離。各 ISP から利用者に PW 変更を案内中。</td>
+    </tr>
+    <tr>
+      <td><strong>食べチョク</strong><br>（ビビッドガーデン）</td>
+      <td>2026/11/30<br><em>（11/27発生）</em></td>
+      <td>件数調査中。購入者（氏名・メール・IP・住所・電話・ふるさと納税情報）および<strong>生産者</strong>（bcrypt PW・<strong>振込先銀行口座情報</strong>）。</td>
+      <td><strong>ソフトウェアの脆弱性</strong>を悪用され、DB が外部アクセス可能な領域へ出力。11/27 からサイト停止、12/1 時点も購入機能停止中。</td>
+    </tr>
+    <tr>
+      <td><strong>メディカルノート / Hospital Manager</strong></td>
+      <td>2026/12/01<br><em>（11/25〜26発生）</em></td>
+      <td><strong>メディカルノート ID 約57.7万件</strong>、病院予約「Hospital Manager」<strong>12,428件</strong>（富山赤十字病院・厚木市立病院等）、医療相談 5,858件、受信メール 14,624件。</td>
+      <td>不正アクセスおよび一部アカウントの無断 PW 変更を確認。対象システムを停止し、提携病院と連携して通知中。</td>
+    </tr>
+    <tr>
+      <td><strong>JERA・タクマ</strong></td>
+      <td>11/29〜12/1</td>
+      <td><strong>JERA</strong>：メール・取引先情報 428件（発電・電力供給は無影響）。<strong>タクマ</strong>：Notion AI（委託先 Fireworks AI）経由で 97名分の連絡先露出。</td>
+      <td>JERA は不正アクセスを調査中。タクマは Fireworks AI 側の侵害に伴うサプライチェーン流出。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="global">2. 海外・クラウド/開発インシデント（2026/11/27〜12/2）</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>組織・キャンペーン</th><th>公表日</th><th>規模・影響</th><th>原因・対応状況</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>easyDNS Technologies</strong></td>
+      <td>2026/11/27<br><em>（11/25発生）</em></td>
+      <td><strong>約10万人</strong>の顧客情報、easyRoute53 用の<strong>顧客所有 AWS キー約600件</strong>＋サブキー150件（多数が悪用）、easyMail 約2.9万件の<strong>ソルトなし SHA-256 ハッシュ</strong>。</td>
+      <td>内部監視システムを侵害されコマンド実行・DB 複製・easyDNS の AWS アカウント侵害に発展。easyRoute53 を停止し鍵ローテーションを要請。</td>
+    </tr>
+    <tr>
+      <td><strong>米空軍「Cloud One」</strong></td>
+      <td>2026/11/27</td>
+      <td>AWS・Azure・GCP・Oracle にまたがる軍事クラウド基盤で広範な障害（人事・兵站・防空レーダー C2・TICMS 等）。</td>
+      <td>ソフトウェア欠陥を悪用し<strong>コントロールプレーン</strong>へ侵入。アプリ移行停止・更新ブロック・一部管理者権限を剥奪し調査中。</td>
+    </tr>
+    <tr>
+      <td><strong>英 DWP / 加 NEXCOL / College Board</strong></td>
+      <td>11/27〜11/30</td>
+      <td><strong>英 DWP：</strong>福祉ポータル停止（定期給付は継続）。<strong>加 NEXCOL：</strong>輸出管理文書 約12.5万件（4,600組織）。<strong>College Board：</strong>CSS Profile 一時停止。</td>
+      <td>いずれも <strong>AI ツールを活用した高度・自動化された攻撃</strong>が認証・パスワードリセット・ポータル窓口を標的とし、緊急停止を余儀なくされた。</td>
+    </tr>
+    <tr>
+      <td><strong>Hugging Face ＆ GitHub 悪性キャンペーン</strong>（JFrog 発見）</td>
+      <td>2026/12/01</td>
+      <td><strong>3,501件の HF Spaces</strong> と <strong>1,559件の GitHub リポジトリ</strong>に約34万個の偽スターを付与し Windows 情報窃取マルウェアを配布。</td>
+      <td><strong>ClickFix（PowerShell 実行誘導）</strong>やパスワード付き ZIP を用い、ブラウザ保存 PW・Cookie・Steam/Roblox トークンを窃取。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="patterns">3. 攻撃トレンドと技術的共通点</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 165" role="img" aria-label="2026年11月末〜12月初旬インシデントの3つの共通傾向">
+  <defs>
+    <marker id="arr-wave-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="22" width="225" height="96" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="122" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">1. クラウド鍵・制御基盤</text>
+  <text x="122" y="68" text-anchor="middle" font-size="11.5" fill="currentColor">easyDNS（AWS BYOK 約600件）</text>
+  <text x="122" y="84" text-anchor="middle" font-size="11.5" fill="currentColor">米空軍 Cloud One 制御プレーン</text>
+  <text x="122" y="100" text-anchor="middle" font-size="11.5" fill="currentColor">食べチョク DB 外部領域出力</text>
+
+  <rect x="257" y="22" width="225" height="96" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="369" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--high)">2. AI 悪用の認証・窓口攻撃</text>
+  <text x="369" y="68" text-anchor="middle" font-size="11.5" fill="currentColor">英 DWP · カナダ NEXCOL</text>
+  <text x="369" y="84" text-anchor="middle" font-size="11.5" fill="currentColor">College Board（PW リセット）</text>
+  <text x="369" y="100" text-anchor="middle" font-size="11.5" fill="currentColor">公的オンライン窓口が相次ぎ停止</text>
+
+  <rect x="504" y="22" width="226" height="96" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="617" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--med)">3. サプライチェーン・開発基盤</text>
+  <text x="617" y="68" text-anchor="middle" font-size="11.5" fill="currentColor">HF 3,501件 / GitHub 1,559件</text>
+  <text x="617" y="84" text-anchor="middle" font-size="11.5" fill="currentColor">タクマ（Fireworks AI / Notion AI）</text>
+  <text x="617" y="100" text-anchor="middle" font-size="11.5" fill="currentColor">IIJ MailSaaS（ISP 13社波及）</text>
+
+  <text x="10" y="144" font-size="11.5" class="mut">静的クラウド鍵、公開認証エンドポイント、AI/開発プラットフォームを標的とする攻撃が急速に拡大しています。</text>
+</svg>
+<figcaption>2026年11月末〜12月初旬のインシデントに共通する3つのリスク領域。</figcaption>
+</figure>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>外部連携中の静的 AWS キーの棚卸し：</strong>DNS や外部 SaaS に静的 IAM キー（BYOK）を預けている案件がないか確認し、存在する場合は即時ローテーションと最小権限の IAM ロール/OIDC へ移行する。</li>
+  <li><strong>GitHub / Hugging Face の偽スター・ClickFix 警戒：</strong>開発端末で出所不明なリポジトリの PowerShell/シェルコマンド貼り付け実行や、パスワード付き ZIP の展開を行わないよう周知する。</li>
+  <li><strong>認証・PW リセット窓口の防御強化：</strong>AI による自動探索・大量リクエストに備え、レート制限・CAPTCHA/Turnstile・異常検知を徹底する。</li>
+  <li><strong>国内向けなりすまし注意喚起：</strong>NHKカルチャー・食べチョク・メディカルノート・ISP 各社を騙るフィッシングに注意し、使い回しパスワードを変更する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li>公式発表：NHK文化センター、IIJ（11/30）、ビビッドガーデン（11/30）、メディカルノート（12/1）、JERA（11/29）、タクマ（12/1）、英 GOV / DWP、College Board。</li>
+  <li>報道・調査：BleepingComputer（easyDNS、DWP、JERA）、The Hacker News（NEXCOL、JFrog HF/GitHub 調査）、The Guardian / SecurityWeek（米空軍 Cloud One）、ITmedia・Impress Watch・Security NEXT。</li>
+</ul>
+</section>

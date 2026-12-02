@@ -9,7 +9,7 @@ permalink: /ja/featured/incidents/plaid-karte-2026-11/incident_report/
 ---
 <div class="report-header">
   <h1>プレイド「KARTE」サプライチェーン流出（2026年11月）— ピーチ約944万件・日経540万件・RIZAP431万件など相次ぎ確定</h1>
-  <p class="sub">発生・公開日：<strong>2026-11-26</strong>（利用企業による大規模公表 11/26〜27 · プレイド検知 <strong>2026-11-13</strong>）· <strong>2026-11-28</strong> 時点 · 出典：ピーチ、日本経済新聞社、RIZAP 等の公式発表 · 状況：<strong>各社が影響件数確定とフィッシング警戒を公表</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月 月次レポート</a>。</p>
+  <p class="sub">発生・公開日：<strong>2026-11-26</strong>（利用企業による大規模公表 11/26〜27 · プレイド検知 <strong>2026-11-13</strong>）· <strong>2026-12-02</strong> 時点 · 出典：ピーチ、日本経済新聞社、RIZAP、三菱UFJ銀行、マネーフォワード、小林製薬、オートバックス等 · 状況：<strong>12/2時点で KARTE 全14コンポーネントが Major Outage 継続中、各社の追加確定公表が続く</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月 月次レポート</a>。</p>
 </div>
 
 <blockquote class="callout">
@@ -45,7 +45,7 @@ permalink: /ja/featured/incidents/plaid-karte-2026-11/incident_report/
   <a href="#summary">1. 概要・影響範囲</a>
   <a href="#root-cause">2. 原因・データ保持の課題</a>
   <a href="#timeline">3. 経緯</a>
-  <a href="#recommendations">4. PiraGo への推奨事項</a>
+  <a href="#recommendations">4. 推奨事項</a>
   <a href="#sources">5. 参考情報</a>
 </nav>
 
@@ -59,6 +59,11 @@ permalink: /ja/featured/incidents/plaid-karte-2026-11/incident_report/
     <tr><td><strong>日本経済新聞社</strong></td><td>2026/11/27</td><td>5,399,986件（日経ID）</td><td>変換済みメール・電話、性別、生年月。パスワード・カード情報は含まれず。</td></tr>
     <tr><td><strong>RIZAP グループ</strong></td><td>2026/11/27</td><td>4,308,174件（ZAP ID）</td><td>chocoZAP・RIZAP 関連（11/27 最終確定件数）。</td></tr>
     <tr><td><strong>集英社・三菱UFJ eスマート証券・三井住友信託銀行</strong></td><td>2026/11/26</td><td>集英社 約70万件 · eスマート 約20.9万件</td><td>ジャンプキャラクターズストア、オンライン証券・銀行の顧客情報。</td></tr>
+    <tr><td><strong>三菱UFJ銀行</strong></td><td>2026/11/30（追加）</td><td>約5万件追加（11/18公表の約650万件とは別）</td><td>変換済みお客さま管理番号（元番号への復元不可）。氏名・住所・電話・メールは含まれず。</td></tr>
+    <tr><td><strong>マネーフォワード</strong></td><td>2026/11/30（確定）</td><td>計84,878件の識別子 ＋ 従業員情報</td><td>MF 62,394件・MF X 22,484件に確定、従業員の氏名・メール・電話番号の流出も判明。本番環境やパスワード・カードは無影響。</td></tr>
+    <tr><td><strong>トライアルHD / GMOメイクショップ</strong></td><td>2026/11/30</td><td>SU-PAY 約6万件 · MakeShop 33確定＋293懸念</td><td>SU-PAY 会員ID、MakeShop ショップID。パスワード・決済情報は含まれず。</td></tr>
+    <tr><td><strong>小林製薬</strong></td><td>2026/12/01</td><td>最大約6万件（重複含む）</td><td>旧通販サイトの顧客番号・年齢。<strong>2025年12月に契約終了済み</strong>だったがデータが残存し流出（ピーチと同様の管理不備）。</td></tr>
+    <tr><td><strong>オートバックスセブン</strong></td><td>2026/12/02（最終）</td><td>約137万件（新規特定約4,000件含む）</td><td>会員番号・IPアドレス/市区町村。氏名・メール・パスワード・カードなし。12/2よりアプリ通知を開始。</td></tr>
   </tbody>
 </table>
 </div>
@@ -118,13 +123,15 @@ permalink: /ja/featured/incidents/plaid-karte-2026-11/incident_report/
     <tr><td>2026/11/13</td><td>プレイドが「KARTE」基盤への不正アクセスを検知。</td></tr>
     <tr><td>2026/11/26</td><td>ピーチ・アビエーションが最大延べ約944万件の流出（契約終了後も残存した2019〜2023年分）を公表。集英社、三菱UFJ eスマート証券、三井住友信託銀行も影響を発表。</td></tr>
     <tr><td>2026/11/27</td><td>日本経済新聞社が日経ID 5,399,986件、RIZAP グループが ZAP ID 4,308,174件の流出確定を公表。</td></tr>
+    <tr><td>2026/11/30</td><td>三菱UFJ銀行（約5万件追加）、マネーフォワード（計84,878件確定＋従業員情報）、トライアルHD（SU-PAY 約6万件）、GMOメイクショップが相次ぎ詳細を公表。</td></tr>
+    <tr><td>2026/12/01〜02</td><td>小林製薬（12/1）が契約終了後データの残存流出（約6万件）を公表。オートバックス（12/2）が約137万件の最終報告とアプリ通知を開始。<code>status.karte.io</code> では 12/2 時点も全14コンポーネントが Major Outage 継続中（2027年1月中旬の段階的再開を目標）。</td></tr>
   </tbody>
 </table>
 </div>
 </section>
 
 <section class="an-sec">
-<h2 id="recommendations">4. PiraGo への推奨事項</h2>
+<h2 id="recommendations">4. 推奨事項</h2>
 <ol>
   <li><strong>SaaS 解約時のオフボーディング監査：</strong>マーケティング・解析ツールを解約する際、フロントエンドのタグ削除だけでなく、ベンダー側の過去データ完全消去と削除証明書の受領を必須化する。</li>
   <li><strong>外部ツールへの個人情報連携最小化：</strong>Web 解析・CX ツールへは匿名化 ID のみを連携し、氏名・生年月日・住所・電話番号の同期を避ける。</li>
@@ -137,5 +144,10 @@ permalink: /ja/featured/incidents/plaid-karte-2026-11/incident_report/
 <ul>
   <li><a href="https://www.flypeach.com/application/files/3617/9568/1472/20261126_INFO_JP.pdf" target="_blank" rel="noopener noreferrer">ピーチ・アビエーション — プレイド「KARTE」事案のお知らせ（2026年11月26日、PDF）</a></li>
   <li><a href="https://www.nikkei.co.jp/nikkeiinfo/news/information/1590.html" target="_blank" rel="noopener noreferrer">日本経済新聞社 — 日経ID 5,399,986件の流出確定に関するお知らせ（2026年11月27日）</a></li>
+  <li><a href="https://www.bk.mufg.jp/news/news2026/pdf/news1130.pdf" target="_blank" rel="noopener noreferrer">三菱UFJ銀行 — 変換済みお客さま管理番号に関する追加お知らせ（2026年11月30日、PDF）</a></li>
+  <li><a href="https://corp.moneyforward.com/news/info/corp/20261120-mf-press-1/" target="_blank" rel="noopener noreferrer">マネーフォワード — 影響件数確定および従業員情報流出のお知らせ（2026年11月30日更新）</a></li>
+  <li><a href="https://www.kobayashi.co.jp/newsrelease/2026/20261201_02/" target="_blank" rel="noopener noreferrer">小林製薬 — 契約終了後データの残存流出に関するお知らせ（2026年12月1日）</a></li>
+  <li><a href="https://www.autobacs.co.jp/ja/information/info-20261118.html" target="_blank" rel="noopener noreferrer">オートバックスセブン — 最終調査結果およびアプリ通知のお知らせ（2026年12月2日）</a></li>
+  <li><a href="https://status.karte.io/" target="_blank" rel="noopener noreferrer">PLAID KARTE ステータスページ</a></li>
 </ul>
 </section>
