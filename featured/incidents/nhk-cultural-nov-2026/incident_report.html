@@ -1,0 +1,127 @@
+---
+layout: default
+title: "NHK Cultural Center (11/2026) — Tấn công website, tải ra ngoài ~1,21 triệu hồ sơ học viên"
+description: "Công bố 29-11-2026: Trung tâm Văn hóa NHK (NHKカルチャー) bị tấn công mạng tối 28-11 làm lộ toàn bộ ~1,21 triệu hồ sơ 5 năm qua (không lộ thẻ tín dụng); website vẫn đóng và đang gửi mail thông báo từ info.service@nhkcul.co.jp."
+image: "/featured/incidents/nhk-cultural-nov-2026/nhk-cultural-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>NHK Cultural Center — Tấn công mạng tải ra ngoài ~1,21 triệu hồ sơ</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-29</strong> (xảy ra tối <strong>2026-11-28</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: NHK Cultural Center (X), Impress INTERNET Watch · Trạng thái: <strong>Website vẫn đóng bảo trì khẩn cấp; đang gửi email thông báo</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>29-11-2026</strong>, <strong>NHK Cultural Center</strong> (NHKカルチャー) thông báo website chính thức bị tấn công mạng vào tối 28-11 và toàn bộ dữ liệu cá nhân lưu trữ đã bị tải ra ngoài.</p>
+  <ul>
+    <li><strong>Quy mô ảnh hưởng:</strong> Khoảng <strong>1,21 triệu người</strong> (toàn bộ hồ sơ lưu trong 5 năm qua, gồm cả người đăng ký trực tiếp tại quầy/điện thoại và hội viên web).</li>
+    <li><strong>Dữ liệu bị lộ:</strong> Mã hội viên, họ tên (Kanji/Kana), địa chỉ, SĐT, ngày sinh, giới tính, email. <strong>Không bao gồm thông tin thẻ tín dụng</strong>.</li>
+    <li><strong>Trạng thái đến 03-12:</strong> Website, đăng ký mới và My Page vẫn đóng để kiểm tra an toàn; trung tâm đang gửi thông báo lần lượt từ địa chỉ chính thức <code>info.service@nhkcul.co.jp</code>.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">~1,21 Triệu</div>
+    <div class="kpi-label">Hồ sơ học viên &amp; người đăng ký trong 5 năm qua bị tải ra ngoài</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Thẻ tín dụng</div>
+    <div class="kpi-label">Thông tin thẻ tín dụng không nằm trong dữ liệu bị lộ</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">Website Đóng</div>
+    <div class="kpi-label">Tạm ngừng toàn bộ truy cập công khai từ trước 21:00 ngày 28/11</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">Gửi thông báo</div>
+    <div class="kpi-label">Email chính thức gửi từ info.service@nhkcul.co.jp</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Hồ sơ học viên &amp; đăng ký (5 năm)</strong></td><td><strong>~1.210.000 người</strong></td><td>Mã hội viên, họ tên, địa chỉ, SĐT, ngày sinh, giới tính, email.</td></tr>
+    <tr><td><strong>Thông tin thẻ tín dụng</strong></td><td><strong>0</strong></td><td>Không nằm trong dữ liệu bị rò rỉ.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Diễn biến tấn công và đóng khẩn cấp website của NHK Cultural Center.">
+  <defs>
+    <marker id="arr-nhk-cultural-nov-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Tấn công website</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Đơn vị bảo trì báo</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">tấn công lúc 20:30 (28/11)</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nhk-cultural-nov-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Tải dữ liệu ngoài</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Toàn bộ ~1,21M hồ sơ</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">5 năm bị trích xuất</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nhk-cultural-nov-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. Ngắt web khẩn cấp</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Đóng website trước 21:00</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">cùng ngày 28/11</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nhk-cultural-nov-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Công bố &amp; Thông báo</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Công bố 29/11; gửi mail</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">từ info.service@nhkcul.co.jp</text>
+</svg>
+<figcaption>Diễn biến tấn công và đóng khẩn cấp website của NHK Cultural Center.</figcaption>
+</figure>
+<ul>
+  <li><strong>Tập trung toàn bộ dữ liệu 5 năm trên web:</strong> Kể cả hồ sơ đăng ký trực tiếp tại quầy và điện thoại cũng được đồng bộ vào hệ thống gắn với website.</li>
+  <li><strong>Nguy cơ phishing cao:</strong> Lượng dữ liệu nhân khẩu học đầy đủ (tên, ngày sinh, địa chỉ, SĐT, email) rất dễ bị lợi dụng cho lừa đảo mạo danh.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-28 ~20:30 JST</strong></td><td>Đơn vị vận hành bảo trì phát hiện website đang bị tấn công mạng.</td></tr>
+    <tr><td><strong>2026-11-28 <21:00 JST</strong></td><td>Đóng toàn bộ truy cập công khai website và tiến hành điều tra.</td></tr>
+    <tr><td><strong>2026-11-29 – 12-03</strong></td><td>Công bố xác nhận rò rỉ ~1,21 triệu hồ sơ; duy trì đóng web và gửi email thông báo.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Cảnh giác giả mạo NHK Cultural:</strong> Chỉ tin thông báo từ <code>info.service@nhkcul.co.jp</code> hoặc tài khoản X chính thức <code>@nhkcul</code>.</li>
+  <li><strong>Không đồng bộ dữ liệu offline lịch sử lên web server:</strong> Lưu trữ tách biệt dữ liệu quầy/điện thoại khỏi hạ tầng web công khai.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://internet.watch.impress.co.jp/docs/news/2160435.html" target="_blank" rel="noopener noreferrer">INTERNET Watch — NHK Cultural Center công bố sự cố dữ liệu cá nhân (30-11-2026)</a></li>
+</ul>
+<p>Chưa xác minh trực tiếp thông báo gốc của NHK Cultural Center; liên kết trên là bài báo dẫn lại công bố.</p>
+</section>

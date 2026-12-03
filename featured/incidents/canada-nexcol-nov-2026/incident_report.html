@@ -1,0 +1,123 @@
+---
+layout: default
+title: "Bộ Ngoại giao Canada NEXCOL (11/2026) — Xâm nhập cổng kiểm soát xuất khẩu, lộ ~125.000 tài liệu của 4.600 tổ chức"
+description: "Công bố cuối 11/2026 (phát hiện 25-11): Cổng cấp phép xuất khẩu quân sự & chiến lược NEXCOL của Bộ Ngoại giao Canada (GAC) bị truy cập trái phép làm lộ ~125.000 tài liệu của ~4.600 cá nhân/tổ chức; đã khôi phục 28-11."
+image: "/featured/incidents/canada-nexcol-nov-2026/canada-nexcol-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Canada NEXCOL — Xâm nhập cổng xuất khẩu, lộ ~125.000 tài liệu (4.600 tổ chức)</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-25</strong> (khôi phục <strong>11-28</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: Canada.ca (GAC), The Hacker News, CTV News · Trạng thái: <strong>Dịch vụ NEXCOL đã khôi phục an toàn ngày 28/11</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge high">CYBER INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>25-11-2026</strong>, <strong>Bộ Ngoại giao Canada (Global Affairs Canada — GAC)</strong> phát hiện truy cập trái phép vào cổng kiểm soát xuất khẩu trực tuyến <strong>NEXCOL</strong> và lập tức ngắt hệ thống.</p>
+  <ul>
+    <li><strong>Quy mô ảnh hưởng:</strong> Khoảng <strong>125.000 tài liệu</strong> và <strong>4.600 cá nhân/tổ chức</strong> dùng hệ thống xin giấy phép xuất khẩu hàng hóa quân sự và chiến lược bị ảnh hưởng.</li>
+    <li><strong>Bối cảnh:</strong> Diễn ra trong làn sóng đe dọa mạng liên bang (Thủ tướng Mark Carney cảnh báo mối đe dọa lai dùng AI gia tăng; trang tuyển dụng Bộ Quốc phòng Canada cũng bảo trì phòng ngừa).</li>
+    <li><strong>Khôi phục:</strong> GAC đã thông báo trực tiếp tới tất cả các bên bị ảnh hưởng và mở lại an toàn toàn bộ dịch vụ NEXCOL vào ngày <strong>28-11-2026</strong>.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">~125.000</div>
+    <div class="kpi-label">Tài liệu cấp phép xuất khẩu quân sự &amp; chiến lược bị ảnh hưởng</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">~4.600</div>
+    <div class="kpi-label">Cá nhân và tổ chức trên cổng NEXCOL được thông báo trực tiếp</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">Ngắt 3 ngày</div>
+    <div class="kpi-label">Đưa hệ thống offline từ 25/11 đến 28/11 để xử lý</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Đã mở lại 28/11</div>
+    <div class="kpi-label">Toàn bộ dịch vụ NEXCOL khôi phục sau khi kiểm tra an toàn</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Tài liệu cổng NEXCOL</strong></td><td><strong>~125.000 tài liệu</strong></td><td>Hồ sơ xin phép và chứng nhận xuất khẩu hàng quân sự / chiến lược.</td></tr>
+    <tr><td><strong>Tổ chức &amp; Cá nhân</strong></td><td><strong>~4.600</strong></td><td>Đã được Bộ Ngoại giao Canada thông báo trực tiếp.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Chuỗi phát hiện, cô lập và khôi phục cổng kiểm soát xuất khẩu NEXCOL của Canada.">
+  <defs>
+    <marker id="arr-canada-nexcol-nov-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Truy cập trái phép</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Phát hiện hoạt động lạ</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">trên mạng liên bang (25/11)</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-canada-nexcol-nov-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Đóng cổng NEXCOL</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Ngắt cổng xuất khẩu để</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">ngăn trích xuất thêm</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-canada-nexcol-nov-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. ~125K Tài liệu</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Ảnh hưởng ~4.600 tổ chức</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">xuất khẩu chiến lược</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-canada-nexcol-nov-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Mở lại 28/11</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Thông báo các bên &amp;</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">khôi phục toàn bộ dịch vụ</text>
+</svg>
+<figcaption>Chuỗi phát hiện, cô lập và khôi phục cổng kiểm soát xuất khẩu NEXCOL của Canada.</figcaption>
+</figure>
+<ul>
+  <li><strong>Tài liệu thương mại/quốc phòng nhạy cảm:</strong> Dữ liệu cấp phép xuất khẩu chiến lược có giá trị cao đối với gián điệp công nghiệp và chuỗi cung ứng quốc phòng.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-25</strong></td><td>Phát hiện truy cập trái phép trên NEXCOL; ngắt cổng phòng ngừa.</td></tr>
+    <tr><td><strong>2026-11-28</strong></td><td>Hoàn tất kiểm tra, gia cố bảo mật và khôi phục toàn bộ dịch vụ NEXCOL.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Xác thực mạnh (MFA/mTLS) cho cổng đối tác B2G/xuất khẩu:</strong> Áp dụng kiểm soát truy cập theo từng tổ chức và watermark tài liệu tải xuống.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html" target="_blank" rel="noopener noreferrer">Global Affairs Canada — tuyên bố chính thức về sự cố NEXCOL (30-11-2026)</a></li>
+</ul>
+</section>

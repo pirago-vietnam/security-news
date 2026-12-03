@@ -1,0 +1,125 @@
+---
+layout: default
+lang: ja
+title: "カナダ外務省「NEXCOL」（2026年11月）— 輸出管理ポータル侵害で約12.5万文書・4,600組織に影響"
+description: "2026年11月25日検知（11/28復旧）：カナダ外務省（GAC）の軍事・戦略物資輸出管理システム NEXCOL が不正アクセスを受け、約12.5万件の文書・約4,600個人/組織に影響。"
+image: "/featured/incidents/canada-nexcol-nov-2026/canada-nexcol-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/canada-nexcol-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>カナダ外務省 NEXCOL — 輸出管理ポータル不正アクセス（約12.5万文書）</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-25</strong>（11/28復旧） · <strong>2026-12-03</strong> 時点 · 出典: Canada.ca（GAC）、The Hacker News、CTV News · 状況: <strong>11/28 に全サービス安全復旧済み・対象者へ直接通知完了</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge high">CYBER INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月25日</strong>、<strong>カナダ外務省（GAC）</strong>はオンライン輸出管理ポータル「<strong>NEXCOL</strong>」への不正アクセスを検知し、予防措置としてシステムを停止しました。</p>
+  <ul>
+    <li><strong>影響規模：</strong> 軍事・戦略物資の輸出許可申請に関わる <strong>約125,000件の文書</strong>と <strong>約4,600の個人・組織</strong>に影響。</li>
+    <li><strong>背景：</strong> 連邦政府ネットワークを狙った攻撃の一環（カーニー首相も AI 悪用のハイブリッド脅威増大に言及）。</li>
+    <li><strong>復旧：</strong> 影響を受けた全当事者へ直接通知を行い、対策・検証を経て <strong>11月28日</strong>にサービスを全面復旧しました。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">約12.5万文書</div>
+    <div class="kpi-label">軍事・戦略輸出管理ポータル NEXCOL の影響文書数</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">約4,600組織</div>
+    <div class="kpi-label">影響を受けた企業・組織・個人（直接通知実施）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">3日間停止</div>
+    <div class="kpi-label">11/25 に停止し安全対策・検証を実施</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">11/28 復旧</div>
+    <div class="kpi-label">全サービスの安全な再開を完了</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>NEXCOL 輸出管理文書</strong></td><td><strong>約125,000件</strong></td><td>軍事・戦略物資の輸出許可・証明書関連データ。</td></tr>
+    <tr><td><strong>対象個人・組織</strong></td><td><strong>約4,600件</strong></td><td>カナダ外務省から直接通知を実施。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="カナダ外務省 NEXCOL 輸出管理ポータル侵害の検知から復旧までの流れ。">
+  <defs>
+    <marker id="arr-canada-nexcol-nov-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 不正アクセス検知</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/25 連邦ネットワーク</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">内で不審活動を検知</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-canada-nexcol-nov-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. NEXCOL 緊急停止</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">被害拡大防止のため</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">ポータルを停止</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-canada-nexcol-nov-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. 約12.5万文書影響</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">4,600組織の輸出関連</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">データが侵害対象に</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-canada-nexcol-nov-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 11/28 安全復旧</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">当事者通知と対策後</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">サービス全面再開</text>
+</svg>
+<figcaption>カナダ外務省 NEXCOL 輸出管理ポータル侵害の検知から復旧までの流れ。</figcaption>
+</figure>
+<ul>
+  <li><strong>機微な貿易・防衛関連文書：</strong> 戦略物資の輸出許可情報は産業スパイやサプライチェーン攻撃の標的になりやすい領域です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-25</strong></td><td>不正アクセス検知に伴い NEXCOL を停止。</td></tr>
+    <tr><td><strong>2026-11-28</strong></td><td>セキュリティ対策と検証を完了し、全サービスを再開。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>B2G・貿易ポータルの厳格な認証：</strong> 組織単位の MFA/mTLS とダウンロード文書への電子透かしを適用する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html" target="_blank" rel="noopener noreferrer">カナダ外務省公式発表：NEXCOLのセキュリティ事案に関する外相声明（2026/11/30）</a></li>
+</ul>
+</section>

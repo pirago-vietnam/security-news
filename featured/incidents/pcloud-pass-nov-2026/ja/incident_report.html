@@ -1,0 +1,125 @@
+---
+layout: default
+lang: ja
+title: "pCloud Pass（2026年11〜12月）— 暗号化済み Vault コピーとメールへの不正アクセス（マスター PW は安全）"
+description: "2026年11月27日公表（11/30〜12/2 続報）：パスワード管理サービス pCloud Pass が侵害され、メールアドレスと暗号化済み Vault コピーにアクセスされたことが判明。マスターパスワードは非流出。"
+image: "/featured/incidents/pcloud-pass-nov-2026/pcloud-pass-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/pcloud-pass-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>pCloud Pass — メールおよび暗号化済み Vault コピーへの不正アクセス</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-27</strong>（11/30〜12/2 続報） · <strong>2026-12-03</strong> 時点 · 出典: pCloud、BleepingComputer、SecurityWeek · 状況: <strong>数時間以内に封じ込め・修正済み、全セッション強制サインアウト実施</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月27日</strong>（11/30〜12/2 続報）、パスワード管理サービス <strong>pCloud Pass</strong> は、メールアドレスおよび<strong>暗号化済み Vault データのコピー</strong>への不正アクセスを確認しました。</p>
+  <ul>
+    <li><strong>影響範囲：</strong> ユーザーのメールアドレス（平文）とクライアント側暗号化済み Vault コピー（一般の pCloud クラウドストレージは無影響）。</li>
+    <li><strong>マスターパスワードは安全：</strong> サーバーに保存されていないため直接復号は不可。ただし<strong>脆弱・使い回しマスター PW</strong> の場合はオフライン解読リスクがあります。</li>
+    <li><strong>対応：</strong> 11/27 当日に数時間以内で封じ込め・修正し、全世界で強制ログアウトを実施しました。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">暗号化 Vault</div>
+    <div class="kpi-label">暗号化済み Vault コピーとメールアドレスにアクセス</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">マスター PW 0件</div>
+    <div class="kpi-label">マスターパスワード自体は流出・保存なし</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">オフライン解読</div>
+    <div class="kpi-label">脆弱なマスター PW はブルートフォース攻撃の恐れ</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">強制ログアウト</div>
+    <div class="kpi-label">数時間で遮断・修正し全セッションを失効</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>メールアドレス</strong></td><td><strong>平文露出</strong></td><td>一部ユーザー（件数非公開）。フィッシングへの警戒が必要。</td></tr>
+    <tr><td><strong>pCloud Pass Vault</strong></td><td><strong>暗号化状態</strong></td><td>マスター PW で暗号化済み。通常の pCloud ストレージは別系統で安全。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="pCloud Pass 侵害事案と暗号化 Vault に対するオフライン総当たりリスク。">
+  <defs>
+    <marker id="arr-pcloud-pass-nov-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 不審ログイン検知</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">ルクセンブルク IP の</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">端末 'pd' から試行</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-pcloud-pass-nov-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. 暗号化 Vault 取得</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">メールと暗号化済み</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">Vault コピーにアクセス</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-pcloud-pass-nov-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. 封じ込め・失効</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">数時間で遮断・修正し</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">全セッション強制ログアウト</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-pcloud-pass-nov-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. オフライン解析対策</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">弱いマスター PW の場合は</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">即時変更・主要 PW 更新</text>
+</svg>
+<figcaption>pCloud Pass 侵害事案と暗号化 Vault に対するオフライン総当たりリスク。</figcaption>
+</figure>
+<ul>
+  <li><strong>端末名「pd」の不審通知：</strong> 2FA 有効ユーザーでもルクセンブルクの pCloud IP 帯からのログイン警告が発生しました。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-27</strong></td><td>数時間以内に攻撃を検知・遮断し全セッションを強制終了。初期公表。</td></tr>
+    <tr><td><strong>2026-11-30〜12-02</strong></td><td>暗号化済み Vault コピーへのアクセスを認める続報・ユーザー通知。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>マスターパスワードの強化：</strong> 短い・使い回しの場合は直ちに長いパスフレーズへ変更し、Vault 内の重要アカウントの PW も更新する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/" target="_blank" rel="noopener noreferrer">BleepingComputer — pCloud Passの暗号化保管庫への不正アクセス報道（2026/12/02）</a></li>
+</ul>
+</section>

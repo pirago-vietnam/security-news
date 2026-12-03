@@ -1,0 +1,130 @@
+---
+layout: default
+title: "Tabechoku / Vivid Garden (11/2026) — Khai thác lỗ hổng dump DB ra ngoài, đóng sàn nông sản & cập nhật 01/12"
+description: "Công bố 30-11 (cập nhật 01-12-2026): Sàn nông sản Tabechoku bị khai thác lỗ hổng phần mềm dump DB ra vùng lưu trữ ngoài, ảnh hưởng người mua, nhà sản xuất (số TK ngân hàng) và Furusato Nozei; xác nhận không lộ số thẻ tín dụng đầy đủ."
+image: "/featured/incidents/tabechoku-nov-2026/tabechoku-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Tabechoku (食べチョク) — Khai thác lỗ hổng dump DB &amp; đính chính 01/12</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-30</strong> (xảy ra <strong>11-27</strong>, cập nhật <strong>12-01</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: Vivid Garden, ITmedia, Niigata Pref. · Trạng thái: <strong>Chức năng mua hàng vẫn tạm ngừng; đang khôi phục trên hạ tầng mới</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>30-11-2026</strong>, <strong>Vivid Garden</strong> công bố sàn nông sản <strong>Tabechoku</strong> bị tấn công vào chiều 27-11 qua một lỗ hổng phần mềm, buộc phải đóng website/app.</p>
+  <ul>
+    <li><strong>Cơ chế tấn công:</strong> Kẻ tấn công khai thác <strong>lỗ hổng phần mềm</strong> để xuất dữ liệu DB ra vùng lưu trữ truy cập được từ ngoài và lạm dụng credential tích hợp thanh toán trả sau <code>atone</code>.</li>
+    <li><strong>Dữ liệu ảnh hưởng:</strong> Người mua/thành viên (tên, email, IP, địa chỉ, SĐT, <code>bcrypt</code> PW), người đóng thuế <strong>Furusato Nozei</strong> (Niigata, Saitama, Nagasaki...), và <strong>nhà sản xuất</strong> (tài khoản ngân hàng nhận tiền, ngày sinh, số hóa đơn).</li>
+    <li><strong>Đính chính ngày 01-12:</strong> Xác nhận lịch sử hỏi đáp và thông tin thẻ tín dụng đăng ký (3 số cuối/hạn thẻ) <strong>không</strong> nằm trong dữ liệu bị xuất; số thẻ đầy đủ và CVV không được lưu trữ.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">Dump DB</div>
+    <div class="kpi-label">Khai thác lỗ hổng phần mềm xuất DB ra storage công khai</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">TK Ngân hàng</div>
+    <div class="kpi-label">Lộ thông tin tài khoản nhận tiền của nhà sản xuất &amp; Furusato Nozei</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Số thẻ đầy đủ</div>
+    <div class="kpi-label">Đính chính 01/12: không lộ thông tin thẻ tín dụng &amp; lịch sử hỏi đáp</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">Dừng mua hàng</div>
+    <div class="kpi-label">Đang dựng lại hệ thống trên môi trường mới tách biệt</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Người mua / Thành viên / Khách</strong></td><td><strong>Đang kiểm đếm</strong></td><td>Họ tên, email, IP, địa chỉ, SĐT, lịch sử đơn, mật khẩu hash <code>bcrypt</code>, dữ liệu <code>atone</code>.</td></tr>
+    <tr><td><strong>Nhà sản xuất (Nông dân)</strong></td><td><strong>Đang kiểm đếm</strong></td><td>Họ tên, địa chỉ, SĐT, <code>bcrypt</code> PW, <strong>tài khoản ngân hàng nhận tiền</strong>, số hóa đơn.</td></tr>
+    <tr><td><strong>Furusato Nozei (Thuế quê hương)</strong></td><td><strong>Nhiều địa phương</strong></td><td>Họ tên, địa chỉ, SĐT, email, thông tin One-Stop (Niigata, Saitama, TP Nagasaki...).</td></tr>
+    <tr><td><strong>Thẻ tín dụng &amp; Lịch sử hỏi đáp</strong></td><td><strong>0 (Đính chính 01/12)</strong></td><td>Không nằm trong dữ liệu xuất; số thẻ đầy đủ không được lưu.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Chuỗi khai thác lỗ hổng xuất DB và lộ trình khôi phục trên hạ tầng mới của Tabechoku.">
+  <defs>
+    <marker id="arr-tabechoku-nov-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Khai thác lỗ hổng</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Lợi dụng lỗi phần mềm</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">ngày 27/11 lúc 16:57</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-tabechoku-nov-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Dump DB ra ngoài</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Xuất bảng DB ra vùng</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">storage truy cập công khai</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-tabechoku-nov-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. Chặn &amp; Đóng sàn</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Đóng web/app 20:22;</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">xoay credential atone</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-tabechoku-nov-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Dựng hạ tầng mới</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Đính chính 01/12; khôi phục</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">trên môi trường tách biệt</text>
+</svg>
+<figcaption>Chuỗi khai thác lỗ hổng xuất DB và lộ trình khôi phục trên hạ tầng mới của Tabechoku.</figcaption>
+</figure>
+<ul>
+  <li><strong>Xuất DB ra vùng lưu trữ công khai:</strong> Cho thấy tiến trình backup/export hoặc bucket storage thiếu kiểm soát phân quyền truy cập mạng.</li>
+  <li><strong>Xoay vòng bí mật tích hợp kịp thời:</strong> Credential thanh toán trả sau <code>atone</code> bị lạm dụng đã được vô hiệu hóa lúc 23:50 cùng ngày.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-27 16:57 – 18:00</strong></td><td>Xảy ra truy cập trái phép và đội ngũ phát hiện bất thường.</td></tr>
+    <tr><td><strong>2026-11-27 20:22 – 23:50</strong></td><td>Đóng web/app Tabechoku, chặn hoàn toàn đường xâm nhập và thu hồi credential <code>atone</code>.</td></tr>
+    <tr><td><strong>2026-11-30</strong></td><td>Báo cáo sơ bộ PPC và công bố chính thức.</td></tr>
+    <tr><td><strong>2026-12-01</strong></td><td>Đính chính: xác nhận không lộ thông tin thẻ tín dụng đăng ký và lịch sử hỏi đáp.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Kiểm tra đối soát sao kê &amp; tài khoản ngân hàng:</strong> Nhà sản xuất cần kiểm tra tài khoản nhận thanh toán; người mua theo dõi sao kê <code>atone</code> và đổi mật khẩu nếu dùng lại nơi khác.</li>
+  <li><strong>Chặn export DB ra public storage:</strong> Tách biệt vùng lưu trữ sao lưu vào VPC riêng không có IP public.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://vivid-garden.co.jp/news/20261130-security-incident" target="_blank" rel="noopener noreferrer">Thông cáo chính thức của Vivid Garden về sự cố Tabechoku (30-11-2026)</a></li>
+  <li><a href="https://finwave.jp/archives/11349" target="_blank" rel="noopener noreferrer">FinWave Japan — phạm vi dữ liệu liên quan đến vụ Tabechoku (01-12-2026)</a></li>
+</ul>
+</section>

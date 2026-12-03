@@ -1,0 +1,129 @@
+---
+layout: default
+lang: ja
+title: "IIJ ISP向け MailSaaS（2026年11月）— サーバー不正アクセスで最大13社・309,342件のメール/PW 流出懸念"
+description: "2026年11月30日公表：IIJ の「ISP向けMailSaaSソリューション」のサーバー1台への不正アクセスにより、最大13社のISP・CATV、最大309,342件のメールアドレスとパスワードが外部閲覧された恐れ。"
+image: "/featured/incidents/iij-mailsaas-nov-2026/iij-mailsaas-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/iij-mailsaas-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>IIJ MailSaaS for ISPs — 最大13社・309,342件のメール/パスワード流出懸念</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-30</strong>（11/19端緒・11/26隔離） · <strong>2026-12-03</strong> 時点 · 出典: IIJ 公式プレスリリース、ITmedia · 状況: <strong>対象サーバー隔離済み（11/26）・各 ISP が PW 変更案内中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月30日</strong>、<strong>インターネットイニシアティブ（IIJ）</strong>は「<strong>ISP向けMailSaaSソリューション</strong>」を構成するサーバー1台への不正アクセスを公表しました。</p>
+  <ul>
+    <li><strong>影響規模：</strong> 最大 <strong>13社の ISP/CATV</strong>、最大 <strong>309,342件</strong>のメールアドレスおよびメールパスワードが外部から閲覧された可能性。</li>
+    <li><strong>無影響サービス：</strong> 法人向け「IIJセキュアMXサービス」、個人向け「IIJmio」、xSP/OEM 基盤は別システムのため<strong>無影響</strong>。</li>
+    <li><strong>対応状況：</strong> 11/26 に対象サーバーをネットワークから隔離。影響事業者がエンドユーザーへパスワード変更を案内中です。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">309,342件</div>
+    <div class="kpi-label">外部閲覧の恐れがあるメールアドレス＋パスワードの組</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">最大 13社</div>
+    <div class="kpi-label">影響を受ける可能性のある ISP / CATV 事業者数</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">法人・IIJmio 無影響</div>
+    <div class="kpi-label">IIJセキュアMX や IIJmio は独立基盤で安全</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">11/26 隔離済</div>
+    <div class="kpi-label">不正アクセス確認サーバーをネットワークから隔離</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ISP/CATV 利用者メール情報</strong></td><td><strong>最大 309,342件</strong></td><td>メールアドレスとメールパスワードの組（最大13社）。</td></tr>
+    <tr><td><strong>IIJセキュアMX / IIJmio 等</strong></td><td><strong>0件</strong></td><td>独立した別システムで運用されており影響なし。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="IIJ ISP向け MailSaaS 不正アクセスの検知から隔離・対応までの流れ。">
+  <defs>
+    <marker id="arr-iij-mailsaas-nov-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">1. 異常ログ相談</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/19 利用事業者から</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">不審な利用ログの相談</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-iij-mailsaas-nov-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. 不正アクセス確認</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/26 サーバー1台への</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">不正アクセスを確認</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-iij-mailsaas-nov-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. 最大30.9万件懸念</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">13社・309,342件の</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">メール/PW 閲覧の恐れ</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-iij-mailsaas-nov-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 隔離・PW 変更案内</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/26 サーバー隔離し</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">各 ISP から変更案内</text>
+</svg>
+<figcaption>IIJ ISP向け MailSaaS 不正アクセスの検知から隔離・対応までの流れ。</figcaption>
+</figure>
+<ul>
+  <li><strong>共用メール基盤のリスク：</strong> 複数 ISP を収容するサーバー1台の侵害が 30万件超の認証情報に影響を及ぼしました。</li>
+  <li><strong>メール乗っ取りの連鎖リスク：</strong> メールとパスワードが揃うと、他サービスのパスワードリセットを悪用される危険があります。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-19</strong></td><td>取引先事業者より不審な利用ログに関する相談を受領。</td></tr>
+    <tr><td><strong>2026-11-26</strong></td><td>サーバー1台への不正アクセス痕跡を確認し、ネットワークから隔離。</td></tr>
+    <tr><td><strong>2026-11-30</strong></td><td>IIJ がプレスリリースで公表。各 ISP が利用者へ PW 変更を順次案内。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>対象 ISP メールの PW 即時変更：</strong> 契約 ISP から案内があった場合は速やかに変更し、不審な自動転送設定の有無も確認する。</li>
+  <li><strong>使い回し PW の排除：</strong> 同一パスワードを他サービスで利用している場合はすべて変更する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://www.iij.ad.jp/news/pressrelease/2026/1130.html" target="_blank" rel="noopener noreferrer">IIJ公式発表：「ISP向けMailSaaSソリューション」への不正アクセスについて（2026/11/30）</a></li>
+  <li><a href="https://www.itmedia.co.jp/mobile/articles/2611/30/news079.html" target="_blank" rel="noopener noreferrer">ITmedia Mobile — IIJのISP向けメールシステムに不正アクセス（2026/11/30）</a></li>
+</ul>
+</section>

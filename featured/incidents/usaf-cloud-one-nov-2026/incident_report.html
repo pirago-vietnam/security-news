@@ -1,0 +1,125 @@
+---
+layout: default
+title: "US Air Force Cloud One (11/2026) — Xâm nhập control plane nền tảng đa đám mây quân đội Mỹ"
+description: "Công bố 27-11-2026: Nền tảng đa đám mây Cloud One của Không quân Mỹ (AWS, Azure, GCP, Oracle) bị khai thác lỗ hổng phần mềm xâm nhập control plane; phải tạm dừng di trú app và thu hồi quyền admin."
+image: "/featured/incidents/usaf-cloud-one-nov-2026/usaf-cloud-one-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>US Air Force &ldquo;Cloud One&rdquo; — Xâm nhập control plane nền tảng đa đám mây</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-27</strong> · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: AP News, The Guardian, SecurityWeek · Trạng thái: <strong>Đang làm sạch hệ thống; US Cyber Command điều tra</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Cuối tháng 11/2026 (<strong>27-11</strong>), truyền thông Mỹ đưa tin nền tảng đa đám mây <strong>Cloud One</strong> của Không quân Mỹ bị xâm nhập vào tầng điều khiển (<strong>control plane</strong>).</p>
+  <ul>
+    <li><strong>Phạm vi hạ tầng:</strong> Cloud One tích hợp AWS, Azure, GCP và Oracle phục vụ nhân sự, hậu cần, bảo trì, TICMS và CBC2; tuy nhiên nguồn tin AP mô tả sự cố <strong>không ảnh hưởng hệ thống mật hay tác chiến trọng yếu</strong>.</li>
+    <li><strong>Nguyên nhân:</strong> Khai thác lỗ hổng phần mềm chưa công bố chi tiết để truy cập <strong>control plane quản trị</strong> (phát hiện trong đợt nâng cấp hệ thống).</li>
+    <li><strong>Ứng phó:</strong> Tạm dừng di trú ứng dụng, chặn cập nhật phần mềm và thu hồi tạm thời một số quyền admin; US Cyber Command và Lầu Năm Góc chủ trì điều tra.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">Control Plane</div>
+    <div class="kpi-label">Khai thác lỗ hổng phần mềm xâm nhập tầng điều khiển đa đám mây</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">4 Cloud Lớn</div>
+    <div class="kpi-label">Nền tảng tích hợp AWS, Microsoft Azure, Oracle &amp; Google Cloud</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Dữ liệu mật</div>
+    <div class="kpi-label">Nguồn tin AP: không ảnh hưởng hệ thống mật / nhiệm vụ cốt lõi</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">Tạm dừng di trú</div>
+    <div class="kpi-label">Chặn cập nhật, thu hồi quyền admin, US Cyber Command điều tra</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Cloud One Control Plane</strong></td><td><strong>Bị xâm nhập</strong></td><td>Tạm dừng di trú app, chặn update và thu hồi một số quyền quản trị.</td></tr>
+    <tr><td><strong>Hệ thống mật &amp; Tác chiến</strong></td><td><strong>Không bị ảnh hưởng</strong></td><td>Theo nguồn tin AP News; chưa xác nhận có dữ liệu bị đánh cắp.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Sự cố xâm nhập tầng điều khiển (control plane) trên nền tảng đa đám mây USAF Cloud One.">
+  <defs>
+    <marker id="arr-usaf-cloud-one-nov-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Lỗ hổng phần mềm</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Khai thác lỗi trong</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">hạ tầng Cloud One</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-usaf-cloud-one-nov-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Chiếm Control Plane</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Truy cập trái phép tầng</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">điều khiển đa đám mây</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-usaf-cloud-one-nov-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. Phát hiện khi nâng cấp</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Phát hiện dấu vết trong</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">đợt nâng cấp (10–11/2026)</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-usaf-cloud-one-nov-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Cô lập &amp; Thu hồi quyền</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Dừng di trú app, thu hồi</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">admin; CyberCom điều tra</text>
+</svg>
+<figcaption>Sự cố xâm nhập tầng điều khiển (control plane) trên nền tảng đa đám mây USAF Cloud One.</figcaption>
+</figure>
+<ul>
+  <li><strong>Rủi ro tập trung tại Control Plane:</strong> Xâm nhập được control plane đa đám mây cho phép kiểm soát diện rộng dù không cần phá từng workload.</li>
+  <li><strong>Báo cáo cấp cao:</strong> Hội đồng An ninh Quốc gia (NSC) Nhà Trắng và US Cyber Command đã được báo cáo trực tiếp.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>10–11/2026</strong></td><td>Phát hiện sự cố trong quá trình nâng cấp hệ thống (nghi xâm nhập ban đầu có thể sớm hơn trong năm 2026).</td></tr>
+    <tr><td><strong>2026-11-27</strong></td><td>Báo chí công bố sự cố; Không quân Mỹ tạm dừng di trú, chặn update và thu hồi quyền admin.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Tách biệt mặt phẳng điều khiển (Control Plane) khỏi mạng quản trị thông thường:</strong> Áp dụng PAM/JIT access và MFA phần cứng cho mọi thao tác trên control plane cloud.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://www.theguardian.com/technology/2026/nov/27/hackers-breach-us-air-force-cloud-computing" target="_blank" rel="noopener noreferrer">The Guardian — bài đưa tin về vụ xâm nhập Cloud One (27-11-2026, ngày đưa tin)</a></li>
+  <li><a href="https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/" target="_blank" rel="noopener noreferrer">Associated Press qua SecurityWeek — vụ xâm nhập xảy ra từ đầu năm 2026, không phải ngày đưa tin (29-11-2026)</a></li>
+</ul>
+</section>

@@ -1,0 +1,130 @@
+---
+layout: default
+title: "easyDNS (11/2026) — Xâm nhập hệ thống giám sát, lộ ~100K user, ~600 AWS key khách hàng & 28.941 hash easyMail"
+description: "Công bố 27-11-2026: Nhà cung cấp DNS easyDNS bị xâm nhập hệ thống giám sát nội bộ từ 25-11, làm lộ ~100K user, ~600 AWS key BYOK của easyRoute53 (đã bị lạm dụng) và 28.941 hash SHA-256 không salt của easyMail."
+image: "/featured/incidents/easydns-nov-2026/easydns-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>easyDNS — Xâm nhập hệ thống giám sát, lộ ~600 AWS key khách hàng &amp; 100K user</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-27</strong> (xâm nhập <strong>11-25</strong>, phát hiện <strong>11-26</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: easyDNS (Mark E. Jeftovic), BleepingComputer, SecurityWeek · Trạng thái: <strong>Đã ngắt easyRoute53; cưỡng chế reset mật khẩu control panel</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>27-11-2026</strong>, CEO <strong>Mark E. Jeftovic</strong> của <strong>easyDNS Technologies</strong> công bố vụ xâm nhập nghiêm trọng xảy ra từ 25-11 làm lộ dữ liệu khách hàng và hàng trăm AWS key.</p>
+  <ul>
+    <li><strong>Nguyên nhân:</strong> Kẻ tấn công chiếm quyền một <strong>hệ thống giám sát nội bộ</strong> có tính năng thực thi lệnh trên nhiều máy chủ easyDNS, từ đó sao chép bảng DB và truy cập API credential.</li>
+    <li><strong>Thiệt hại AWS &amp; User:</strong> <strong>~100.000 user</strong> (tên, địa chỉ, email, SĐT, 4 số cuối thẻ Stripe/PayPal — không lộ số thẻ đầy đủ); <strong>~600 AWS key khách hàng (BYOK)</strong> + 150 sub-key cho dịch vụ <code>easyRoute53</code> (khoảng 550 khách hàng đã bị lạm dụng key thực tế).</li>
+    <li><strong>easyMail:</strong> Lộ <strong>28.941 hash SHA-256 không salt</strong> trên 14.780 domain kèm file cũ chứa <strong>6.413 mật khẩu SMTP</strong>.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">~600 AWS Keys</div>
+    <div class="kpi-label">Key BYOK khách hàng (+150 sub-key) bị lộ &amp; lạm dụng trên easyRoute53</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">~100.000</div>
+    <div class="kpi-label">User lộ thông tin liên hệ &amp; 4 số cuối thẻ (không lộ số thẻ đầy đủ)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">28.941 Hashes</div>
+    <div class="kpi-label">Hash SHA-256 không salt của easyMail (14.780 domain) + 6.413 SMTP pass</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Ngắt Route53</div>
+    <div class="kpi-label">Đã ngắt easyRoute53 và ép reset mật khẩu control panel</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Khách hàng chung</strong></td><td><strong>~100.000 user</strong></td><td>Tên, địa chỉ, email, SĐT, 4 số cuối thẻ (Stripe/PayPal). Không lộ số thẻ đầy đủ.</td></tr>
+    <tr><td><strong>easyRoute53 (AWS BYOK)</strong></td><td><strong>~600 key + 150 sub-key</strong></td><td>Khoảng 550 khách hàng bị lạm dụng key trái phép trên tài khoản AWS của họ.</td></tr>
+    <tr><td><strong>easyMail</strong></td><td><strong>28.941 hộp thư</strong></td><td>Hash mật khẩu <strong>SHA-256 không salt</strong> trên 14.780 domain + file cũ 6.413 mật khẩu SMTP.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Chuỗi xâm nhập từ hệ thống giám sát nội bộ dẫn tới lộ DB và lạm dụng ~600 AWS key khách hàng tại easyDNS.">
+  <defs>
+    <marker id="arr-easydns-nov-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Chiếm hệ thống giám sát</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Xâm nhập công cụ giám sát</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">có quyền chạy lệnh (25/11)</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-easydns-nov-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Nhảy ngang &amp; Dump DB</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Sao chép bảng ~100K user</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">&amp; 28.941 hash easyMail</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-easydns-nov-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. Chiếm ~600 AWS Key</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Lấy key BYOK easyRoute53</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">&amp; lạm dụng trên AWS KH</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-easydns-nov-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Ngắt Route53 &amp; Reset</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Cảnh báo 550 KH (26/11);</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">ép đổi MK &amp; thu hồi key</text>
+</svg>
+<figcaption>Chuỗi xâm nhập từ hệ thống giám sát nội bộ dẫn tới lộ DB và lạm dụng ~600 AWS key khách hàng tại easyDNS.</figcaption>
+</figure>
+<ul>
+  <li><strong>Hệ thống giám sát là điểm yếu chí mạng:</strong> Công cụ monitoring/RMM có quyền thực thi lệnh từ xa là mục tiêu vàng cho lateral movement.</li>
+  <li><strong>Lưu AWS Access Key tĩnh (BYOK) &amp; SHA-256 không salt:</strong> Dùng IAM Role cross-account (ExternalId) an toàn hơn nhiều so với giữ Access Key/Secret Key tĩnh của khách hàng; SHA-256 không salt rất dễ bị bẻ bằng rainbow table.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-25</strong></td><td>Kẻ tấn công bắt đầu xâm nhập hệ thống giám sát nội bộ easyDNS.</td></tr>
+    <tr><td><strong>2026-11-26 (Sáng)</strong></td><td>Khách hàng báo cáo AWS key bị dùng trái phép; easyDNS phát hiện đăng nhập AWS lạ và cảnh báo ~550 khách hàng BYOK.</td></tr>
+    <tr><td><strong>2026-11-27</strong></td><td>CEO Mark E. Jeftovic công bố chính thức; ngắt easyRoute53 và ép reset mật khẩu.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Xoay vòng ngay mọi AWS Access Key từng cấp cho easyDNS/bên thứ ba:</strong> Kiểm tra CloudTrail để phát hiện IAM user/role hoặc EC2/crypto-mining lạ được tạo từ 25-11.</li>
+  <li><strong>Chuyển từ BYOK Key tĩnh sang IAM Cross-Account Role:</strong> Tuyệt đối không lưu secret key tĩnh của khách hàng trong DB.</li>
+  <li><strong>Đổi mật khẩu easyMail:</strong> Hash SHA-256 không salt dễ bị bẻ khóa nhanh chóng.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://easydns.com/blog/2026/11/27/easydns-data-breach/" target="_blank" rel="noopener noreferrer">Thông báo chính thức của easyDNS về sự cố dữ liệu (27-11-2026)</a></li>
+  <li><a href="https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/" target="_blank" rel="noopener noreferrer">easyDNS — khuyến cáo chính thức về xoay vòng khóa AWS (26-11-2026)</a></li>
+  <li><a href="https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/" target="_blank" rel="noopener noreferrer">BleepingComputer — dữ liệu khách hàng và khóa AWS liên quan đến sự cố easyDNS</a></li>
+</ul>
+</section>

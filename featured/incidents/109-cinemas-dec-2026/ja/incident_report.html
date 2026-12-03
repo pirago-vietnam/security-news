@@ -1,0 +1,129 @@
+---
+layout: default
+lang: ja
+title: "109シネマズ / 東急レクリエーション（2026年12月）— 不正アクセスで最大91,364件流出の恐れ・オンライン販売停止"
+description: "2026年12月2日公表：109シネマズ公式サイトへの不正アクセスによりオンラインチケット販売を全面停止。過去のウェブキャンペーン応募者最大91,364件流出の恐れ。"
+image: "/featured/incidents/109-cinemas-dec-2026/109-cinemas-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/109-cinemas-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>109シネマズ — 不正アクセスでオンライン販売停止＆最大91,364件流出の恐れ</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-02</strong>（12/1検知） · <strong>2026-12-03</strong> 時点 · 出典: 109シネマズ / 東急レクリエーション、ITmedia · 状況: <strong>オンラインチケット販売停止継続（劇場窓口・券売機のみ）</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月2日</strong>、<strong>東急レクリエーション</strong>は「<strong>109シネマズ</strong>」公式サイトへの不正アクセスを公表し、12月1日夜からオンラインチケット販売を含む Web サービスを全面停止しています。</p>
+  <ul>
+    <li><strong>影響規模：</strong> 2014年8月〜2024年2月のウェブキャンペーン応募者情報 <strong>最大91,364件</strong>（氏名・メール・電話・住所・職業・年齢・シネマポイント会員番号）が流出した恐れ。</li>
+    <li><strong>非流出情報：</strong> <strong>クレジットカード情報は含まれていません</strong>。</li>
+    <li><strong>運用への影響：</strong> 12月3日時点もオンライン販売は停止中で、当日券のみ劇場窓口・自動券売機で販売されています。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">最大91,364件</div>
+    <div class="kpi-label">過去キャンペーン応募者情報（2014〜2024年）流出の恐れ</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">販売全面停止</div>
+    <div class="kpi-label">オンラインチケット販売・公式サイト停止継続</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">カード情報 0件</div>
+    <div class="kpi-label">クレジットカード情報は含まれず</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">12/1 → 12/3</div>
+    <div class="kpi-label">12/1未明検知・夜に全面停止、復旧時期未定</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>キャンペーン応募者情報</strong></td><td><strong>最大91,364件</strong></td><td>氏名・メール・電話・住所・職業・年齢・シネマポイント会員番号（2014〜2024年）。</td></tr>
+    <tr><td><strong>チケット販売ページ</strong></td><td><strong>影響調査中</strong></td><td>影響有無の確認のため 12/1 夜から全面停止。</td></tr>
+    <tr><td><strong>クレジットカード情報</strong></td><td><strong>0件</strong></td><td>対象データに含まれないことを確認。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="109シネマズ不正アクセスに伴うサイト停止と調査対応の流れ。">
+  <defs>
+    <marker id="arr-109-cinemas-dec-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 不正アクセス検知</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">12/1 未明に映画情報</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">ページへの侵入を検知</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-109-cinemas-dec-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. オンライン販売停止</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">12/1 夜に全 Web 基盤と</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">チケット販売を停止</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-109-cinemas-dec-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. 流出懸念を公表</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">12/2 最大91,364件の</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">流出可能性を公表</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-109-cinemas-dec-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 窓口販売のみ継続</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">劇場窓口・券売機で</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">当日券販売を継続</text>
+</svg>
+<figcaption>109シネマズ不正アクセスに伴うサイト停止と調査対応の流れ。</figcaption>
+</figure>
+<ul>
+  <li><strong>長期残存データのリスク：</strong> 約10年分（2014〜2024年）のキャンペーン応募データが Web 関連環境に残存していました。</li>
+  <li><strong>基盤分離の重要性：</strong> 作品情報ページへの侵入を機に、チケット販売系統まで全面停止せざるを得ない構成となっていました。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-12-01 未明</strong></td><td>映画情報ページへの不正アクセスを検知し公開停止・ログ保全。</td></tr>
+    <tr><td><strong>2026-12-01 夜</strong></td><td>チケット販売ページへの影響調査のため全 Web サービスを停止。</td></tr>
+    <tr><td><strong>2026-12-02〜03</strong></td><td>最大91,364件の流出懸念を公表。劇場窓口・券売機での当日券販売を継続。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>キャンペーンデータの保持期限（TTL）徹底：</strong> 終了した販促データは速やかに削除・オフライン隔離し、Web 環境に残さない。</li>
+  <li><strong>情報公開サイトと決済/発券基盤の完全分離：</strong> CMS 側の侵害が予約・発券システムへ波及しない構成にする。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://www.tokyu-rec.co.jp/news/6065/" target="_blank" rel="noopener noreferrer">東急レクリエーション公式発表：109シネマズ公式サイトへの不正アクセス（2026/12/02）</a></li>
+</ul>
+</section>

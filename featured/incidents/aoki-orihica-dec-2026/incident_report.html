@@ -1,0 +1,124 @@
+---
+layout: default
+title: "AOKI / ORIHICA Online Shop (12/2026) — Nguy cơ lộ dữ liệu qua nhà thầu phụ cấp 2 ASUKA Account Protection"
+description: "Công bố 02-12-2026: Cửa hàng trực tuyến AOKI và ORIHICA đối mặt nguy cơ lộ dữ liệu khách hàng do hệ thống chống đăng nhập trái phép ASUKA Account Protection của nhà thầu phụ cấp 2 bị xâm nhập."
+image: "/featured/incidents/aoki-orihica-dec-2026/aoki-orihica-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>AOKI / ORIHICA Online Shop — Sự cố chuỗi cung ứng qua nhà thầu phụ cấp 2 (ASUKA)</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-02</strong> · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: AOKI Holdings, ITmedia · Trạng thái: <strong>Đã chặn đường xâm nhập; đang kiểm đếm phạm vi</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>02-12-2026</strong>, <strong>AOKI Holdings</strong> thông báo dữ liệu khách hàng của cửa hàng trực tuyến <strong>AOKI</strong> và <strong>ORIHICA</strong> có nguy cơ bị lộ do sự cố tại nhà thầu phụ cấp 2.</p>
+  <ul>
+    <li><strong>Nguyên nhân chuỗi cung ứng:</strong> Hệ thống vận hành TMĐT của AOKI (do <strong>Diamond Head</strong> phụ trách) sử dụng dịch vụ chống đăng nhập trái phép <strong>ASUKA Account Protection</strong> của <strong>Akuru Inc. (nhà thầu phụ cấp 2)</strong>, và hệ thống này đã bị truy cập trái phép.</li>
+    <li><strong>Phạm vi:</strong> Số lượng cụ thể đang điều tra; <strong>không lộ thông tin thẻ tín dụng</strong>.</li>
+    <li><strong>Trạng thái:</strong> Akuru đã chặn đường xâm nhập; AOKI đã lập ban ứng phó và báo cáo Ủy ban Bảo vệ Thông tin Cá nhân Nhật Bản (PPC). Chưa ghi nhận thiệt hại thứ cấp.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">Nhà thầu cấp 2</div>
+    <div class="kpi-label">Xâm nhập vào ASUKA Account Protection (Akuru Inc.)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">Đang kiểm đếm</div>
+    <div class="kpi-label">Số lượng khách hàng AOKI &amp; ORIHICA đang được xác định</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Thẻ tín dụng</div>
+    <div class="kpi-label">Dữ liệu thẻ thanh toán không bị ảnh hưởng</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Đã chặn luồng</div>
+    <div class="kpi-label">Báo cáo PPC Nhật Bản; chưa ghi nhận rò rỉ/lạm dụng</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Khách hàng AOKI &amp; ORIHICA Online</strong></td><td><strong>Đang điều tra</strong></td><td>Có nguy cơ lộ dữ liệu khách hàng lưu qua tích hợp chống gian lận.</td></tr>
+    <tr><td><strong>Thông tin thẻ tín dụng</strong></td><td><strong>0</strong></td><td>Không nằm trong phạm vi dữ liệu bị ảnh hưởng.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Chuỗi cung ứng 3 tầng dẫn tới rủi ro rò rỉ dữ liệu tại AOKI / ORIHICA.">
+  <defs>
+    <marker id="arr-aoki-orihica-dec-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">1. AOKI / ORIHICA</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Ủy thác vận hành TMĐT</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">cho Diamond Head</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-aoki-orihica-dec-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">2. Nhà thầu cấp 2</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Tích hợp chống gian lận</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">ASUKA (Akuru Inc.)</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-aoki-orihica-dec-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. Xâm nhập ASUKA</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Bên thứ ba truy cập</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">trái phép hệ thống Akuru</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-aoki-orihica-dec-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Chặn &amp; Báo cáo</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Akuru chặn đường vào;</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">AOKI báo PPC điều tra</text>
+</svg>
+<figcaption>Chuỗi cung ứng 3 tầng dẫn tới rủi ro rò rỉ dữ liệu tại AOKI / ORIHICA.</figcaption>
+</figure>
+<ul>
+  <li><strong>Rủi ro từ nhà thầu phụ cấp 2 (4th-party risk):</strong> Ngay cả công cụ bảo mật chống đăng nhập trái phép cũng có thể trở thành điểm yếu nếu nhận quá nhiều PII.</li>
+  <li><strong>Chưa có bằng chứng trích xuất:</strong> Hiện chưa xác nhận dữ liệu đã bị tuồn ra ngoài hay bị lạm dụng, nhưng chưa thể loại trừ khả năng bị xem trái phép.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-12-02</strong></td><td>AOKI Holdings công bố sự cố tại Akuru (ASUKA Account Protection), báo cáo PPC và phối hợp điều tra phạm vi.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Kiểm soát dữ liệu chia sẻ cho dịch vụ chống gian lận:</strong> Chỉ truyền hash hoặc token ẩn danh thay vì họ tên/địa chỉ/email gốc khi tích hợp công cụ WAF/anti-fraud bên thứ ba.</li>
+  <li><strong>Quản lý nhà thầu phụ cấp 2:</strong> Yêu cầu đối tác vận hành khai báo đầy đủ các sub-processor và cam kết thông báo sự cố trong vòng 24 giờ.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://www.itmedia.co.jp/news/article/2612/03/2000003677/" target="_blank" rel="noopener noreferrer">ITmedia NEWS — rủi ro lộ dữ liệu tại cửa hàng trực tuyến AOKI và ORIHICA (03-12-2026)</a></li>
+</ul>
+</section>

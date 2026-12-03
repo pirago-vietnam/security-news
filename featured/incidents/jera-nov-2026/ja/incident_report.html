@@ -1,0 +1,127 @@
+---
+layout: default
+lang: ja
+title: "JERA（2026年11月）— 社内システムへの不正アクセスで428件超流出（発電・電力供給は無影響）"
+description: "2026年11月29〜30日公表：株式会社 JERA の社内システムが外部から不正アクセスを受け、メールアドレスや取引先情報など428件超が流出。発電・電力供給設備への影響はなし。"
+image: "/featured/incidents/jera-nov-2026/jera-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/jera-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>JERA — 社内システム不正アクセスによる428件超の情報流出</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-29</strong>（11/30続報） · <strong>2026-12-03</strong> 時点 · 出典: 株式会社 JERA、SecurityWeek、The Record · 状況: <strong>全容調査中・発電および電力供給は通常通り稼働</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge med">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月29〜30日</strong>、国内最大の発電会社である <strong>JERA</strong> は、社内システムへの外部不正アクセスを公表しました。</p>
+  <ul>
+    <li><strong>影響範囲：</strong> メールアドレスや取引先情報を含む <strong>428件超</strong>のレコード流出を確認。</li>
+    <li><strong>重要インフラは無影響：</strong> 発電所の運転制御システムや電力供給の安定性には<strong>一切影響なし</strong>と明言。</li>
+    <li><strong>補足：</strong> 先行して発生したメール配信委託先（アララ社）経由の事案とは別の社内システム事案です。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num med">428件超</div>
+    <div class="kpi-label">流出が確認されたメール・取引先情報等のレコード数</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">電力供給 無影響</div>
+    <div class="kpi-label">発電所制御システム（OT）への影響はゼロ</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">社内 IT 侵入</div>
+    <div class="kpi-label">外部からの不正アクセスを確認（攻撃元未特定）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">調査継続</div>
+    <div class="kpi-label">影響範囲の詳細な精査を進行中</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>メール・取引先情報</strong></td><td><strong>428件超</strong></td><td>社内システムから外部へ持ち出されたレコード。</td></tr>
+    <tr><td><strong>発電制御システム（OT）</strong></td><td><strong>0件（無影響）</strong></td><td>IT ネットワークと分離されており正常稼働。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="JERA 社内システム不正アクセスの影響範囲と OT 制御基盤の分離状況。">
+  <defs>
+    <marker id="arr-jera-nov-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 社内 IT へ侵入</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">外部から社内情報系</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">システムへ不正アクセス</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-jera-nov-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. 428件超を窃取</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">メール・取引先情報を</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">外部へ持ち出し</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-jera-nov-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">3. OT 基盤を保護</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">発電制御システムは</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">分離されており無影響</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-jera-nov-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">4. 公表・調査継続</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/29・30 に公表し</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">全容調査を継続</text>
+</svg>
+<figcaption>JERA 社内システム不正アクセスの影響範囲と OT 制御基盤の分離状況。</figcaption>
+</figure>
+<ul>
+  <li><strong>IT/OT 分離の有効性：</strong> 情報系システムが侵害されても発電所の制御系へ波及しないネットワーク分離が機能しました。</li>
+  <li><strong>取引先なりすまし警戒：</strong> 流出した連絡先を悪用した BEC（ビジネスメール詐欺）への注意が必要です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-29</strong></td><td>JERA が不正アクセスに関する第1報を公表。</td></tr>
+    <tr><td><strong>2026-11-30</strong></td><td>第2報で428件の流出を確認。発電・供給への影響なしと説明。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>IT/OT ネットワーク分離の維持・監査：</strong> 境界ゲートウェイのログ監視を強化する。</li>
+  <li><strong>取引先への BEC 注意喚起：</strong> 振込先変更などを装う不審メールに注意するよう周知する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://therecord.media/japan-jera-cyberattack-energy" target="_blank" rel="noopener noreferrer">The Record — JERAへの不正アクセスと同社の続報（2026/11/30）</a></li>
+</ul>
+</section>

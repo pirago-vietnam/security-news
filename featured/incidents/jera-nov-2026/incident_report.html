@@ -1,0 +1,125 @@
+---
+layout: default
+title: "JERA (11/2026) — Truy cập trái phép hệ thống nội bộ, lộ 428+ bản ghi đối tác (hạ tầng điện an toàn)"
+description: "Công bố 29–30/11/2026: Tập đoàn điện lực lớn nhất Nhật Bản JERA bị truy cập trái phép vào hệ thống nội bộ làm lộ ít nhất 428 bản ghi email/đối tác; hệ thống phát điện và cung cấp điện an toàn."
+image: "/featured/incidents/jera-nov-2026/jera-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>JERA — Truy cập trái phép hệ thống nội bộ (428+ bản ghi, hạ tầng điện an toàn)</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-29</strong> (cập nhật <strong>11-30</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: JERA, SecurityWeek, The Record · Trạng thái: <strong>Đang điều tra phạm vi đầy đủ; vận hành phát điện bình thường</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge med">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>29–30/11/2026</strong>, <strong>JERA</strong> (nhà sản xuất điện lớn nhất Nhật Bản) xác nhận một hệ thống nội bộ bị truy cập trái phép từ bên ngoài.</p>
+  <ul>
+    <li><strong>Phạm vi:</strong> Xác nhận <strong>428 bản ghi</strong> bị rò rỉ (có thể gồm địa chỉ email và thông tin đối tác kinh doanh).</li>
+    <li><strong>Hạ tầng trọng yếu an toàn:</strong> JERA khẳng định sự cố <strong>không ảnh hưởng</strong> đến hệ thống điều khiển vận hành nhà máy điện hay ổn định cung cấp điện.</li>
+    <li><strong>Lưu ý:</strong> Sự cố này tách biệt với vụ rò rỉ ~30.000 email qua nhà cung cấp gửi mail Arara trong chiến dịch "JERA Sunday" trước đó.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num med">428+ Bản ghi</div>
+    <div class="kpi-label">Email và thông tin đối tác kinh doanh xác nhận bị trích xuất</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Điện lực an toàn</div>
+    <div class="kpi-label">Không ảnh hưởng vận hành phát điện và cung cấp điện</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">Hệ thống nội bộ</div>
+    <div class="kpi-label">Truy cập trái phép từ bên ngoài vào mạng văn phòng/IT</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">Đang điều tra</div>
+    <div class="kpi-label">Chưa công bố danh tính nhóm tấn công</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Email &amp; Thông tin đối tác</strong></td><td><strong>428+ bản ghi</strong></td><td>Dữ liệu trích xuất từ hệ thống IT nội bộ.</td></tr>
+    <tr><td><strong>Hệ thống OT / Phát điện</strong></td><td><strong>0 (An toàn)</strong></td><td>Tách biệt hoàn toàn, cung cấp điện ổn định bình thường.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Phạm vi sự cố IT tại JERA và sự tách biệt an toàn với hệ thống vận hành phát điện (OT).">
+  <defs>
+    <marker id="arr-jera-nov-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Xâm nhập IT nội bộ</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Truy cập trái phép từ</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">bên ngoài vào hệ thống IT</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-jera-nov-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Trích xuất dữ liệu</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Rò rỉ 428+ bản ghi</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">email &amp; thông tin đối tác</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-jera-nov-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">3. Bảo toàn OT điện lực</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Hệ thống phát điện tách</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">biệt, không bị ảnh hưởng</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-jera-nov-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">4. Công bố &amp; Điều tra</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Báo cáo 29–30/11 và</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">tiếp tục rà soát phạm vi</text>
+</svg>
+<figcaption>Phạm vi sự cố IT tại JERA và sự tách biệt an toàn với hệ thống vận hành phát điện (OT).</figcaption>
+</figure>
+<ul>
+  <li><strong>Tách biệt IT và OT phát huy tác dụng:</strong> Nhờ cô lập mạng văn phòng khỏi mạng điều khiển nhà máy điện, sự cố không gây gián đoạn năng lượng quốc gia.</li>
+  <li><strong>Rủi ro phishing đối tác B2B:</strong> Thông tin đối tác bị lộ có thể bị lợi dụng để gửi email giả mạo (BEC) trong chuỗi cung ứng.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-29</strong></td><td>JERA ra thông báo đầu tiên về việc phát hiện truy cập trái phép.</td></tr>
+    <tr><td><strong>2026-11-30</strong></td><td>Báo cáo thứ hai xác nhận 428 bản ghi bị trích xuất; khẳng định cung cấp điện an toàn.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Duy trì phân vùng chặt IT/OT:</strong> Tiếp tục kiểm soát nghiêm ngặt cổng kết nối giữa mạng doanh nghiệp và hạ tầng năng lượng.</li>
+  <li><strong>Cảnh báo đối tác về BEC:</strong> Nhắc nhở đối tác xác minh qua kênh phụ nếu có email yêu cầu đổi tài khoản thanh toán.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://therecord.media/japan-jera-cyberattack-energy" target="_blank" rel="noopener noreferrer">The Record — sự cố truy cập trái phép tại JERA và cập nhật của công ty (30-11-2026)</a></li>
+</ul>
+</section>

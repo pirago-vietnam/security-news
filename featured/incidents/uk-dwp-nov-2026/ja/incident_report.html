@@ -1,0 +1,127 @@
+---
+layout: default
+lang: ja
+title: "英雇用年金省（DWP）（2026年11月）— AI 悪用疑いのサイバー攻撃で福祉オンライン窓口を一時停止"
+description: "2026年11月28日公表：英 DWP は 11月26日に検知した AI 活用型のサイバー攻撃を受け、Universal Credit や年金等のオンライン窓口を予防停止。データ流出の証拠はなく12月初旬から順次復旧。"
+image: "/featured/incidents/uk-dwp-nov-2026/uk-dwp-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/uk-dwp-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>英 DWP — AI 活用のサイバー攻撃による公的福祉ポータルの一時停止</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-28</strong>（11/26検知） · <strong>2026-12-03</strong> 時点 · 出典: The Guardian、Computing、ITV、NCSC · 状況: <strong>Universal Credit は12月初旬より段階復旧・給付金支払いは継続</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge high">CYBER INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月28日</strong>、英国の<strong>雇用年金省（DWP）</strong>は、11月26日に検知した計画的サイバー攻撃により、主要福祉ポータルを一時停止したことを公表しました。</p>
+  <ul>
+    <li><strong>停止窓口：</strong> Universal Credit、State Pension、PIP、Tell Us Once（定期給付の支払いおよび電話・窓口対応は通常通り継続）。</li>
+    <li><strong>AI 悪用の兆候：</strong> 攻撃の速度・振る舞いから、<strong>AI ツールを活用したサイバー攻撃</strong>であると英当局が指摘。</li>
+    <li><strong>データ・復旧：</strong> 初期調査では<strong>個人情報流出の証拠は確認されておらず</strong>、12月初旬から Universal Credit が段階的に再開しています。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">4つの公的窓口</div>
+    <div class="kpi-label">Universal Credit・年金・PIP・Tell Us Once を停止</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">AI 活用攻撃</div>
+    <div class="kpi-label">高度な自動化・AI ツールによる攻撃と指摘</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">流出証拠 0件</div>
+    <div class="kpi-label">現時点で市民データの侵害証拠なし</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">給付継続・再開</div>
+    <div class="kpi-label">支払い継続、12月初旬から UC を段階復旧</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>DWP オンライン窓口</strong></td><td><strong>11/26 停止</strong></td><td>Universal Credit（12月初旬再開）、State Pension、PIP、Tell Us Once。</td></tr>
+    <tr><td><strong>市民データ・給付処理</strong></td><td><strong>影響なし</strong></td><td>データ流出の証拠なし。定期給付は遅延なく継続。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="英 DWP における予防的ポータル停止と段階復旧の対応。">
+  <defs>
+    <marker id="arr-uk-dwp-nov-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 異常通信検知</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/26 AI 活用型の</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">不審アクセスを検知</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-uk-dwp-nov-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. 予防的シャットダウン</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">福祉ポータル群を</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">即時オフライン化</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-uk-dwp-nov-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. NCSC と調査</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">個人データ流出なしを</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">初期調査で確認</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-uk-dwp-nov-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 段階的な再開</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">12月初旬 UC 再開・</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">給付支払い継続</text>
+</svg>
+<figcaption>英 DWP における予防的ポータル停止と段階復旧の対応。</figcaption>
+</figure>
+<ul>
+  <li><strong>予防停止と給付基盤の分離：</strong> オンライン申請窓口を止めても定期給付のバックエンド処理が止まらない分離設計が機能しました。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-26</strong></td><td>異常なアクティビティを検知し、各ポータルを予防的にオフライン化。</td></tr>
+    <tr><td><strong>2026-11-28</strong></td><td>DWP が計画的サイバー攻撃であることを公式確認。</td></tr>
+    <tr><td><strong>2026年12月初旬</strong></td><td>Universal Credit のオンライン窓口を段階的に復旧。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>公的ポータルのサーキットブレーカー設計：</strong> 受付フロントと給付基幹処理を分離し、フロント停止時も支払いを維持できる構成にする。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services" target="_blank" rel="noopener noreferrer">GOV.UK公式発表：DWPオンラインサービスの一部停止について（2026/11/27、12/02更新）</a></li>
+  <li><a href="https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/" target="_blank" rel="noopener noreferrer">AP通信／SecurityWeek — 英DWPがサイバー攻撃を確認（2026/11/30）</a></li>
+</ul>
+</section>

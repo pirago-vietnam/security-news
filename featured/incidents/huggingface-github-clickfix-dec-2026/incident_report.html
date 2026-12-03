@@ -1,0 +1,127 @@
+---
+layout: default
+title: "Hugging Face & GitHub (12/2026) — Chiến dịch 3.501 HF Spaces & 1.559 repo GitHub phát tán ClickFix infostealer"
+description: "JFrog công bố 01-12-2026: Chiến dịch tự động tạo 3.501 Hugging Face Spaces và 1.559 repo GitHub bơm ~340.000 sao giả, lừa người dùng chạy lệnh ClickFix PowerShell để cài mã độc đánh cắp mật khẩu & dùng EtherHiding C2."
+image: "/featured/incidents/huggingface-github-clickfix-dec-2026/huggingface-github-clickfix-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Hugging Face &amp; GitHub — Chiến dịch 3.501 Spaces &amp; 1.559 repo phát tán ClickFix</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-01</strong> (tải lên <strong>11-29–30</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: JFrog Security Research, The Hacker News · Trạng thái: <strong>GitHub đã gỡ ~500 repo đợt đầu; hai nền tảng đang tiếp tục điều tra</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">MALWARE CAMPAIGN</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>01-12-2026</strong>, <strong>JFrog</strong> phanh phui chiến dịch phát tán mã độc quy mô lớn lợi dụng <strong>Hugging Face Spaces</strong> và <strong>GitHub</strong> với tốc độ tạo ~1 repo mỗi 30 giây.</p>
+  <ul>
+    <li><strong>Hạ tầng mồi nhử:</strong> <strong>3.501 Hugging Face Spaces</strong> (trên 175 tài khoản cũ/bị chiếm) dẫn về <strong>1.559 repo GitHub</strong> được bơm <strong>~340.000 sao giả</strong> (~200 sao/repo).</li>
+    <li><strong>Kỹ thuật ClickFix &amp; EtherHiding:</strong> Lừa nạn nhân sao chép lệnh cài đặt, nhấn <code>Win+R</code> dán chạy PowerShell tải Windows infostealer (đánh cắp mật khẩu trình duyệt, cookie, clipboard, ảnh màn hình, token Steam/Roblox). C2 ẩn qua smart contract Ethereum (<strong>EtherHiding</strong>).</li>
+    <li><strong>Xử lý:</strong> GitHub đã gỡ ~500 repo ở đợt trước; cả Hugging Face và GitHub đang rà soát gỡ bỏ mạng lưới còn lại.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">3.501 Spaces</div>
+    <div class="kpi-label">Hugging Face Spaces (+201 model repo) đóng vai trò mồi nhử</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">1.559 Repos</div>
+    <div class="kpi-label">Kho GitHub trên 1.557 tài khoản nhận ~340.000 sao giả</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">ClickFix + C2</div>
+    <div class="kpi-label">Ép chạy PowerShell qua Win+R; C2 phân giải qua Ethereum</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">~500 Đã gỡ</div>
+    <div class="kpi-label">GitHub đã gỡ đợt đầu; tiếp tục phối hợp điều tra</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Hugging Face</strong></td><td><strong>3.501 Spaces + 201 models</strong></td><td>Trên 175 tài khoản (nhiều tài khoản tạo từ 2025 nghi bị chiếm quyền).</td></tr>
+    <tr><td><strong>GitHub</strong></td><td><strong>1.559 repo / 1.557 TK</strong></td><td>Bơm ~340.000 sao giả; chuyển hướng tới trang release giả <code>rateclue[.]com</code>.</td></tr>
+    <tr><td><strong>IOC chính</strong></td><td><strong>Infostealer + EtherHiding</strong></td><td>Tên miền: <code>rateclue[.]com</code>, <code>voltolse[.]com</code>, <code>tefhvibe[.]com</code>, <code>buggergame[.]onl</code>, <code>simpol[.]info</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Chuỗi tấn công ClickFix lợi dụng Hugging Face Spaces, GitHub sao giả và Ethereum C2.">
+  <defs>
+    <marker id="arr-huggingface-github-clickfix-dec-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">1. Mồi nhử HF Spaces</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">3.501 Spaces giả tool/</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">cheat dẫn về GitHub</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-huggingface-github-clickfix-dec-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">2. Bơm 340K sao giả</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">1.559 repo tạo uy tín ảo</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">dẫn tới rateclue[.]com</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-huggingface-github-clickfix-dec-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. Chiêu ClickFix</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Dụ nhấn Win+R chạy</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">PowerShell tải infostealer</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-huggingface-github-clickfix-dec-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">4. Đánh cắp &amp; EtherHiding</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Lấy PW, cookie, Steam;</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">đổi C2 qua Ethereum</text>
+</svg>
+<figcaption>Chuỗi tấn công ClickFix lợi dụng Hugging Face Spaces, GitHub sao giả và Ethereum C2.</figcaption>
+</figure>
+<ul>
+  <li><strong>Sao GitHub không còn là thước đo tin cậy:</strong> Kẻ tấn công dùng mạng lưới 1.557 tài khoản tự tặng chéo ~200 sao cho mỗi repo để qua mặt bộ lọc.</li>
+  <li><strong>EtherHiding chống gỡ bỏ C2:</strong> Hợp đồng thông minh Ethereum được cập nhật 14 lần để đổi domain C2 (<code>voltolse[.]com</code> → <code>tefhvibe[.]com</code>) mà không cần sửa binary.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Giữa 11/2026</strong></td><td>Tạo hàng loạt tài khoản GitHub mới; đợt đầu ~500 repo bị GitHub gỡ bỏ.</td></tr>
+    <tr><td><strong>2026-11-29 – 30</strong></td><td>Tải lên đợt mới liên tục ~11 giờ (1 repo mỗi 30 giây).</td></tr>
+    <tr><td><strong>2026-12-01</strong></td><td>JFrog công bố báo cáo kỹ thuật; Hugging Face và GitHub tiếp tục xử lý.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Cấm tuyệt đối thao tác ClickFix (Win+R / dán lệnh từ web):</strong> Đào tạo kỹ sư không bao giờ dán lệnh PowerShell/bash từ trang tải file hay hướng dẫn sửa lỗi CAPTCHA.</li>
+  <li><strong>Chặn IOC trên DNS/Firewall:</strong> Chặn <code>rateclue[.]com</code>, <code>tefhvibe[.]com</code>, <code>voltolse[.]com</code>, <code>buggergame[.]onl</code>, <code>simpol[.]info</code>.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/" target="_blank" rel="noopener noreferrer">JFrog Security Research — nghiên cứu chiến dịch ClickFix trên Hugging Face Spaces và GitHub (01-12-2026)</a></li>
+</ul>
+</section>

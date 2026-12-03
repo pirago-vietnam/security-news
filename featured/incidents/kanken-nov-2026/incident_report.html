@@ -1,0 +1,124 @@
+---
+layout: default
+title: "Hiệp hội Kiểm định Kanji Nhật Bản (11–12/2026) — Tạm đóng 8 dịch vụ web do tấn công mạng"
+description: "Công bố 27–30/11 (cập nhật 02-12-2026): Hiệp hội Kiểm định Năng lực Kanji Nhật Bản (漢検) bị truy cập trái phép, phải tạm đóng 8 dịch vụ web (tra cứu kết quả, My Page, đặt sách); My Page mở lại ngày 02-12."
+image: "/featured/incidents/kanken-nov-2026/kanken-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Hiệp hội Kiểm định Kanji Nhật Bản (漢検) — Tạm đóng 8 dịch vụ web do tấn công mạng</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-27</strong> (cập nhật <strong>12-02</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: kanken.or.jp, Security-NEXT · Trạng thái: <strong>My Page mở lại 02/12; các dịch vụ còn lại đang kiểm tra</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge med">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Từ ngày <strong>27–30/11/2026</strong>, <strong>Hiệp hội Kiểm định Năng lực Kanji Nhật Bản (漢検)</strong> thông báo bị tấn công mạng (truy cập trái phép), buộc phải tạm dừng <strong>8 dịch vụ web</strong> để điều tra.</p>
+  <ul>
+    <li><strong>Dịch vụ bị ảnh hưởng:</strong> Tra cứu kết quả thi địa điểm công khai, My Page thí sinh cá nhân/tập thể, cổng TEAChannel, Logical Writing Training, đặt sách tập thể...</li>
+    <li><strong>Dữ liệu an toàn:</strong> <strong>Không lộ thông tin thẻ tín dụng / thanh toán</strong> (các dịch vụ bị ảnh hưởng không lưu trữ dữ liệu này).</li>
+    <li><strong>Tiến độ phục hồi:</strong> Một số dịch vụ đã xác nhận an toàn (như My Page thí sinh) đã mở lại vào ngày <strong>02-12-2026</strong>; các dịch vụ khác tiếp tục được kiểm tra cùng chuyên gia.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num med">8 Dịch vụ Web</div>
+    <div class="kpi-label">Tạm đóng khẩn cấp để ngăn chặn tác động lan rộng</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Thẻ tín dụng</div>
+    <div class="kpi-label">Hệ thống bị ảnh hưởng không lưu thông tin thanh toán</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Mở lại 02/12</div>
+    <div class="kpi-label">My Page thí sinh đã hoạt động trở lại sau khi kiểm tra an toàn</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">Đang điều tra</div>
+    <div class="kpi-label">Phối hợp chuyên gia bên ngoài kiểm đếm khả năng rò rỉ</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>8 Dịch vụ web của 漢検</strong></td><td><strong>Tạm gián đoạn</strong></td><td>Tra cứu kết quả, My Page cá nhân/tập thể, TEAChannel, đặt sách tập thể...</td></tr>
+    <tr><td><strong>Thông tin thẻ tín dụng</strong></td><td><strong>0</strong></td><td>Không lưu trữ trên các dịch vụ liên quan.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Quy trình cô lập và khôi phục từng phần 8 dịch vụ web của Hiệp hội Kanji Nhật Bản.">
+  <defs>
+    <marker id="arr-kanken-nov-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Tấn công web</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Phát hiện truy cập</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">trái phép (27–30/11)</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-kanken-nov-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Đóng 8 dịch vụ</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Tạm ngắt các cổng thi,</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">tra cứu &amp; đặt sách</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-kanken-nov-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. Rà soát chuyên sâu</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Phối hợp chuyên gia,</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">xác nhận 0 thẻ tín dụng</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-kanken-nov-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Mở lại từng phần</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">My Page mở lại 02/12;</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">các cổng khác tiếp tục</text>
+</svg>
+<figcaption>Quy trình cô lập và khôi phục từng phần 8 dịch vụ web của Hiệp hội Kanji Nhật Bản.</figcaption>
+</figure>
+<ul>
+  <li><strong>Ngắt dịch vụ chủ động:</strong> Việc tạm đóng diện rộng giúp khoanh vùng và kiểm tra an toàn từng phân hệ trước khi mở lại.</li>
+  <li><strong>Thông báo cá nhân nếu phát hiện rò rỉ:</strong> Hiệp hội sẽ liên hệ trực tiếp nếu điều tra xác nhận có dữ liệu bị lộ.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-27 – 30</strong></td><td>Phát hiện truy cập trái phép, tạm đóng 8 dịch vụ web và công bố thông báo.</td></tr>
+    <tr><td><strong>2026-12-02</strong></td><td>Mở lại một số dịch vụ đã xác nhận an toàn như My Page thí sinh.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Kiểm tra lại lỗ hổng toàn diện trước khi mở lại từng cổng web:</strong> Đặc biệt chú ý các cổng tra cứu điểm thi và đặt hàng tập thể cũ.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://www.security-next.com/193641" target="_blank" rel="noopener noreferrer">Security NEXT — sự cố dịch vụ trực tuyến của Hiệp hội Kiểm định Kanji Nhật Bản (02-12-2026)</a></li>
+</ul>
+</section>

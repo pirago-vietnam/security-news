@@ -1,0 +1,129 @@
+---
+layout: default
+lang: ja
+title: "Hugging Face ＆ GitHub 悪性キャンペーン（2026年12月）— 偽スター34万個で ClickFix 情報窃取マルウェア配布"
+description: "2026年12月1日 JFrog 報告：3,501件の Hugging Face Spaces と 1,559件の GitHub リポジトリ（偽スター約34万個）を使い、ClickFix 手法で Windows 情報窃取マルウェアを配布する大規模攻撃。"
+image: "/featured/incidents/huggingface-github-clickfix-dec-2026/huggingface-github-clickfix-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/huggingface-github-clickfix-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>Hugging Face ＆ GitHub — 3,501 Spaces・1,559 リポジトリの ClickFix マルウェア網</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-01</strong>（拡散 <strong>11/29〜30</strong>） · <strong>2026-12-03</strong> 時点 · 出典: JFrog Security Research、The Hacker News · 状況: <strong>GitHub が先行約500件を削除・両プラットフォームで調査継続</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge high">MALWARE CAMPAIGN</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月1日</strong>、<strong>JFrog</strong> は <strong>Hugging Face Spaces</strong> と <strong>GitHub</strong> を悪用し、30秒に1件のペースでリポジトリを生成する大規模マルウェア配布網を公表しました。</p>
+  <ul>
+    <li><strong>偽装規模：</strong> <strong>3,501件の HF Spaces</strong>（175アカウント）から、<strong>約34万個の偽スター</strong>を付けた <strong>1,559件の GitHub リポジトリ</strong>へ誘導。</li>
+    <li><strong>ClickFix ＆ EtherHiding：</strong> <code>Win+R</code> で PowerShell コマンドを貼り付け実行させ、ブラウザ PW・Cookie・Steam/Roblox トークンを盗む情報窃取型マルウェアに感染。C2 解決に Ethereum スマートコントラクト（<strong>EtherHiding</strong>）を悪用。</li>
+    <li><strong>対応：</strong> GitHub は先行波の約500件を削除済み。残るネットワークも両社で調査・削除中です。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">3,501 Spaces</div>
+    <div class="kpi-label">誘導窓口として使われた Hugging Face Spaces（＋モデル201件）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">1,559 Repos</div>
+    <div class="kpi-label">1,557アカウント・約34万個の偽スターで信頼性を偽装</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">ClickFix + C2</div>
+    <div class="kpi-label">Win+R での PowerShell 実行誘導＆ Ethereum C2</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">約500件削除</div>
+    <div class="kpi-label">GitHub が先行分を削除・両プラットフォームで調査中</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Hugging Face</strong></td><td><strong>3,501 Spaces + 201 models</strong></td><td>175件の既存/乗っ取り疑いアカウント上で展開。</td></tr>
+    <tr><td><strong>GitHub</strong></td><td><strong>1,559 リポジトリ</strong></td><td>約34万個の偽スターを相互付与し、偽リリース <code>rateclue[.]com</code> へ誘導。</td></tr>
+    <tr><td><strong>主要 IOC</strong></td><td><strong>Infostealer + EtherHiding</strong></td><td><code>rateclue[.]com</code>, <code>voltolse[.]com</code>, <code>tefhvibe[.]com</code>, <code>buggergame[.]onl</code>, <code>simpol[.]info</code>。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Hugging Face Spaces・GitHub 偽スター・ClickFix・EtherHiding を組み合わせた攻撃連鎖。">
+  <defs>
+    <marker id="arr-huggingface-github-clickfix-dec-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">1. HF Spaces で誘引</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">3,501 Spaces が偽ツール</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">として GitHub へ誘導</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-huggingface-github-clickfix-dec-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">2. 偽スター 34万個</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">1,559 リポジトリを水増し</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">rateclue[.]com へ誘導</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-huggingface-github-clickfix-dec-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. ClickFix 実行</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Win+R で PowerShell を</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">貼り付け実行させる</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-huggingface-github-clickfix-dec-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">4. 窃取＆EtherHiding</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">PW/Cookie/トークン窃取</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">Ethereum 経由で C2 切替</text>
+</svg>
+<figcaption>Hugging Face Spaces・GitHub 偽スター・ClickFix・EtherHiding を組み合わせた攻撃連鎖。</figcaption>
+</figure>
+<ul>
+  <li><strong>スター数への過信は禁物：</strong> 1,557アカウント間で約200個ずつスターを相互付与し、検索上位と信頼感を偽装しています。</li>
+  <li><strong>EtherHiding による耐テイクダウン性：</strong> Ethereum コントラクトを14回更新して C2 ドメイン（<code>voltolse[.]com</code> → <code>tefhvibe[.]com</code>）を切り替えていました。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026年11月中旬</strong></td><td>大量の GitHub アカウント作成。先行波の約500件は GitHub が削除。</td></tr>
+    <tr><td><strong>2026-11-29〜30</strong></td><td>約11時間にわたり30秒ごとに新規リポジトリを自動アップロード。</td></tr>
+    <tr><td><strong>2026-12-01</strong></td><td>JFrog が調査レポートを公開。HF と GitHub が対策を継続。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>ClickFix（Win+R 貼り付け実行）の全面禁止：</strong> Web ページ上のコマンドを端末や「ファイル名を指定して実行」へ貼り付けないよう周知する。</li>
+  <li><strong>IOC ドメインのブロック：</strong> <code>rateclue[.]com</code>、<code>tefhvibe[.]com</code>、<code>voltolse[.]com</code> 等を DNS/プロキシで遮断する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/" target="_blank" rel="noopener noreferrer">JFrog Security Research — Hugging Face SpacesとGitHubを使ったClickFixキャンペーンの調査（2026/12/01）</a></li>
+</ul>
+</section>

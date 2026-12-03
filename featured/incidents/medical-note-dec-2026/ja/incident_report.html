@@ -1,0 +1,131 @@
+---
+layout: default
+lang: ja
+title: "メディカルノート / Hospital Manager（2026年12月）— 不正アクセスで約57.7万ID・病院予約12,428件流出の恐れ"
+description: "2026年12月1日公表：メディカルノートへの不正アクセスにより、メディカルノートID約57.7万件、病院予約システム12,428件、医療相談5,858件が影響を受け全サービスを停止。"
+image: "/featured/incidents/medical-note-dec-2026/medical-note-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/medical-note-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>メディカルノート / Hospital Manager — 約57.7万ID・病院予約12,428件への不正アクセス</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-01</strong>（11/25〜26発生） · <strong>2026-12-03</strong> 時点 · 出典: メディカルノート、富山赤十字病院、厚木市、ITmedia · 状況: <strong>全サービス・提携病院の Web 予約停止継続（復旧未定）</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月1日</strong>、医療情報プラットフォーム「<strong>メディカルノート</strong>」および提携病院は、11/25〜26に発生した不正アクセスを公表し、12/1 0:00 より全サービスを一時停止しています。</p>
+  <ul>
+    <li><strong>影響規模：</strong> <strong>メディカルノート ID 約57.7万件</strong>（一部で無断 PW 変更あり）、病院予約「Hospital Manager」<strong>12,428件</strong>（問診・健康状態含む）、医療相談 5,858件、受信メール 14,624件。</li>
+    <li><strong>提携病院への波及：</strong> 富山赤十字病院（患者48名）、厚木市立病院（延べ最大2,800件・診察券画像含む）、がん研有明病院等で予約機能停止・公表。</li>
+    <li><strong>対応状況：</strong> 全サービス停止のうえ外部専門機関と調査中。復旧目途は未定です。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">約57.7万件</div>
+    <div class="kpi-label">メディカルノート ID（一部で無断パスワード変更を確認）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">12,428件</div>
+    <div class="kpi-label">Hospital Manager 病院予約データ（問診・健康情報含む）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">5,858 / 14,624</div>
+    <div class="kpi-label">医療相談データ（3,684人分）＆ 受信メール件数</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">全サービス停止</div>
+    <div class="kpi-label">12/1 0:00より全サービス・病院 Web 予約を停止中</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>メディカルノート ID</strong></td><td><strong>約57.7万件</strong></td><td>メールアドレス等。一部アカウントで無断パスワード変更を確認。</td></tr>
+    <tr><td><strong>Hospital Manager（病院予約）</strong></td><td><strong>12,428件</strong></td><td>氏名・生年月日・住所・連絡先・健康状態・診察券画像等（富山赤十字・厚木市立・がん研有明等）。</td></tr>
+    <tr><td><strong>医療相談・受信メール</strong></td><td><strong>5,858 / 14,624件</strong></td><td>医療相談 5,858件（3,684人分、氏名等なし）および受信メール 14,624件。</td></tr>
+    <tr><td><strong>医師免許等の画像</strong></td><td><strong>調査中</strong></td><td>不正取得の可能性はあるが外部流出の確証なし。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="メディカルノートおよび病院予約システム「Hospital Manager」の不正アクセス経緯。">
+  <defs>
+    <marker id="arr-medical-note-dec-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 不正アクセス発生</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/25〜26 にかけて</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">システムへ不正侵入</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-medical-note-dec-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. ID・PW 改ざん</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">約57.7万 ID に接触し</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">一部 PW を無断変更</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-medical-note-dec-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. 医療情報へ波及</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">病院予約 12,428件・</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">医療相談 5,858件露出</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-medical-note-dec-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 全サービス停止</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">12/1 0時に全面停止し</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">提携病院と連携通知</text>
+</svg>
+<figcaption>メディカルノートおよび病院予約システム「Hospital Manager」の不正アクセス経緯。</figcaption>
+</figure>
+<ul>
+  <li><strong>要配慮個人情報の集中：</strong> 病歴・健康状態・診察券画像など極めて機微な医療データが多層に影響を受けました。</li>
+  <li><strong>アカウント乗っ取りの兆候：</strong> 一部ユーザーで無断パスワード変更が確認されており、認証層や管理権限への深い侵害が疑われます。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-25〜26</strong></td><td>システムへの不正アクセスおよびデータ取得が発生。</td></tr>
+    <tr><td><strong>2026-12-01 00:00</strong></td><td>被害拡大防止のためメディカルノート全サービスを一時停止。</td></tr>
+    <tr><td><strong>2026-12-01〜02</strong></td><td>公式公表および提携各病院からの発表・個別メール通知を開始。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>要配慮医療データ（PHI）の分離と特権 MFA：</strong> 病院予約 DB と一般向け Web 基盤を分離し、管理系にはハードウェア MFA を必須化する。</li>
+  <li><strong>フィッシング警戒：</strong> メディカルノートはメールのリンク経由でパスワードやカード番号を入力させることはないと明言しています。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://medicalnote.co.jp/posts/klyniEA8" target="_blank" rel="noopener noreferrer">メディカルノート公式発表：不正アクセスによる個人情報の漏洩（2026/12/01、12/02追記）</a></li>
+  <li><a href="https://www.city.atsugi.kanagawa.jp/material/files/group/3/byouinhuseiakusesu.pdf" target="_blank" rel="noopener noreferrer">厚木市公式発表：市立病院のウェブ予約システムへの不正アクセス（2026/11/30、PDF）</a></li>
+</ul>
+</section>

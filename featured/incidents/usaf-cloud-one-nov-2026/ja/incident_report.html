@@ -1,0 +1,126 @@
+---
+layout: default
+lang: ja
+title: "米空軍「Cloud One」（2026年11月）— マルチクラウド制御プレーン侵害で移行停止・管理者権限剥奪"
+description: "2026年11月27日報道：AWS・Azure・GCP・Oracle にまたがる米空軍のクラウド基盤「Cloud One」でソフトウェア欠陥を悪用した制御プレーン侵入が発覚。アプリ移行停止・更新ブロックを実施。"
+image: "/featured/incidents/usaf-cloud-one-nov-2026/usaf-cloud-one-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/usaf-cloud-one-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>米空軍「Cloud One」— マルチクラウド制御プレーン侵入事案</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-27</strong> · <strong>2026-12-03</strong> 時点 · 出典: AP News、The Guardian、SecurityWeek · 状況: <strong>米サイバー軍等が調査中・機密システムは無影響</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> 2026年11月下旬（<strong>11/27報道</strong>）、米空軍のマルチクラウド基盤「<strong>Cloud One</strong>」の制御プレーン（コントロールプレーン）への不正侵入が報じられました。</p>
+  <ul>
+    <li><strong>基盤規模：</strong> AWS・Azure・Oracle・GCP を統合し人事・兵站等を支える基盤。ただし AP 報道では<strong>機密・重要作戦システムへの影響はない</strong>とされています。</li>
+    <li><strong>原因：</strong> システムアップグレード作業中に発覚。未公表のソフトウェア脆弱性を悪用し管理用コントロールプレーンへ侵入。</li>
+    <li><strong>対応：</strong> アプリ移行の停止、ソフトウェア更新のブロック、一部管理者権限の剥奪を実施し、米サイバー軍が調査中です。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">Control Plane</div>
+    <div class="kpi-label">マルチクラウド管理制御プレーンへの不正侵入</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">4大クラウド</div>
+    <div class="kpi-label">AWS・Azure・Oracle・Google Cloud を統合運用</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">機密系は無影響</div>
+    <div class="kpi-label">AP 報道：機密・ミッションクリティカル系に影響なし</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">移行・更新停止</div>
+    <div class="kpi-label">一部管理者権限を剥奪し米サイバー軍が浄化対応</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Cloud One 制御プレーン</strong></td><td><strong>不正侵入</strong></td><td>アプリ移行停止・更新ブロック・一部管理者権限剥奪を実施。</td></tr>
+    <tr><td><strong>機密・作戦システム</strong></td><td><strong>無影響</strong></td><td>AP 情報筋によると影響なし。データ窃取有無は未確定。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="米空軍 Cloud One のマルチクラウド制御プレーン侵害と封じ込め対応。">
+  <defs>
+    <marker id="arr-usaf-cloud-one-nov-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 脆弱性悪用</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Cloud One 基盤の</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">ソフトウェア欠陥を悪用</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-usaf-cloud-one-nov-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. 制御プレーン侵入</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">マルチクラウド管理用</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">コントロールプレーン侵入</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-usaf-cloud-one-nov-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. 更新作業中に発覚</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">システムアップグレード</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">作業中に痕跡を発見</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-usaf-cloud-one-nov-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 移行停止・権限剥奪</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">更新ブロック・権限剥奪</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">米サイバー軍が調査中</text>
+</svg>
+<figcaption>米空軍 Cloud One のマルチクラウド制御プレーン侵害と封じ込め対応。</figcaption>
+</figure>
+<ul>
+  <li><strong>コントロールプレーン集中リスク：</strong> クラウド制御基盤が侵害されると広範な環境に影響が及ぶため、厳格な JIT 特権管理が不可欠です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026年10〜11月</strong></td><td>システムアップグレード作業中に侵入を検知。</td></tr>
+    <tr><td><strong>2026-11-27</strong></td><td>報道により公表。移行停止・更新ブロック・管理者権限剥奪を実施。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>クラウド制御プレーンの特権分離：</strong> ハードウェア MFA と JIT（Just-In-Time）アクセス制御を徹底する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://www.theguardian.com/technology/2026/nov/27/hackers-breach-us-air-force-cloud-computing" target="_blank" rel="noopener noreferrer">The Guardian — Cloud Oneへの侵入を報道（2026/11/27、報道日）</a></li>
+  <li><a href="https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/" target="_blank" rel="noopener noreferrer">AP通信／SecurityWeek — 侵入は2026年初頭と報道（2026/11/29、報道日）</a></li>
+</ul>
+</section>

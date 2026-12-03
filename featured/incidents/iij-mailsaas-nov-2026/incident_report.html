@@ -1,0 +1,127 @@
+---
+layout: default
+title: "IIJ MailSaaS for ISPs (11/2026) — Xâm nhập máy chủ mail, nguy cơ lộ 309.342 cặp email/mật khẩu qua 13 ISP"
+description: "Công bố 30-11-2026: Internet Initiative Japan (IIJ) xác nhận 1 máy chủ thuộc nền tảng MailSaaS for ISPs bị truy cập trái phép, đe dọa tối đa 309.342 cặp email và mật khẩu qua 13 nhà mạng ISP/CATV."
+image: "/featured/incidents/iij-mailsaas-nov-2026/iij-mailsaas-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>IIJ MailSaaS for ISPs — Xâm nhập máy chủ, nguy cơ lộ 309.342 email &amp; mật khẩu</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-30</strong> (bất thường <strong>11-19</strong>, cô lập <strong>11-26</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: IIJ Press Release, ITmedia · Trạng thái: <strong>Đã cô lập máy chủ (26/11); các ISP đang thông báo đổi mật khẩu</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>30-11-2026</strong>, <strong>IIJ (Internet Initiative Japan)</strong> công bố một máy chủ trong nền tảng <strong>MailSaaS Solution for ISPs</strong> bị bên thứ ba truy cập trái phép.</p>
+  <ul>
+    <li><strong>Phạm vi ảnh hưởng:</strong> Tối đa <strong>13 nhà mạng ISP / truyền hình cáp</strong> và tối đa <strong>309.342 cặp địa chỉ email + mật khẩu email</strong> có nguy cơ bị xem trái phép từ bên ngoài.</li>
+    <li><strong>Dịch vụ an toàn:</strong> Các dịch vụ độc lập khác của IIJ như <em>IIJ Secure MX</em> (doanh nghiệp), <em>IIJmio</em> (cá nhân), <em>xSP</em> và <em>OEM</em> đều <strong>không bị ảnh hưởng</strong>.</li>
+    <li><strong>Xử lý:</strong> IIJ đã cô lập máy chủ khỏi mạng vào ngày 26-11; các ISP liên quan đã bắt đầu thông báo yêu cầu người dùng cuối đổi mật khẩu ngay lập tức.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">309.342</div>
+    <div class="kpi-label">Cặp địa chỉ email &amp; mật khẩu email có nguy cơ bị xem trái phép</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">13 ISP / CATV</div>
+    <div class="kpi-label">Số nhà mạng sử dụng nền tảng MailSaaS bị ảnh hưởng tối đa</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Doanh nghiệp</div>
+    <div class="kpi-label">IIJ Secure MX và IIJmio chạy hệ thống độc lập, hoàn toàn an toàn</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Cô lập 26/11</div>
+    <div class="kpi-label">Máy chủ bị xâm nhập đã được ngắt khỏi mạng để điều tra</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Email &amp; Mật khẩu người dùng ISP</strong></td><td><strong>Tối đa 309.342</strong></td><td>Lưu trên 1 máy chủ thuộc giải pháp MailSaaS for ISPs (tối đa 13 ISP/CATV).</td></tr>
+    <tr><td><strong>IIJ Secure MX / IIJmio / xSP</strong></td><td><strong>0</strong></td><td>Vận hành trên hệ thống tách biệt, không bị ảnh hưởng.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Chuỗi phát hiện, cô lập và ứng phó sự cố IIJ MailSaaS for ISPs.">
+  <defs>
+    <marker id="arr-iij-mailsaas-nov-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">1. Log bất thường</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">1 ISP đối tác báo cáo</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">log mail lạ ngày 19/11</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-iij-mailsaas-nov-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Xâm nhập máy chủ</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Xác nhận truy cập trái phép</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">1 máy chủ MailSaaS (26/11)</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-iij-mailsaas-nov-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. Nguy cơ lộ 309K</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">309.342 cặp email + MK</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">thuộc 13 ISP bị phơi bày</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-iij-mailsaas-nov-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Cô lập &amp; Đổi MK</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Ngắt máy chủ 26/11;</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">13 ISP thông báo đổi MK</text>
+</svg>
+<figcaption>Chuỗi phát hiện, cô lập và ứng phó sự cố IIJ MailSaaS for ISPs.</figcaption>
+</figure>
+<ul>
+  <li><strong>Tác động đa nhà mạng (Multi-tenant ISP):</strong> Một máy chủ dùng chung cho nhiều ISP khiến rủi ro lan tỏa tới hàng trăm nghìn hộp thư cá nhân.</li>
+  <li><strong>Nguy cơ chiếm hộp thư để reset mật khẩu dịch vụ khác:</strong> Kẻ tấn công nắm được email + mật khẩu email có thể dùng để chiếm các tài khoản web liên kết.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-19</strong></td><td>Một khách hàng ISP liên hệ IIJ về log sử dụng dịch vụ email bất thường.</td></tr>
+    <tr><td><strong>2026-11-26</strong></td><td>IIJ xác nhận dấu vết truy cập trái phép trên 1 máy chủ và cô lập khỏi mạng.</td></tr>
+    <tr><td><strong>2026-11-30</strong></td><td>IIJ ra thông cáo báo chí chính thức; các ISP gửi hướng dẫn đổi mật khẩu cho người dùng.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Đổi mật khẩu email ISP ngay lập tức:</strong> Nếu dùng email của ISP/CATV tại Nhật, đổi mật khẩu mới và gỡ bỏ mọi quy tắc chuyển tiếp (forwarding rule) lạ.</li>
+  <li><strong>Không dùng email ISP làm tài khoản khôi phục chính nếu thiếu 2FA:</strong> Bật MFA cho các dịch vụ ngân hàng/TMĐT liên kết với email đó.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://www.iij.ad.jp/en/news/pressrelease/2026/1130.html" target="_blank" rel="noopener noreferrer">Thông cáo IIJ về truy cập trái phép vào MailSaaS cho ISP (30-11-2026, tiếng Anh)</a></li>
+  <li><a href="https://www.itmedia.co.jp/mobile/articles/2611/30/news079.html" target="_blank" rel="noopener noreferrer">ITmedia Mobile — sự cố MailSaaS và phạm vi ảnh hưởng tối đa 13 ISP (30-11-2026, tiếng Nhật)</a></li>
+</ul>
+</section>
