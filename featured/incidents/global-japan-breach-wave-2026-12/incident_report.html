@@ -1,41 +1,41 @@
 ---
 layout: default
 title: "Làn sóng sự cố an ninh cuối 11 – đầu 12/2026: Nhật Bản (NHK Cultural, IIJ, Tabechoku, Medical Note) & Toàn cầu (Cloud One, easyDNS, UK DWP, HF/GitHub)"
-description: "Tổng hợp các sự cố an ninh mạng nổi bật từ 27/11 đến 02/12/2026: NHK Cultural Center (~1,21M), IIJ MailSaaS (~309K), Tabechoku, Medical Note (~577K), US Air Force Cloud One, easyDNS (~600 AWS key), UK DWP, Canada NEXCOL và chiến dịch mã độc 3.501 HF Spaces / 1.559 repo GitHub."
+description: "Tổng hợp các sự cố an ninh mạng nổi bật từ 27/11 đến 03/12/2026: Nhật Bản (NHK Cultural ~1,21M, Medical Note ~577K, IIJ ~309K, Tabechoku, 109 Cinemas, Kyoto Bank/NTT DATA, View Card, AOKI) & Toàn cầu (Osaic Wealth 3,33M, Foxconn 55GB, Cloud One, easyDNS, UK DWP, HF/GitHub)."
 image: "/featured/incidents/global-japan-breach-wave-2026-12/global-japan-breach-wave-2026-12-og.png"
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>Làn sóng sự cố an ninh cuối 11 – đầu 12/2026: Nhật Bản &amp; Toàn cầu</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>2026-12-01</strong> (chuỗi công bố <strong>2026-11-27 – 2026-12-02</strong>) · Cập nhật đến <strong>2026-12-02</strong> · Nguồn: thông cáo chính thức, JPCERT/CC, BleepingComputer, The Hacker News, ITmedia · Trạng thái: <strong>Nhiều hệ thống đang điều tra &amp; khắc phục</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-01</strong> (chuỗi công bố <strong>2026-11-27 – 2026-12-02</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: thông cáo chính thức, JPCERT/CC, BleepingComputer, The Hacker News, SecurityWeek, ITmedia · Trạng thái: <strong>Nhiều hệ thống đang điều tra &amp; khắc phục</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR (dễ hiểu):</strong> Tuần giao tháng 11–12/2026 ghi nhận hàng loạt sự cố lớn tại Nhật Bản (ngoài <a href="{{ '/featured/incidents/zozotown-nov-2026/incident_report/' | relative_url }}">ZOZOTOWN</a> và <a href="{{ '/featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/' | relative_url }}">GMO Pepabo</a>) cùng các cuộc tấn công nhắm vào hạ tầng cloud, chính phủ và hệ sinh thái AI/dev toàn cầu.</p>
+  <p><strong>TL;DR (dễ hiểu):</strong> Tuần giao tháng 11–12/2026 ghi nhận làn sóng sự cố dồn dập tại Nhật Bản (ngoài <a href="{{ '/featured/incidents/zozotown-nov-2026/incident_report/' | relative_url }}">ZOZOTOWN</a> và <a href="{{ '/featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/' | relative_url }}">GMO Pepabo</a>) lan sang tài chính, giải trí và bán lẻ, cùng các vụ rò rỉ quy mô triệu người và tống tiền doanh nghiệp lớn trên toàn cầu.</p>
   <ul>
-    <li><strong>Tại Nhật Bản:</strong> <strong>NHK Cultural Center</strong> lộ ~1,21 triệu hồ sơ &amp; đóng web; <strong>IIJ MailSaaS</strong> nguy cơ lộ 309.342 cặp email/mật khẩu qua 13 ISP; <strong>Tabechoku</strong> bị dump DB &amp; đóng cửa từ 27/11; <strong>Medical Note</strong> lộ ~577K ID &amp; 12.428 lịch khám bệnh viện.</li>
-    <li><strong>Toàn cầu &amp; Cloud/Dev:</strong> <strong>easyDNS</strong> bị lộ ~100K user &amp; ~600 AWS key khách hàng (đã bị lạm dụng); <strong>US Air Force Cloud One</strong> bị xâm nhập control plane đa đám mây; <strong>3.501 Hugging Face Spaces + 1.559 repo GitHub</strong> bị cài mã độc infostealer qua 340K sao giả.</li>
-    <li><strong>Xu hướng tấn công bằng AI:</strong> <strong>UK DWP</strong>, <strong>Global Affairs Canada (NEXCOL)</strong> và <strong>College Board</strong> đều ghi nhận các cuộc tấn công sử dụng công cụ AI tự động nhắm vào cổng xác thực/tạo tài khoản, buộc phải ngắt dịch vụ công trực tuyến.</li>
-    <li><strong>Cần làm gì?</strong> Rà soát ngay các AWS key BYOK/IAM, kiểm tra repo GitHub/Hugging Face trước khi chạy lệnh PowerShell/build, và siết chặt rate-limit + chống bot cho các endpoint đăng ký/reset mật khẩu.</li>
+    <li><strong>Tại Nhật Bản (cập nhật 01–02/12):</strong> Ngoài <strong>NHK Cultural Center</strong> (~1,21M), <strong>Medical Note</strong> (~577K ID), <strong>IIJ MailSaaS</strong> (~309K) và <strong>Tabechoku</strong> (đính chính 01/12: không lộ số thẻ tín dụng đầy đủ), xuất hiện thêm <strong>109 Cinemas</strong> (~91K hồ sơ, đóng bán vé), <strong>Kyoto Bank / NTT DATA</strong> (10.638 người, 26 ảnh giấy tờ tùy thân), <strong>View Card</strong> (4.838 KH), <strong>AOKI/ORIHICA</strong> (qua nhà thầu phụ cấp 2) và <strong>PPIH App</strong>.</li>
+    <li><strong>Toàn cầu &amp; Cloud/Dev:</strong> <strong>Osaic Wealth</strong> báo cáo lộ dữ liệu <strong>3,33 triệu người</strong> (kèm SSN); <strong>Foxconn</strong> xác nhận bị xâm nhập sau khi nhóm WhiteArmor đòi 15 triệu USD cho 55 GB dữ liệu; <strong>easyDNS</strong> (~600 AWS key), <strong>USAF Cloud One</strong> và mạng lưới <strong>3.501 HF Spaces / 1.559 repo GitHub</strong> phát tán ClickFix infostealer.</li>
+    <li><strong>Xu hướng tấn công bằng AI &amp; chuỗi cung ứng:</strong> <strong>UK DWP</strong>, <strong>Canada NEXCOL</strong> và <strong>College Board</strong> chịu tấn công tự động nhắm vào cổng xác thực; nhiều vụ tại Nhật (AOKI, Takuma, Kyoto Bank) bắt nguồn từ nền tảng dùng chung hoặc nhà thầu phụ.</li>
+    <li><strong>Cần làm gì?</strong> Rà soát ngay AWS key BYOK/IAM, kiểm tra quyền truy cập của nhà thầu phụ &amp; nền tảng AI/SaaS, cảnh giác repo ClickFix và siết rate-limit + chống bot cho endpoint đăng nhập/reset mật khẩu.</li>
   </ul>
 </blockquote>
 
 <div class="kpi-grid">
   <div class="kpi-card">
-    <div class="kpi-num crit">~2,1M+</div>
-    <div class="kpi-label">Hồ sơ tại Nhật: NHK Cultural (~1,21M), Medical Note (~577K), IIJ (~309K)</div>
+    <div class="kpi-num crit">~2,2M+</div>
+    <div class="kpi-label">Hồ sơ tại Nhật: NHK Cultural (~1,21M), Medical Note (~577K), IIJ (~309K), 109 Cinemas (~91K)</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num crit">~600 AWS Keys</div>
-    <div class="kpi-label">easyDNS: key AWS khách hàng bị lộ &amp; lạm dụng + ~100K user</div>
+    <div class="kpi-num crit">3,33M / 55 GB</div>
+    <div class="kpi-label">Osaic Wealth (3,33M người, gồm SSN) &amp; Foxconn (WhiteArmor đòi 15M USD)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">~600 AWS Keys</div>
+    <div class="kpi-label">easyDNS: key AWS khách hàng bị lộ &amp; lạm dụng + 28.941 hash &amp; 6.413 SMTP pass</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num high">3.501 / 1.559</div>
     <div class="kpi-label">Hugging Face Spaces &amp; repo GitHub phát tán ClickFix infostealer</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-num high">3 Cổng Chính phủ / GD</div>
-    <div class="kpi-label">UK DWP, Canada NEXCOL (125K tài liệu), College Board chịu tấn công AI</div>
   </div>
 </div>
 
@@ -54,34 +54,52 @@ category: "Sự cố an ninh"
   <thead><tr><th>Tổ chức / Dịch vụ</th><th>Công bố</th><th>Quy mô &amp; Dữ liệu ảnh hưởng</th><th>Nguyên nhân &amp; Trạng thái</th></tr></thead>
   <tbody>
     <tr>
-      <td><strong>NHK Cultural Center</strong><br>(NHKカルチャー)</td>
+      <td><strong><a href="{{ '/featured/incidents/nhk-cultural-nov-2026/incident_report/' | relative_url }}">NHK Cultural Center</a></strong><br>(NHKカルチャー)</td>
       <td>29/11/2026<br><em>(xảy ra 28/11)</em></td>
       <td><strong>~1,21 triệu người</strong> (toàn bộ hồ sơ 5 năm qua): mã hội viên, họ tên, địa chỉ, SĐT, ngày sinh, giới tính, email. Không lộ thẻ/tài khoản ngân hàng.</td>
-      <td>Tấn công mạng tải dữ liệu ra ngoài đêm 28/11; website đóng bảo trì khẩn cấp, cảnh báo phishing mạo danh.</td>
+      <td>Tấn công mạng tải dữ liệu ra ngoài đêm 28/11; website/My Page vẫn đóng để kiểm tra an toàn và đang gửi email thông báo từ <code>info.service@nhkcul.co.jp</code>.</td>
     </tr>
     <tr>
-      <td><strong>IIJ MailSaaS for ISPs</strong><br>(Internet Initiative Japan)</td>
+      <td><strong><a href="{{ '/featured/incidents/iij-mailsaas-nov-2026/incident_report/' | relative_url }}">IIJ MailSaaS for ISPs</a></strong><br>(Internet Initiative Japan)</td>
       <td>30/11/2026<br><em>(bất thường 19/11)</em></td>
       <td>Tối đa <strong>13 nhà mạng ISP/CATV</strong> và <strong>309.342 cặp email + mật khẩu</strong> có nguy cơ bị xem trái phép. Dịch vụ doanh nghiệp (IIJ Secure MX) &amp; cá nhân (IIJmio) an toàn.</td>
       <td>Xâm nhập 1 máy chủ trong nền tảng MailSaaS; đã cô lập máy chủ ngày 26/11, các ISP đang thông báo đổi mật khẩu.</td>
     </tr>
     <tr>
-      <td><strong>Tabechoku (食べチョク)</strong><br>(Vivid Garden)</td>
-      <td>30/11/2026<br><em>(xảy ra 27/11)</em></td>
-      <td>Đang kiểm đếm. Người mua (tên, email, IP, địa chỉ, SĐT, dữ liệu Furusato Nozei) và <strong>nhà sản xuất</strong> (mật khẩu bcrypt + <strong>tài khoản ngân hàng nhận tiền</strong>).</td>
-      <td>Khai thác <strong>lỗ hổng phần mềm</strong> để dump DB ra vùng lưu trữ truy cập được từ ngoài. Đóng web/app từ 27/11, chức năng mua hàng vẫn tạm dừng đến 01/12.</td>
+      <td><strong><a href="{{ '/featured/incidents/tabechoku-nov-2026/incident_report/' | relative_url }}">Tabechoku (食べチョク)</a></strong><br>(Vivid Garden)</td>
+      <td>30/11 – 01/12<br><em>(xảy ra 27/11)</em></td>
+      <td>Người mua, khách vãng lai, <strong>Furusato Nozei</strong> (Niigata, Saitama, Nagasaki...) &amp; nhà sản xuất (bcrypt PW, TK ngân hàng nhận tiền, credential <code>atone</code>). <strong>Đính chính 01/12:</strong> không lộ số thẻ tín dụng đầy đủ &amp; lịch sử hỏi đáp.</td>
+      <td>Khai thác <strong>lỗ hổng phần mềm</strong> để dump DB ra vùng lưu trữ truy cập được từ ngoài. Đóng web/app/trang chuyên đề từ 27/11 đến nay.</td>
     </tr>
     <tr>
-      <td><strong>Medical Note / Hospital Manager</strong></td>
+      <td><strong><a href="{{ '/featured/incidents/medical-note-dec-2026/incident_report/' | relative_url }}">Medical Note / Hospital Manager</a></strong></td>
       <td>01/12/2026<br><em>(xảy ra 25–26/11)</em></td>
-      <td><strong>~577.000 Medical Note ID</strong>, <strong>12.428 hồ sơ đặt khám</strong> bệnh viện (BV Chữ thập đỏ Toyama, BV TP Atsugi...), 5.858 tư vấn y tế &amp; 14.624 email đến.</td>
-      <td>Truy cập trái phép &amp; đổi mật khẩu một số tài khoản; đã cô lập hệ thống và phối hợp các bệnh viện thông báo.</td>
+      <td><strong>~577.000 Medical Note ID</strong>, <strong>12.428 hồ sơ đặt khám</strong> bệnh viện (BV Chữ thập đỏ Toyama, BV Ung bướu JFCR, BV TP Atsugi...), 5.858 tư vấn y tế &amp; 14.624 email đến.</td>
+      <td>Truy cập trái phép &amp; đổi mật khẩu một số tài khoản; đã tạm dừng tính năng đặt khám/tư vấn trực tuyến và phối hợp các bệnh viện thông báo.</td>
     </tr>
     <tr>
-      <td><strong>JERA &amp; Takuma</strong></td>
-      <td>29/11 – 01/12</td>
-      <td><strong>JERA</strong> (điện lực lớn nhất Nhật): 428 bản ghi email/đối tác (vận hành phát điện an toàn). <strong>Takuma</strong>: 97 người lộ prompt/response Notion AI (10/2026).</td>
-      <td>JERA điều tra truy cập trái phép. Takuma bị ảnh hưởng chuỗi cung ứng từ nhà thầu <strong>Fireworks AI</strong> của Notion AI.</td>
+      <td><strong><a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109 Cinemas</a></strong><br>(Tokyu Recreation)</td>
+      <td>01/12/2026</td>
+      <td>Tối đa <strong>91.364 hồ sơ</strong> khách hàng từng tham gia chiến dịch web (họ tên, địa chỉ, email, mã hội viên Cinema Point).</td>
+      <td>Website chính thức bị truy cập trái phép; đóng toàn bộ bán vé trực tuyến và dịch vụ web từ ngày 01/12.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="{{ '/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">Kyoto Bank / NTT DATA</a></strong><br>(Loan Digital Platform)</td>
+      <td>01–02/12/2026</td>
+      <td><strong>10.638 người</strong> đăng ký vay tiêu dùng tại Kyoto Bank lộ thông tin cá nhân qua hệ thống nhắn tin, gồm <strong>26 ảnh giấy tờ tùy thân</strong> (bằng lái xe, thẻ My Number).</td>
+      <td>Xâm nhập hệ thống nền tảng vay số của NTT DATA; nhiều ngân hàng khác dùng chung hệ thống đã tạm ngừng dịch vụ để rà soát an toàn.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="{{ '/featured/incidents/view-card-dec-2026/incident_report/' | relative_url }}">View Card</a> / <a href="{{ '/featured/incidents/aoki-orihica-dec-2026/incident_report/' | relative_url }}">AOKI</a> / <a href="{{ '/featured/incidents/ppih-app-dec-2026/incident_report/' | relative_url }}">PPIH App</a></strong></td>
+      <td>02/12/2026</td>
+      <td><strong>View Card (VIEW's NET):</strong> 4.838 KH. <strong>AOKI / ORIHICA:</strong> ID, tên, địa chỉ, email, SĐT (không thẻ/MK). <strong>PPIH App:</strong> lộ thông tin qua hệ thống tra cứu điểm thưởng (gồm tên/ngày sinh trẻ em).</td>
+      <td>View Card tạm ngưng app liên quan. AOKI bị ảnh hưởng qua dịch vụ chống đăng nhập trái phép <strong>ASUKA Account Protection</strong> của nhà thầu phụ cấp 2. PPIH bị lạm dụng credential app-to-system.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="{{ '/featured/incidents/jera-nov-2026/incident_report/' | relative_url }}">JERA</a>, <a href="{{ '/featured/incidents/takuma-fireworks-ai-dec-2026/incident_report/' | relative_url }}">Takuma</a> &amp; <a href="{{ '/featured/incidents/kanken-nov-2026/incident_report/' | relative_url }}">Hiệp hội Kanji</a></strong></td>
+      <td>29/11 – 02/12</td>
+      <td><strong>JERA:</strong> &gt;400 bản ghi email/đối tác (phát điện an toàn). <strong>Takuma:</strong> lộ log Notion AI (05–24/10) của 41 đối tác &amp; 56 nhân viên. <strong>Hiệp hội Kanji (漢検):</strong> đóng 8 dịch vụ web.</td>
+      <td>Takuma chịu ảnh hưởng chuỗi cung ứng <strong>Fireworks AI</strong> (Notion báo 10/11). Hiệp hội Kanji đã mở lại My Page vào 02/12 sau khi kiểm tra an toàn.</td>
     </tr>
   </tbody>
 </table>
@@ -95,28 +113,46 @@ category: "Sự cố an ninh"
   <thead><tr><th>Tổ chức / Chiến dịch</th><th>Công bố</th><th>Quy mô &amp; Tác động</th><th>Nguyên nhân &amp; Trạng thái</th></tr></thead>
   <tbody>
     <tr>
-      <td><strong>easyDNS Technologies</strong></td>
+      <td><strong><a href="{{ '/featured/incidents/osaic-wealth-dec-2026/incident_report/' | relative_url }}">Osaic Wealth (Mỹ)</a></strong></td>
+      <td>02/12/2026<br><em>(xảy ra 01–09/11)</em></td>
+      <td>Hồ sơ gửi cơ quan quản lý ghi nhận <strong>3.336.120 người</strong> bị ảnh hưởng: lộ họ tên, <strong>số an sinh xã hội (SSN)</strong> và số tài khoản.</td>
+      <td>Truy cập trái phép mạng lưới trong 9 ngày đầu tháng 11; chưa có nhóm ransomware nào nhận trách nhiệm, Osaic đã cô lập và cấp dịch vụ giám sát tín dụng.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="{{ '/featured/incidents/foxconn-whitearmor-dec-2026/incident_report/' | relative_url }}">Foxconn (Nhóm WhiteArmor)</a></strong></td>
+      <td>02/12/2026</td>
+      <td>WhiteArmor tuyên bố đánh cắp <strong>55 GB (30.120 file)</strong> gồm hồ sơ nhân viên, tuyển dụng, nhà cung cấp &amp; nhật ký ra vào nhà máy; đòi <strong>15 triệu USD</strong> (dọa tung 19/12).</td>
+      <td>Foxconn xác nhận sự cố an ninh trên một số máy chủ, đã xử lý cô lập và khẳng định hoạt động sản xuất vẫn diễn ra bình thường.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="{{ '/featured/incidents/easydns-nov-2026/incident_report/' | relative_url }}">easyDNS Technologies</a></strong></td>
       <td>27/11/2026<br><em>(xảy ra 25/11)</em></td>
-      <td><strong>~100.000 user</strong>, <strong>~600 AWS key khách hàng (BYOK)</strong> + 150 sub-key cho easyRoute53 (nhiều key đã bị lạm dụng), ~29.000 hash <strong>SHA-256 không salt</strong> của easyMail.</td>
+      <td><strong>~100.000 user</strong>, <strong>~600 AWS key khách hàng (BYOK)</strong> + 150 sub-key cho easyRoute53 (nhiều key bị lạm dụng), <strong>28.941 hash SHA-256 không salt</strong> của easyMail (14.780 domain) + 6.413 mật khẩu SMTP cũ.</td>
       <td>Xâm nhập hệ thống giám sát nội bộ cho phép thực thi lệnh, sao chép bảng DB và chiếm tài khoản AWS easyDNS. Đã ngắt easyRoute53.</td>
     </tr>
     <tr>
-      <td><strong>US Air Force &ldquo;Cloud One&rdquo;</strong></td>
+      <td><strong><a href="{{ '/featured/incidents/usaf-cloud-one-nov-2026/incident_report/' | relative_url }}">US Air Force &ldquo;Cloud One&rdquo;</a></strong></td>
       <td>27/11/2026</td>
       <td>Gián đoạn diện rộng nền tảng đa đám mây (AWS, Azure, GCP, Oracle) phục vụ HR, hậu cần, radar phòng không &amp; hệ thống đạn dược TICMS.</td>
       <td>Khai thác lỗi phần mềm xâm nhập <strong>control plane</strong>. Không quân Mỹ tạm dừng di trú app, chặn cập nhật và thu hồi một số quyền admin.</td>
     </tr>
     <tr>
-      <td><strong>UK DWP / Canada NEXCOL / College Board</strong></td>
+      <td><strong><a href="{{ '/featured/incidents/uk-dwp-nov-2026/incident_report/' | relative_url }}">UK DWP</a> / <a href="{{ '/featured/incidents/canada-nexcol-nov-2026/incident_report/' | relative_url }}">Canada NEXCOL</a> / <a href="{{ '/featured/incidents/college-board-nov-2026/incident_report/' | relative_url }}">College Board</a></strong></td>
       <td>27–30/11/2026</td>
-      <td><strong>UK DWP:</strong> đóng cổng trợ cấp trực tuyến (thanh toán vẫn chạy). <strong>Canada NEXCOL:</strong> ~125.000 tài liệu xuất khẩu (4.600 tổ chức). <strong>College Board:</strong> đóng cổng hỗ trợ tài chính CSS Profile.</td>
-      <td>Cả 3 sự cố đều liên quan đến hoạt động dò quét / tấn công <strong>có hỗ trợ công cụ AI</strong> nhắm vào cổng xác thực, reset mật khẩu và API portal.</td>
+      <td><strong>UK DWP:</strong> đóng cổng trợ cấp trực tuyến (thanh toán vẫn chạy). <strong>Canada NEXCOL:</strong> ~125.000 tài liệu xuất khẩu (4.600 tổ chức, đã mở lại). <strong>College Board:</strong> đóng cổng CSS Profile.</td>
+      <td>Các sự cố đều ghi nhận hoạt động tấn công tự động cường độ cao nhắm vào cổng xác thực, reset mật khẩu và API portal.</td>
     </tr>
     <tr>
-      <td><strong>Hugging Face &amp; GitHub Malware</strong><br>(JFrog phát hiện)</td>
+      <td><strong><a href="{{ '/featured/incidents/huggingface-github-clickfix-dec-2026/incident_report/' | relative_url }}">Hugging Face &amp; GitHub Malware</a></strong><br>(JFrog phát hiện)</td>
       <td>01/12/2026</td>
       <td><strong>3.501 Hugging Face Spaces</strong> liên kết <strong>1.559 repo GitHub</strong> được bơm ~340.000 sao giả để phát tán mã độc Windows infostealer.</td>
-      <td>Dùng chiêu <strong>ClickFix PowerShell</strong> &amp; file ZIP đặt mật khẩu đánh cắp mật khẩu trình duyệt, cookie, clipboard, token Steam/Roblox.</td>
+      <td>Dùng chiêu <strong>ClickFix PowerShell</strong> &amp; file ZIP đặt mật khẩu đánh cắp mật khẩu, cookie, token Steam/Roblox. GitHub đã gỡ ~500 repo đợt đầu và đang tiếp tục điều tra.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="{{ '/featured/incidents/pcloud-pass-nov-2026/incident_report/' | relative_url }}">pCloud Pass</a></strong></td>
+      <td>30/11/2026</td>
+      <td>Kẻ tấn công truy cập được địa chỉ email người dùng và bản sao dữ liệu trình quản lý mật khẩu <strong>đã mã hóa</strong>.</td>
+      <td>pCloud khẳng định <strong>master password không bị lộ</strong> nên dữ liệu mã hóa không thể bị giải mã.</td>
     </tr>
   </tbody>
 </table>
@@ -145,10 +181,10 @@ category: "Sự cố an ninh"
   <text x="369" y="100" text-anchor="middle" font-size="11.5" fill="currentColor">Buộc đóng dịch vụ công trực tuyến</text>
 
   <rect x="504" y="22" width="226" height="96" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
-  <text x="617" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--med)">3. Chuỗi cung ứng &amp; Dev/AI</text>
-  <text x="617" y="68" text-anchor="middle" font-size="11.5" fill="currentColor">3.501 HF Spaces / 1.559 GitHub</text>
-  <text x="617" y="84" text-anchor="middle" font-size="11.5" fill="currentColor">Takuma (Fireworks AI / Notion AI)</text>
-  <text x="617" y="100" text-anchor="middle" font-size="11.5" fill="currentColor">IIJ MailSaaS (13 nhà mạng ISP)</text>
+  <text x="617" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--med)">3. Chuỗi cung ứng &amp; Nhà thầu</text>
+  <text x="617" y="68" text-anchor="middle" font-size="11.5" fill="currentColor">HF 3.501 / GitHub 1.559</text>
+  <text x="617" y="84" text-anchor="middle" font-size="11.5" fill="currentColor">AOKI (ASUKA) · Takuma (Fireworks)</text>
+  <text x="617" y="100" text-anchor="middle" font-size="11.5" fill="currentColor">Kyoto Bank (NTT DATA) · IIJ (13 ISP)</text>
 
   <text x="10" y="144" font-size="11.5" class="mut">Tác nhân tấn công tăng tốc khai thác khóa cloud tĩnh, cổng xác thực công khai và nền tảng AI/GitHub phổ biến.</text>
 </svg>
@@ -159,17 +195,17 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="recommendations">4. Khuyến nghị</h2>
 <ol>
-  <li><strong>Kiểm tra AWS IAM Key &amp; bên thứ ba:</strong> Nếu dự án từng cấp AWS Access Key tĩnh (BYOK) cho nhà cung cấp DNS/hosting (như easyRoute53 hoặc tương đương), xoay vòng key ngay lập tức và chuyển sang IAM Role / OIDC ngắn hạn với quyền tối thiểu.</li>
+  <li><strong>Kiểm tra AWS IAM Key &amp; bên thứ ba / nhà thầu phụ:</strong> Nếu dự án từng cấp AWS Access Key tĩnh (BYOK) cho nhà cung cấp DNS/hosting hoặc tích hợp hệ thống qua nhà thầu phụ (tương tự easyDNS, AOKI/ASUKA, NTT DATA), xoay vòng key/credential ngay lập tức và chuyển sang IAM Role / OIDC ngắn hạn với quyền tối thiểu.</li>
   <li><strong>Cảnh giác repo GitHub &amp; Hugging Face nhiều sao giả:</strong> Không chạy lệnh PowerShell/bash sao chép từ web (ClickFix) hay giải nén ZIP có mật khẩu từ các repo tiện ích/AI không rõ nguồn gốc.</li>
-  <li><strong>Bảo vệ endpoint xác thực &amp; reset mật khẩu:</strong> Bổ sung rate-limit, CAPTCHA/Turnstile và phát hiện bất thường cho luồng tạo tài khoản và đặt lại mật khẩu trước các công cụ dò quét tự động bằng AI.</li>
-  <li><strong>Cảnh báo phishing tại Nhật:</strong> Lưu ý người dùng cuối và đối tác Nhật Bản về làn sóng lừa đảo mạo danh NHK Cultural, Tabechoku, Medical Note và các ISP dùng IIJ MailSaaS.</li>
+  <li><strong>Bảo vệ endpoint xác thực &amp; reset mật khẩu:</strong> Bổ sung rate-limit, CAPTCHA/Turnstile và phát hiện bất thường cho luồng tạo tài khoản và đặt lại mật khẩu trước các công cụ dò quét tự động.</li>
+  <li><strong>Cảnh báo phishing tại Nhật:</strong> Lưu ý người dùng cuối và đối tác Nhật Bản về làn sóng lừa đảo mạo danh NHK Cultural (mail chính thức gửi từ <code>info.service@nhkcul.co.jp</code>), Tabechoku, Medical Note, 109 Cinemas, View Card, Kyoto Bank và các ISP dùng IIJ MailSaaS.</li>
 </ol>
 </section>
 
 <section class="an-sec">
 <h2 id="sources">5. Nguồn tham khảo</h2>
 <ul>
-  <li>Thông cáo chính thức: NHK Cultural Center, IIJ (30-11), Vivid Garden / Tabechoku (30-11), Medical Note (01-12), JERA (29-11), Takuma (01-12), UK GOV / DWP, College Board.</li>
-  <li>Báo chí &amp; nghiên cứu: BleepingComputer (easyDNS, DWP, JERA), The Hacker News (NEXCOL, JFrog Hugging Face / GitHub), The Guardian / SecurityWeek (USAF Cloud One), ITmedia / Impress Watch / Security NEXT.</li>
+  <li>Thông cáo chính thức: NHK Cultural Center, IIJ (30-11), Vivid Garden / Tabechoku (30-11 &amp; 01-12), Medical Note &amp; JFCR (01-12), 109 Cinemas / Tokyu Recreation (01-12), Kyoto Bank / NTT DATA (01–02/12), View Card (02-12), AOKI (02-12), Takuma (01-12), UK GOV / DWP, College Board.</li>
+  <li>Báo chí &amp; nghiên cứu: BleepingComputer (easyDNS, Foxconn, DWP), SecurityWeek (Osaic Wealth, JERA, pCloud Pass, Cloud One), The Hacker News &amp; JFrog (Hugging Face / GitHub), ITmedia / Impress Watch / Security NEXT / Yomiuri.</li>
 </ul>
 </section>
