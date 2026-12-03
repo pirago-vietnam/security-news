@@ -3,6 +3,29 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-12-02
+- id: laravel-security-advisories-2026-12
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/"
+  icon: "🛡️"
+  accent: true
+  badge: {sev: high, text: "HIGH · 7.5 · 5 CVE"}
+  nav: {vi: "Laravel 5 CVE (12/2026)", ja: "Laravel 5件の CVE (12/2026)"}
+  title: {vi: "Laravel Framework (5 CVE 12/2026: CVE-2026-142610, 142612, 142634, 142636, 142650) — DoS, Sanctum AuthZ, PostgreSQL SQLi & Bypass $guarded", ja: "Laravel Framework（2026年12月 5件の CVE：CVE-2026-142610, 142612, 142634, 142636, 142650）— DoS・Sanctum・PostgreSQL SQLi・$guarded 回避"}
+  date: {vi: "Công bố 2026-12-02 · Cập nhật đến 2026-12-03 · laravel/framework · CVSS 3.1 tối đa 7.5", ja: "2026年12月2日公開 · 12月3日時点 · laravel/framework · CVSS 3.1 最大 7.5"}
+  link: {vi: "Xem tổng hợp 5 CVE & hướng dẫn vá →", ja: "5件の CVE まとめ・修正手順を見る →"}
+  items:
+    - sev: high
+      label: {vi: "DoS (7.5)", ja: "DoS (7.5)"}
+      text: {vi: "<strong>CVE-2026-142612</strong> (<code>TransformsRequest</code> JSON key) &amp; <strong>CVE-2026-142610</strong> (<code>multiple_of</code>/<code>gt</code>/<code>lt</code> số mũ lớn) gây cạn CPU/RAM.", ja: "<strong>CVE-2026-142612</strong>（<code>TransformsRequest</code> JSON キー）＆ <strong>CVE-2026-142610</strong>（<code>multiple_of</code> 等の過大指数）による CPU/メモリ枯渇。"}
+    - sev: med
+      label: {vi: "AuthZ/SQLi", ja: "認証/SQLi"}
+      text: {vi: "<strong>CVE-2026-142636</strong> (Sanctum trong relation trả về user ID thấp nhất), <strong>CVE-2026-142650</strong> (PostgreSQL JSON path SQLi) &amp; <strong>CVE-2026-142634</strong> (bypass <code>$guarded</code>).", ja: "<strong>CVE-2026-142636</strong>（Sanctum 最小 ID 誤認）、<strong>CVE-2026-142650</strong>（PostgreSQL JSON SQLi）、<strong>CVE-2026-142634</strong>（<code>$guarded</code> 回避）。"}
+    - sev: low
+      label: {vi: "Triệt để", ja: "恒久対策"}
+      text: {vi: "Nâng cấp <code>laravel/framework</code> lên <strong><code>12.74.0+</code></strong> hoặc <strong><code>13.44.1+</code></strong> rồi restart PHP-FPM / Octane (11.x đã EOL).", ja: "<code>laravel/framework</code> を <strong><code>12.74.0+</code></strong> または <strong><code>13.44.1+</code></strong> へ更新し、PHP-FPM / Octane を再起動（11.x は EOL）。"}
+
 # disclosed: 2026-12-01
 - id: global-japan-breach-wave-2026-12
   category: incident

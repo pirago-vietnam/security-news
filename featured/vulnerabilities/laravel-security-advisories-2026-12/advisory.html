@@ -1,0 +1,359 @@
+---
+layout: default
+title: "Laravel Framework (5 CVE tháng 12/2026: CVE-2026-142610, 142612, 142634, 142636, 142650) — DoS, Vượt quyền Sanctum, SQLi PostgreSQL & Bypass $guarded"
+description: "Tổng hợp 5 CVE trong laravel/framework công bố trên CVE.org/NVD ngày 2026-12-02: 2 lỗi DoS High (CVSS 7.5) và 3 lỗi Medium (Sanctum guard, PostgreSQL JSON SQLi, mass-assignment $guarded). Hướng dẫn kiểm tra và nâng cấp lên 12.74.0+ / 13.44.1+."
+image: "/featured/vulnerabilities/laravel-security-advisories-2026-12/laravel-advisories-2026-12-og.png"
+category: "Phân tích lỗ hổng"
+---
+<div class="report-header">
+  <h1>Laravel Framework — Tổng hợp 5 CVE (12/2026): DoS, Sanctum AuthZ, PostgreSQL SQLi &amp; Bypass <code>$guarded</code></h1>
+  <p class="sub">Công bố: <strong>2026-12-02</strong> (GitHub advisory đăng 2026-11-18 – 2026-11-25; CVE.org &amp; NVD công bố 2026-12-02) · Cập nhật đến <strong>2026-12-03</strong> · Lưu trữ: <a href="{{ '/vulnerabilities/' | relative_url }}">Danh mục lỗ hổng</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS v3.1 tối đa <strong>7.5</strong>).</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>Đọc trước:</strong> Nâng cấp <code>laravel/framework</code> lên tối thiểu <strong><code>12.74.0+</code></strong> (nhánh 12.x) hoặc <strong><code>13.44.1+</code></strong> (nhánh 13.x) để vá đồng thời cả 5 CVE. Nhánh <strong>Laravel 11.x đã hết hạn hỗ trợ bảo mật (EOL 2026-03-12)</strong> và <strong>không có bản vá</strong>. Trang này không chứa mã khai thác.</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Số lượng lỗ hổng</div>
+    <div class="kpi-value">5 CVE</div>
+    <div class="kpi-note">2 High (DoS) · 3 Medium</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">CVSS v3.1 cao nhất</div>
+    <div class="kpi-value">7.5</div>
+    <div class="kpi-note">CVE-2026-142610 &amp; 142612</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Bản vá gộp tối thiểu</div>
+    <div class="kpi-value">12.74.0 / 13.44.1</div>
+    <div class="kpi-note">11.x &amp; ≤ 10.x đã EOL</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Khai thác thực tế</div>
+    <div class="kpi-value">Chưa ghi nhận</div>
+    <div class="kpi-note">Không có trong CISA KEV</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">1. Tóm tắt 5 CVE</a>
+  <a href="#scope">2. Phạm vi &amp; Bản vá</a>
+  <a href="#check">3. Kiểm tra nhanh</a>
+  <a href="#remediation">4. Khắc phục &amp; Tạm thời</a>
+  <a href="#confidence">5. Độ tin cậy</a>
+  <a href="#sources">6. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR (dễ hiểu)</h2>
+<ul>
+  <li><strong>Là gì?</strong> Ngày 02/12/2026, 5 lỗ hổng trong framework PHP <strong>Laravel</strong> được đồng loạt công bố mã CVE chính thức (CVE-2026-142610, 142612, 142634, 142636, 142650), sau khi đã có bản vá trên GitHub từ cuối tháng 11.</li>
+  <li><strong>Nguy hiểm thế nào?</strong> Hai lỗi mức Cao (CVSS 7.5) có thể làm treo toàn bộ máy chủ web (DoS) chỉ bằng request JSON hoặc số khoa học cực lớn. Ba lỗi mức Trung bình (5.3–6.8) có thể gây nhận nhầm người dùng (Sanctum), chèn lệnh SQL trên PostgreSQL, hoặc ghi đè trường dữ liệu bị cấm (<code>$guarded</code>).</li>
+  <li><strong>Dự án có bị ảnh hưởng không?</strong> Mọi dự án dùng <code>laravel/framework</code> dưới <code>12.74.0</code> (nhánh 12.x) hoặc dưới <code>13.44.1</code> (nhánh 13.x) đều có nguy cơ bị ảnh hưởng tùy tính năng sử dụng. Nhánh 11.x trở xuống đã hết hỗ trợ (EOL) và không còn bản vá.</li>
+  <li><strong>PM / Tech Lead cần làm gì?</strong> Yêu cầu team kiểm tra phiên bản trong <code>composer.lock</code> và lên lịch chạy <code>composer update laravel/framework</code> lên <strong><code>12.74.0+</code></strong> hoặc <strong><code>13.44.1+</code></strong>, sau đó deploy và restart PHP-FPM / Octane.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt kỹ thuật 5 CVE</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 198" role="img" aria-label="Bức tranh bề mặt tấn công của 5 CVE Laravel">
+  <defs>
+    <marker id="lv1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="360" height="82" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="14" y="34" font-size="12.5" font-weight="700" fill="var(--crit)">Nhóm 1: DoS cạn kiệt CPU / RAM (CVSS 7.5 · High)</text>
+  <text x="14" y="54" font-size="11" fill="currentColor">• CVE-2026-142612: TransformsRequest nối key JSON dài</text>
+  <text x="14" y="72" font-size="11" fill="currentColor">• CVE-2026-142610: Validation multiple_of/gt/lt số mũ lớn</text>
+  <text x="14" y="88" font-size="10.5" class="mut">→ Không cần xác thực · Làm treo PHP worker pool</text>
+
+  <rect class="box" x="380" y="12" width="360" height="82" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="394" y="34" font-size="12.5" font-weight="700" fill="var(--high)">Nhóm 2: Xác thực, SQLi &amp; Dữ liệu (CVSS 5.3–6.8 · Med)</text>
+  <text x="394" y="54" font-size="11" fill="currentColor">• CVE-2026-142636: Sanctum guard trả về user ID thấp nhất</text>
+  <text x="394" y="72" font-size="11" fill="currentColor">• CVE-2026-142650: PostgreSQL JSON path thiếu escape '</text>
+  <text x="394" y="88" font-size="11" fill="currentColor">• CVE-2026-142634: $guarded lệch chuẩn hóa tên mutator</text>
+
+  <line x1="180" y1="94" x2="180" y2="124" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lv1)"/>
+  <line x1="560" y1="94" x2="560" y2="124" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lv1)"/>
+
+  <rect x="0" y="126" width="740" height="58" rx="8" fill="var(--low)" opacity=".14"/>
+  <rect class="box" x="0" y="126" width="740" height="58" rx="8" style="stroke:var(--low);stroke-width:1.5;fill:none"/>
+  <text x="370" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Vá đồng bộ toàn bộ 5 CVE trong một lần nâng cấp</text>
+  <text x="370" y="170" text-anchor="middle" font-size="11.5" class="mut">Laravel 12.x → 12.74.0 trở lên · Laravel 13.x → 13.44.1 trở lên (11.x đã EOL)</text>
+</svg>
+<figcaption>Phân nhóm 5 CVE Laravel công bố trên CVE.org / NVD ngày 2026-12-02 theo tác động kỹ thuật.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>CVE / GHSA</th>
+      <th>CVSS 3.1 &amp; CWE</th>
+      <th>Thành phần &amp; Cơ chế lỗi</th>
+      <th>Điều kiện kích hoạt</th>
+      <th>Bản vá tối thiểu</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>CVE-2026-142612</code></strong><br><code>GHSA-8h64-cpq2-9h2g</code></td>
+      <td><span class="badge high">7.5 High</span><br><code>CWE-770</code></td>
+      <td><code>TransformsRequest::cleanArray()</code> (middleware toàn cục <code>TrimStrings</code>) cộng chuỗi <code>$keyPrefix.$key</code> cho từng phần tử mảng, gây phình RAM/CPU qua JSON key dài (<a href="{{ '/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/' | relative_url }}">xem bài phân tích riêng</a>).</td>
+      <td>Mặc định trên mọi ứng dụng Laravel dùng middleware chuẩn; chạy trước cả định tuyến và xác thực.</td>
+      <td style="white-space:nowrap"><code>12.74.0</code><br><code>13.38.0</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-142610</code></strong><br><code>GHSA-c25c-x5r7-2v5m</code></td>
+      <td><span class="badge high">7.5 High</span><br><code>CWE-770</code></td>
+      <td><code>ValidatesAttributes</code> (<code>multiple_of</code> và so sánh giữa hai trường với <code>gt</code>, <code>gte</code>, <code>lt</code>, <code>lte</code>) truyền thẳng chuỗi số vào <code>brick/math</code> mà không gọi <code>ensureExponentWithinAllowedRange()</code>, khiến số ký hiệu khoa học (exponent cực lớn) gây cạn CPU/RAM.</td>
+      <td>Trường số dùng <code>multiple_of</code> hoặc <code>gt</code>/<code>gte</code>/<code>lt</code>/<code>lte</code> so với trường khác mà không có rule giới hạn (<code>min</code>/<code>max</code>/<code>between</code>) + <code>bail</code> đứng trước.</td>
+      <td style="white-space:nowrap"><code>12.74.0</code><br><code>13.44.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-142636</code></strong><br><code>GHSA-vfxr-r8f8-gfmp</code></td>
+      <td><span class="badge med">6.8 Med</span><br><code>CWE-863</code></td>
+      <td>Khi Eloquent khởi tạo quan hệ eager-load trong <code>Relation::noConstraints()</code> (<code>$constraints = false</code>), nếu code gọi Sanctum guard bên trong định nghĩa quan hệ, truy vấn tìm chủ token bị mất điều kiện <code>WHERE</code> và trả về user có ID thấp nhất DB (thường là admin).</td>
+      <td>Route xác thực tùy chọn (user chưa được resolve bởi auth middleware trước đó) + gọi guard trong định nghĩa relation khi eager-load.</td>
+      <td style="white-space:nowrap"><code>12.73.0</code><br><code>13.24.0</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-142650</code></strong><br><code>GHSA-hmj2-jgmw-v4m4</code></td>
+      <td><span class="badge med">5.9 Med</span><br><code>CWE-89</code></td>
+      <td><code>PostgresGrammar::wrapJsonPathAttributes()</code> nội suy thuộc tính JSON path vào chuỗi SQL không escape dấu nháy đơn (<code>'</code>), dẫn tới SQL Injection khi biên dịch selector/update JSON trên PostgreSQL.</td>
+      <td>Dùng PostgreSQL và cho phép dữ liệu người dùng chưa lọc đi vào tên cột / JSON path trong Query Builder (<code>-&gt;</code>, <code>-&gt;&gt;</code>, JSON update).</td>
+      <td style="white-space:nowrap"><code>12.67.0</code><br><code>13.24.0</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-142634</code></strong><br><code>GHSA-6pxv-c29g-cc5h</code></td>
+      <td><span class="badge med">5.3 Med</span><br><code>CWE-915</code></td>
+      <td><code>GuardsAttributes::isGuarded()</code> kiểm tra tên thuộc tính thô theo regex, trong khi <code>HasAttributes::setAttribute()</code> chuẩn hóa tên qua <code>Str::studly()</code>/<code>Str::camel()</code> cho set-mutator — tạo kẽ hở viết tên khác dạng (vd. dấu gạch ngang/khoảng trắng) để vượt <code>$guarded</code>.</td>
+      <td>Model dùng danh sách đen <code>$guarded</code>, có set-mutator trên thuộc tính được bảo vệ, và gán hàng loạt từ input chưa lọc (vd. <code>$request-&gt;all()</code>).</td>
+      <td style="white-space:nowrap"><code>12.73.0</code><br><code>13.43.0</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<ul>
+  <li><strong>Điểm chung đáng chú ý:</strong> Cả <code>CVE-2026-142612</code> và <code>CVE-2026-142610</code> đều là lỗi cạn kiệt tài nguyên (<code>CWE-770</code>) có thể kích hoạt từ xa không cần đăng nhập, tác động trực tiếp tới tính sẵn sàng (Availability).</li>
+  <li><strong>Ba lỗi mức Trung bình</strong> yêu cầu điều kiện kiến trúc đặc thù hơn (Sanctum trong relation, JSON path từ input trên PostgreSQL, hoặc <code>$guarded</code> + mutator), nhưng nếu trúng điều kiện có thể dẫn tới leo thang đặc quyền hoặc đọc/sửa dữ liệu trái phép.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. Phạm vi ảnh hưởng &amp; Trạng thái bản vá</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 186" role="img" aria-label="Phạm vi phiên bản và bản vá cho 5 CVE Laravel">
+  <text x="0" y="14" font-size="11" font-weight="700" class="mut">Nhánh Laravel</text>
+  <text x="165" y="14" font-size="11" font-weight="700" class="mut">Phạm vi bị ảnh hưởng</text>
+  <text x="415" y="14" font-size="11" font-weight="700" class="mut">Bản vá gộp đủ 5 CVE / Trạng thái</text>
+
+  <rect class="box" x="0" y="24" width="740" height="34" rx="6"/>
+  <rect x="0" y="24" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="45" font-size="12.5" font-weight="700" fill="currentColor">Laravel 13.x</text>
+  <text x="165" y="45" font-size="11.5" fill="var(--crit)" font-weight="700">13.0.0 – 13.44.0 (tùy CVE)</text>
+  <text x="415" y="45" font-size="11.5" fill="var(--low)" font-weight="700">13.44.1+ (gồm bản vá 13.24 / 13.38 / 13.43)</text>
+
+  <rect class="box" x="0" y="64" width="740" height="34" rx="6"/>
+  <rect x="0" y="64" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="85" font-size="12.5" font-weight="700" fill="currentColor">Laravel 12.x</text>
+  <text x="165" y="85" font-size="11.5" fill="var(--crit)" font-weight="700">12.0.0 – 12.73.x (tùy CVE)</text>
+  <text x="415" y="85" font-size="11.5" fill="var(--low)" font-weight="700">12.74.0+ (gồm bản vá 12.67 / 12.73)</text>
+
+  <rect class="box" x="0" y="104" width="740" height="34" rx="6"/>
+  <rect x="0" y="104" width="6" height="34" rx="3" fill="var(--crit)"/>
+  <text x="16" y="125" font-size="12.5" font-weight="700" fill="currentColor">Laravel 11.x</text>
+  <text x="165" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">Chịu ảnh hưởng</text>
+  <text x="415" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">EOL (2026-03-12) — Không có bản vá</text>
+
+  <rect class="box" x="0" y="144" width="740" height="34" rx="6"/>
+  <rect x="0" y="144" width="6" height="34" rx="3" fill="var(--crit)"/>
+  <text x="16" y="165" font-size="12.5" font-weight="700" fill="currentColor">Laravel ≤ 10.x</text>
+  <text x="165" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">Không còn được bảo trì</text>
+  <text x="415" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">EOL — Cần nâng cấp nhánh lên 12.x / 13.x</text>
+</svg>
+<figcaption>Mốc phiên bản vá tổng hợp cho cả 5 CVE trên package <code>laravel/framework</code> (Composer).</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Nhánh Laravel</th>
+      <th>Phạm vi ảnh hưởng</th>
+      <th>Phiên bản đã vá đủ 5 CVE</th>
+      <th>Ghi chú triển khai</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Laravel 13.x</strong></td>
+      <td><code>13.0.0 – 13.44.0</code> (từng CVE vá dần từ <code>13.24.0</code> đến <code>13.44.1</code>)</td>
+      <td><strong><code>13.44.1+</code></strong></td>
+      <td>Lưu ý: bản vá tối ưu bổ sung cho <code>CVE-2026-142612</code> nằm từ <code>13.39.0</code>; <code>13.44.1</code> bao gồm đầy đủ cả 5 CVE.</td>
+    </tr>
+    <tr>
+      <td><strong>Laravel 12.x</strong></td>
+      <td><code>12.0.0 – 12.73.x</code> (từng CVE vá dần từ <code>12.67.0</code> đến <code>12.74.0</code>)</td>
+      <td><strong><code>12.74.0+</code></strong></td>
+      <td>Khuyến nghị nâng thẳng lên bản <code>12.74.0</code> hoặc mới hơn trong nhánh 12.x.</td>
+    </tr>
+    <tr>
+      <td><strong>Laravel 11.x &amp; ≤ 10.x</strong></td>
+      <td>Không còn bản vá bảo mật chính thức</td>
+      <td><strong>Không có (EOL)</strong></td>
+      <td>Nhánh 11.x hết hạn vá lỗi bảo mật ngày <code>2026-03-12</code>. Bắt buộc lên kế hoạch nâng nhánh + áp dụng workaround ở Mục 4.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. Kiểm tra nhanh trên dự án &amp; máy chủ</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 212" role="img" aria-label="Cây quyết định kiểm tra nhanh 5 CVE Laravel">
+  <defs>
+    <marker id="lv2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="184" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="92" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">laravel/framework</text>
+  <text x="92" y="65" text-anchor="middle" font-size="10.5" class="mut">≥ 12.74.0 hoặc ≥ 13.44.1 ?</text>
+  <line x1="92" y1="88" x2="92" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lv2)"/>
+  <text x="114" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+  <line x1="184" y1="52" x2="224" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lv2)"/>
+  <text x="204" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">Chưa</text>
+
+  <rect class="box" x="226" y="16" width="182" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="317" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Nhánh đang chạy?</text>
+  <text x="317" y="65" text-anchor="middle" font-size="10.5" class="mut">12.x / 13.x hay ≤ 11.x (EOL)?</text>
+  <line x1="317" y1="88" x2="317" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lv2)"/>
+  <text x="350" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">12.x / 13.x</text>
+  <line x1="408" y1="52" x2="448" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lv2)"/>
+  <text x="428" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">≤ 11.x</text>
+
+  <rect class="box" x="450" y="16" width="290" height="176" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="595" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Nhánh EOL — Không có bản vá</text>
+  <text x="595" y="106" text-anchor="middle" font-size="11" class="mut">Áp dụng workaround theo từng CVE</text>
+  <text x="595" y="124" text-anchor="middle" font-size="11" class="mut">+ lên kế hoạch nâng lên 12.x / 13.x</text>
+
+  <rect class="box" x="0" y="142" width="184" height="50" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="92" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Đã vá đủ 5 CVE</text>
+
+  <rect class="box" x="226" y="142" width="198" height="50" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="325" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Nâng cấp Composer</text>
+  <text x="325" y="181" text-anchor="middle" font-size="10.5" class="mut">lên 12.74.0+ / 13.44.1+</text>
+</svg>
+<figcaption>Cây quyết định nhanh cho 5 CVE Laravel tháng 12/2026.</figcaption>
+</figure>
+
+<pre><code class="language-bash"># 1. Kiểm tra phiên bản laravel/framework đang cài đặt và lỗ hổng đã biết
+composer show laravel/framework | grep -E 'name|versions'
+composer audit
+
+# 2. Rà nhanh các mẫu code có thể chạm điều kiện kích hoạt của 4 CVE phụ thuộc cấu hình:
+grep -RInE "multiple_of|(['\"])(gt|gte|lt|lte):" app/          # CVE-2026-142610
+grep -RIn "\$guarded" app/Models/                             # CVE-2026-142634
+grep -RInE "auth\(|Sanctum" app/Models/                       # CVE-2026-142636
+grep -RInE "DB_CONNECTION=pgsql" .env* 2&gt;/dev/null            # CVE-2026-142650 (nếu dùng PostgreSQL)</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. Khắc phục triệt để &amp; Biện pháp tạm thời</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 202" role="img" aria-label="Quy trình xử lý 4 bước cho 5 CVE Laravel">
+  <defs>
+    <marker id="lv3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Kiểm kê &amp; Rà code</text>
+  <text x="83.5" y="68" text-anchor="middle" font-size="11" class="mut">composer.lock &amp; điều kiện</text>
+  <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lv3)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Nâng cấp Composer</text>
+  <text x="274.5" y="68" text-anchor="middle" font-size="11" class="mut">12.74.0+ hoặc 13.44.1+</text>
+  <circle cx="207" cy="16" r="12" fill="var(--high)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lv3)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="465.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Deploy &amp; Restart</text>
+  <text x="465.5" y="68" text-anchor="middle" font-size="11" class="mut">clear cache · Octane/FPM</text>
+  <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lv3)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="656.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Xác minh &amp; Giám sát</text>
+  <text x="656.5" y="68" text-anchor="middle" font-size="11" class="mut">composer audit · 502/504</text>
+  <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+  <rect x="0" y="116" width="740" height="72" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="141" font-size="12.5" font-weight="700" fill="currentColor">Chưa nâng cấp được ngay (hoặc đang ở nhánh 11.x EOL):</text>
+  <text x="16" y="162" font-size="11" class="mut">• Chặn số mũ lớn bằng bail|numeric|min|max; không gọi auth guard trong relation eager-load;</text>
+  <text x="16" y="178" font-size="11" class="mut">• Dùng $fillable + $request-&gt;validated(), allowlist JSON path PostgreSQL, và siết timeout/body PHP-FPM.</text>
+</svg>
+<figcaption>Quy trình 4 bước xử lý triệt để và biện pháp tạm thời cho 5 CVE Laravel.</figcaption>
+</figure>
+
+<h3>Cách 1: Nâng cấp lên phiên bản đã vá (Khuyến nghị)</h3>
+<ol class="featured-steps">
+  <li><strong>Cập nhật <code>laravel/framework</code> lên <code>12.74.0+</code> hoặc <code>13.44.1+</code>:</strong> kiểm tra ràng buộc trong <code>composer.json</code> để không bị ghim ở bản cũ, rồi chạy cập nhật và kiểm tra lại với <code>composer audit</code>:
+    <pre><code class="language-bash">composer update laravel/framework --with-all-dependencies
+composer show laravel/framework | grep versions
+composer audit</code></pre>
+  </li>
+  <li><strong>Chạy test hồi quy:</strong> đặc biệt kiểm tra các form có rule <code>multiple_of</code>/<code>gt</code>/<code>lt</code>, model dùng <code>$guarded</code>, truy vấn JSON PostgreSQL và luồng Sanctum trên route xác thực tùy chọn.</li>
+  <li><strong>Deploy, xóa cache &amp; khởi động lại worker:</strong> bắt buộc reload nếu dùng PHP-FPM hoặc Laravel Octane để xóa instance middleware cũ trong bộ nhớ:
+    <pre><code class="language-bash">php artisan optimize:clear
+# Nếu dùng Laravel Octane:
+php artisan octane:reload
+# Hoặc restart PHP-FPM / rebuild container image</code></pre>
+  </li>
+  <li><strong>Xác minh sau deploy:</strong> kiểm tra log ứng dụng và proxy không phát sinh lỗi HTTP 500/502/504 bất thường sau khi nâng cấp.</li>
+</ol>
+
+<h3>Cách 2: Biện pháp tạm thời &amp; phòng thủ theo từng CVE (khi chưa nâng cấp kịp)</h3>
+<blockquote class="callout"><p><strong>Phân biệt khuyến nghị:</strong> Workaround cho <code>CVE-2026-142610</code> và <code>CVE-2026-142636</code> được nêu trực tiếp trong GitHub Advisory chính thức. Ba CVE còn lại (<code>142612</code>, <code>142634</code>, <code>142650</code>) không có workaround chính thức ngoài nâng cấp; các biện pháp dưới đây là thực hành phòng thủ theo chiều sâu (defense-in-depth).</p></blockquote>
+<ol class="featured-steps">
+  <li><strong><code>CVE-2026-142610</code> (Validation DoS — Khuyến nghị chính thức):</strong> luôn đặt <code>bail</code> cùng rule giới hạn biên (<code>min</code>/<code>max</code>/<code>between</code>) trước <code>multiple_of</code> hoặc <code>gt</code>/<code>gte</code>/<code>lt</code>/<code>lte</code>, đồng thời đặt <code>memory_limit</code> hợp lý cho PHP:
+    <pre><code class="language-php">'quantity' =&gt; ['bail', 'numeric', 'min:0', 'max:100000', 'multiple_of:2'],</code></pre>
+  </li>
+  <li><strong><code>CVE-2026-142636</code> (Sanctum guard trong relation — Khuyến nghị chính thức):</strong> không resolve người dùng đã xác thực bên trong định nghĩa relation. Hãy lấy <code>$userId</code> trước rồi truyền vào closure của eager-load:
+    <pre><code class="language-php">$userId = auth('sanctum')-&gt;id();
+$posts = Post::with(['likes' =&gt; fn ($q) =&gt; $q-&gt;where('user_id', $userId)])-&gt;get();</code></pre>
+  </li>
+  <li><strong><code>CVE-2026-142634</code> (Bypass <code>$guarded</code>):</strong> chuyển model sang danh sách trắng <code>$fillable</code> hoặc chỉ gán dữ liệu đã qua <code>$request-&gt;validated()</code> / <code>$request-&gt;only([...])</code> thay vì <code>$request-&gt;all()</code>.</li>
+  <li><strong><code>CVE-2026-142650</code> (PostgreSQL JSON path SQLi):</strong> không đưa input từ người dùng vào tên cột hoặc đường dẫn JSON trong Query Builder nếu chưa đối chiếu với allowlist cố định.</li>
+  <li><strong><code>CVE-2026-142612</code> (<code>TransformsRequest</code> JSON DoS):</strong> giới hạn kích thước body ở nginx/WAF (<code>client_max_body_size</code>), đặt <code>request_terminate_timeout</code> cho PHP-FPM và theo dõi đột biến lỗi <code>502</code>/<code>504</code> hoặc cảnh báo <code>max_children reached</code>.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. Độ tin cậy thông tin &amp; Trạng thái khai thác</h2>
+<ul>
+  <li><strong>Nguồn xác minh trực tiếp:</strong> Toàn bộ mã CVE, điểm CVSS v3.1, mã CWE, phạm vi phiên bản và commit/PR vá lỗi được đối chiếu trực tiếp từ bản ghi CNA trên CVE.org, NVD API v2.0 và GitHub Security Advisories của <code>laravel/framework</code>.</li>
+  <li><strong>Mốc thời gian công bố:</strong> Các bản vá đã được merge và phát hành trên GitHub từ <code>2026-08</code> (<code>12.67.0</code> / <code>13.24.0</code>) và <code>2026-11</code> (<code>12.73.0</code>–<code>12.74.0</code> / <code>13.38.0</code>–<code>13.44.1</code>), GitHub advisory đăng từ <code>2026-11-18</code> đến <code>2026-11-25</code>, và đồng loạt công bố mã CVE chính thức trên CVE.org / NVD vào ngày <code>2026-12-02</code>.</li>
+  <li><strong>Trạng thái khai thác:</strong> Không có CVE nào trong 5 mã này nằm trong danh mục <strong>CISA KEV</strong> và chưa ghi nhận chiến dịch khai thác thực tế công khai (các commit vá lỗi có kèm unit test hồi quy).</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><strong>CVE-2026-142612:</strong> <a href="https://github.com/laravel/framework/security/advisories/GHSA-8h64-cpq2-9h2g" target="_blank" rel="noopener noreferrer">GHSA-8h64-cpq2-9h2g</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-142612" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142612" target="_blank" rel="noopener noreferrer">NVD</a></li>
+  <li><strong>CVE-2026-142610:</strong> <a href="https://github.com/laravel/framework/security/advisories/GHSA-c25c-x5r7-2v5m" target="_blank" rel="noopener noreferrer">GHSA-c25c-x5r7-2v5m</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-142610" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142610" target="_blank" rel="noopener noreferrer">NVD</a></li>
+  <li><strong>CVE-2026-142636:</strong> <a href="https://github.com/laravel/framework/security/advisories/GHSA-vfxr-r8f8-gfmp" target="_blank" rel="noopener noreferrer">GHSA-vfxr-r8f8-gfmp</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-142636" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142636" target="_blank" rel="noopener noreferrer">NVD</a></li>
+  <li><strong>CVE-2026-142650:</strong> <a href="https://github.com/laravel/framework/security/advisories/GHSA-hmj2-jgmw-v4m4" target="_blank" rel="noopener noreferrer">GHSA-hmj2-jgmw-v4m4</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-142650" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142650" target="_blank" rel="noopener noreferrer">NVD</a></li>
+  <li><strong>CVE-2026-142634:</strong> <a href="https://github.com/laravel/framework/security/advisories/GHSA-6pxv-c29g-cc5h" target="_blank" rel="noopener noreferrer">GHSA-6pxv-c29g-cc5h</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-142634" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142634" target="_blank" rel="noopener noreferrer">NVD</a></li>
+  <li><strong>Bản phát hành Laravel:</strong> <a href="https://github.com/laravel/framework/releases/tag/v12.74.0" target="_blank" rel="noopener noreferrer">v12.74.0</a> · <a href="https://github.com/laravel/framework/releases/tag/v13.44.1" target="_blank" rel="noopener noreferrer">v13.44.1</a> · <a href="https://github.com/laravel/framework/releases/tag/v12.73.0" target="_blank" rel="noopener noreferrer">v12.73.0</a> · <a href="https://github.com/laravel/framework/releases/tag/v13.43.0" target="_blank" rel="noopener noreferrer">v13.43.0</a></li>
+</ul>
+</section>

@@ -1,0 +1,361 @@
+---
+layout: default
+lang: ja
+title: "Laravel Framework（2026年12月公開 5件の CVE：CVE-2026-142610, 142612, 142634, 142636, 142650）— DoS、Sanctum 認証不備、PostgreSQL SQLi、$guarded 回避"
+description: "2026年12月2日に CVE.org/NVD で公開された laravel/framework の 5 件の CVE（DoS High 2件・CVSS 7.5、Sanctum 認証不備・PostgreSQL JSON SQLi・mass-assignment $guarded 回避の Medium 3件）の影響範囲と 12.74.0+ / 13.44.1+ への更新手順。"
+image: "/featured/vulnerabilities/laravel-security-advisories-2026-12/laravel-advisories-2026-12-og.png"
+category: "脆弱性分析"
+permalink: /ja/featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/
+---
+<div class="report-header">
+  <h1>Laravel Framework — 2026年12月公開 5件の CVE まとめ：DoS、Sanctum 認証不備、PostgreSQL SQLi、<code>$guarded</code> 回避</h1>
+  <p class="sub">公開日：<strong>2026-12-02</strong>（GitHub アドバイザリは 2026-11-18〜2026-11-25 公開、CVE.org・NVD は 2026-12-02 公開）· <strong>2026-12-03</strong>時点 · 一覧：<a href="{{ '/ja/vulnerabilities/' | relative_url }}">脆弱性アーカイブ</a>。重大度：<span class="badge high">高（High）</span>（CVSS v3.1 最大 <strong>7.5</strong>）。</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>先にお読みください：</strong>5件すべての CVE をまとめて修正するため、<code>laravel/framework</code> を <strong><code>12.74.0+</code></strong>（12.x 系）または <strong><code>13.44.1+</code></strong>（13.x 系）へ更新してください。<strong>Laravel 11.x 系はサポート終了（EOL：2026-03-12）</strong>のため修正版は提供されません。本ページには攻撃コードは含まれません。</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">対象脆弱性数</div>
+    <div class="kpi-value">5 CVE</div>
+    <div class="kpi-note">High 2件（DoS）· Medium 3件</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">最大 CVSS v3.1</div>
+    <div class="kpi-value">7.5</div>
+    <div class="kpi-note">CVE-2026-142610 / 142612</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">一括修正バージョン</div>
+    <div class="kpi-value">12.74.0 / 13.44.1</div>
+    <div class="kpi-note">11.x・10.x 以下は EOL</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">実環境での悪用</div>
+    <div class="kpi-value">未確認</div>
+    <div class="kpi-note">CISA KEV 登録なし</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">1. 5件の CVE 概要</a>
+  <a href="#scope">2. 影響範囲と修正版</a>
+  <a href="#check">3. 簡易チェック</a>
+  <a href="#remediation">4. 恒久対策・暫定策</a>
+  <a href="#confidence">5. 情報の信頼性</a>
+  <a href="#sources">6. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR（かんたん解説）</h2>
+<ul>
+  <li><strong>何が起きた？</strong> 2026年12月2日、PHP フレームワーク <strong>Laravel</strong> の 5 件の脆弱性（CVE-2026-142610, 142612, 142634, 142636, 142650）に公式 CVE 番号が付与・公開されました（修正自体は 11 月末までに GitHub で公開済み）。</li>
+  <li><strong>どれくらい危険？</strong> High 2件（CVSS 7.5）は、細工した JSON や巨大な指数表現の数値で Web サーバーを停止させる DoS です。Medium 3件（5.3〜6.8）は、条件次第で Sanctum での別ユーザー誤認、PostgreSQL での SQL インジェクション、<code>$guarded</code> 保護の回避につながります。</li>
+  <li><strong>影響を受けるプロジェクトは？</strong> <code>laravel/framework</code> が <code>12.74.0</code> 未満（12.x）または <code>13.44.1</code> 未満（13.x）のプロジェクトは、利用機能に応じて影響を受けます。11.x 以下は EOL のため修正版がありません。</li>
+  <li><strong>PM / リードは何をすべき？</strong> <code>composer.lock</code> のバージョンを確認し、<code>composer update laravel/framework</code> で <strong><code>12.74.0+</code></strong> または <strong><code>13.44.1+</code></strong> への更新と PHP-FPM / Octane の再起動を手配してください。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. 5件の CVE 技術概要</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 198" role="img" aria-label="Laravel 5件の CVE の攻撃面と影響分類">
+  <defs>
+    <marker id="lvja1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="360" height="82" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="14" y="34" font-size="12" font-weight="700" fill="var(--crit)">グループ1：CPU/メモリ枯渇 DoS（CVSS 7.5 · High）</text>
+  <text x="14" y="54" font-size="10.5" fill="currentColor">• CVE-2026-142612：TransformsRequest の長い JSON キー</text>
+  <text x="14" y="72" font-size="10.5" fill="currentColor">• CVE-2026-142610：multiple_of/gt/lt の過大指数入力</text>
+  <text x="14" y="88" font-size="10" class="mut">→ 未認証で悪用可能 · PHP ワーカーを枯渇させ停止</text>
+
+  <rect class="box" x="380" y="12" width="360" height="82" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="394" y="34" font-size="12" font-weight="700" fill="var(--high)">グループ2：認証・SQLi・属性保護（CVSS 5.3–6.8 · Med）</text>
+  <text x="394" y="54" font-size="10.5" fill="currentColor">• CVE-2026-142636：Sanctum が最小 ID ユーザーを返す</text>
+  <text x="394" y="72" font-size="10.5" fill="currentColor">• CVE-2026-142650：PostgreSQL JSON パスの引用符未処理</text>
+  <text x="394" y="88" font-size="10.5" fill="currentColor">• CVE-2026-142634：$guarded とミューテータ名の正規化不整合</text>
+
+  <line x1="180" y1="94" x2="180" y2="124" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lvja1)"/>
+  <line x1="560" y1="94" x2="560" y2="124" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lvja1)"/>
+
+  <rect x="0" y="126" width="740" height="58" rx="8" fill="var(--low)" opacity=".14"/>
+  <rect class="box" x="0" y="126" width="740" height="58" rx="8" style="stroke:var(--low);stroke-width:1.5;fill:none"/>
+  <text x="370" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">1回の更新で 5件すべてを同時に修正可能</text>
+  <text x="370" y="170" text-anchor="middle" font-size="11.5" class="mut">Laravel 12.x → 12.74.0 以降 · Laravel 13.x → 13.44.1 以降（11.x は EOL）</text>
+</svg>
+<figcaption>2026-12-02 公開の Laravel 5 CVE の技術的分類と一括修正バージョン。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>CVE / GHSA</th>
+      <th>CVSS 3.1 / CWE</th>
+      <th>対象コンポーネントと原因</th>
+      <th>発生条件</th>
+      <th>最小修正版</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>CVE-2026-142612</code></strong><br><code>GHSA-8h64-cpq2-9h2g</code></td>
+      <td><span class="badge high">7.5 High</span><br><code>CWE-770</code></td>
+      <td><code>TransformsRequest::cleanArray()</code>（標準の <code>TrimStrings</code> ミドルウェア）が配列要素ごとに <code>$keyPrefix.$key</code> を連結し、長い JSON キーで大量のメモリ・CPU を消費（<a href="{{ '/ja/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/' | relative_url }}">個別詳細ページ</a>）。</td>
+      <td>標準ミドルウェアが有効な全 Laravel アプリ。ルーティング・認証前に実行される。</td>
+      <td style="white-space:nowrap"><code>12.74.0</code><br><code>13.38.0</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-142610</code></strong><br><code>GHSA-c25c-x5r7-2v5m</code></td>
+      <td><span class="badge high">7.5 High</span><br><code>CWE-770</code></td>
+      <td><code>ValidatesAttributes</code> の <code>multiple_of</code> およびフィールド間比較の <code>gt</code>/<code>gte</code>/<code>lt</code>/<code>lte</code> が <code>ensureExponentWithinAllowedRange()</code> を通さず <code>brick/math</code> に値を渡し、極端な指数表現でメモリ・CPU を枯渇させる。</td>
+      <td><code>min</code>/<code>max</code>/<code>between</code> 等の範囲制限＋<code>bail</code> を先行させずに <code>multiple_of</code> やフィールド間 <code>gt</code>〜<code>lte</code> を適用。</td>
+      <td style="white-space:nowrap"><code>12.74.0</code><br><code>13.44.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-142636</code></strong><br><code>GHSA-vfxr-r8f8-gfmp</code></td>
+      <td><span class="badge med">6.8 Med</span><br><code>CWE-863</code></td>
+      <td>Eloquent が <code>Relation::noConstraints()</code>（<code>$constraints = false</code>）下で Eager Load リレーションを初期化する際、リレーション定義内で Sanctum ガード等を呼ぶとトークン所有者の <code>WHERE</code> 制約が外れ、DB 内の最小 ID ユーザー（管理者等）が返る。</td>
+      <td>認証が任意のルート（事前ミドルウェアで未解決）かつ、Eager Load のリレーション定義内で認証ガードを参照する場合。</td>
+      <td style="white-space:nowrap"><code>12.73.0</code><br><code>13.24.0</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-142650</code></strong><br><code>GHSA-hmj2-jgmw-v4m4</code></td>
+      <td><span class="badge med">5.9 Med</span><br><code>CWE-89</code></td>
+      <td><code>PostgresGrammar::wrapJsonPathAttributes()</code> が JSON パス属性を SQL 文字列リテラルへ埋め込む際にシングルクォート（<code>'</code>）をエスケープせず、PostgreSQL 利用時に SQL インジェクションを引き起こす。</td>
+      <td>PostgreSQL 環境で、検証されていないユーザー入力を Query Builder の JSON パス／カラム識別子（<code>-&gt;</code>、<code>-&gt;&gt;</code> 等）に渡す場合。</td>
+      <td style="white-space:nowrap"><code>12.67.0</code><br><code>13.24.0</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-142634</code></strong><br><code>GHSA-6pxv-c29g-cc5h</code></td>
+      <td><span class="badge med">5.3 Med</span><br><code>CWE-915</code></td>
+      <td><code>GuardsAttributes::isGuarded()</code> は生の属性名で判定する一方、<code>HasAttributes::setAttribute()</code> は <code>Str::studly()</code>/<code>Str::camel()</code> でミューテータ名を正規化するため、別表記（ハイフン等）で <code>$guarded</code> を回避し得る。</td>
+      <td>モデルが <code>$guarded</code> を使用し、保護対象属性にセットミューテータがあり、<code>$request-&gt;all()</code> 等で一括代入を行う場合。</td>
+      <td style="white-space:nowrap"><code>12.73.0</code><br><code>13.43.0</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<ul>
+  <li><strong>主な注意点：</strong><code>CVE-2026-142612</code> と <code>CVE-2026-142610</code> はいずれも未認証で悪用可能なリソース枯渇（<code>CWE-770</code>）であり、可用性への直接的な影響があります。</li>
+  <li><strong>Medium 3件</strong>は特定の実装パターン（リレーション定義内の Sanctum 参照、PostgreSQL での動的 JSON パス、<code>$guarded</code> とミューテータの併用）が前提ですが、該当時は権限昇格や不正なデータ操作につながる恐れがあります。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. 影響範囲と修正ステータス</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 186" role="img" aria-label="Laravel 5件の CVE バージョン別影響範囲と修正版">
+  <text x="0" y="14" font-size="11" font-weight="700" class="mut">Laravel 系列</text>
+  <text x="165" y="14" font-size="11" font-weight="700" class="mut">影響を受けるバージョン</text>
+  <text x="415" y="14" font-size="11" font-weight="700" class="mut">5件一括修正版 / ステータス</text>
+
+  <rect class="box" x="0" y="24" width="740" height="34" rx="6"/>
+  <rect x="0" y="24" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="45" font-size="12.5" font-weight="700" fill="currentColor">Laravel 13.x</text>
+  <text x="165" y="45" font-size="11.5" fill="var(--crit)" font-weight="700">13.0.0 – 13.44.0（CVE により異なる）</text>
+  <text x="415" y="45" font-size="11.5" fill="var(--low)" font-weight="700">13.44.1+（13.24 / 13.38 / 13.43 の修正を含む）</text>
+
+  <rect class="box" x="0" y="64" width="740" height="34" rx="6"/>
+  <rect x="0" y="64" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="85" font-size="12.5" font-weight="700" fill="currentColor">Laravel 12.x</text>
+  <text x="165" y="85" font-size="11.5" fill="var(--crit)" font-weight="700">12.0.0 – 12.73.x（CVE により異なる）</text>
+  <text x="415" y="85" font-size="11.5" fill="var(--low)" font-weight="700">12.74.0+（12.67 / 12.73 の修正を含む）</text>
+
+  <rect class="box" x="0" y="104" width="740" height="34" rx="6"/>
+  <rect x="0" y="104" width="6" height="34" rx="3" fill="var(--crit)"/>
+  <text x="16" y="125" font-size="12.5" font-weight="700" fill="currentColor">Laravel 11.x</text>
+  <text x="165" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">影響あり</text>
+  <text x="415" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">EOL（2026-03-12）— 修正版なし</text>
+
+  <rect class="box" x="0" y="144" width="740" height="34" rx="6"/>
+  <rect x="0" y="144" width="6" height="34" rx="3" fill="var(--crit)"/>
+  <text x="16" y="165" font-size="12.5" font-weight="700" fill="currentColor">Laravel 10.x 以下</text>
+  <text x="165" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">サポート終了</text>
+  <text x="415" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">EOL — 12.x / 13.x へのアップグレードが必要</text>
+</svg>
+<figcaption>Composer パッケージ <code>laravel/framework</code> における 5件の CVE の一括修正バージョン。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Laravel 系列</th>
+      <th>影響範囲</th>
+      <th>5件すべて修正済みの版</th>
+      <th>運用上のメモ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Laravel 13.x</strong></td>
+      <td><code>13.0.0 – 13.44.0</code>（<code>13.24.0</code>〜<code>13.44.1</code> で段階修正）</td>
+      <td><strong><code>13.44.1+</code></strong></td>
+      <td><code>CVE-2026-142612</code> のメモリ最適化は <code>13.39.0+</code> に含まれます。<code>13.44.1</code> で 5件すべてをカバー。</td>
+    </tr>
+    <tr>
+      <td><strong>Laravel 12.x</strong></td>
+      <td><code>12.0.0 – 12.73.x</code>（<code>12.67.0</code>〜<code>12.74.0</code> で段階修正）</td>
+      <td><strong><code>12.74.0+</code></strong></td>
+      <td>12.x 系では <code>12.74.0</code> 以上への更新を推奨します。</td>
+    </tr>
+    <tr>
+      <td><strong>Laravel 11.x・10.x 以下</strong></td>
+      <td>公式のセキュリティ修正対象外</td>
+      <td><strong>なし（EOL）</strong></td>
+      <td>11.x は <code>2026-03-12</code> にセキュリティ修正が終了。系列移行までセクション4の暫定策を適用してください。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. 簡易チェック（プロジェクト・サーバー）</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 212" role="img" aria-label="Laravel 5件の CVE クイック判定フロー">
+  <defs>
+    <marker id="lvja2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="184" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="92" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">laravel/framework</text>
+  <text x="92" y="65" text-anchor="middle" font-size="10.5" class="mut">≥ 12.74.0 または ≥ 13.44.1 ?</text>
+  <line x1="92" y1="88" x2="92" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lvja2)"/>
+  <text x="114" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+  <line x1="184" y1="52" x2="224" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lvja2)"/>
+  <text x="204" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">いいえ</text>
+
+  <rect class="box" x="226" y="16" width="182" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="317" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">稼働中の系列は？</text>
+  <text x="317" y="65" text-anchor="middle" font-size="10.5" class="mut">12.x / 13.x か ≤ 11.x (EOL)?</text>
+  <line x1="317" y1="88" x2="317" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lvja2)"/>
+  <text x="350" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">12.x / 13.x</text>
+  <line x1="408" y1="52" x2="448" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lvja2)"/>
+  <text x="428" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">≤ 11.x</text>
+
+  <rect class="box" x="450" y="16" width="290" height="176" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="595" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">EOL 系列 — 修正版なし</text>
+  <text x="595" y="106" text-anchor="middle" font-size="11" class="mut">各 CVE 向けの暫定策を適用し</text>
+  <text x="595" y="124" text-anchor="middle" font-size="11" class="mut">12.x / 13.x への移行を計画</text>
+
+  <rect class="box" x="0" y="142" width="184" height="50" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="92" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">5件すべて修正済み</text>
+
+  <rect class="box" x="226" y="142" width="198" height="50" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="325" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Composer で更新</text>
+  <text x="325" y="181" text-anchor="middle" font-size="10.5" class="mut">12.74.0+ / 13.44.1+ へ</text>
+</svg>
+<figcaption>2026年12月公開の Laravel 5 CVE クイック判定フロー。</figcaption>
+</figure>
+
+<pre><code class="language-bash"># 1. 導入中の laravel/framework バージョンと既知の脆弱性を確認
+composer show laravel/framework | grep -E 'name|versions'
+composer audit
+
+# 2. 設定・コード依存の 4 CVE について該当箇所を簡易検索
+grep -RInE "multiple_of|(['\"])(gt|gte|lt|lte):" app/          # CVE-2026-142610
+grep -RIn "\$guarded" app/Models/                             # CVE-2026-142634
+grep -RInE "auth\(|Sanctum" app/Models/                       # CVE-2026-142636
+grep -RInE "DB_CONNECTION=pgsql" .env* 2&gt;/dev/null            # CVE-2026-142650（PostgreSQL 利用時）</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. 恒久対策・暫定対策</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 202" role="img" aria-label="Laravel 5件の CVE 対応ワークフロー">
+  <defs>
+    <marker id="lvja3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">棚卸し・コード確認</text>
+  <text x="83.5" y="68" text-anchor="middle" font-size="11" class="mut">composer.lock・前提条件</text>
+  <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lvja3)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Composer 更新</text>
+  <text x="274.5" y="68" text-anchor="middle" font-size="11" class="mut">12.74.0+ または 13.44.1+</text>
+  <circle cx="207" cy="16" r="12" fill="var(--high)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lvja3)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="465.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">デプロイ・再起動</text>
+  <text x="465.5" y="68" text-anchor="middle" font-size="11" class="mut">キャッシュ削除・Octane/FPM</text>
+  <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#lvja3)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="656.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">検証・監視</text>
+  <text x="656.5" y="68" text-anchor="middle" font-size="11" class="mut">composer audit・502/504</text>
+  <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+  <rect x="0" y="116" width="740" height="72" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="141" font-size="12.5" font-weight="700" fill="currentColor">即時更新が難しい場合（または 11.x EOL 環境）：</text>
+  <text x="16" y="162" font-size="11" class="mut">• bail|numeric|min|max で数値範囲を制限し、Eager Load リレーション内で auth ガードを呼ばない。</text>
+  <text x="16" y="178" font-size="11" class="mut">• $fillable＋validated() の利用、PostgreSQL JSON パスの許可リスト化、PHP-FPM タイムアウト制限を実施。</text>
+</svg>
+<figcaption>Laravel 5件の CVE に対する推奨 4 ステップ対応フローと暫定対策。</figcaption>
+</figure>
+
+<h3>方法1：修正済みバージョンへの更新（推奨）</h3>
+<ol class="featured-steps">
+  <li><strong><code>laravel/framework</code> を <code>12.74.0+</code> または <code>13.44.1+</code> へ更新：</strong><code>composer.json</code> のバージョン制約で旧版固定になっていないか確認し、更新後に <code>composer audit</code> を実行します：
+    <pre><code class="language-bash">composer update laravel/framework --with-all-dependencies
+composer show laravel/framework | grep versions
+composer audit</code></pre>
+  </li>
+  <li><strong>回帰テストの実施：</strong><code>multiple_of</code> / <code>gt</code> / <code>lt</code> を含むバリデーション、<code>$guarded</code> 利用モデル、PostgreSQL の JSON クエリ、任意認証ルートでの Sanctum 挙動を確認します。</li>
+  <li><strong>デプロイ・キャッシュ削除・ワーカー再起動：</strong>PHP-FPM や Laravel Octane 環境ではメモリ上の古いインスタンスを破棄するため再起動が必須です：
+    <pre><code class="language-bash">php artisan optimize:clear
+# Laravel Octane 利用時：
+php artisan octane:reload
+# または PHP-FPM 再起動 / コンテナ再ビルド</code></pre>
+  </li>
+  <li><strong>適用後の監視：</strong>デプロイ後に HTTP 500/502/504 の異常増加がないかログおよび監視基盤を確認します。</li>
+</ol>
+
+<h3>方法2：CVE 別の暫定対策・多層防御（更新までのつなぎ）</h3>
+<blockquote class="callout"><p><strong>公式見解との区別：</strong><code>CVE-2026-142610</code> と <code>CVE-2026-142636</code> には公式 GitHub アドバイザリ記載の回避策があります。残る 3 件（<code>142612</code>, <code>142634</code>, <code>142650</code>）には更新以外の公式回避策がないため、以下は多層防御（Defense-in-Depth）としての緩和策です。</p></blockquote>
+<ol class="featured-steps">
+  <li><strong><code>CVE-2026-142610</code>（バリデーション DoS — 公式回避策）：</strong><code>multiple_of</code> や <code>gt</code>/<code>gte</code>/<code>lt</code>/<code>lte</code> の前に <code>bail</code> と範囲制限（<code>min</code>/<code>max</code>/<code>between</code>）を置き、PHP の <code>memory_limit</code> も適切に設定します：
+    <pre><code class="language-php">'quantity' =&gt; ['bail', 'numeric', 'min:0', 'max:100000', 'multiple_of:2'],</code></pre>
+  </li>
+  <li><strong><code>CVE-2026-142636</code>（リレーション内の Sanctum 参照 — 公式回避策）：</strong>リレーション定義内で認証ユーザーを解決せず、事前にユーザー ID を取得して Eager Load のクロージャへ明示的に渡します：
+    <pre><code class="language-php">$userId = auth('sanctum')-&gt;id();
+$posts = Post::with(['likes' =&gt; fn ($q) =&gt; $q-&gt;where('user_id', $userId)])-&gt;get();</code></pre>
+  </li>
+  <li><strong><code>CVE-2026-142634</code>（<code>$guarded</code> 回避）：</strong>ブラックリストの <code>$guarded</code> ではなくホワイトリストの <code>$fillable</code> を使い、<code>$request-&gt;all()</code> を避けて <code>$request-&gt;validated()</code> / <code>$request-&gt;only([...])</code> のみを代入します。</li>
+  <li><strong><code>CVE-2026-142650</code>（PostgreSQL JSON パス SQLi）：</strong>Query Builder のカラム名や JSON パスにユーザー入力を直接渡さず、固定の許可リスト（allowlist）と照合します。</li>
+  <li><strong><code>CVE-2026-142612</code>（<code>TransformsRequest</code> JSON DoS）：</strong>nginx / WAF でリクエストボディ上限（<code>client_max_body_size</code>）と PHP-FPM の <code>request_terminate_timeout</code> を設定し、<code>502</code>/<code>504</code> や <code>max_children reached</code> の急増を監視します。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. 情報の信頼性・悪用状況</h2>
+<ul>
+  <li><strong>一次情報での検証：</strong>5件すべての CVE ID、CVSS v3.1 スコア、CWE、影響・修正バージョン、修正 PR/コミットは、CVE.org の CNA レコード、NVD API v2.0、および <code>laravel/framework</code> の GitHub Security Advisories で直接確認しています。</li>
+  <li><strong>公開タイムライン：</strong>コード修正は <code>2026-08</code>（<code>12.67.0</code> / <code>13.24.0</code>）および <code>2026-11</code>（<code>12.73.0</code>–<code>12.74.0</code> / <code>13.38.0</code>–<code>13.44.1</code>）にリリースされ、GitHub アドバイザリは <code>2026-11-18</code>〜<code>2026-11-25</code>、CVE.org / NVD の公式レコードは <code>2026-12-02</code> に一斉公開されました。</li>
+  <li><strong>悪用状況：</strong>いずれの CVE も <strong>CISA KEV</strong> には未登録であり、公開情報上で実環境での悪用事例は確認されていません（修正コミットには回帰テストが含まれています）。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 参考情報</h2>
+<ul>
+  <li><strong>CVE-2026-142612:</strong> <a href="https://github.com/laravel/framework/security/advisories/GHSA-8h64-cpq2-9h2g" target="_blank" rel="noopener noreferrer">GHSA-8h64-cpq2-9h2g</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-142612" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142612" target="_blank" rel="noopener noreferrer">NVD</a></li>
+  <li><strong>CVE-2026-142610:</strong> <a href="https://github.com/laravel/framework/security/advisories/GHSA-c25c-x5r7-2v5m" target="_blank" rel="noopener noreferrer">GHSA-c25c-x5r7-2v5m</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-142610" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142610" target="_blank" rel="noopener noreferrer">NVD</a></li>
+  <li><strong>CVE-2026-142636:</strong> <a href="https://github.com/laravel/framework/security/advisories/GHSA-vfxr-r8f8-gfmp" target="_blank" rel="noopener noreferrer">GHSA-vfxr-r8f8-gfmp</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-142636" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142636" target="_blank" rel="noopener noreferrer">NVD</a></li>
+  <li><strong>CVE-2026-142650:</strong> <a href="https://github.com/laravel/framework/security/advisories/GHSA-hmj2-jgmw-v4m4" target="_blank" rel="noopener noreferrer">GHSA-hmj2-jgmw-v4m4</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-142650" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142650" target="_blank" rel="noopener noreferrer">NVD</a></li>
+  <li><strong>CVE-2026-142634:</strong> <a href="https://github.com/laravel/framework/security/advisories/GHSA-6pxv-c29g-cc5h" target="_blank" rel="noopener noreferrer">GHSA-6pxv-c29g-cc5h</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-142634" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142634" target="_blank" rel="noopener noreferrer">NVD</a></li>
+  <li><strong>Laravel リリース：</strong> <a href="https://github.com/laravel/framework/releases/tag/v12.74.0" target="_blank" rel="noopener noreferrer">v12.74.0</a> · <a href="https://github.com/laravel/framework/releases/tag/v13.44.1" target="_blank" rel="noopener noreferrer">v13.44.1</a> · <a href="https://github.com/laravel/framework/releases/tag/v12.73.0" target="_blank" rel="noopener noreferrer">v12.73.0</a> · <a href="https://github.com/laravel/framework/releases/tag/v13.43.0" target="_blank" rel="noopener noreferrer">v13.43.0</a></li>
+</ul>
+</section>
