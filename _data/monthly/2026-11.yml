@@ -191,8 +191,8 @@ sections:
       vi: Ngay lập tức
       ja: 即時対応
   - task:
-      vi: 'Nâng cấp <strong>Spring Security</strong> lên <strong>7.1.3 / 7.0.9 / 7.2.0</strong> (Spring Boot <strong>4.1.3 / 4.0.10 / 4.2.0</strong>) vá <strong>CVE-2026-59273</strong> (RCE qua <code>ELRequestMatcher</code>). Xem <a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">phân tích</a>'
-      ja: '<strong>Spring Security</strong> を <strong>7.1.3 / 7.0.9 / 7.2.0</strong>（Spring Boot <strong>4.1.3 / 4.0.10 / 4.2.0</strong>）へ更新し <strong>CVE-2026-59273</strong> を修正（<a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">分析</a>）'
+      vi: 'Nâng cấp <strong>Spring Security</strong> lên <strong>7.1.3 / 7.0.9 / 7.2.0</strong> (vá <strong>CVE-2026-59273</strong>) và <strong>Spring Boot</strong> lên <strong>4.1.3 / 4.0.10 / 4.2.0</strong> (vá thêm <strong>CVE-2026-59414</strong> bypass phân quyền <code>EndpointRequest</code>/<code>PathRequest</code>). Xem <a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">59273</a> · <a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">59414</a>'
+      ja: '<strong>Spring Security</strong> を <strong>7.1.3 / 7.0.9 / 7.2.0</strong>（<strong>CVE-2026-59273</strong>）、<strong>Spring Boot</strong> を <strong>4.1.3 / 4.0.10 / 4.2.0</strong>（<strong>CVE-2026-59414</strong> 認可バイパスも修正）へ更新（<a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">59273</a> · <a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">59414</a>）'
     sev: crit
     due:
       vi: Ngay khi có thể (ưu tiên dự án bind <code>ELRequestMatcher</code>)
@@ -600,16 +600,16 @@ sections:
       vi: 'Nâng lên <strong>7.1.3 / 7.0.9 / 7.2.0</strong> (Spring Boot <strong>4.1.3 / 4.0.10 / 4.2.0</strong>). Xem <a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">phân tích</a>.'
       ja: '<strong>7.1.3 / 7.0.9 / 7.2.0</strong>（Spring Boot <strong>4.1.3 / 4.0.10 / 4.2.0</strong>）へ更新。<a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">分析</a>参照。'
   - name: Spring Boot &amp; Spring Framework
-    sev: high
+    sev: crit
     summary:
-      vi: '<strong>CVE-2026-40976 (CVSS 9.1)</strong>: bypass bảo mật Actuator mặc định; <strong>CVE-2026-41843</strong> (path traversal) và <strong>CVE-2026-59283</strong> (bypass SpEL).'
-      ja: '<strong>CVE-2026-40976（CVSS 9.1）</strong>：Actuator 認証バイパス、<strong>CVE-2026-41843</strong>（パストラバーサル）、<strong>CVE-2026-59283</strong>（SpEL バイパス）。'
+      vi: '<strong>CVE-2026-59414 (CVSS 9.1)</strong>: <code>EndpointRequest</code> / <code>PathRequest.toH2Console()</code> lệch dấu <code>/</code> cuối gây bypass phân quyền; <strong>CVE-2026-40976 (CVSS 9.1)</strong>: bypass Actuator mặc định; <strong>CVE-2026-41843</strong> &amp; <strong>CVE-2026-59283</strong>.'
+      ja: '<strong>CVE-2026-59414（CVSS 9.1）</strong>：<code>EndpointRequest</code> / <code>PathRequest.toH2Console()</code> の末尾 <code>/</code> 不一致による認可バイパス；<strong>CVE-2026-40976（CVSS 9.1）</strong>・<strong>CVE-2026-41843</strong>・<strong>CVE-2026-59283</strong>。'
     impact:
-      vi: 'Ứng dụng Spring Boot servlet và Spring MVC / WebFlux.'
-      ja: 'Spring Boot（Servlet）および Spring MVC / WebFlux。'
+      vi: 'Spring Boot <strong>4.1.0–4.1.2</strong>, <strong>4.0.0–4.0.9</strong>, <strong>3.5.0–3.5.17</strong>, <strong>3.0.0–3.4.18</strong>, &le; <strong>2.7.35</strong> (Servlet &amp; WebFlux).'
+      ja: 'Spring Boot <strong>4.1.0〜4.1.2</strong>、<strong>4.0.0〜4.0.9</strong>、<strong>3.5/3.4/2.7系</strong>（Servlet・WebFlux）。'
     fix:
-      vi: 'Nâng cấp Spring Boot lên <strong>4.0.6 / 3.5.14 / 3.4.16 / 3.3.19</strong>.'
-      ja: 'Spring Boot を <strong>4.0.6 / 3.5.14 / 3.4.16 / 3.3.19</strong> へ更新。'
+      vi: 'Nâng cấp Spring Boot lên <strong>4.1.3 / 4.0.10 / 4.2.0</strong> (3.x/2.7.x EOL chỉ có bản vá Enterprise). Xem <a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">phân tích CVE-2026-59414</a>.'
+      ja: 'Spring Boot を <strong>4.1.3 / 4.0.10 / 4.2.0</strong> へ更新（3.x/2.7.x EOL は Enterprise のみ）。<a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">CVE-2026-59414 分析</a>参照。'
   - name: Apache HTTP Server (mod_http2)
     sev: crit
     summary:

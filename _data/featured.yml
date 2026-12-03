@@ -361,6 +361,32 @@
       text: {vi: 'Cập nhật kernel máy chủ NFS lên bản đã vá upstream 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1 (hoặc bản distro như Debian DLA-4927-1) và reboot. Chưa có PoC công khai và chưa có trong CISA KEV (2026-11-23).', ja: 'NFS サーバーのカーネルを 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1（または Debian DLA-4927-1 等のディストリ修正版）へ更新し再起動。公開 PoC なし、CISA KEV 未掲載（2026-11-23 確認）。'}
 
 # disclosed: 2026-11-19
+- id: spring-boot-cve-2026-59414
+  category: vulnerability
+  month: "2026-11"
+  path: "featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/"
+  icon: "🍃"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 9.1"}
+  nav: {vi: "Spring Boot CVE-2026-59414", ja: "Spring Boot CVE-2026-59414"}
+  title: {vi: "Spring Boot CVE-2026-59414 — Bypass phân quyền nghiêm trọng (CVSS 9.1) qua EndpointRequest & PathRequest", ja: "Spring Boot CVE-2026-59414 — EndpointRequest・PathRequest 経由の重大な認可バイパス（CVSS 9.1）"}
+  date: {vi: "Công bố 2026-11-19 · Cập nhật đến 2026-12-03 · Ảnh hưởng 4.1.0–4.1.2, 4.0.0–4.0.9, 3.x / ≤2.7.35 · Đã vá 4.1.3 / 4.0.10 / 4.2.0", ja: "2026年11月19日公開 · 12月3日時点 · 4.1.0〜4.1.2・4.0.0〜4.0.9・3.x/2.7.35以前が対象 · 4.1.3 / 4.0.10 / 4.2.0 で修正済み"}
+  link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<code>EndpointRequest</code> và <code>PathRequest.toH2Console()</code> không cắt dấu <code>/</code> cuối khi tạo matcher, khiến request tới Actuator / H2 Console trượt qua rule bảo vệ và rơi vào <code>permitAll()</code> (CVSS 3.1 9.1, CWE-647).", ja: "<code>EndpointRequest</code> と <code>PathRequest.toH2Console()</code> が末尾 <code>/</code> を正規化せずマッチャーを生成するため、Actuator / H2 Console への要求が保護ルールを素通りし <code>permitAll()</code> に落ちる恐れ（CVSS 3.1 9.1、CWE-647）。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "影響範囲"}
+      text: {vi: "Spring Boot 4.1.0–4.1.2, 4.0.0–4.0.9, 3.5.0–3.5.17, 3.0.0–3.4.18, ≤2.7.35 (cả Servlet và WebFlux ở <code>EndpointRequest</code>).", ja: "Spring Boot 4.1.0〜4.1.2、4.0.0〜4.0.9、3.5.0〜3.5.17、3.0.0〜3.4.18、2.7.35 以前（<code>EndpointRequest</code> は Servlet/WebFlux 双方）。"}
+    - sev: med
+      label: {vi: "Tạm thời", ja: "暫定対策"}
+      text: {vi: "Xóa dấu <code>/</code> cuối khỏi <code>base-path</code> / <code>path-mapping</code> / <code>h2.console.path</code>, đặt fallback <code>authenticated()</code> hoặc <code>denyAll()</code> và tắt H2 Console trên production.", ja: "<code>base-path</code> / <code>path-mapping</code> / <code>h2.console.path</code> の末尾 <code>/</code> を削除し、フォールバックを <code>authenticated()</code> / <code>denyAll()</code> に設定、本番の H2 Console を無効化。"}
+    - sev: low
+      label: {vi: "Triệt để", ja: "恒久対策"}
+      text: {vi: "Nâng cấp Spring Boot lên <strong>4.1.3 / 4.0.10 / 4.2.0</strong> (OSS); nhánh 3.5/3.4/2.7 cần Enterprise Support (<code>3.5.18</code> / <code>3.4.19</code> / <code>2.7.36</code>). Chưa có PoC công khai và chưa có trong CISA KEV (2026-12-03).", ja: "Spring Boot を <strong>4.1.3 / 4.0.10 / 4.2.0</strong>（OSS）へ更新。3.5/3.4/2.7 系は Enterprise Support（<code>3.5.18</code> / <code>3.4.19</code> / <code>2.7.36</code>）が必要。公開 PoC なし・CISA KEV 未掲載（2026-12-03）。"}
+
+# disclosed: 2026-11-19
 - id: spring-security-cve-2026-59273
   category: vulnerability
   month: "2026-11"
