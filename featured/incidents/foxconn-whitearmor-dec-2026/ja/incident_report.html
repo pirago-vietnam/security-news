@@ -1,0 +1,128 @@
+---
+layout: default
+lang: ja
+title: "Foxconn（2026年12月）— サーバー侵入を確認、WhiteArmor が 55 GB 窃取・1,500万ドルを要求"
+description: "2026年12月2日公表：Foxconn は一部サーバーへの侵入を確認（暗号化なし）。脅迫グループ WhiteArmor は社員・取引先情報 55 GB（30,120ファイル）を主張し 1,500万ドルを要求（12/19期限）。"
+image: "/featured/incidents/foxconn-whitearmor-dec-2026/foxconn-whitearmor-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/foxconn-whitearmor-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>Foxconn — サーバー侵入確認と WhiteArmor による1,500万ドル恐喝事案</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-02</strong>（リーク掲載 <strong>11-29</strong>） · <strong>2026-12-03</strong> 時点 · 出典: Foxconn（TWSE 開示）、BleepingComputer · 状況: <strong>サーバー封じ込め・修正済み、生産稼働は通常通り</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge crit">EXTORTION / BREACH</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月2日</strong>、<strong>Foxconn（鴻海精密工業）</strong>は、脅迫グループ <strong>WhiteArmor</strong> による <strong>1,500万ドル</strong>要求を受け、一部サーバーへの侵入とダークウェブへのデータ掲載を確認しました。</p>
+  <ul>
+    <li><strong>WhiteArmor の主張：</strong> 11/29 に <strong>55 GB（30,120ファイル）</strong>の窃取を主張（社員・20.5万件超の応募者記録、中国の国民 ID、取引先、入札情報、工場入退室記録）。公開期限は <strong>12/19</strong>。</li>
+    <li><strong>Foxconn の説明：</strong> 侵入と一部データの掲載は認めた一方、窃取量・種別は未確定とし、ホストの<strong>悪意ある暗号化は発生していない</strong>と表明。</li>
+    <li><strong>稼働状況：</strong> 脆弱性修正とサーバー封じ込めを完了し、生産や財務への重大な影響はないとしています。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">55 GB / 30,120件</div>
+    <div class="kpi-label">WhiteArmor が窃取を主張するデータ量・ファイル数</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">1,500万ドル</div>
+    <div class="kpi-label">Bitcoin での身代金要求額（公開期限 2026/12/19）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">暗号化 0件</div>
+    <div class="kpi-label">ランサムウェアによるシステム暗号化は未発生</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">生産影響なし</div>
+    <div class="kpi-label">侵入サーバー封じ込め・修正済みで通常稼働</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>社員・採用情報（主張）</strong></td><td><strong>応募者20.5万件超</strong></td><td>中国の国民 ID 番号、電話、住所、社員・応募者記録。</td></tr>
+    <tr><td><strong>取引先・工場情報（主張）</strong></td><td><strong>計 55 GB</strong></td><td>取引先情報、入札データ、工場入退室/ステーション記録。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Foxconn におけるデータ窃取型恐喝（ノーランサム暗号化）事案の経緯。">
+  <defs>
+    <marker id="arr-foxconn-whitearmor-dec-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. サーバー侵入</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">WhiteArmor がサーバー</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">の脆弱性を悪用</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-foxconn-whitearmor-dec-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. データ持ち出し</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">暗号化を行わず 55 GB</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">（3万件超）を窃取と主張</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-foxconn-whitearmor-dec-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. 1,500万ドル要求</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/29 ダークウェブ掲載</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">12/19 公開期限を設定</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-foxconn-whitearmor-dec-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 封じ込め・稼働維持</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">12/2 侵入確認・修正済</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">工場稼働は正常継続</text>
+</svg>
+<figcaption>Foxconn におけるデータ窃取型恐喝（ノーランサム暗号化）事案の経緯。</figcaption>
+</figure>
+<ul>
+  <li><strong>ノーランサム（データ窃取特化）型：</strong> WhiteArmor は暗号化を行わずデータ持ち出しのみで恐喝する手法を採用しています。</li>
+  <li><strong>サプライチェーン警戒：</strong> 入札情報や取引先データが含まれる場合、取引先を狙った BEC 攻撃への波及に注意が必要です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-29</strong></td><td>WhiteArmor がダークウェブ上に Foxconn 事案を掲載（1,500万ドル要求）。</td></tr>
+    <tr><td><strong>2026-12-02</strong></td><td>Foxconn が台湾証券取引所（TWSE）および BleepingComputer に対し侵入を認める声明を発表。</td></tr>
+    <tr><td><strong>2026-12-19（予告期限）</strong></td><td>WhiteArmor が設定したデータ公開期限。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>大量アウトバウンド通信（Egress）監視：</strong> 社内サーバーから外部ストレージへの異常な大容量アップロードを DLP/SIEM で検知する。</li>
+  <li><strong>取引先・応募者への注意喚起：</strong> Foxconn の採用担当や取引窓口を装うフィッシングに警戒する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/" target="_blank" rel="noopener noreferrer">BleepingComputer — Foxconnが侵害を確認、WhiteArmorの要求額・データ量は犯行グループ側の未検証の主張</a></li>
+</ul>
+</section>

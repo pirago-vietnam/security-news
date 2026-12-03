@@ -1,0 +1,126 @@
+---
+layout: default
+lang: ja
+title: "AOKI / ORIHICA オンラインショップ（2026年12月）— 再委託先「ASUKA Account Protection」への不正アクセス"
+description: "2026年12月2日公表：AOKI・ORIHICA 公式オンラインショップの運用委託先が利用する再委託先（アクル社の不正ログイン対策「ASUKA Account Protection」）への不正アクセスにより顧客情報流出の恐れ。"
+image: "/featured/incidents/aoki-orihica-dec-2026/aoki-orihica-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/aoki-orihica-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>AOKI / ORIHICA — 再委託先（ASUKA Account Protection）経由の情報流出懸念</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-02</strong> · <strong>2026-12-03</strong> 時点 · 出典: AOKIホールディングス、ITmedia · 状況: <strong>侵入経路遮断済み・影響件数調査中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月2日</strong>、<strong>AOKIホールディングス</strong>は「AOKI」「ORIHICA」公式オンラインショップにおいて、再委託先システムへの不正アクセスに伴う顧客情報流出の恐れを公表しました。</p>
+  <ul>
+    <li><strong>サプライチェーン構造：</strong> EC 運用委託先（ダイアモンドヘッド社）が導入していた、再委託先（株式会社アクル）の不正ログイン対策「<strong>ASUKA Account Protection</strong>」が不正アクセスを受けました。</li>
+    <li><strong>影響範囲：</strong> 対象件数は調査中。<strong>クレジットカード情報は含まれていません</strong>。</li>
+    <li><strong>対応状況：</strong> アクル社が侵入経路を遮断済み。AOKI は対策本部を設置し個人情報保護委員会へ報告。現時点で二次被害は確認されていません。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">再委託先侵害</div>
+    <div class="kpi-label">アクル社「ASUKA Account Protection」へ不正アクセス</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">件数調査中</div>
+    <div class="kpi-label">AOKI / ORIHICA の対象顧客数を精査中</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">カード情報 0件</div>
+    <div class="kpi-label">クレジットカード情報の流出懸念なし</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">遮断・届出済</div>
+    <div class="kpi-label">侵入経路遮断・個人情報保護委員会へ報告</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>AOKI / ORIHICA 顧客情報</strong></td><td><strong>調査中</strong></td><td>再委託先サービス経由で連携されていた顧客情報に露出の恐れ。</td></tr>
+    <tr><td><strong>クレジットカード情報</strong></td><td><strong>0件</strong></td><td>対象システムに保持されておらず無影響。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="再委託先（フォースパーティ）の不正ログイン対策サービスを経由したリスク連鎖。">
+  <defs>
+    <marker id="arr-aoki-orihica-dec-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">1. EC 運用委託</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">ダイアモンドヘッド社へ</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">オンラインショップ運用委託</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-aoki-orihica-dec-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">2. 再委託先連携</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">アクル社「ASUKA」で</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">不正ログイン対策を実施</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-aoki-orihica-dec-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. 再委託先侵害</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">ASUKA システムへ</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">第三者が不正アクセス</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-aoki-orihica-dec-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 遮断・PPC報告</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">経路遮断済み・AOKI が</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">対策本部を設置し調査</text>
+</svg>
+<figcaption>再委託先（フォースパーティ）の不正ログイン対策サービスを経由したリスク連鎖。</figcaption>
+</figure>
+<ul>
+  <li><strong>再委託先（4次請け等）リスク：</strong> セキュリティ対策 SaaS であっても顧客 PII を連携していれば侵害時の波及源となります。</li>
+  <li><strong>持ち出しは未確認：</strong> 現時点で外部持ち出しや二次悪用の事実は確認されていませんが、閲覧可能性を否定できないため調査中です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-12-02</strong></td><td>AOKIホールディングスが事案を公表。対策本部設置・個人情報保護委員会への報告を完了。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>不正対策 SaaS への連携データ最小化：</strong> 生の個人情報ではなくハッシュ化 ID や匿名トークンのみ連携する設計へ見直す。</li>
+  <li><strong>再委託先のガバナンス強化：</strong> 委託先の利用する全サブプロセッサの把握とインシデント即報体制を契約で義務付ける。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://www.itmedia.co.jp/news/article/2612/03/2000003677/" target="_blank" rel="noopener noreferrer">ITmedia NEWS — AOKI・ORIHICAの公式通販における情報漏えいのおそれ（2026/12/03）</a></li>
+</ul>
+</section>

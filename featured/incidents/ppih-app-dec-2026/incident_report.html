@@ -1,0 +1,126 @@
+---
+layout: default
+title: "Operation Shared Service / App Toys\"R\"Us Nhật (12/2026) — Lạm dụng credential API tra cứu điểm thưởng"
+description: "Công bố 02-12-2026: Hệ thống quản lý khách hàng của ứng dụng chính thức Toys\"R\"Us / Babies\"R\"Us (Operation Shared Service / PPIH) bị truy cập trái phép bằng credential kết nối app-to-server."
+image: "/featured/incidents/ppih-app-dec-2026/ppih-app-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Operation Shared Service / App Toys"R"Us — Lạm dụng credential API tra cứu điểm</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-02</strong> (xảy ra <strong>2026-11-14–15</strong>, chặn <strong>11-27</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: Operation Shared Service (PPIH), ITmedia · Trạng thái: <strong>Đã chặn nguồn kết nối trái phép (27/11); đang điều tra</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>02-12-2026</strong>, <strong>Operation Shared Service</strong> (công ty con thuộc PPIH) thông báo hệ thống tra cứu điểm thưởng của ứng dụng <strong>Toys"R"Us / Babies"R"Us Nhật Bản</strong> bị truy cập trái phép.</p>
+  <ul>
+    <li><strong>Cơ chế tấn công:</strong> Kẻ tấn công lạm dụng <strong>thông tin xác thực kết nối giữa app và máy chủ</strong> (dùng cho chức năng tra cứu số dư điểm) để truy vấn trái phép dữ liệu khách hàng.</li>
+    <li><strong>Dữ liệu có nguy cơ lộ:</strong> Họ tên, giới tính, email, SĐT di động, địa chỉ, ngày sinh, mã hội viên, số dư/hạn điểm và <strong>thông tin trẻ em</strong> (chưa xác nhận chắc chắn đã bị trích xuất).</li>
+    <li><strong>Xử lý:</strong> Đơn vị vận hành phát hiện bất thường ngày 14–15/11, xác nhận tấn công mạng qua phân tích log và chặn nguồn kết nối ngày 27-11.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">App Credential</div>
+    <div class="kpi-label">Lạm dụng thông tin xác thực app-to-server để gọi API</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">PII + Trẻ em</div>
+    <div class="kpi-label">Nguy cơ lộ thông tin hội viên và dữ liệu trẻ em</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">14/11 → 27/11</div>
+    <div class="kpi-label">Xảy ra 14–15/11; xác nhận &amp; chặn IP ngày 27/11</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Đã chặn nguồn</div>
+    <div class="kpi-label">Đang tiếp tục phân tích phạm vi thực tế</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Dữ liệu hội viên &amp; gia đình</strong></td><td><strong>Đang kiểm đếm</strong></td><td>Họ tên, giới tính, email, SĐT, địa chỉ, ngày sinh, mã hội viên, điểm thưởng và thông tin trẻ em.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Lỗ hổng lưu credential tĩnh trong ứng dụng di động dẫn tới lạm dụng API tra cứu điểm.">
+  <defs>
+    <marker id="arr-ppih-app-dec-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Lộ App Credential</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Lấy thông tin xác thực</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">kết nối app → server</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-ppih-app-dec-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Gọi API trái phép</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Giả lập truy vấn tra cứu</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">số dư điểm (14–15/11)</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-ppih-app-dec-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. Phân tích log</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Xác nhận tấn công mạng</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">từ bên ngoài (27/11)</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-ppih-app-dec-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Chặn kết nối</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Chặn nguồn truy cập &amp;</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">công bố ngày 02/12</text>
+</svg>
+<figcaption>Lỗ hổng lưu credential tĩnh trong ứng dụng di động dẫn tới lạm dụng API tra cứu điểm.</figcaption>
+</figure>
+<ul>
+  <li><strong>Credential tĩnh phía client/app:</strong> Nếu khóa API hoặc credential kết nối máy chủ bị nhúng trong ứng dụng di động (hoặc dùng chung cho mọi thiết bị), kẻ tấn công có thể dịch ngược và gọi API trực tiếp.</li>
+  <li><strong>Thiếu ràng buộc phiên người dùng:</strong> API tra cứu thông tin cá nhân cần xác thực bằng token phiên của từng user (OAuth2/JWT), không chỉ dựa vào app key.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-14 – 15</strong></td><td>Ghi nhận truy cập bất thường vào hệ thống tra cứu điểm.</td></tr>
+    <tr><td><strong>2026-11-27</strong></td><td>Đơn vị kỹ thuật phân tích log, xác nhận khả năng cao là tấn công mạng và chặn nguồn kết nối.</td></tr>
+    <tr><td><strong>2026-12-02</strong></td><td>Operation Shared Service chính thức công bố sự cố.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Không nhúng secret/credential tĩnh trong binary app mobile:</strong> Mọi API trả về PII phải yêu cầu access token gắn với từng tài khoản đăng nhập.</li>
+  <li><strong>Áp dụng rate-limit &amp; App Attestation:</strong> Dùng Play Integrity / App Attest và giới hạn tốc độ truy vấn theo từng user/IP.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://donkifan.com/info/toysrus-app-unauthorized-access-2026-12/" target="_blank" rel="noopener noreferrer">Donki Fan (nguồn thứ cấp) — sự cố ứng dụng Toys“R”Us và Babies“R”Us, dẫn thông báo ngày 02-12-2026</a></li>
+</ul>
+<p>Chưa xác minh trực tiếp PDF thông báo của đơn vị vận hành; liên kết trên là bài viết dẫn lại công bố.</p>
+</section>

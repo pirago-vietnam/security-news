@@ -1,0 +1,129 @@
+---
+layout: default
+lang: ja
+title: "ビューカード「VIEW's NET」（2026年12月）— 不正アクセスにより4,838人分の個人情報流出"
+description: "2026年12月2日公表：JR東日本グループのビューカード会員サイト「VIEW's NET」への外部不正アクセスにより、4,838人分の氏名・住所・電話番号等が流出（カード番号は非流出）。"
+image: "/featured/incidents/view-card-dec-2026/view-card-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/view-card-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>ビューカード「VIEW's NET」— 外部不正アクセスによる4,838人分の情報流出</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-02</strong>（11/30発生・12/1検知） · <strong>2026-12-03</strong> 時点 · 出典: ビューカード（JR東日本）、Traicy · 状況: <strong>専門会社と原因調査中・対象者へ連絡準備中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月2日</strong>、<strong>株式会社ビューカード</strong>は会員サイト「<strong>VIEW's NET</strong>」への外部からの不正アクセスを公表しました。</p>
+  <ul>
+    <li><strong>影響規模：</strong> <strong>4,838人分</strong>の個人情報（氏名・性別・生年月日・電話番号・住所）が流出。</li>
+    <li><strong>非流出情報：</strong> <strong>クレジットカード番号は含まれておらず</strong>、カード決済や駅 ATM「VIEW ALTTE」等は利用可能。</li>
+    <li><strong>対応状況：</strong> セキュリティ専門会社と原因を調査中で、対象顧客へ順次個別連絡を予定。不審なメール・SMS・迷惑電話への注意を呼びかけています。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">4,838人</div>
+    <div class="kpi-label">VIEW's NET で個人情報が流出した顧客数</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">カード番号 0件</div>
+    <div class="kpi-label">クレジットカード番号の流出なし</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">11/30 → 12/2</div>
+    <div class="kpi-label">11/30発生・12/1検知・12/2公表</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">個別連絡予定</div>
+    <div class="kpi-label">不審メール・SMS への注意喚起を実施</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>会員個人情報</strong></td><td><strong>4,838人</strong></td><td>氏名、性別、生年月日、電話番号、住所。</td></tr>
+    <tr><td><strong>クレジットカード番号</strong></td><td><strong>0件</strong></td><td>今回の事案では流出していないことを確認。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="ビューカード「VIEW&#x27;s NET」不正アクセス事案の概要。">
+  <defs>
+    <marker id="arr-view-card-dec-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 不正アクセス</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">VIEW's NET へ外部から</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">不正アクセス（11/30）</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-view-card-dec-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">2. 事案検知</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">12/1 に異常を検知し</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">調査を開始</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-view-card-dec-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. 個人情報流出</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">4,838人分の氏名・</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">住所・電話等が流出</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-view-card-dec-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 公表・通知準備</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">12/2 公表・専門会社と</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">原因特定を継続</text>
+</svg>
+<figcaption>ビューカード「VIEW's NET」不正アクセス事案の概要。</figcaption>
+</figure>
+<ul>
+  <li><strong>会員サイトへの外部侵入：</strong> 「VIEW's NET」を標的とした不正アクセスで基本的な本人情報が流出しました。</li>
+  <li><strong>二次被害への警戒：</strong> 住所・電話・生年月日の組み合わせはフィッシング SMS やなりすまし電話に悪用されやすいため注意が必要です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-30</strong></td><td>VIEW's NET への不正アクセスが発生。</td></tr>
+    <tr><td><strong>2026-12-01</strong></td><td>不正アクセスを検知。</td></tr>
+    <tr><td><strong>2026-12-02</strong></td><td>4,838人分の流出を公式公表。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>なりすまし SMS・電話に警戒：</strong> ビューカードを騙る本人確認リンクや不審電話に応じない。</li>
+  <li><strong>会員情報参照 API の監視強化：</strong> 異常な頻度でのプロフィール閲覧・エクスポートを検知し遮断する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://www.itmedia.co.jp/news/article/2612/02/2000003639/" target="_blank" rel="noopener noreferrer">ITmedia NEWS — VIEW’s NETへの不正アクセスと4,838件の個人情報漏えい（2026/12/02）</a></li>
+</ul>
+<p>ビューカードの公式PDFは直接確認できていません。上記は発表を報じた記事です。</p>
+</section>

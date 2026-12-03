@@ -1,0 +1,129 @@
+---
+layout: default
+lang: ja
+title: "NHKカルチャー（2026年11月）— Web サイトへのサイバー攻撃で約121万人分が外部流出"
+description: "2026年11月29日公表：NHK文化センター公式サイトが11月28日夜にサイバー攻撃を受け、過去5年分の全保有記録約121万人分が外部ダウンロード（カード情報なし）。現在もサイト閉鎖中。"
+image: "/featured/incidents/nhk-cultural-nov-2026/nhk-cultural-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/nhk-cultural-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>NHKカルチャー — サイバー攻撃による約121万人分の個人情報流出</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-29</strong>（11/28夜発生） · <strong>2026-12-03</strong> 時点 · 出典: NHKカルチャー公式X、Impress INTERNET Watch · 状況: <strong>サイト・マイページ閉鎖継続・順次メール通知中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月29日</strong>、<strong>NHK文化センター（NHKカルチャー）</strong>は、11月28日夜のサイバー攻撃により保有する個人情報約121万人分が外部にダウンロードされたと公表しました。</p>
+  <ul>
+    <li><strong>影響規模：</strong> 過去5年分の全保有記録 <strong>約121万人分</strong>（Web 会員に加え窓口・電話申込者も含む）。</li>
+    <li><strong>流出項目：</strong> 会員番号、氏名（漢字・カナ）、住所、電話番号、生年月日、性別、メールアドレス等。<strong>クレジットカード情報は含まれません</strong>。</li>
+    <li><strong>対応状況：</strong> サイトは緊急メンテナンス閉鎖を継続中。DM 登録者等へ <code>info.service@nhkcul.co.jp</code> から順次通知メールを送信しています。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">約121万人</div>
+    <div class="kpi-label">過去5年分の全保有個人情報（窓口・電話申込含む）が流出</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">カード情報 0件</div>
+    <div class="kpi-label">クレジットカード情報は含まれていないことを確認</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">サイト閉鎖中</div>
+    <div class="kpi-label">11/28 21時前に緊急閉鎖し安全確認を継続</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">順次通知中</div>
+    <div class="kpi-label">公式送信元：info.service@nhkcul.co.jp</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>受講生・申込者情報（5年分）</strong></td><td><strong>約121万人</strong></td><td>会員番号、氏名、住所、電話、生年月日、性別、メールアドレス等。</td></tr>
+    <tr><td><strong>クレジットカード情報</strong></td><td><strong>0件</strong></td><td>対象データに含まれず非流出。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="NHKカルチャー公式サイトへのサイバー攻撃と緊急停止・通知の流れ。">
+  <defs>
+    <marker id="arr-nhk-cultural-nov-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 攻撃検知</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/28 20:30頃 保守会社が</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">Web 攻撃を通報</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nhk-cultural-nov-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. 外部ダウンロード</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">過去5年分の約121万人分</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">データが外部取得される</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nhk-cultural-nov-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. 緊急サイト閉鎖</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">同日21時前に一般公開を</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">停止し調査開始</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nhk-cultural-nov-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 公表・個別通知</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/29 Xで公表・メール</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">info.service@nhkcul.co.jp</text>
+</svg>
+<figcaption>NHKカルチャー公式サイトへのサイバー攻撃と緊急停止・通知の流れ。</figcaption>
+</figure>
+<ul>
+  <li><strong>窓口・電話データの一元蓄積：</strong> Web 利用者だけでなく過去5年分のオフライン申込データも参照可能な状態でした。</li>
+  <li><strong>なりすまし二次被害リスク：</strong> 氏名・住所・電話・生年月日が揃っているため、詐欺メールや不審電話に悪用される恐れがあります。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-28 20:30頃</strong></td><td>保守会社からサイバー攻撃を受けている旨の連絡を受領。</td></tr>
+    <tr><td><strong>2026-11-28 21:00前</strong></td><td>公式サイトの一般公開を停止し調査を開始。</td></tr>
+    <tr><td><strong>2026-11-29〜12-03</strong></td><td>公式 X で約121万人流出を公表。閉鎖継続のうえ順次メール通知を実施。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>公式通知元を確認：</strong> 通知メールは <code>info.service@nhkcul.co.jp</code> から送信されます。不審な電話・郵便・フィッシングに注意してください。</li>
+  <li><strong>オフライン履歴の Web 分離：</strong> 過去の窓口申込データ等を公開 Web 環境から切り離して保管する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://internet.watch.impress.co.jp/docs/news/2160435.html" target="_blank" rel="noopener noreferrer">INTERNET Watch — NHK文化センターが個人情報漏えいを公表（2026/11/30）</a></li>
+</ul>
+<p>NHK文化センターの原文は直接確認できていません。上記は発表を報じた記事です。</p>
+</section>

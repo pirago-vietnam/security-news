@@ -1,0 +1,130 @@
+---
+layout: default
+title: "Kyoto Bank / NTT DATA (12/2026) — Xâm nhập nền tảng vay số LDPf, lộ 10.638 hồ sơ & 26 ảnh giấy tờ tùy thân"
+description: "Sự cố truy cập trái phép vào hệ thống Loan Digital Platform của NTT DATA (công bố 02/12/2026): 10.638 người vay tại Kyoto Bank bị ảnh hưởng, gồm 26 ảnh bằng lái xe và thẻ My Number."
+image: "/featured/incidents/kyoto-bank-ntt-data-dec-2026/kyoto-bank-ntt-data-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Kyoto Bank / NTT DATA — Xâm nhập nền tảng vay số LDPf (10.638 hồ sơ)</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-02</strong> (phát hiện &amp; ngắt <strong>2026-11-30</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: Kyoto Bank, NTT DATA, ITmedia, Yomiuri · Trạng thái: <strong>Hệ thống đã ngắt; các ngân hàng khác đang rà soát</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>02-12-2026</strong>, <strong>Ngân hàng Kyoto (Kyoto Bank)</strong> và <strong>NTT DATA</strong> công bố sự cố truy cập trái phép vào hệ thống web <strong>Loan Digital Platform (LDPf)</strong> dùng cho quy trình đăng ký vay tiêu dùng.</p>
+  <ul>
+    <li><strong>Chuyện gì xảy ra:</strong> Kẻ tấn công truy cập trái phép vào hệ thống web của nền tảng LDPf do NTT DATA vận hành, nhắm vào dữ liệu trao đổi qua tính năng Hộp thư (Message Box) sau khi nộp hồ sơ vay.</li>
+    <li><strong>Quy mô ảnh hưởng:</strong> <strong>10.638 khách hàng</strong> nộp đơn vay trực tuyến tại Kyoto Bank từ 01-06-2026 trở đi; trong đó có <strong>26 người bị lộ ảnh giấy tờ tùy thân</strong> (bằng lái xe, thẻ My Number, giấy chứng nhận bảo hiểm y tế).</li>
+    <li><strong>Hiệu ứng dây chuyền:</strong> Nhiều ngân hàng khác tại Nhật sử dụng chung nền tảng LDPf của NTT DATA cũng phải tạm ngừng dịch vụ liên quan để kiểm tra an toàn.</li>
+    <li><strong>Cần làm gì?</strong> Khách hàng liên quan cần cảnh giác cuộc gọi, email, SMS mạo danh ngân hàng; đội ngũ kỹ thuật cần kiểm tra quyền truy cập và cách ly tệp đính kèm KYC trên các nền tảng bên thứ ba.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">10.638</div>
+    <div class="kpi-label">Khách hàng Kyoto Bank nộp vay web từ 01/06/2026 bị ảnh hưởng</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">26 Ảnh KYC</div>
+    <div class="kpi-label">Bằng lái xe, thẻ My Number, chứng nhận BHYT bị lộ</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">NTT DATA LDPf</div>
+    <div class="kpi-label">Nền tảng vay số dùng chung khiến nhiều ngân hàng tạm ngắt</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Thiệt hại thứ cấp</div>
+    <div class="kpi-label">Chưa ghi nhận lạm dụng; đang gửi thông báo email riêng</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Hồ sơ trao đổi Message Box</strong></td><td><strong>10.638 người</strong></td><td>Họ tên, địa chỉ, số điện thoại và thông tin liên quan đến hồ sơ vay (nộp từ 01/06/2026).</td></tr>
+    <tr><td><strong>Ảnh giấy tờ xác minh danh tính</strong></td><td><strong>26 người</strong></td><td>Ảnh chụp bằng lái xe, thẻ My Number, giấy chứng nhận đủ điều kiện BHYT.</td></tr>
+    <tr><td><strong>Ngân hàng khác dùng LDPf</strong></td><td><strong>Đang rà soát</strong></td><td>Nhiều tổ chức tài chính khác tạm ngừng dịch vụ tương tự để kiểm tra an toàn.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Chuỗi sự cố truy cập trái phép nền tảng Loan Digital Platform (NTT DATA) ảnh hưởng Kyoto Bank.">
+  <defs>
+    <marker id="arr-kyoto-bank-ntt-data-dec-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Xâm nhập LDPf</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Truy cập trái phép web</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">nền tảng vay số NTT DATA</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-kyoto-bank-ntt-data-dec-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Nhắm Message Box</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Đọc trao đổi sau nộp đơn</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">của 10.638 khách hàng</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-kyoto-bank-ntt-data-dec-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. Lộ ảnh giấy tờ</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">26 ảnh bằng lái xe,</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">My Number, BHYT</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-kyoto-bank-ntt-data-dec-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Ngắt diện rộng</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Dừng hệ thống 30/11;</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">các ngân hàng khác rà soát</text>
+</svg>
+<figcaption>Chuỗi sự cố truy cập trái phép nền tảng Loan Digital Platform (NTT DATA) ảnh hưởng Kyoto Bank.</figcaption>
+</figure>
+<ul>
+  <li><strong>Điểm yếu tại nền tảng dùng chung:</strong> Kẻ tấn công xâm nhập vào hệ thống web <em>Loan Digital Platform (LDPf)</em> do NTT DATA cung cấp cho các ngân hàng địa phương.</li>
+  <li><strong>Rủi ro cao từ ảnh KYC:</strong> Dù chỉ 26/10.638 trường hợp chứa ảnh giấy tờ tùy thân, đây là dữ liệu nhạy cảm bậc cao có thể bị dùng cho gian lận mở tài khoản (eKYC).</li>
+  <li><strong>Phản ứng dây chuyền:</strong> Việc nhiều ngân hàng cùng phụ thuộc một nền tảng SaaS/PaaS tài chính buộc các đối tác khác phải tạm dừng dịch vụ đồng loạt.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-06-01 trở đi</strong></td><td>Khoảng thời gian dữ liệu đơn vay trực tuyến bị ảnh hưởng được lưu trên hệ thống.</td></tr>
+    <tr><td><strong>2026-11-30</strong></td><td>Phát hiện truy cập bất thường và lập tức ngắt hệ thống LDPf.</td></tr>
+    <tr><td><strong>2026-12-02</strong></td><td>Kyoto Bank và NTT DATA công bố chính thức; gửi email thông báo riêng cho 10.638 khách hàng.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Bảo vệ &amp; mã hóa tệp KYC theo từng tenant:</strong> Ảnh CMND/bằng lái/My Number phải được lưu tách biệt trên object storage có chữ ký truy cập ngắn hạn (pre-signed URL) và tự động xóa sau khi xác minh.</li>
+  <li><strong>Kiểm soát truy cập tính năng nhắn tin sau giao dịch:</strong> Áp dụng kiểm tra quyền sở hữu (IDOR/BOLA) chặt chẽ cho mọi endpoint xem lịch sử tin nhắn và file đính kèm.</li>
+  <li><strong>Cảnh báo giả mạo (phishing):</strong> Thông báo cho người dùng không cung cấp OTP hay thông tin tài khoản qua cuộc gọi/SMS tự xưng ngân hàng.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://www.nttdata.com/global/ja/news/release/2026/120200/" target="_blank" rel="noopener noreferrer">NTT DATA — thông cáo về dữ liệu đăng ký vay của Kyoto Bank (02-12-2026)</a></li>
+</ul>
+</section>

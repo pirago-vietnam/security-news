@@ -1,0 +1,126 @@
+---
+layout: default
+title: "Foxconn (12/2026) — Xác nhận bị xâm nhập máy chủ sau khi nhóm WhiteArmor đòi 15 triệu USD cho 55 GB dữ liệu"
+description: "Công bố 02-12-2026: Foxconn xác nhận máy chủ bị xâm nhập (không bị mã hóa) sau khi nhóm WhiteArmor tuyên bố đánh cắp 55 GB (30.120 file) dữ liệu nhân sự, tuyển dụng và nhà cung cấp, đòi 15 triệu USD trước 19/12."
+image: "/featured/incidents/foxconn-whitearmor-dec-2026/foxconn-whitearmor-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Foxconn — Xác nhận xâm nhập máy chủ &amp; vụ tống tiền 15 triệu USD từ WhiteArmor</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-02</strong> (đăng dark web <strong>11-29</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: Foxconn (TWSE), BleepingComputer · Trạng thái: <strong>Đã vá &amp; cô lập máy chủ; sản xuất hoạt động bình thường</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge crit">EXTORTION / BREACH</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>02-12-2026</strong>, <strong>Foxconn</strong> xác nhận với BleepingComputer và Sở Giao dịch Chứng khoán Đài Loan (TWSE) rằng một số máy chủ đã bị xâm nhập, sau khi nhóm tống tiền <strong>WhiteArmor</strong> đòi <strong>15 triệu USD</strong>.</p>
+  <ul>
+    <li><strong>Yêu sách của WhiteArmor:</strong> Đăng bài trên dark web ngày 29-11 tuyên bố nắm giữ <strong>55 GB (30.120 file)</strong> gồm hồ sơ nhân viên, >205.000 hồ sơ ứng viên (CCCD Trung Quốc, SĐT, địa chỉ), dữ liệu nhà cung cấp, đấu thầu và nhật ký ra vào nhà máy; hạn chót <strong>19-12-2026</strong>.</li>
+    <li><strong>Phản hồi của Foxconn:</strong> Xác nhận có xâm nhập và dữ liệu xuất hiện trên dark web (nhưng chưa xác nhận dung lượng/chủng loại), khẳng định <strong>không bị mã hóa hệ thống</strong>.</li>
+    <li><strong>Vận hành:</strong> Đội ngũ an ninh mạng đã cô lập máy chủ, vá lỗ hổng liên quan; sản xuất và tài chính không chịu tác động trọng yếu.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">55 GB / 30.120</div>
+    <div class="kpi-label">Dung lượng &amp; số file WhiteArmor tuyên bố đánh cắp</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">15 Triệu USD</div>
+    <div class="kpi-label">Tiền chuộc Bitcoin WhiteArmor đòi (hạn tung dữ liệu 19/12)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Mã hóa</div>
+    <div class="kpi-label">Foxconn xác nhận không có mã độc tống tiền mã hóa máy chủ</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Sản xuất BT</div>
+    <div class="kpi-label">Đã vá lỗ hổng và cô lập máy chủ, vận hành bình thường</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Nhân sự &amp; Tuyển dụng (tuyên bố)</strong></td><td><strong>>205.000 ứng viên</strong></td><td>CCCD Trung Quốc, SĐT, địa chỉ, hồ sơ nhân viên và ứng viên.</td></tr>
+    <tr><td><strong>Nhà cung cấp &amp; Nhà máy (tuyên bố)</strong></td><td><strong>55 GB tổng cộng</strong></td><td>Thông tin nhà cung cấp, dữ liệu đấu thầu, nhật ký ra vào nhà máy.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Diễn biến vụ xâm nhập và tống tiền dữ liệu (extortion-only) tại Foxconn.">
+  <defs>
+    <marker id="arr-foxconn-whitearmor-dec-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Xâm nhập máy chủ</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Nhóm WhiteArmor khai</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">thác lỗ hổng máy chủ</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-foxconn-whitearmor-dec-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Đánh cắp dữ liệu</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Tuyên bố lấy 55 GB</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">(30.120 file), không mã hóa</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-foxconn-whitearmor-dec-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. Tống tiền 15M USD</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Đăng dark web 29/11;</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">dọa công bố ngày 19/12</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-foxconn-whitearmor-dec-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Cô lập &amp; Vá lỗi</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Foxconn xác nhận 02/12;</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">sản xuất bình thường</text>
+</svg>
+<figcaption>Diễn biến vụ xâm nhập và tống tiền dữ liệu (extortion-only) tại Foxconn.</figcaption>
+</figure>
+<ul>
+  <li><strong>Xu hướng tống tiền không mã hóa (Exfiltration-only):</strong> WhiteArmor (từng đòi Maersk 5M USD cho 100 GB tháng 11/2026) bỏ qua bước mã hóa để tránh bị phát hiện sớm.</li>
+  <li><strong>Cần cảnh giác dữ liệu nhà cung cấp:</strong> Thông tin đấu thầu và ra vào nhà máy có thể bị lợi dụng cho tấn công chuỗi cung ứng hoặc BEC.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-29</strong></td><td>WhiteArmor đăng tuyên bố đánh cắp 55 GB dữ liệu Foxconn lên dark web, đòi 15M USD BTC.</td></tr>
+    <tr><td><strong>2026-12-02</strong></td><td>Foxconn xác nhận sự cố trên TWSE và BleepingComputer; khẳng định đã vá và sản xuất bình thường.</td></tr>
+    <tr><td><strong>2026-12-19 (Hạn chót)</strong></td><td>Mốc thời gian WhiteArmor đe dọa công bố dữ liệu nếu không trả tiền.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Giám sát luồng egress dung lượng lớn:</strong> Cảnh báo DLP/SIEM khi máy chủ nội bộ tải lên bất thường ra các dịch vụ lưu trữ ngoài.</li>
+  <li><strong>Cảnh báo ứng viên &amp; đối tác:</strong> Theo dõi rủi ro lừa đảo mạo danh tuyển dụng hoặc giả mạo nhà cung cấp Foxconn.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/" target="_blank" rel="noopener noreferrer">BleepingComputer — Foxconn xác nhận sự cố; yêu sách và quy mô dữ liệu do WhiteArmor tuyên bố chưa được xác minh độc lập</a></li>
+</ul>
+</section>

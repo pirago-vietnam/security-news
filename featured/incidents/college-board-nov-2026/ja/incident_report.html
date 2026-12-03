@@ -1,0 +1,125 @@
+---
+layout: default
+lang: ja
+title: "College Board（2026年11月）— AI ツール（ARTEX 等）悪用攻撃で奨学金窓口 CSS Profile が一時停止"
+description: "2026年11月26〜27日公表：米 College Board（SAT 運営）のアカウント登録・PW リセット機能が AI ツールを用いた自動攻撃を受け、一部ユーザーの氏名・メールが露出。CSS Profile を緊急停止。"
+image: "/featured/incidents/college-board-nov-2026/college-board-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/college-board-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>College Board — AI 悪用攻撃によるアカウント侵入と CSS Profile 停止</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-26</strong>（11/27継続） · <strong>2026-12-03</strong> 時点 · 出典: Washington Post、Inside Higher Ed、Malwarebytes · 状況: <strong>CSS Profile 停止・新規アカウント作成停止</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge high">CYBER INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月26〜27日</strong>、SAT 等を運営する米 <strong>College Board</strong> は、AI ツールを用いた攻撃を受け、奨学金申請ツール「<strong>CSS Profile</strong>」と新規アカウント作成を緊急停止しました。</p>
+  <ul>
+    <li><strong>影響範囲：</strong> 数百万ユーザーのうち「ごく一部」の氏名・メールアドレスにアクセス。SSN や税務情報など深い財務データの流出は現時点で未確認。</li>
+    <li><strong>攻撃手法：</strong> 不審なパスワードリセットメールが大量発生。オープンソースの自動 AI フレームワーク（<strong>ARTEX</strong> 等）の悪用が指摘されています。</li>
+    <li><strong>対応：</strong> 12/1 の申請期限直前に CSS Profile を停止し、12/5 の SAT 受験者へパスワード再設定を呼びかけています。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">AI (ARTEX)</div>
+    <div class="kpi-label">アカウント登録・PW リセットを狙った自動 AI 攻撃</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">CSS Profile 停止</div>
+    <div class="kpi-label">12/1 期限直前に奨学金ポータル・新規登録を停止</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">一部ユーザー</div>
+    <div class="kpi-label">氏名・メール露出（SSN・税務情報は調査中）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">PW 変更要請</div>
+    <div class="kpi-label">12/5 SAT 前に手動でのパスワード再設定を案内</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>基本登録情報</strong></td><td><strong>ごく一部</strong></td><td>氏名およびメールアドレスへの不正アクセスを確認。</td></tr>
+    <tr><td><strong>財務・税務データ</strong></td><td><strong>調査中</strong></td><td>現時点で SSN や納税資料の侵害は確認されず。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="College Board のアカウント基盤を標的とした AI 自動攻撃と緊急停止対応。">
+  <defs>
+    <marker id="arr-college-board-nov-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. AI 自動攻撃</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">ARTEX 等の AI ツールで</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">登録・PW リセットを探索</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-college-board-nov-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. 氏名・メール露出</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">一部ユーザーの登録</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">氏名・メールへアクセス</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-college-board-nov-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. ポータル停止</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">CSS Profile 停止＆</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">新規アカウント作成停止</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-college-board-nov-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 法執行機関通報</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">連邦当局へ通報し</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">SAT 前の PW 変更案内</text>
+</svg>
+<figcaption>College Board のアカウント基盤を標的とした AI 自動攻撃と緊急停止対応。</figcaption>
+</figure>
+<ul>
+  <li><strong>PW リセット・登録 API の標的化：</strong> AI エージェントによる自動探索により、既存の単純なボット対策が突破される事例が増えています。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-26〜27</strong></td><td>不審な PW リセットメール急増を受け、CSS Profile と新規登録を停止。</td></tr>
+    <tr><td><strong>2026-12-01〜05</strong></td><td>申請期限・SAT 試験を控え、ログイン確認と PW 再設定を呼びかけ。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>登録・PW リセット API の多層防御：</strong> Turnstile/CAPTCHA、厳格なレート制限、アカウント存在確認（Enumeration）防止を徹底する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://newsroom.collegeboard.org/securityupdate" target="_blank" rel="noopener noreferrer">College Board公式発表：アカウント作成システムとCSS Profileに関するセキュリティ情報（2026/11/27、12/02更新）</a></li>
+</ul>
+</section>

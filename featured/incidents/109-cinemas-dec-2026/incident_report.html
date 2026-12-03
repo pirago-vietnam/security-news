@@ -1,0 +1,127 @@
+---
+layout: default
+title: "109 Cinemas / Tokyu Recreation (12/2026) — Truy cập trái phép website, nguy cơ lộ 91.364 hồ sơ & đóng bán vé online"
+description: "Công bố 02-12-2026: Hệ thống rạp 109 Cinemas (Tokyu Recreation) bị truy cập trái phép từ sáng 01-12, phải đóng toàn bộ bán vé trực tuyến và có nguy cơ lộ tối đa 91.364 hồ sơ chiến dịch web."
+image: "/featured/incidents/109-cinemas-dec-2026/109-cinemas-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>109 Cinemas / Tokyu Recreation — Đóng bán vé online & nguy cơ lộ 91.364 hồ sơ</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-02</strong> (phát hiện <strong>2026-12-01</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: 109 Cinemas / Tokyu Recreation, ITmedia · Trạng thái: <strong>Bán vé trực tuyến vẫn tạm ngừng; chỉ bán vé trực tiếp tại rạp</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>02-12-2026</strong>, <strong>Tokyu Recreation</strong> xác nhận website chính thức của chuỗi rạp <strong>109 Cinemas</strong> bị truy cập trái phép, buộc phải đóng toàn bộ dịch vụ web và bán vé online từ tối 01-12.</p>
+  <ul>
+    <li><strong>Quy mô dữ liệu:</strong> Nguy cơ rò rỉ tối đa <strong>91.364 hồ sơ</strong> khách hàng từng tham gia các chiến dịch web (08/2014 – 02/2024): họ tên, email, SĐT, địa chỉ, nghề nghiệp, tuổi, mã Cinema Point.</li>
+    <li><strong>Dữ liệu an toàn:</strong> <strong>Không lộ thông tin thẻ tín dụng</strong>.</li>
+    <li><strong>Ảnh hưởng vận hành:</strong> Tính đến 03-12-2026, bán vé trực tuyến vẫn tạm ngừng; khách hàng chỉ mua được vé trong ngày trực tiếp tại quầy/máy bán vé tự động ở rạp.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">91.364</div>
+    <div class="kpi-label">Hồ sơ ứng viên chiến dịch web (2014–2024) có nguy cơ lộ</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">Đóng bán vé</div>
+    <div class="kpi-label">Toàn bộ bán vé online &amp; web 109 Cinemas tạm ngừng</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Thẻ tín dụng</div>
+    <div class="kpi-label">Không bao gồm thông tin thẻ thanh toán</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">01/12 → 03/12</div>
+    <div class="kpi-label">Phát hiện sáng 01/12; gián đoạn kéo dài sang 03/12</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Hồ sơ chiến dịch web (2014–2024)</strong></td><td><strong>Tối đa 91.364</strong></td><td>Họ tên, email, SĐT, địa chỉ, nghề nghiệp, tuổi, mã hội viên Cinema Point.</td></tr>
+    <tr><td><strong>Hệ thống bán vé trực tuyến</strong></td><td><strong>Đang kiểm tra</strong></td><td>Tạm đóng toàn bộ từ tối 01/12 để điều tra mức độ ảnh hưởng.</td></tr>
+    <tr><td><strong>Thông tin thẻ tín dụng</strong></td><td><strong>0</strong></td><td>Không nằm trong dữ liệu bị ảnh hưởng.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Chuỗi ứng phó và tác động vận hành tại hệ thống rạp 109 Cinemas.">
+  <defs>
+    <marker id="arr-109-cinemas-dec-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Xâm nhập trang tin</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Phát hiện truy cập</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">trái phép sáng 01/12</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-109-cinemas-dec-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Đóng toàn bộ web</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Ngắt bán vé online</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">từ tối 01/12 để cách ly</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-109-cinemas-dec-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. Kiểm đếm rò rỉ</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Tối đa 91.364 hồ sơ</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">chiến dịch web (02/12)</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-109-cinemas-dec-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Bán vé tại quầy</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Khách mua vé trực tiếp</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">tại rạp trong khi điều tra</text>
+</svg>
+<figcaption>Chuỗi ứng phó và tác động vận hành tại hệ thống rạp 109 Cinemas.</figcaption>
+</figure>
+<ul>
+  <li><strong>Dữ liệu chiến dịch cũ tồn đọng (10 năm):</strong> Dữ liệu từ 2014–2024 vẫn lưu trên máy chủ web thay vì được ẩn danh hoặc xóa sau khi kết thúc chiến dịch.</li>
+  <li><strong>Tác động kinh doanh trực tiếp:</strong> Dù điểm xâm nhập ban đầu nằm ở trang thông tin phim, việc không tách biệt hoàn toàn buộc rạp phải ngắt cả cổng bán vé online.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-12-01 (Sáng)</strong></td><td>Phát hiện truy cập trái phép tại trang thông tin phim; tạm đóng trang và bảo toàn log.</td></tr>
+    <tr><td><strong>2026-12-01 (Tối)</strong></td><td>Đóng toàn bộ dịch vụ web và bán vé online để kiểm tra trang bán vé.</td></tr>
+    <tr><td><strong>2026-12-02 – 03</strong></td><td>Công bố nguy cơ lộ tối đa 91.364 hồ sơ; duy trì bán vé trực tiếp tại rạp.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Áp dụng chính sách xóa dữ liệu chiến dịch (Retention TTL):</strong> Không lưu trữ dữ liệu cá nhân từ các mini-game/chiến dịch marketing quá 6–12 tháng trên web server.</li>
+  <li><strong>Tách biệt hạ tầng CMS/trang tin và cổng giao dịch bán vé:</strong> Đảm bảo sự cố trên trang tin tức không làm tê liệt hệ thống đặt vé.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://www.tokyu-rec.co.jp/news/6065/" target="_blank" rel="noopener noreferrer">Tokyu Recreation — thông báo chính thức về truy cập trái phép vào trang 109 Cinemas (02-12-2026)</a></li>
+</ul>
+</section>

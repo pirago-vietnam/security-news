@@ -1,0 +1,128 @@
+---
+layout: default
+lang: ja
+title: "オペレーションシェアードサービス / トイザらス公式アプリ（2026年12月）— アプリ間認証情報の悪用"
+description: "2026年12月2日公表：PPIH 子会社が運営するトイザらス・ベビーザらス公式アプリのポイント残高照会連携において、アプリ間認証情報が悪用され顧客情報流出の恐れ。"
+image: "/featured/incidents/ppih-app-dec-2026/ppih-app-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/ppih-app-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>オペレーションシェアードサービス / トイザらス公式アプリ — 認証情報悪用による不正アクセス</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-02</strong>（11/14〜15発生・11/27遮断） · <strong>2026-12-03</strong> 時点 · 出典: オペレーションシェアードサービス（PPIH）、ITmedia · 状況: <strong>不正接続元を遮断済み（11/27）・影響調査中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月2日</strong>、PPIH 傘下の<strong>オペレーションシェアードサービス</strong>は、「トイザらス・ベビーザらス公式アプリ」のポイント照会機能に対する不正アクセスを公表しました。</p>
+  <ul>
+    <li><strong>攻撃手法：</strong> アプリと顧客情報管理サーバーを接続するための<strong>認証情報（アプリ間クレデンシャル）が外部から悪用</strong>されました。</li>
+    <li><strong>流出の恐れがある情報：</strong> 氏名・性別・メール・携帯番号・住所・生年月日・会員 ID・ポイント残高/期限および<strong>お子様の情報</strong>（確定ではなく流出懸念）。</li>
+    <li><strong>対応状況：</strong> 11/14〜15に不審アクセスを検知し、11/27にログ解析で外部攻撃と特定・接続元を遮断しました。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">アプリ認証悪用</div>
+    <div class="kpi-label">アプリ〜サーバー間の接続認証情報を不正利用</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">会員・子供情報</div>
+    <div class="kpi-label">氏名・住所・ポイント・子供の情報が対象範囲</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">11/14 → 11/27</div>
+    <div class="kpi-label">11/14〜15発生・11/27に攻撃特定し遮断</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">接続元遮断済</div>
+    <div class="kpi-label">詳細な影響範囲の調査を継続</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>会員・家族情報</strong></td><td><strong>調査中</strong></td><td>氏名・性別・メール・携帯番号・住所・生年月日・会員 ID・ポイント情報・お子様情報。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="アプリ間接続認証情報の悪用によるポイント照会システムへの不正アクセス経緯。">
+  <defs>
+    <marker id="arr-ppih-app-dec-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 認証情報取得</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">アプリ〜サーバー間の</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">接続認証情報が悪用</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-ppih-app-dec-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. 不正 API 照会</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">ポイント残高照会へ</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">不正アクセス（11/14〜15）</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-ppih-app-dec-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. ログ解析特定</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">委託先解析で外部からの</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">サイバー攻撃と判明（11/27）</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-ppih-app-dec-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 遮断・公表</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">接続元を即時遮断し</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">12/2 に公式公表</text>
+</svg>
+<figcaption>アプリ間接続認証情報の悪用によるポイント照会システムへの不正アクセス経緯。</figcaption>
+</figure>
+<ul>
+  <li><strong>静的アプリ認証情報のリスク：</strong> モバイルアプリ内に固定の API キーや接続資格情報を埋め込むと、解析により API を直接呼び出される危険があります。</li>
+  <li><strong>ユーザー単位の認可不足：</strong> 個人情報参照 API はアプリキーだけでなく、ログインユーザーごとの短寿命トークン検証が必須です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-14〜15</strong></td><td>ポイント残高照会システムへの不審なアクセスを検知。</td></tr>
+    <tr><td><strong>2026-11-27</strong></td><td>ログ解析により外部攻撃の可能性が高いと判断し、接続元を遮断。</td></tr>
+    <tr><td><strong>2026-12-02</strong></td><td>事案を公式公表。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>アプリバイナリへの静的シークレット埋め込み廃止：</strong> PII を返す API はユーザー別 OAuth2/JWT トークンで保護する。</li>
+  <li><strong>App Attest / レート制限の導入：</strong> 正規アプリ検証と単位時間あたりの照会回数制限を実装する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://donkifan.com/info/toysrus-app-unauthorized-access-2026-12/" target="_blank" rel="noopener noreferrer">ドンキファン（二次情報）— 2026/12/02の公式発表を引用したトイザらス・ベビーザらス公式アプリの不正アクセス報道</a></li>
+</ul>
+<p>運営会社の公式PDFは直接確認できていません。上記は発表を引用した二次情報です。</p>
+</section>

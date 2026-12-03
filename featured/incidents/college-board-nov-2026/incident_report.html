@@ -1,0 +1,124 @@
+---
+layout: default
+title: "College Board (11/2026) — Tấn công bằng framework AI (ARTEX) làm gián đoạn cổng hỗ trợ tài chính CSS Profile"
+description: "Công bố 26–27/11/2026: Tổ chức khảo thí College Board (SAT/CSS Profile) bị tấn công bằng công cụ AI tự động nhắm vào đăng ký tài khoản & reset mật khẩu, buộc tạm ngắt cổng CSS Profile."
+image: "/featured/incidents/college-board-nov-2026/college-board-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>College Board — Tấn công AI vào hệ thống tài khoản &amp; ngắt cổng CSS Profile</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-26</strong> (kéo dài <strong>11-27</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: Washington Post, Inside Higher Ed, Malwarebytes · Trạng thái: <strong>CSS Profile bị ngắt; tạm dừng tạo tài khoản mới</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge high">CYBER INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Dịp Lễ Tạ ơn <strong>26–27/11/2026</strong>, <strong>College Board</strong> (đơn vị tổ chức thi SAT) phải tạm ngắt công cụ nộp hỗ trợ tài chính <strong>CSS Profile</strong> và dừng tạo tài khoản mới sau đợt tấn công bằng công cụ AI.</p>
+  <ul>
+    <li><strong>Dữ liệu bị ảnh hưởng:</strong> Thông tin đăng ký cơ bản (<strong>họ tên và email</strong>) của một nhóm nhỏ trong hàng triệu người dùng; chưa xác nhận lộ dữ liệu tài chính sâu (SSN, hồ sơ thuế).</li>
+    <li><strong>Kỹ thuật tấn công:</strong> Hàng loạt học sinh/giáo viên nhận email reset mật khẩu tự động bất thường; chuyên gia liên hệ tới các framework AI tự động mã nguồn mở như <strong>ARTEX</strong>.</li>
+    <li><strong>Xử lý:</strong> Ngắt CSS Profile (ảnh hưởng hạn chót 01-12), tạm dừng đăng ký mới và báo cơ quan thực thi pháp luật liên bang.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">AI (ARTEX)</div>
+    <div class="kpi-label">Tấn công tự động nhắm vào luồng đăng ký &amp; reset mật khẩu</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">Ngắt CSS Profile</div>
+    <div class="kpi-label">Tạm dừng cổng hỗ trợ tài chính đại học sát hạn 01/12</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">Nhóm nhỏ user</div>
+    <div class="kpi-label">Truy cập họ tên &amp; email; chưa xác nhận lộ SSN/thuế</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Khuyến cáo SAT</div>
+    <div class="kpi-label">Yêu cầu thí sinh tự đổi mật khẩu trước kỳ thi SAT 05/12</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Họ tên &amp; Email đăng ký</strong></td><td><strong>Nhóm nhỏ người dùng</strong></td><td>Được xác nhận bị truy cập trái phép.</td></tr>
+    <tr><td><strong>Dữ liệu tài chính (SSN / Thuế)</strong></td><td><strong>Đang điều tra</strong></td><td>Chưa có bằng chứng bị xâm phạm trong điều tra pháp y hiện tại.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Cuộc tấn công tự động bằng AI vào luồng xác thực và cổng CSS Profile của College Board.">
+  <defs>
+    <marker id="arr-college-board-nov-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Tấn công AI (ARTEX)</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Dò quét tự động đăng ký</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">&amp; gửi loạt email reset MK</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-college-board-nov-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Truy cập PII cơ bản</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Lấy họ tên &amp; email của</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">một nhóm nhỏ tài khoản</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-college-board-nov-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. Ngắt CSS Profile</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Tạm dừng CSS Profile &amp;</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">ngừng tạo tài khoản mới</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-college-board-nov-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Điều tra &amp; Đổi MK</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Báo FBI; nhắc thí sinh</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">đổi MK trước SAT 05/12</text>
+</svg>
+<figcaption>Cuộc tấn công tự động bằng AI vào luồng xác thực và cổng CSS Profile của College Board.</figcaption>
+</figure>
+<ul>
+  <li><strong>Endpoint reset mật khẩu &amp; đăng ký là mục tiêu mới của AI agent:</strong> AI có thể vượt qua các bước kiểm tra hành vi đơn giản và tự động khai thác logic đăng ký.</li>
+  <li><strong>Tác động đúng thời điểm nhạy cảm:</strong> Diễn ra ngay trước hạn nộp hỗ trợ tài chính 01-12 và kỳ thi SAT 05-12.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-26 – 27</strong></td><td>Ghi nhận bão email reset mật khẩu lạ; ngắt CSS Profile và dừng tạo tài khoản mới.</td></tr>
+    <tr><td><strong>2026-12-01 – 05</strong></td><td>Hạn ưu tiên CSS Profile và kỳ thi SAT khiến người dùng được yêu cầu kiểm tra lại đăng nhập.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Bảo vệ luồng Password Reset &amp; Registration:</strong> Áp dụng Cloudflare Turnstile/CAPTCHA chống bot AI, rate-limit nghiêm ngặt theo IP/ASN và không trả về thông báo phân biệt tài khoản tồn tại (anti-enumeration).</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://newsroom.collegeboard.org/securityupdate" target="_blank" rel="noopener noreferrer">Thông báo College Board về hệ thống tạo tài khoản và CSS Profile (27-11-2026, cập nhật 02-12)</a></li>
+</ul>
+</section>

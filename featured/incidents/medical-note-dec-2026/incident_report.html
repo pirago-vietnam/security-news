@@ -1,0 +1,129 @@
+---
+layout: default
+title: "Medical Note / Hospital Manager (12/2026) — Xâm nhập hệ thống y tế, lộ ~577K ID & 12.428 hồ sơ đặt khám"
+description: "Công bố 01-12-2026: Medical Note bị truy cập trái phép ngày 25–26/11, ảnh hưởng ~577.000 Medical Note ID, 12.428 hồ sơ đặt khám bệnh viện (Toyama, Atsugi, JFCR), 5.858 tư vấn y tế và buộc ngắt toàn bộ dịch vụ."
+image: "/featured/incidents/medical-note-dec-2026/medical-note-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Medical Note / Hospital Manager — Xâm nhập y tế (~577K ID &amp; 12.428 lịch khám)</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-01</strong> (xảy ra <strong>2026-11-25–26</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: Medical Note, BV Chữ thập đỏ Toyama, BV TP Atsugi, ITmedia · Trạng thái: <strong>Toàn bộ dịch vụ &amp; đặt khám web vẫn tạm ngừng</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>01-12-2026</strong>, nền tảng y tế <strong>Medical Note</strong> cùng nhiều bệnh viện đối tác công bố sự cố truy cập trái phép xảy ra vào ngày 25–26/11 và tạm ngừng toàn bộ hệ thống từ 00:00 ngày 01-12.</p>
+  <ul>
+    <li><strong>Quy mô lớn &amp; dữ liệu y tế nhạy cảm:</strong> Khoảng <strong>577.000 Medical Note ID</strong> (có trường hợp bị đổi mật khẩu trái phép), <strong>12.428 hồ sơ đặt khám Hospital Manager</strong> (gồm tên, ngày sinh, địa chỉ, SĐT, bảng hỏi sức khỏe), 5.858 tư vấn y tế và 14.624 email đến.</li>
+    <li><strong>Bệnh viện bị ảnh hưởng:</strong> BV Chữ thập đỏ Toyama (48 bệnh nhân), BV TP Atsugi (tối đa 2.800 lượt hồ sơ bệnh nhân gồm ảnh thẻ khám), BV Ung bướu JFCR Ariake...</li>
+    <li><strong>Trạng thái:</strong> Toàn bộ dịch vụ Medical Note và hệ thống đặt khám trực tuyến của các bệnh viện liên kết vẫn đang tạm dừng, chưa có lịch mở lại.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">~577.000</div>
+    <div class="kpi-label">Medical Note ID bị ảnh hưởng (một số bị đổi mật khẩu trái phép)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">12.428</div>
+    <div class="kpi-label">Hồ sơ đặt khám bệnh viện (kèm bảng hỏi sức khỏe &amp; ảnh thẻ)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">5.858 / 14.624</div>
+    <div class="kpi-label">Tư vấn y tế riêng tư &amp; email đến bị ảnh hưởng</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">Ngắt toàn bộ</div>
+    <div class="kpi-label">Tất cả dịch vụ Medical Note &amp; đặt khám web tạm dừng từ 01/12</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Medical Note ID</strong></td><td><strong>~577.000</strong></td><td>Email và thông tin tài khoản; ghi nhận đổi mật khẩu trái phép trên một số ID.</td></tr>
+    <tr><td><strong>Hospital Manager (đặt khám BV)</strong></td><td><strong>12.428 hồ sơ</strong></td><td>Tên, ngày sinh, địa chỉ, SĐT, tình trạng sức khỏe, ảnh thẻ bệnh nhân (Toyama, Atsugi, JFCR...).</td></tr>
+    <tr><td><strong>Tư vấn y tế &amp; Email đến</strong></td><td><strong>5.858 / 14.624</strong></td><td>5.858 câu hỏi tư vấn (3.684 người, không kèm tên/liên hệ) và 14.624 email gửi đến.</td></tr>
+    <tr><td><strong>Ảnh giấy phép hành nghề y tế</strong></td><td><strong>Đang kiểm tra</strong></td><td>Có khả năng bị truy cập trái phép nhưng chưa xác nhận rò rỉ.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Chuỗi sự cố xâm nhập nền tảng y tế Medical Note và hệ thống đặt khám Hospital Manager.">
+  <defs>
+    <marker id="arr-medical-note-dec-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Xâm nhập hệ thống</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Truy cập trái phép</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">ngày 25–26/11/2026</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-medical-note-dec-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Chiếm dữ liệu &amp; MK</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Tiếp cận ~577K ID,</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">đổi mật khẩu một số TK</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-medical-note-dec-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. Lộ hồ sơ bệnh viện</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">12.428 lịch khám &amp;</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">5.858 tư vấn y tế</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-medical-note-dec-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Ngắt toàn hệ thống</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Dừng mọi dịch vụ 01/12;</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">phối hợp BV thông báo</text>
+</svg>
+<figcaption>Chuỗi sự cố xâm nhập nền tảng y tế Medical Note và hệ thống đặt khám Hospital Manager.</figcaption>
+</figure>
+<ul>
+  <li><strong>Dữ liệu sức khỏe đặc biệt nhạy cảm:</strong> Bảng hỏi tiền sử bệnh, tình trạng sức khỏe và ảnh thẻ bệnh nhân đòi hỏi mức độ bảo vệ nghiêm ngặt nhất.</li>
+  <li><strong>Dấu hiệu chiếm đoạt tài khoản:</strong> Việc kẻ tấn công đổi mật khẩu một số Medical Note ID cho thấy chúng có quyền thao tác sâu vào tầng quản trị/xác thực.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-25 – 26</strong></td><td>Xảy ra truy cập trái phép và thu thập dữ liệu trên hệ thống Medical Note.</td></tr>
+    <tr><td><strong>2026-12-01 00:00</strong></td><td>Tạm ngừng toàn bộ dịch vụ Medical Note để ngăn thiệt hại lan rộng.</td></tr>
+    <tr><td><strong>2026-12-01 – 02</strong></td><td>Medical Note và các bệnh viện đối tác công bố chính thức; gửi email thông báo người dùng.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Phân vùng dữ liệu y tế (PHI) &amp; quản trị chặt MFA:</strong> Tách biệt DB đặt khám bệnh viện khỏi hệ thống nội dung công cộng; bắt buộc MFA phần cứng cho mọi tài khoản quản trị.</li>
+  <li><strong>Cảnh giác lừa đảo y tế:</strong> Medical Note khẳng định không bao giờ yêu cầu nhập mật khẩu hay số thẻ tín dụng qua link email.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://medicalnote.co.jp/posts/klyniEA8" target="_blank" rel="noopener noreferrer">Thông cáo Medical Note về truy cập trái phép và lộ dữ liệu (01-12-2026, cập nhật 02-12)</a></li>
+  <li><a href="https://www.city.atsugi.kanagawa.jp/material/files/group/3/byouinhuseiakusesu.pdf" target="_blank" rel="noopener noreferrer">Thông báo của TP Atsugi về hệ thống đặt lịch bệnh viện (30-11-2026, PDF)</a></li>
+</ul>
+</section>

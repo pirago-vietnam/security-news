@@ -1,0 +1,132 @@
+---
+layout: default
+lang: ja
+title: "食べチョク / ビビッドガーデン（2026年11月）— 脆弱性悪用で DB 外部出力、12/1 訂正でカード情報非流出を確認"
+description: "2026年11月30日公表（12月1日更新）：食べチョクでソフトウェア脆弱性が悪用され DB が外部アクセス可能領域へ出力。購入者・生産者・ふるさと納税に影響するも、12/1 にカード情報・問合履歴の非流出を確認。"
+image: "/featured/incidents/tabechoku-nov-2026/tabechoku-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/tabechoku-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>食べチョク（ビビッドガーデン）— 脆弱性による DB 流出と 12/1 更新情報</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-30</strong>（11/27発生・12/1更新） · <strong>2026-12-03</strong> 時点 · 出典: ビビッドガーデン公式、ITmedia、新潟県 · 状況: <strong>購入機能停止継続・別環境での復旧作業中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月30日</strong>、<strong>ビビッドガーデン</strong>は「<strong>食べチョク</strong>」で11月27日にソフトウェアの脆弱性を悪用した不正アクセスが発生し、サイト・アプリを停止したと公表しました。</p>
+  <ul>
+    <li><strong>攻撃手法：</strong> ソフトウェアの脆弱性を突かれ、DB 情報が外部アクセス可能な領域へ出力されたほか、後払い決済 <code>atone</code> 連携用認証情報も悪用されました。</li>
+    <li><strong>影響範囲：</strong> 購入者・退会者（氏名・メール・IP・住所・電話・<code>bcrypt</code> PW）、<strong>ふるさと納税</strong>寄付者（新潟県・埼玉県・長崎市等）、<strong>生産者</strong>（振込先銀行口座情報・生年月日等）。</li>
+    <li><strong>12月1日の訂正発表：</strong> 登録クレジットカード情報（下3桁等）と問い合わせ履歴は出力データに<strong>含まれていなかった</strong>ことが確定（カード番号全桁・セキュリティコードは元より非保持）。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">DB 外部出力</div>
+    <div class="kpi-label">脆弱性悪用により外部アクセス可能領域へ出力</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">生産者口座等</div>
+    <div class="kpi-label">生産者の振込先口座やふるさと納税情報に影響</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">カード情報 0件</div>
+    <div class="kpi-label">12/1 訂正：カード情報・問合履歴の非流出を確認</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">購入停止継続</div>
+    <div class="kpi-label">新規の別環境で生産者機能から順次復旧中</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>購入者・会員・ゲスト</strong></td><td><strong>件数精査中</strong></td><td>氏名・メール・IP・住所・電話・注文履歴・<code>bcrypt</code> PW・<code>atone</code> 連携履歴。</td></tr>
+    <tr><td><strong>生産者</strong></td><td><strong>件数精査中</strong></td><td>氏名・住所・電話・<code>bcrypt</code> PW・<strong>振込先銀行口座情報</strong>・インボイス番号等。</td></tr>
+    <tr><td><strong>ふるさと納税</strong></td><td><strong>複数自治体</strong></td><td>新潟県・埼玉県・長崎市等の寄付者情報・ワンストップ特例申請情報。</td></tr>
+    <tr><td><strong>クレカ・問合履歴</strong></td><td><strong>0件（12/1確定）</strong></td><td>出力データに含まれず非流出を確認。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="食べチョク脆弱性悪用事案の経緯と 12/1 更新・別環境復旧の流れ。">
+  <defs>
+    <marker id="arr-tabechoku-nov-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 脆弱性悪用</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">11/27 16:57 にソフト</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">ウェア脆弱性を悪用</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-tabechoku-nov-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. DB 外部出力</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">外部から参照可能な</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">領域へ DB を出力</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-tabechoku-nov-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. 遮断・停止</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">20:22 サイト停止・</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">23:50 経路遮断・atone刷新</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-tabechoku-nov-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 別環境で復旧</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">12/1 カード非流出確定</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">新規環境で順次復旧</text>
+</svg>
+<figcaption>食べチョク脆弱性悪用事案の経緯と 12/1 更新・別環境復旧の流れ。</figcaption>
+</figure>
+<ul>
+  <li><strong>外部公開領域への出力：</strong> バックアップやエクスポート先ストレージの公開設定・ネットワーク分離に課題がありました。</li>
+  <li><strong>迅速な連携鍵の無効化：</strong> 悪用された <code>atone</code> 連携用認証情報は発生当日の 23:50 に無効化されました。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-27 16:57〜18:00</strong></td><td>不正アクセス開始、18:00 に異常検知。</td></tr>
+    <tr><td><strong>2026-11-27 20:22〜23:50</strong></td><td>食べチョク停止、侵入経路完全遮断、<code>atone</code> 認証情報変更。</td></tr>
+    <tr><td><strong>2026-11-30</strong></td><td>個人情報保護委員会への速報および公式公表。</td></tr>
+    <tr><td><strong>2026-12-01</strong></td><td>問い合わせ履歴および一部クレカ情報の非流出を確定公表。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>明細・口座情報の確認：</strong> 生産者は振込口座情報、利用者は <code>atone</code> 明細を確認し、使い回し PW を変更する。</li>
+  <li><strong>DB エクスポート先の閉域化：</strong> バックアップ・出力用ストレージのパブリックアクセスを完全遮断する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://vivid-garden.co.jp/news/20261130-security-incident" target="_blank" rel="noopener noreferrer">ビビッドガーデン公式発表：食べチョクへの不正アクセスについて（2026/11/30）</a></li>
+  <li><a href="https://finwave.jp/archives/11349" target="_blank" rel="noopener noreferrer">FinWave Japan — 食べチョクの不正アクセスと漏えい対象の報道（2026/12/01）</a></li>
+</ul>
+</section>

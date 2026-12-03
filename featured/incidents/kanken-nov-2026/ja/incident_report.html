@@ -1,0 +1,126 @@
+---
+layout: default
+lang: ja
+title: "日本漢字能力検定協会（2026年11〜12月）— 不正アクセスで Web サービス8件を一時停止、マイページは12/2再開"
+description: "2026年11月27〜30日公表（12月2日更新）：日本漢字能力検定協会（漢検）の Web サービスへの不正アクセスにより8サービスを一時停止。クレジットカード情報なし。12/2 にマイページを再開。"
+image: "/featured/incidents/kanken-nov-2026/kanken-nov-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/kanken-nov-2026/incident_report/
+---
+<div class="report-header">
+  <h1>日本漢字能力検定協会 — 不正アクセスで8サービス一時停止・マイページ12/2再開</h1>
+  <p class="sub">発生・公開日：<strong>2026-11-27</strong>（12/2更新） · <strong>2026-12-03</strong> 時点 · 出典: 日本漢字能力検定協会（kanken.or.jp）、Security-NEXT · 状況: <strong>マイページは 12/2 再開・その他サービスは安全確認継続中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge med">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月27〜30日</strong>、<strong>公益財団法人日本漢字能力検定協会（漢検）</strong>は、運営する Web サービスへの不正アクセスを受け、被害防止のため <strong>8つのサービス</strong>を一時停止しました。</p>
+  <ul>
+    <li><strong>停止対象サービス：</strong> 公開会場合否結果照会、個人/団体受検マイページ、TEAChannel、ロジカル・ライティング・トレーニング、団体書籍 Web 注文など。</li>
+    <li><strong>非流出情報：</strong> 対象サービスは決済情報を持たないため、<strong>クレジットカード情報の流出はありません</strong>。</li>
+    <li><strong>復旧状況：</strong> 外部専門家と安全確認を進め、12月2日までに受検者マイページなど一部サービスを再開しました。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num med">8サービス停止</div>
+    <div class="kpi-label">合否照会・マイページ・書籍注文等を緊急停止</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">カード情報 0件</div>
+    <div class="kpi-label">クレジットカード・決済情報は非保持のため無影響</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">12/2 一部再開</div>
+    <div class="kpi-label">安全確認完了の受検者マイページ等を再開</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">調査継続</div>
+    <div class="kpi-label">流出有無の確認時は対象者へ個別通知予定</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 原因・発生メカニズム</a>
+  <a href="#timeline">3. タイムライン</a>
+  <a href="#recommendations">4. 推奨事項</a>
+  <a href="#sources">5. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象項目</th><th>規模</th><th>詳細・影響</th></tr></thead>
+  <tbody>
+    <tr><td><strong>漢検 Web サービス 8件</strong></td><td><strong>一時停止・順次復旧</strong></td><td>合否照会、マイページ、TEAChannel、書籍 Web 注文等。</td></tr>
+    <tr><td><strong>クレジットカード情報</strong></td><td><strong>0件</strong></td><td>対象サービスで保持していないため流出なし。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 原因・発生メカニズム</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="日本漢字能力検定協会における不正アクセス検知から順次再開までの対応。">
+  <defs>
+    <marker id="arr-kanken-nov-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 不正アクセス検知</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Web サービスへの</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">不正アクセスを確認</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-kanken-nov-2026-ja)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. 8サービス緊急停止</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">被害拡大防止のため</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">対象 Web を全面停止</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-kanken-nov-2026-ja)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. 専門家と調査</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">決済情報なしを確認し</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">各系統の安全性を検証</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-kanken-nov-2026-ja)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. 順次サービス再開</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">12/2 マイページ再開・</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">残余系統の点検継続</text>
+</svg>
+<figcaption>日本漢字能力検定協会における不正アクセス検知から順次再開までの対応。</figcaption>
+</figure>
+<ul>
+  <li><strong>予防的な一斉停止：</strong> 複数 Web 系統を速やかに停止し、安全確認が取れた系統から段階的に復旧を進めています。</li>
+  <li><strong>情報流出確認時の個別対応：</strong> 万一流出が確認された場合は個別連絡を行う方針です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 主なタイムライン</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-27〜30</strong></td><td>不正アクセスを受け、8つの Web サービスを順次停止・公表。</td></tr>
+    <tr><td><strong>2026-12-02</strong></td><td>安全確認が完了した受検者マイページ等の一部サービスを再開。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. 推奨事項</h2>
+<ol>
+  <li><strong>段階復旧前の脆弱性診断：</strong> 公開再開前に全 Web アプリケーションの認証・脆弱性点検を完了させる。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. 参考情報</h2>
+<ul>
+  <li><a href="https://www.security-next.com/193641" target="_blank" rel="noopener noreferrer">Security NEXT — 日本漢字能力検定協会のウェブサービスに対するサイバー攻撃（2026/12/02）</a></li>
+</ul>
+</section>

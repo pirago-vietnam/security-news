@@ -1,0 +1,126 @@
+---
+layout: default
+title: "Bộ Lao động & Hưu trí Anh UK DWP (11/2026) — Ngắt cổng trợ cấp trực tuyến trước tấn công mạng dùng AI"
+description: "Công bố 28-11-2026: Bộ Lao động & Hưu trí Anh (DWP) buộc phải ngắt hàng loạt cổng trực tuyến (Universal Credit, State Pension, PIP, Tell Us Once) sau khi phát hiện tấn công mạng có yếu tố AI; chưa ghi nhận lộ dữ liệu."
+image: "/featured/incidents/uk-dwp-nov-2026/uk-dwp-nov-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>UK DWP — Tấn công mạng dùng AI buộc ngắt các cổng trợ cấp trực tuyến</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-11-28</strong> (phát hiện <strong>11-26</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: The Guardian, Computing, ITV, NCSC · Trạng thái: <strong>Universal Credit đã mở lại đầu 12/2026; hưu trí &amp; PIP đang khôi phục</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge high">CYBER INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>28-11-2026</strong>, <strong>Bộ Lao động và Hưu trí Anh (DWP)</strong> xác nhận một cuộc tấn công mạng có chủ đích buộc cơ quan này phải chủ động ngắt các cổng phúc lợi trực tuyến từ ngày 26-11.</p>
+  <ul>
+    <li><strong>Dịch vụ gián đoạn:</strong> Cổng trực tuyến của <em>Universal Credit</em>, <em>State Pension</em>, <em>Personal Independence Payment (PIP)</em> và <em>Tell Us Once</em>. Các khoản chi trả định kỳ và tổng đài/Jobcentre vẫn hoạt động.</li>
+    <li><strong>Yếu tố AI:</strong> Lãnh đạo Anh nhận định tốc độ và hành vi xâm nhập cho thấy đây là <strong>cuộc tấn công có hỗ trợ công cụ AI</strong>.</li>
+    <li><strong>Dữ liệu &amp; Khôi phục:</strong> Điều tra ban đầu <strong>chưa ghi nhận bằng chứng lộ dữ liệu cá nhân</strong>; Universal Credit đã mở lại theo từng giai đoạn vào đầu tháng 12.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">4 Cổng Dịch vụ</div>
+    <div class="kpi-label">Universal Credit, State Pension, PIP &amp; Tell Us Once bị ngắt</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">Tấn công AI</div>
+    <div class="kpi-label">Tốc độ &amp; hành vi bất thường mang dấu ấn công cụ AI tự động</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Lộ dữ liệu</div>
+    <div class="kpi-label">Pháp y ban đầu chưa thấy dấu hiệu rò rỉ dữ liệu công dân</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Chi trả liên tục</div>
+    <div class="kpi-label">Tiền trợ cấp/lương hưu vẫn chi trả bình thường; UC đã mở lại</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Nguyên nhân &amp; Diễn biến</a>
+  <a href="#timeline">3. Mốc thời gian</a>
+  <a href="#recommendations">4. Khuyến nghị</a>
+  <a href="#sources">5. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hạng mục / Đối tượng</th><th>Quy mô</th><th>Chi tiết dữ liệu / Tác động</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Cổng trực tuyến DWP</strong></td><td><strong>Ngắt từ 26/11</strong></td><td>Universal Credit (đang mở lại đầu 12/2026), State Pension, PIP, Tell Us Once.</td></tr>
+    <tr><td><strong>Dữ liệu công dân &amp; Chi trả</strong></td><td><strong>An toàn</strong></td><td>Chưa có bằng chứng lộ PII; thanh toán phúc lợi không bị gián đoạn.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 140" role="img" aria-label="Phản ứng ngắt cổng phòng ngừa và khôi phục theo từng giai đoạn của UK DWP.">
+  <defs>
+    <marker id="arr-uk-dwp-nov-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Phát hiện bất thường</text>
+  <text x="93" y="67" text-anchor="middle" font-size="11" fill="currentColor">Ghi nhận lưu lượng/hành vi</text>
+  <text x="93" y="84" text-anchor="middle" font-size="11" fill="currentColor">tấn công AI (26/11)</text>
+  <line x1="176" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-uk-dwp-nov-2026-vi)"/>
+  <rect x="198" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="281" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Ngắt cổng chủ động</text>
+  <text x="281" y="67" text-anchor="middle" font-size="11" fill="currentColor">Đóng Universal Credit,</text>
+  <text x="281" y="84" text-anchor="middle" font-size="11" fill="currentColor">State Pension, PIP...</text>
+  <line x1="364" y1="63" x2="383" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-uk-dwp-nov-2026-vi)"/>
+  <rect x="386" y="20" width="166" height="86" rx="8" class="box" stroke="var(--med)" stroke-width="1.5"/>
+  <text x="469" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">3. Phối hợp NCSC</text>
+  <text x="469" y="67" text-anchor="middle" font-size="11" fill="currentColor">Điều tra pháp y; xác nhận</text>
+  <text x="469" y="84" text-anchor="middle" font-size="11" fill="currentColor">chưa lộ dữ liệu công dân</text>
+  <line x1="552" y1="63" x2="571" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-uk-dwp-nov-2026-vi)"/>
+  <rect x="574" y="20" width="156" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">4. Khôi phục từng bước</text>
+  <text x="652" y="67" text-anchor="middle" font-size="11" fill="currentColor">Mở lại Universal Credit</text>
+  <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor">đầu 12/2026; giữ chi trả</text>
+</svg>
+<figcaption>Phản ứng ngắt cổng phòng ngừa và khôi phục theo từng giai đoạn của UK DWP.</figcaption>
+</figure>
+<ul>
+  <li><strong>Phòng thủ chủ động (Fail-safe shutdown):</strong> Ngắt cổng web công cộng ngay khi phát hiện hành vi tự động hóa tốc độ cao giúp bảo vệ dữ liệu gốc phía sau.</li>
+  <li><strong>Kênh dự phòng phi trực tuyến:</strong> Hàng nghìn nhân viên tổng đài và Jobcentre duy trì phục vụ người dân trong thời gian đóng cổng.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến chính</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2026-11-26</strong></td><td>Phát hiện hoạt động bất thường và chủ động đưa các cổng trực tuyến offline.</td></tr>
+    <tr><td><strong>2026-11-28</strong></td><td>DWP chính thức xác nhận là tấn công mạng có chủ đích.</td></tr>
+    <tr><td><strong>Đầu 12/2026</strong></td><td>Cổng Universal Credit bắt đầu hoạt động trở lại; lương hưu &amp; PIP khôi phục chậm hơn.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">4. Khuyến nghị</h2>
+<ol>
+  <li><strong>Xây dựng kịch bản ngắt cổng tự động (Circuit Breaker) cho hệ thống công:</strong> Tách biệt cổng tiếp nhận hồ sơ với lõi chi trả định kỳ để đảm bảo an sinh không bị gián đoạn.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">5. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services" target="_blank" rel="noopener noreferrer">GOV.UK — thông báo chính thức về gián đoạn một số dịch vụ trực tuyến của DWP (27-11-2026, cập nhật 02-12)</a></li>
+  <li><a href="https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/" target="_blank" rel="noopener noreferrer">Associated Press qua SecurityWeek — DWP xác nhận sự cố an ninh mạng (30-11-2026)</a></li>
+</ul>
+</section>
