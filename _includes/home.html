@@ -96,7 +96,8 @@
   {%- endif %}
 
   <h2 class="section-heading" id="monthly" style="margin-top: 36px;">📅 {{ t.monthly }}</h2>
-  {%- for m in site.data.monthly reversed limit:3 %}
+  {%- for m in site.data.monthly reversed %}
+  {%- if forloop.index <= 3 %}
   {%- assign d = m[1] %}
   <section class="card">
     {%- if forloop.first %}
@@ -115,5 +116,6 @@
     </ul>
     <a href="{{ home_url | append: 'monthly/' | append: m[0] | append: '/' | relative_url }}" class="card-link-btn">{{ t.view_full }}</a>
   </section>
+  {%- endif %}
   {%- endfor %}
 </div>

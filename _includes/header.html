@@ -26,8 +26,10 @@
             <button type="button" class="mobile-dropdown-toggle" aria-expanded="false" aria-label="{{ t.monthly }}">▾</button>
           </div>
           <ul class="pirago-dropdown">
-            {%- for m in site.data.monthly reversed limit:3 %}
+            {%- for m in site.data.monthly reversed %}
+            {%- if forloop.index <= 3 %}
             <li><a href="{{ home_url | append: 'monthly/' | append: m[0] | append: '/' | relative_url }}" class="{% if page.url contains m[0] %}active{% endif %}">{{ m[1].nav[lang] }}{% if forloop.first %} <span class="badge-new">{{ t.new }}</span>{% endif %}</a></li>
+            {%- endif %}
             {%- endfor %}
           </ul>
         </li>
