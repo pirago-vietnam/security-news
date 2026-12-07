@@ -1,7 +1,7 @@
 ---
 layout: default
 lang: ja
-title: "権限の低い DB アカウントだけでサーバー乗っ取りが可能に — PostgreSQL・MySQL・Oracle・ClickHouse の脆弱性"
+title: "権限の低い DB アカウントだけでサーバー乗っ取りが可能に - PostgreSQL・MySQL・Oracle・ClickHouse の脆弱性"
 description: "権限の低い DB アカウントでもサーバー上でコードを実行できる。Depthfirst の研究「Narrow Grants, Wide Engines」の概要：PostgreSQL（CVE-2026-116331）、MySQL（CVE-2026-101786）、Oracle Text（CVE-2026-114819）＋ ORDS GraphQL（CVE-2026-91609）、ClickHouse のエンジン内メモリバグ。影響バージョン、修正版、確認方法と緩和策。"
 image: "/featured/vulnerabilities/database-rce-narrow-grants/database-rce-og.png"
 category: "脆弱性分析"
@@ -10,7 +10,7 @@ redirect_from:
   - /ja/featured/database-rce-narrow-grants/analysis/
 ---
 <div class="report-header">
-  <h1>権限の低い DB アカウントだけでサーバー乗っ取りが可能に — PostgreSQL・MySQL・Oracle・ClickHouse の脆弱性</h1>
+  <h1>権限の低い DB アカウントだけでサーバー乗っ取りが可能に - PostgreSQL・MySQL・Oracle・ClickHouse の脆弱性</h1>
   <p class="sub">公開日：<strong>2026-11-18</strong> · <strong>2026年11月19日</strong> 時点（Zheng Yu／Depthfirst の研究「Narrow Grants, Wide Engines」11月18日公開、The Hacker News 11月19日、PostgreSQL・MySQL・Oracle の advisory に基づく）。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>（Oracle Text の CVSS 9.9、および研究者が認証不要と説明する ORDS 経由の連鎖による）。</p>
 </div>
 
@@ -19,7 +19,7 @@ redirect_from:
 </blockquote>
 
 <blockquote class="callout">
-  <p><strong>MySQL のバージョン番号について —「26.7」は誤記ではありません：</strong> 2026年7月から Oracle は MySQL のバージョンをカレンダー方式 <code>YY.M.P</code>（年.月.パッチ）に変更しました。<code>26.7.0</code> は <strong>2026年7月</strong>リリースの Innovation 版で、MySQL 9.7 が旧方式の最後のため 9.8 は存在しません。<code>8.0</code> / <code>8.4</code> LTS に慣れている方は注意：<strong>本脆弱性の対象は Innovation の 26.7 系のみ</strong>で、8.0、8.4 LTS、9.7 は advisory の対象一覧に含まれていません。バージョン番号だけでは Innovation か LTS かは判別できないため、<code>SELECT VERSION();</code> とリリースノートで確認してください。出典：<a href="https://blogs.oracle.com/mysql/a-more-predictable-mysql-release-model-calendar-versions-lts-and-innovation" target="_blank" rel="noopener noreferrer">Oracle MySQL Blog</a>、<a href="https://www.percona.com/blog/meet-mysql-26-7-a-new-versioning-era-begins/" target="_blank" rel="noopener noreferrer">Percona</a>。</p>
+  <p><strong>MySQL のバージョン番号について -「26.7」は誤記ではありません：</strong> 2026年7月から Oracle は MySQL のバージョンをカレンダー方式 <code>YY.M.P</code>（年.月.パッチ）に変更しました。<code>26.7.0</code> は <strong>2026年7月</strong>リリースの Innovation 版で、MySQL 9.7 が旧方式の最後のため 9.8 は存在しません。<code>8.0</code> / <code>8.4</code> LTS に慣れている方は注意：<strong>本脆弱性の対象は Innovation の 26.7 系のみ</strong>で、8.0、8.4 LTS、9.7 は advisory の対象一覧に含まれていません。バージョン番号だけでは Innovation か LTS かは判別できないため、<code>SELECT VERSION();</code> とリリースノートで確認してください。出典：<a href="https://blogs.oracle.com/mysql/a-more-predictable-mysql-release-model-calendar-versions-lts-and-innovation" target="_blank" rel="noopener noreferrer">Oracle MySQL Blog</a>、<a href="https://www.percona.com/blog/meet-mysql-26-7-a-new-versioning-era-begins/" target="_blank" rel="noopener noreferrer">Percona</a>。</p>
 </blockquote>
 
 <nav class="an-nav" aria-label="nav">
@@ -55,7 +55,7 @@ redirect_from:
 <ul>
   <li><strong>核心：</strong> SQL の権限はアカウントが触れるテーブル／スキーマを制御するもので、クエリを解析・計画・実行する（メモリ安全でない）C/C++ のコードは<strong>制御しません</strong>。よくある低い権限（PostgreSQL の既定の <code>TEMPORARY</code>、MySQL／ClickHouse の <code>CREATE TEMPORARY TABLE(S)</code>）で、メモリ破壊バグに到達するオブジェクトの作成や入力の送信ができ、データベースの OS ユーザーとしてコードが実行されます。研究で使われたアカウントはアプリのテーブルを読めませんでした。</li>
   <li><strong>PostgreSQL（CVE-2026-116331）：</strong> min/max 集約の最適化における型混乱。オブジェクト作成者がデータベースを実行する OS ユーザーとして任意コードを実行可能。CVSS 3.0 <strong>8.8</strong>。Depthfirst によれば、既定の <code>CONNECT</code> ＋ <code>TEMPORARY</code> を持つ通常のログインロールが、自身の一時スキーマ内で必要なオブジェクトを作成できます。</li>
-  <li><strong>MySQL（CVE-2026-101786）：</strong> 対象は Innovation の <code>26.7</code> 系のみ（2026年7月からカレンダー方式 <code>YY.M.P</code>、8.x ではない — ページ冒頭の注記参照）。Server: Optimizer コンポーネントの脆弱性。Oracle の評価は CVSS 3.1 <strong>7.2</strong>（PR:High）。Depthfirst は 26.7.0 のイメージで、<code>CREATE TEMPORARY TABLES ON *.*</code> <strong>のみ</strong>を持ち既存テーブルを読めないアカウントから RCE に到達しました。</li>
+  <li><strong>MySQL（CVE-2026-101786）：</strong> 対象は Innovation の <code>26.7</code> 系のみ（2026年7月からカレンダー方式 <code>YY.M.P</code>、8.x ではない - ページ冒頭の注記参照）。Server: Optimizer コンポーネントの脆弱性。Oracle の評価は CVSS 3.1 <strong>7.2</strong>（PR:High）。Depthfirst は 26.7.0 のイメージで、<code>CREATE TEMPORARY TABLES ON *.*</code> <strong>のみ</strong>を持ち既存テーブルを読めないアカウントから RCE に到達しました。</li>
   <li><strong>Oracle Database – Oracle Text（CVE-2026-114819）：</strong> CVSS 3.1 <strong>9.9</strong>、Oracle の記載では「Create Session」権限が必要。<strong>ORDS GraphQL（CVE-2026-91609</strong>、CVSS 6.5）と組み合わせ、公開された ORDS エンドポイントに対して用いると、エンジンコードに到達し<strong>ログイン前に</strong>コマンドを実行できると Depthfirst は説明しています。Oracle はどちらも単独では認証不要と評価していません（5 章参照）。</li>
   <li><strong>ClickHouse（CVE なし）：</strong> RowBinary 形式の文字列長読み取りにおける整数オーバーフローによる範囲外書き込み。ユーザーが <code>format_binary_max_string_size = 0</code>（0 = 無制限、既定は 1 GiB）を設定すると到達可能。<code>*.*</code> に対する <code>CREATE TEMPORARY TABLE</code> が必要。Depthfirst は 26.7.5.10（stable）でシェルを取得。advisory・確認済みの修正はありません。</li>
   <li><strong>悪用状況：</strong> 実環境での悪用は未確認。完全な PoC は公開されていません（一部抜粋・簡略化した環境のみ）。</li>
@@ -76,7 +76,7 @@ redirect_from:
     <tr><td>MySQL Server / Cluster</td><td><code>CVE-2026-101786</code></td><td><code>26.7.0</code> – <code>26.7.1</code>（8.4 LTS / 9.7 は記載なし）</td><td><strong>2026-10-20</strong> CPU（26.7.1 より後の版、リリースノート参照）</td><td><span class="badge high">7.2</span></td><td>PR:High</td><td><code>CREATE TEMPORARY TABLES ON *.*</code> のみ</td></tr>
     <tr><td>Oracle Database（Oracle Text）</td><td><code>CVE-2026-114819</code></td><td><code>19.3</code>–<code>19.32</code>、<code>21.3</code>–<code>21.24</code>、<code>23.4.0</code>–<code>23.26.3</code></td><td>2026年11月の更新（THN：11月17日）</td><td><span class="badge crit">9.9</span></td><td>Create Session</td><td>不要（ORDS と連鎖時）</td></tr>
     <tr><td>Oracle REST Data Services（GraphQL）</td><td><code>CVE-2026-91609</code></td><td><code>24.2.0</code> – <code>26.2.1</code></td><td><strong>2026-10-20</strong> CPU（26.2.1 より後の最新版）</td><td><span class="badge med">6.5</span></td><td>PR:L</td><td>不要（Oracle Text と連鎖時）</td></tr>
-    <tr><td>ClickHouse</td><td>なし</td><td><code>26.7.5.10</code> で検証</td><td>確認済みの修正なし</td><td>—</td><td>—</td><td><code>CREATE TEMPORARY TABLE</code> ＋ <code>format_binary_max_string_size = 0</code> の設定</td></tr>
+    <tr><td>ClickHouse</td><td>なし</td><td><code>26.7.5.10</code> で検証</td><td>確認済みの修正なし</td><td>-</td><td>-</td><td><code>CREATE TEMPORARY TABLE</code> ＋ <code>format_binary_max_string_size = 0</code> の設定</td></tr>
   </tbody>
 </table>
 </div>
@@ -141,12 +141,12 @@ SELECT name, value, changed FROM system.settings
 </blockquote>
 <ol>
   <li><strong>Oracle／ORDS：</strong> ORDS（REST／GraphQL）をインターネットに公開せず、入口で VPN／IP 許可リスト／SSO の配下に置きます。</li>
-  <li><strong>PostgreSQL — PUBLIC の既定の <code>TEMPORARY</code> を剥奪</strong>し、本当に必要なロールにのみ再付与。<em>注意：</em>一時テーブル（<code>CREATE TEMP TABLE</code>）を使うアプリ、ORM、マイグレーション、BI ツールは再付与しないと失敗します。先にステージングで確認してください。
+  <li><strong>PostgreSQL - PUBLIC の既定の <code>TEMPORARY</code> を剥奪</strong>し、本当に必要なロールにのみ再付与。<em>注意：</em>一時テーブル（<code>CREATE TEMP TABLE</code>）を使うアプリ、ORM、マイグレーション、BI ツールは再付与しないと失敗します。先にステージングで確認してください。
     <pre><code class="language-sql">REVOKE TEMPORARY ON DATABASE &lt;db&gt; FROM PUBLIC;
 GRANT TEMPORARY ON DATABASE &lt;db&gt; TO &lt;app_role&gt;;  -- 必要なロールのみ</code></pre></li>
-  <li><strong>MySQL — 不要なアカウントから <code>CREATE TEMPORARY TABLES</code> を剥奪</strong>（特にレポート閲覧用やサードパーティ連携用のアカウント）：
+  <li><strong>MySQL - 不要なアカウントから <code>CREATE TEMPORARY TABLES</code> を剥奪</strong>（特にレポート閲覧用やサードパーティ連携用のアカウント）：
     <pre><code class="language-sql">REVOKE CREATE TEMPORARY TABLES ON *.* FROM '&lt;user&gt;'@'&lt;host&gt;';</code></pre></li>
-  <li><strong>ClickHouse — 設定プロファイルの制約でユーザーが <code>format_binary_max_string_size</code> を変更できないように</strong>し、<code>CREATE TEMPORARY TABLE</code> を制限：
+  <li><strong>ClickHouse - 設定プロファイルの制約でユーザーが <code>format_binary_max_string_size</code> を変更できないように</strong>し、<code>CREATE TEMPORARY TABLE</code> を制限：
     <pre><code class="language-xml">&lt;profiles&gt;
   &lt;default&gt;
     &lt;constraints&gt;
@@ -166,8 +166,8 @@ GRANT TEMPORARY ON DATABASE &lt;db&gt; TO &lt;app_role&gt;;  -- 必要なロー�
 <section class="an-sec">
 <h2 id="confidence">5. 情報の信頼性</h2>
 <ul>
-  <li><strong>Oracle — ベンダーと研究者の見解が異なる：</strong> Oracle は CVE-2026-114819 を「Create Session」が必要、CVE-2026-91609 を PR:L とし、いずれも「認証なしでリモート悪用可能：No」としています。Depthfirst は、公開された ORDS エンドポイント経由で両者を連鎖させると<strong>ログイン前に</strong>実行できると説明しています。本ページは両方の見解を併記し、インターネット公開された ORDS を最優先としています。</li>
-  <li><strong>MySQL — ベンダーと研究者の見解が異なる：</strong> Oracle の評価は PR:High（7.2）ですが、Depthfirst によれば <code>CREATE TEMPORARY TABLES ON *.*</code> のみで足り、ベンダー評価よりはるかに狭い権限です。</li>
+  <li><strong>Oracle - ベンダーと研究者の見解が異なる：</strong> Oracle は CVE-2026-114819 を「Create Session」が必要、CVE-2026-91609 を PR:L とし、いずれも「認証なしでリモート悪用可能：No」としています。Depthfirst は、公開された ORDS エンドポイント経由で両者を連鎖させると<strong>ログイン前に</strong>実行できると説明しています。本ページは両方の見解を併記し、インターネット公開された ORDS を最優先としています。</li>
+  <li><strong>MySQL - ベンダーと研究者の見解が異なる：</strong> Oracle の評価は PR:High（7.2）ですが、Depthfirst によれば <code>CREATE TEMPORARY TABLES ON *.*</code> のみで足り、ベンダー評価よりはるかに狭い権限です。</li>
   <li><strong>悪用状況：</strong> 実環境での悪用は未確認、完全な PoC は非公開。The Hacker News は完全な攻撃チェーンを独自に再現していません。</li>
   <li><strong>未確認：</strong> MySQL と ORDS の具体的な修正バージョン番号（advisory に記載なし。26.7 系のパッチ番号が <code>26.7.1</code> か <code>26.7.0.x</code> かは Oracle の資料間で不一致）、ClickHouse の修正／advisory、各マネージドサービスの対応状況。</li>
   <li><strong>混同注意：</strong> CVE-2026-6460 は同じ 2026-11-12 のリリースで修正された PostgreSQL の<strong>別の</strong>型混乱の脆弱性です。</li>
@@ -177,12 +177,12 @@ GRANT TEMPORARY ON DATABASE &lt;db&gt; TO &lt;app_role&gt;;  -- 必要なロー�
 <section class="an-sec">
 <h2 id="sources">6. 参考情報</h2>
 <ul>
-  <li><a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" target="_blank" rel="noopener noreferrer">The Hacker News — Researcher Demonstrates Database RCE Exploits Affecting PostgreSQL, MySQL and Oracle</a></li>
-  <li><a href="https://depthfirst.com/research/narrow-grants-wide-engines" target="_blank" rel="noopener noreferrer">Depthfirst — Narrow Grants, Wide Engines</a></li>
-  <li><a href="https://www.postgresql.org/support/security/CVE-2026-116331/" target="_blank" rel="noopener noreferrer">PostgreSQL — CVE-2026-116331</a></li>
+  <li><a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" target="_blank" rel="noopener noreferrer">The Hacker News - Researcher Demonstrates Database RCE Exploits Affecting PostgreSQL, MySQL and Oracle</a></li>
+  <li><a href="https://depthfirst.com/research/narrow-grants-wide-engines" target="_blank" rel="noopener noreferrer">Depthfirst - Narrow Grants, Wide Engines</a></li>
+  <li><a href="https://www.postgresql.org/support/security/CVE-2026-116331/" target="_blank" rel="noopener noreferrer">PostgreSQL - CVE-2026-116331</a></li>
   <li><a href="https://dev.mysql.com/community/security/advisories/2026-10-20/" target="_blank" rel="noopener noreferrer">MySQL Security Advisory 2026-10-20</a></li>
-  <li><a href="https://www.oracle.com/security-alerts/cspunov2026.html" target="_blank" rel="noopener noreferrer">Oracle Critical Security Patch Update — November 2026</a></li>
-  <li><a href="https://www.oracle.com/security-alerts/cpuoct2026.html" target="_blank" rel="noopener noreferrer">Oracle Critical Patch Update — October 2026</a></li>
-  <li><a href="{{ '/ja/featured/vulnerabilities/postgresql-cve-2026-6460/analysis/' | relative_url }}">PiraGo — PostgreSQL 2026年11月セキュリティアップデート</a></li>
+  <li><a href="https://www.oracle.com/security-alerts/cspunov2026.html" target="_blank" rel="noopener noreferrer">Oracle Critical Security Patch Update - November 2026</a></li>
+  <li><a href="https://www.oracle.com/security-alerts/cpuoct2026.html" target="_blank" rel="noopener noreferrer">Oracle Critical Patch Update - October 2026</a></li>
+  <li><a href="{{ '/ja/featured/vulnerabilities/postgresql-cve-2026-6460/analysis/' | relative_url }}">PiraGo - PostgreSQL 2026年11月セキュリティアップデート</a></li>
 </ul>
 </section>

@@ -24,8 +24,8 @@ scope:
   ja: <strong>調査範囲:</strong> インフラ（AWS, GCP） · 言語（NodeJS, PHP, Java, .NET, JavaScript） · フレームワーク（Next.js, Nuxt, Quasar, Laravel, Spring Boot）。
 tldr:
   title:
-    vi: 'TL;DR — Đánh giá chung tháng 10/2026'
-    ja: 'TL;DR — 2026年10月 総括評価'
+    vi: 'TL;DR - Đánh giá chung tháng 10/2026'
+    ja: 'TL;DR - 2026年10月 総括評価'
   summary:
     vi: 'Tháng 10/2026 chứng kiến nhiều lỗ hổng <strong>RCE nghiêm trọng trên stack ứng dụng web phổ biến</strong> cùng sự cố tin cậy chứng chỉ CA và lỗ hổng nhân Linux:'
     ja: '2026年10月は、主要 Web スタックにおける <strong>重大な RCE 脆弱性</strong>に加え、CA 証明書信頼インシデントと Linux カーネル脆弱性が重なりました：'

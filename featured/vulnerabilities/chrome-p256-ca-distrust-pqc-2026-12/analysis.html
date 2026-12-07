@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Google Chrome (12/2026) — Ngừng tin cậy CA ECDSA P-256 từ 15/03/2027, đẩy nhanh X25519MLKEM768 & Merkle Tree Certificates"
+title: "Google Chrome (12/2026) - Ngừng tin cậy CA ECDSA P-256 từ 15/03/2027, đẩy nhanh X25519MLKEM768 & Merkle Tree Certificates"
 description: "Phân tích thông báo ngày 03/12/2026 của Chrome Security Team: từ 15/03/2027 Chrome ngừng tin cậy khóa CA dùng ECDSA P-256 (secp256r1) và hiện cảnh báo toàn trang; khuyến cáo đổi chứng chỉ, bỏ P-256 trên server, bật X25519MLKEM768 và chuẩn bị Merkle Tree Certificates (MTCs)."
 image: "/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/chrome-p256-ca-distrust-pqc-2026-12-og.png"
 category: "Phân tích lỗ hổng"
@@ -77,7 +77,7 @@ category: "Phân tích lỗ hổng"
       <rect class="box" x="0" y="24" width="740" height="36" rx="6"/>
       <rect x="0" y="24" width="6" height="36" rx="3" fill="var(--crit)"/>
       <text x="16" y="46" font-size="12.5" font-weight="700" fill="currentColor">Khóa CA dùng ECDSA P-256 (secp256r1)</text>
-      <text x="290" y="46" font-size="12" font-weight="700" fill="var(--crit)">Ngừng tin cậy từ 2027-03-15 — hiện cảnh báo toàn trang</text>
+      <text x="290" y="46" font-size="12" font-weight="700" fill="var(--crit)">Ngừng tin cậy từ 2027-03-15 - hiện cảnh báo toàn trang</text>
 
       <rect class="box" x="0" y="68" width="740" height="36" rx="6"/>
       <rect x="0" y="68" width="6" height="36" rx="3" fill="var(--high)"/>
@@ -154,7 +154,7 @@ category: "Phân tích lỗ hổng"
     <figcaption>Cây quyết định kiểm tra chuỗi chứng chỉ CA ECDSA P-256 và trạng thái sẵn sàng PQC Hybrid trên endpoint HTTPS.</figcaption>
   </figure>
 
-  <h3>Cách A — Kiểm tra trực tiếp bằng trình duyệt Chrome hiện tại (không cần CLI)</h3>
+  <h3>Cách A - Kiểm tra trực tiếp bằng trình duyệt Chrome hiện tại (không cần CLI)</h3>
   <ol class="featured-steps">
     <li>Mở website bằng <strong>Google Chrome</strong>, bấm vào biểu tượng <strong>cài đặt trang</strong> (hình thanh trượt bên trái thanh địa chỉ) &rarr; chọn <strong>Connection is secure</strong> (<em>Kết nối an toàn</em>) &rarr; <strong>Certificate is valid</strong> (<em>Chứng chỉ hợp lệ</em>).</li>
     <li>Chuyển sang tab <strong>Details</strong> (<em>Chi tiết</em>). Trong khung <strong>Certificate Hierarchy</strong> (<em>Phân cấp chứng chỉ</em>), lần lượt bấm vào từng chứng chỉ <strong>Root CA</strong> và <strong>Intermediate CA</strong> ở phía trên chứng chỉ domain.</li>
@@ -167,7 +167,7 @@ category: "Phân tích lỗ hổng"
     <li><em>Kiểm tra thêm Hybrid PQC:</em> Mở <strong>DevTools</strong> (<code>F12</code> / <code>Cmd+Opt+I</code>) &rarr; tab <strong>Security</strong> &rarr; xem dòng <strong>Key exchange</strong>; nếu hiển thị <code>X25519MLKEM768</code> nghĩa là server/CDN đã bật thỏa thuận khóa lai PQC.</li>
   </ol>
 
-  <h3>Cách B — Kiểm tra bằng lệnh OpenSSL (CLI)</h3>
+  <h3>Cách B - Kiểm tra bằng lệnh OpenSSL (CLI)</h3>
   <pre><code class="language-bash"># 1. Kiểm tra toàn bộ chuỗi chứng chỉ TLS xem CA (Intermediate/Root) hoặc leaf có dùng ECDSA P-256 (prime256v1) không
 openssl s_client -showcerts -connect "$HOST:443" -servername "$HOST" &lt;/dev/null 2&gt;/dev/null \
   | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{ if(/BEGIN CERTIFICATE/){a++}; out="/tmp/cert_"a".pem"; print &gt; out }' \
@@ -240,8 +240,8 @@ ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;</code></pre>
 <section class="an-sec">
   <h2 id="sources">6. Nguồn tham khảo</h2>
   <ul>
-    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome Security Blog — Keeping HTTPS Connections Safe in Chrome (2026-12-03)</a></li>
-    <li><a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">PiraGo Security News — Phân tích tuyên bố chung Anthropic &amp; OpenAI về mật mã học (2026-12-05)</a></li>
-    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation (2026-12-02)</a></li>
+    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome Security Blog - Keeping HTTPS Connections Safe in Chrome (2026-12-03)</a></li>
+    <li><a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">PiraGo Security News - Phân tích tuyên bố chung Anthropic &amp; OpenAI về mật mã học (2026-12-05)</a></li>
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA - NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation (2026-12-02)</a></li>
   </ul>
 </section>

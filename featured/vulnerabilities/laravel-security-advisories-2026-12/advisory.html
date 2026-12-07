@@ -1,12 +1,12 @@
 ---
 layout: default
-title: "Laravel Framework (5 CVE tháng 12/2026: CVE-2026-142610, 142612, 142634, 142636, 142650) — DoS, Vượt quyền Sanctum, SQLi PostgreSQL & Bypass $guarded"
+title: "Laravel Framework (5 CVE tháng 12/2026: CVE-2026-142610, 142612, 142634, 142636, 142650) - DoS, Vượt quyền Sanctum, SQLi PostgreSQL & Bypass $guarded"
 description: "Tổng hợp 5 CVE trong laravel/framework công bố trên CVE.org/NVD ngày 2026-12-02: 2 lỗi DoS High (CVSS 7.5) và 3 lỗi Medium (Sanctum guard, PostgreSQL JSON SQLi, mass-assignment $guarded). Hướng dẫn kiểm tra và nâng cấp lên 12.74.0+ / 13.44.1+."
 image: "/featured/vulnerabilities/laravel-security-advisories-2026-12/laravel-advisories-2026-12-og.png"
 category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
-  <h1>Laravel Framework — Tổng hợp 5 CVE (12/2026): DoS, Sanctum AuthZ, PostgreSQL SQLi &amp; Bypass <code>$guarded</code></h1>
+  <h1>Laravel Framework - Tổng hợp 5 CVE (12/2026): DoS, Sanctum AuthZ, PostgreSQL SQLi &amp; Bypass <code>$guarded</code></h1>
   <p class="sub">Công bố: <strong>2026-12-02</strong> (GitHub advisory đăng 2026-11-18 – 2026-11-25; CVE.org &amp; NVD công bố 2026-12-02) · Cập nhật đến <strong>2026-12-03</strong> · Lưu trữ: <a href="{{ '/vulnerabilities/' | relative_url }}">Danh mục lỗ hổng</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS v3.1 tối đa <strong>7.5</strong>).</p>
 </div>
 
@@ -131,7 +131,7 @@ category: "Phân tích lỗ hổng"
     <tr>
       <td><strong><code>CVE-2026-142634</code></strong><br><code>GHSA-6pxv-c29g-cc5h</code></td>
       <td><span class="badge med">5.3 Med</span><br><code>CWE-915</code></td>
-      <td><code>GuardsAttributes::isGuarded()</code> kiểm tra tên thuộc tính thô theo regex, trong khi <code>HasAttributes::setAttribute()</code> chuẩn hóa tên qua <code>Str::studly()</code>/<code>Str::camel()</code> cho set-mutator — tạo kẽ hở viết tên khác dạng (vd. dấu gạch ngang/khoảng trắng) để vượt <code>$guarded</code>.</td>
+      <td><code>GuardsAttributes::isGuarded()</code> kiểm tra tên thuộc tính thô theo regex, trong khi <code>HasAttributes::setAttribute()</code> chuẩn hóa tên qua <code>Str::studly()</code>/<code>Str::camel()</code> cho set-mutator - tạo kẽ hở viết tên khác dạng (vd. dấu gạch ngang/khoảng trắng) để vượt <code>$guarded</code>.</td>
       <td>Model dùng danh sách đen <code>$guarded</code>, có set-mutator trên thuộc tính được bảo vệ, và gán hàng loạt từ input chưa lọc (vd. <code>$request-&gt;all()</code>).</td>
       <td style="white-space:nowrap"><code>12.73.0</code><br><code>13.43.0</code></td>
     </tr>
@@ -170,13 +170,13 @@ category: "Phân tích lỗ hổng"
   <rect x="0" y="104" width="6" height="34" rx="3" fill="var(--crit)"/>
   <text x="16" y="125" font-size="12.5" font-weight="700" fill="currentColor">Laravel 11.x</text>
   <text x="165" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">Chịu ảnh hưởng</text>
-  <text x="415" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">EOL (2026-03-12) — Không có bản vá</text>
+  <text x="415" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">EOL (2026-03-12) - Không có bản vá</text>
 
   <rect class="box" x="0" y="144" width="740" height="34" rx="6"/>
   <rect x="0" y="144" width="6" height="34" rx="3" fill="var(--crit)"/>
   <text x="16" y="165" font-size="12.5" font-weight="700" fill="currentColor">Laravel ≤ 10.x</text>
   <text x="165" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">Không còn được bảo trì</text>
-  <text x="415" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">EOL — Cần nâng cấp nhánh lên 12.x / 13.x</text>
+  <text x="415" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">EOL - Cần nâng cấp nhánh lên 12.x / 13.x</text>
 </svg>
 <figcaption>Mốc phiên bản vá tổng hợp cho cả 5 CVE trên package <code>laravel/framework</code> (Composer).</figcaption>
 </figure>
@@ -240,7 +240,7 @@ category: "Phân tích lỗ hổng"
   <text x="428" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">≤ 11.x</text>
 
   <rect class="box" x="450" y="16" width="290" height="176" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
-  <text x="595" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Nhánh EOL — Không có bản vá</text>
+  <text x="595" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Nhánh EOL - Không có bản vá</text>
   <text x="595" y="106" text-anchor="middle" font-size="11" class="mut">Áp dụng workaround theo từng CVE</text>
   <text x="595" y="124" text-anchor="middle" font-size="11" class="mut">+ lên kế hoạch nâng lên 12.x / 13.x</text>
 
@@ -324,10 +324,10 @@ php artisan octane:reload
 <h3>Cách 2: Biện pháp tạm thời &amp; phòng thủ theo từng CVE (khi chưa nâng cấp kịp)</h3>
 <blockquote class="callout"><p><strong>Phân biệt khuyến nghị:</strong> Workaround cho <code>CVE-2026-142610</code> và <code>CVE-2026-142636</code> được nêu trực tiếp trong GitHub Advisory chính thức. Ba CVE còn lại (<code>142612</code>, <code>142634</code>, <code>142650</code>) không có workaround chính thức ngoài nâng cấp; các biện pháp dưới đây là thực hành phòng thủ theo chiều sâu (defense-in-depth).</p></blockquote>
 <ol class="featured-steps">
-  <li><strong><code>CVE-2026-142610</code> (Validation DoS — Khuyến nghị chính thức):</strong> luôn đặt <code>bail</code> cùng rule giới hạn biên (<code>min</code>/<code>max</code>/<code>between</code>) trước <code>multiple_of</code> hoặc <code>gt</code>/<code>gte</code>/<code>lt</code>/<code>lte</code>, đồng thời đặt <code>memory_limit</code> hợp lý cho PHP:
+  <li><strong><code>CVE-2026-142610</code> (Validation DoS - Khuyến nghị chính thức):</strong> luôn đặt <code>bail</code> cùng rule giới hạn biên (<code>min</code>/<code>max</code>/<code>between</code>) trước <code>multiple_of</code> hoặc <code>gt</code>/<code>gte</code>/<code>lt</code>/<code>lte</code>, đồng thời đặt <code>memory_limit</code> hợp lý cho PHP:
     <pre><code class="language-php">'quantity' =&gt; ['bail', 'numeric', 'min:0', 'max:100000', 'multiple_of:2'],</code></pre>
   </li>
-  <li><strong><code>CVE-2026-142636</code> (Sanctum guard trong relation — Khuyến nghị chính thức):</strong> không resolve người dùng đã xác thực bên trong định nghĩa relation. Hãy lấy <code>$userId</code> trước rồi truyền vào closure của eager-load:
+  <li><strong><code>CVE-2026-142636</code> (Sanctum guard trong relation - Khuyến nghị chính thức):</strong> không resolve người dùng đã xác thực bên trong định nghĩa relation. Hãy lấy <code>$userId</code> trước rồi truyền vào closure của eager-load:
     <pre><code class="language-php">$userId = auth('sanctum')-&gt;id();
 $posts = Post::with(['likes' =&gt; fn ($q) =&gt; $q-&gt;where('user_id', $userId)])-&gt;get();</code></pre>
   </li>

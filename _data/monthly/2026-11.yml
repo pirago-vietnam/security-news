@@ -14,8 +14,8 @@ h1:
   vi: Báo cáo bảo mật tháng 11/2026
   ja: 2026年11月 セキュリティレポート
 sub:
-  vi: 'Tổng kết tháng 11/2026 — Số liệu tính đến <strong>2026-11-30</strong> (bổ sung RabbitMQ OAuth2 <code>GHSA-cfvg-5q96-8mhm</code>, Ruby <code>CVE-2026-132825</code>, npm <code>cross-spawn</code> Windows <code>CVE-2026-137199</code>, sự cố GitHub <strong>SAP Project Granite</strong>, chuỗi cung ứng <strong>PLAID KARTE</strong>, làn sóng rò rỉ dữ liệu Nhật Bản <strong>Rakuten Securities / Tower Records / Cuenote FC / Payどん</strong>, PIR cuối cùng <strong>Microsoft 365 EX1550543</strong>, cùng sự cố 1Password, chuỗi cung ứng Java/Maven, Shirudo, Chrome CVE-2026-134401, Linux kernel, PostgreSQL 52 CVEs, Apache, nginx, PHP và Patch Tuesday).'
-  ja: '2026年11月総括 — <strong>2026年11月30日</strong>時点の情報です（RabbitMQ OAuth2 <code>GHSA-cfvg-5q96-8mhm</code>、Ruby <code>CVE-2026-132825</code>、Windows 版 npm <code>cross-spawn</code> <code>CVE-2026-137199</code>、<strong>SAP Project Granite</strong> GitHub 侵害、<strong>プレイド KARTE</strong> サプライチェーン流出、日本国内の大規模流出事案（<strong>楽天証券・タワーレコード・Cuenote FC・Payどん</strong>）、<strong>Microsoft 365 EX1550543</strong> 最終 PIR、1Password 事案、Java/Maven サプライチェーン、Shirudo、Chrome CVE-2026-134401、Linux カーネル、PostgreSQL 52件、Apache、nginx、PHP、Patch Tuesday を統合）。'
+  vi: 'Tổng kết tháng 11/2026 - Số liệu tính đến <strong>2026-11-30</strong> (bổ sung RabbitMQ OAuth2 <code>GHSA-cfvg-5q96-8mhm</code>, Ruby <code>CVE-2026-132825</code>, npm <code>cross-spawn</code> Windows <code>CVE-2026-137199</code>, sự cố GitHub <strong>SAP Project Granite</strong>, chuỗi cung ứng <strong>PLAID KARTE</strong>, làn sóng rò rỉ dữ liệu Nhật Bản <strong>Rakuten Securities / Tower Records / Cuenote FC / Payどん</strong>, PIR cuối cùng <strong>Microsoft 365 EX1550543</strong>, cùng sự cố 1Password, chuỗi cung ứng Java/Maven, Shirudo, Chrome CVE-2026-134401, Linux kernel, PostgreSQL 52 CVEs, Apache, nginx, PHP và Patch Tuesday).'
+  ja: '2026年11月総括 - <strong>2026年11月30日</strong>時点の情報です（RabbitMQ OAuth2 <code>GHSA-cfvg-5q96-8mhm</code>、Ruby <code>CVE-2026-132825</code>、Windows 版 npm <code>cross-spawn</code> <code>CVE-2026-137199</code>、<strong>SAP Project Granite</strong> GitHub 侵害、<strong>プレイド KARTE</strong> サプライチェーン流出、日本国内の大規模流出事案（<strong>楽天証券・タワーレコード・Cuenote FC・Payどん</strong>）、<strong>Microsoft 365 EX1550543</strong> 最終 PIR、1Password 事案、Java/Maven サプライチェーン、Shirudo、Chrome CVE-2026-134401、Linux カーネル、PostgreSQL 52件、Apache、nginx、PHP、Patch Tuesday を統合）。'
 placeholder:
   vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: RabbitMQ, Ruby, cross-spawn, SAP, KARTE, Rakuten, PostgreSQL, Chrome, .NET, Linux)...'
   ja: '🔍 CVE、フレームワーク、インシデントで検索（例: RabbitMQ, Ruby, cross-spawn, SAP, KARTE, 楽天証券, PostgreSQL, Chrome, .NET, Linux）...'
@@ -25,8 +25,8 @@ scope:
 
 tldr:
   title:
-    vi: 'TL;DR — Đánh giá chung tháng 11/2026'
-    ja: 'TL;DR — 2026年11月 総括評価'
+    vi: 'TL;DR - Đánh giá chung tháng 11/2026'
+    ja: 'TL;DR - 2026年11月 総括評価'
   summary:
     vi: 'Tháng 11/2026 ghi nhận mật độ lỗ hổng <strong>Critical/RCE</strong> và <strong>sự cố chuỗi cung ứng</strong> đặc biệt cao trên cả hạ tầng, runtime, trình duyệt lẫn nhà cung cấp SaaS tại Nhật Bản. Các team kỹ thuật &amp; PM cần ưu tiên xử lý theo 4 nhóm trọng tâm:'
     ja: '2026年11月は、インフラ・ランタイム・ブラウザの <strong>Critical/RCE 脆弱性</strong>と、日本国内を含む <strong>SaaS/GitHub サプライチェーン侵害</strong>が極めて集中した月となりました。エンジニア・PM は以下の4領域を優先対応してください：'
@@ -51,8 +51,8 @@ card:
   - sev: crit
     label: RabbitMQ OAuth2 (GHSA-cfvg-5q96-8mhm)
     text:
-      vi: 'CVSS 4.0: 9.1 — thiếu xác thực trong luồng đăng nhập OAuth2 giao diện quản trị, cho phép người chưa xác thực nhận token đặc quyền khi bật <code>management.oauth_client_secret</code> và mở cổng quản trị. Nâng cấp lên <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> hoặc gỡ secret / đặt xác thực trước cổng quản trị. Xem <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">phân tích</a>.'
-      ja: 'CVSS 4.0: 9.1 — 管理UIの OAuth2 ログインにおける認証欠如。<code>management.oauth_client_secret</code> 有効かつ管理ポート到達可能な場合に未認証で特権トークンが発行される恐れ。<strong>4.4.1 / 4.3.8 / 4.2.13+</strong> へ更新、またはシークレット削除・管理ポート前の認証強制を。<a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">分析</a>を参照。'
+      vi: 'CVSS 4.0: 9.1 - thiếu xác thực trong luồng đăng nhập OAuth2 giao diện quản trị, cho phép người chưa xác thực nhận token đặc quyền khi bật <code>management.oauth_client_secret</code> và mở cổng quản trị. Nâng cấp lên <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> hoặc gỡ secret / đặt xác thực trước cổng quản trị. Xem <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">phân tích</a>.'
+      ja: 'CVSS 4.0: 9.1 - 管理UIの OAuth2 ログインにおける認証欠如。<code>management.oauth_client_secret</code> 有効かつ管理ポート到達可能な場合に未認証で特権トークンが発行される恐れ。<strong>4.4.1 / 4.3.8 / 4.2.13+</strong> へ更新、またはシークレット削除・管理ポート前の認証強制を。<a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">分析</a>を参照。'
   - sev: crit
     label: Ruby (CVE-2026-132825 / ruby2ßhell)
     text:
@@ -774,15 +774,15 @@ sections:
   - name: PLAID "KARTE" (Chuỗi cung ứng SaaS 11/2026)
     sev: crit
     summary:
-      vi: 'Công bố hàng loạt 26–27/11 (PLAID phát hiện 13-11): lỗ hổng server + đánh cắp thông tin xác thực trên nền tảng CX KARTE gây rò rỉ &gt;19 triệu bản ghi tại Nhật — <strong>Peach Aviation</strong> (~9,44M dù đã chấm dứt hợp đồng từ 31-08-2025), <strong>Nikkei</strong> (5,40M), <strong>RIZAP</strong> (4,31M), <strong>New Balance Japan</strong> (~3,74M), <strong>Shueisha</strong> (~700K), <strong>MUFG eSmart</strong> (~209K) &amp; SMBC Trust Bank.'
-      ja: '11/26〜27一斉公表（プレイド検知 11/13）：CX 基盤 KARTE のサーバー脆弱性＋認証情報窃取により日本国内で1,900万件超が流出 — <strong>ピーチ</strong>（2025/8/31解約済みもデータ残存し約944万件）、<strong>日経</strong>（540万件）、<strong>RIZAP</strong>（431万件）、<strong>ニューバランス</strong>（約374万件）、<strong>集英社</strong>（約70万件）、<strong>三菱UFJ eスマート</strong>（約20.9万件）等。'
+      vi: 'Công bố hàng loạt 26–27/11 (PLAID phát hiện 13-11): lỗ hổng server + đánh cắp thông tin xác thực trên nền tảng CX KARTE gây rò rỉ &gt;19 triệu bản ghi tại Nhật - <strong>Peach Aviation</strong> (~9,44M dù đã chấm dứt hợp đồng từ 31-08-2025), <strong>Nikkei</strong> (5,40M), <strong>RIZAP</strong> (4,31M), <strong>New Balance Japan</strong> (~3,74M), <strong>Shueisha</strong> (~700K), <strong>MUFG eSmart</strong> (~209K) &amp; SMBC Trust Bank.'
+      ja: '11/26〜27一斉公表（プレイド検知 11/13）：CX 基盤 KARTE のサーバー脆弱性＋認証情報窃取により日本国内で1,900万件超が流出 - <strong>ピーチ</strong>（2025/8/31解約済みもデータ残存し約944万件）、<strong>日経</strong>（540万件）、<strong>RIZAP</strong>（431万件）、<strong>ニューバランス</strong>（約374万件）、<strong>集英社</strong>（約70万件）、<strong>三菱UFJ eスマート</strong>（約20.9万件）等。'
     impact:
       vi: 'Doanh nghiệp Nhật (~570 tổ chức) tích hợp KARTE và các dự án dùng SaaS analytics lưu PII khách hàng.'
       ja: 'KARTE を導入する日本企業（約570組織）および PII を連携する SaaS 解析基盤利用案件。'
     fix:
       vi: 'Kiểm tra dự án dùng KARTE (nghĩa vụ APPI); yêu cầu xóa sạch &amp; cấp xác nhận hủy dữ liệu khi chấm dứt hợp đồng SaaS; chỉ đồng bộ ID ẩn danh. Xem <a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">báo cáo sự cố</a>.'
       ja: 'KARTE 利用案件の APPI 対応を確認；SaaS 解約時の完全消去・削除証明書取得を義務化し、連携データを最小化。<a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">詳細報告</a>参照。'
-  - name: SAP SE ("Project Granite" — GitHub 11/2026)
+  - name: SAP SE ("Project Granite" - GitHub 11/2026)
     sev: high
     summary:
       vi: 'Công bố 26-11 (SAP xác nhận 27-11): kẻ tấn công dùng token GitHub bị đánh cắp của nhân viên để truy cập môi trường phát triển SAP, sao chép và có nguy cơ chỉnh sửa mã nguồn. SAP tạm dừng CI/CD, hạn chế GitHub và xoay vòng khóa ký mã nguồn (chưa có bằng chứng lộ dữ liệu khách hàng).'
@@ -807,8 +807,8 @@ sections:
   - name: Rakuten Securities (Rò rỉ dữ liệu 11/2026)
     sev: crit
     summary:
-      vi: 'Công bố 17-11 (báo cáo lần 2 ngày 24-11 xác nhận): dữ liệu sản xuất chưa che (unmasked) đưa vào môi trường test bị truy cập trái phép — lộ ~<strong>11,98M</strong> tài khoản, ~<strong>4,41M</strong> hồ sơ cá nhân và ~<strong>1,68M</strong> dữ liệu tài sản (lệnh báo cáo từ FSA 19-11; chuẩn bị khởi kiện tập thể &gt;70K người).'
-      ja: '11/17公表（11/24第2報で確定）：テスト環境に配置された非マスク本番データへ不正アクセス — 約<strong>1,198万</strong>口座、約<strong>441万</strong>件の個人情報、約<strong>168万</strong>件の資産情報が流出（金融庁が報告命令、集団訴訟準備7万人超）。'
+      vi: 'Công bố 17-11 (báo cáo lần 2 ngày 24-11 xác nhận): dữ liệu sản xuất chưa che (unmasked) đưa vào môi trường test bị truy cập trái phép - lộ ~<strong>11,98M</strong> tài khoản, ~<strong>4,41M</strong> hồ sơ cá nhân và ~<strong>1,68M</strong> dữ liệu tài sản (lệnh báo cáo từ FSA 19-11; chuẩn bị khởi kiện tập thể &gt;70K người).'
+      ja: '11/17公表（11/24第2報で確定）：テスト環境に配置された非マスク本番データへ不正アクセス - 約<strong>1,198万</strong>口座、約<strong>441万</strong>件の個人情報、約<strong>168万</strong>件の資産情報が流出（金融庁が報告命令、集団訴訟準備7万人超）。'
     impact:
       vi: 'Mọi dự án sử dụng dữ liệu thật cho môi trường dev/staging/test (vi phạm nguyên tắc tách dữ liệu &amp; masking).'
       ja: 'dev/staging/test 環境で本番データを利用する全開発プロジェクト（データ分離・マスキング原則違反）。'

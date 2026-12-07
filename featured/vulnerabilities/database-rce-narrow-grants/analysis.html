@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Lỗ hổng database cho phép chiếm máy chủ chỉ với tài khoản quyền thấp — PostgreSQL, MySQL, Oracle, ClickHouse"
+title: "Lỗ hổng database cho phép chiếm máy chủ chỉ với tài khoản quyền thấp - PostgreSQL, MySQL, Oracle, ClickHouse"
 description: "Tài khoản database quyền thấp vẫn có thể chạy mã trên máy chủ. Tóm tắt nghiên cứu Narrow Grants, Wide Engines (Depthfirst): lỗi bộ nhớ trong engine PostgreSQL (CVE-2026-116331), MySQL (CVE-2026-101786), Oracle Text (CVE-2026-114819) + ORDS GraphQL (CVE-2026-91609) và ClickHouse; phiên bản bị ảnh hưởng, bản vá, cách kiểm tra và giảm thiểu."
 image: "/featured/vulnerabilities/database-rce-narrow-grants/database-rce-og.png"
 category: "Phân tích lỗ hổng"
@@ -8,7 +8,7 @@ redirect_from:
   - /featured/database-rce-narrow-grants/analysis/
 ---
 <div class="report-header">
-  <h1>Lỗ hổng database cho phép chiếm máy chủ chỉ với tài khoản quyền thấp — PostgreSQL, MySQL, Oracle, ClickHouse</h1>
+  <h1>Lỗ hổng database cho phép chiếm máy chủ chỉ với tài khoản quyền thấp - PostgreSQL, MySQL, Oracle, ClickHouse</h1>
   <p class="sub">Công bố: <strong>2026-11-18</strong> · Trạng thái tại <strong>2026-11-19</strong> (nghiên cứu "Narrow Grants, Wide Engines" của Zheng Yu / Depthfirst ngày 2026-11-18, The Hacker News ngày 2026-11-19, advisory của PostgreSQL, MySQL, Oracle). Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span> (Oracle Text CVSS 9.9 và chuỗi ORDS được nhà nghiên cứu mô tả là không cần đăng nhập).</p>
 </div>
 
@@ -17,7 +17,7 @@ redirect_from:
 </blockquote>
 
 <blockquote class="callout">
-  <p><strong>Lưu ý về số phiên bản MySQL — "26.7" không phải lỗi gõ nhầm:</strong> từ tháng 7/2026 Oracle chuyển MySQL sang đánh số theo lịch <code>YY.M.P</code> (năm.tháng.patch). <code>26.7.0</code> là bản Innovation phát hành <strong>tháng 7/2026</strong>; MySQL 9.7 là bản cuối dùng cách đánh số cũ, nên sau đó không có 9.8. Ai quen với <code>8.0</code> / <code>8.4</code> LTS thì cần biết: <strong>lỗi này chỉ ảnh hưởng dòng Innovation 26.7</strong>; 8.0, 8.4 LTS và 9.7 không nằm trong danh sách ảnh hưởng của advisory. Số phiên bản không cho biết đó là Innovation hay LTS — hãy kiểm tra trên <code>SELECT VERSION();</code> và release notes. Nguồn: <a href="https://blogs.oracle.com/mysql/a-more-predictable-mysql-release-model-calendar-versions-lts-and-innovation" target="_blank" rel="noopener noreferrer">Oracle MySQL Blog</a>, <a href="https://www.percona.com/blog/meet-mysql-26-7-a-new-versioning-era-begins/" target="_blank" rel="noopener noreferrer">Percona</a>.</p>
+  <p><strong>Lưu ý về số phiên bản MySQL - "26.7" không phải lỗi gõ nhầm:</strong> từ tháng 7/2026 Oracle chuyển MySQL sang đánh số theo lịch <code>YY.M.P</code> (năm.tháng.patch). <code>26.7.0</code> là bản Innovation phát hành <strong>tháng 7/2026</strong>; MySQL 9.7 là bản cuối dùng cách đánh số cũ, nên sau đó không có 9.8. Ai quen với <code>8.0</code> / <code>8.4</code> LTS thì cần biết: <strong>lỗi này chỉ ảnh hưởng dòng Innovation 26.7</strong>; 8.0, 8.4 LTS và 9.7 không nằm trong danh sách ảnh hưởng của advisory. Số phiên bản không cho biết đó là Innovation hay LTS - hãy kiểm tra trên <code>SELECT VERSION();</code> và release notes. Nguồn: <a href="https://blogs.oracle.com/mysql/a-more-predictable-mysql-release-model-calendar-versions-lts-and-innovation" target="_blank" rel="noopener noreferrer">Oracle MySQL Blog</a>, <a href="https://www.percona.com/blog/meet-mysql-26-7-a-new-versioning-era-begins/" target="_blank" rel="noopener noreferrer">Percona</a>.</p>
 </blockquote>
 
 <nav class="an-nav" aria-label="nav">
@@ -53,8 +53,8 @@ redirect_from:
 <ul>
   <li><strong>Ý tưởng cốt lõi:</strong> phân quyền SQL kiểm soát tài khoản được chạm vào bảng / schema nào, <strong>không</strong> kiểm soát code C/C++ (không an toàn bộ nhớ) dùng để parse, lập kế hoạch và thực thi câu lệnh. Các quyền thấp phổ biến (PostgreSQL: quyền <code>TEMPORARY</code> mặc định; MySQL / ClickHouse: <code>CREATE TEMPORARY TABLE(S)</code>) đủ để tạo object hoặc gửi đầu vào chạm tới lỗi hỏng bộ nhớ, dẫn đến chạy mã với quyền user hệ điều hành của database. Các tài khoản dùng trong nghiên cứu không đọc được bảng ứng dụng.</li>
   <li><strong>PostgreSQL (CVE-2026-116331):</strong> type confusion trong tối ưu hoá aggregate min/max; người tạo object có thể chạy mã tuỳ ý bằng user OS chạy database. CVSS 3.0 <strong>8.8</strong>. Theo Depthfirst, một login role thường với quyền mặc định <code>CONNECT</code> + <code>TEMPORARY</code> tự dựng được object cần thiết trong temp schema của chính nó.</li>
-  <li><strong>MySQL (CVE-2026-101786):</strong> chỉ dòng Innovation <code>26.7</code> (đánh số theo lịch <code>YY.M.P</code> từ 7/2026, không phải 8.x — xem lưu ý đầu trang); lỗi ở thành phần Server: Optimizer. Oracle chấm CVSS 3.1 <strong>7.2</strong> với PR:High; Depthfirst đạt RCE trên image 26.7.0 với tài khoản <strong>chỉ có</strong> <code>CREATE TEMPORARY TABLES ON *.*</code> và không đọc được bảng nào.</li>
-  <li><strong>Oracle Database – Oracle Text (CVE-2026-114819):</strong> CVSS 3.1 <strong>9.9</strong>, Oracle ghi cần quyền "Create Session". Khi ghép với <strong>ORDS GraphQL (CVE-2026-91609</strong>, CVSS 6.5) trên endpoint ORDS lộ ra ngoài, Depthfirst mô tả chạm được code engine và chạy lệnh <strong>trước khi đăng nhập</strong>. Oracle không chấm riêng lỗi nào là không cần xác thực — xem mục 5.</li>
+  <li><strong>MySQL (CVE-2026-101786):</strong> chỉ dòng Innovation <code>26.7</code> (đánh số theo lịch <code>YY.M.P</code> từ 7/2026, không phải 8.x - xem lưu ý đầu trang); lỗi ở thành phần Server: Optimizer. Oracle chấm CVSS 3.1 <strong>7.2</strong> với PR:High; Depthfirst đạt RCE trên image 26.7.0 với tài khoản <strong>chỉ có</strong> <code>CREATE TEMPORARY TABLES ON *.*</code> và không đọc được bảng nào.</li>
+  <li><strong>Oracle Database – Oracle Text (CVE-2026-114819):</strong> CVSS 3.1 <strong>9.9</strong>, Oracle ghi cần quyền "Create Session". Khi ghép với <strong>ORDS GraphQL (CVE-2026-91609</strong>, CVSS 6.5) trên endpoint ORDS lộ ra ngoài, Depthfirst mô tả chạm được code engine và chạy lệnh <strong>trước khi đăng nhập</strong>. Oracle không chấm riêng lỗi nào là không cần xác thực - xem mục 5.</li>
   <li><strong>ClickHouse (không có CVE):</strong> lỗi tràn số nguyên dẫn tới ghi ngoài vùng nhớ khi đọc độ dài chuỗi ở định dạng RowBinary, chạm tới được khi người dùng đặt <code>format_binary_max_string_size = 0</code> (0 = không giới hạn; mặc định 1 GiB). Cần quyền <code>CREATE TEMPORARY TABLE</code> trên <code>*.*</code>. Depthfirst lấy được shell trên 26.7.5.10 (stable). Chưa có advisory hay bản vá xác nhận.</li>
   <li><strong>Tình trạng khai thác:</strong> chưa ghi nhận khai thác ngoài thực tế; chưa có PoC đầy đủ công khai (chỉ trích đoạn / môi trường đơn giản hoá).</li>
 </ul>
@@ -74,7 +74,7 @@ redirect_from:
     <tr><td>MySQL Server / Cluster</td><td><code>CVE-2026-101786</code></td><td><code>26.7.0</code> – <code>26.7.1</code> (8.4 LTS / 9.7 không có trong danh sách)</td><td>CPU <strong>2026-10-20</strong> (bản sau 26.7.1, xem release notes)</td><td><span class="badge high">7.2</span></td><td>PR:High</td><td>Chỉ <code>CREATE TEMPORARY TABLES ON *.*</code></td></tr>
     <tr><td>Oracle Database (Oracle Text)</td><td><code>CVE-2026-114819</code></td><td><code>19.3</code>–<code>19.32</code>, <code>21.3</code>–<code>21.24</code>, <code>23.4.0</code>–<code>23.26.3</code></td><td>Bản cập nhật tháng 11/2026 (THN: 11-17)</td><td><span class="badge crit">9.9</span></td><td>Create Session</td><td>Không cần (khi ghép với ORDS)</td></tr>
     <tr><td>Oracle REST Data Services (GraphQL)</td><td><code>CVE-2026-91609</code></td><td><code>24.2.0</code> – <code>26.2.1</code></td><td>CPU <strong>2026-10-20</strong> (bản mới nhất sau 26.2.1)</td><td><span class="badge med">6.5</span></td><td>PR:L</td><td>Không cần (khi ghép với Oracle Text)</td></tr>
-    <tr><td>ClickHouse</td><td>Không có</td><td>Đã thử trên <code>26.7.5.10</code></td><td>Chưa có bản vá xác nhận</td><td>—</td><td>—</td><td><code>CREATE TEMPORARY TABLE</code> + đặt <code>format_binary_max_string_size = 0</code></td></tr>
+    <tr><td>ClickHouse</td><td>Không có</td><td>Đã thử trên <code>26.7.5.10</code></td><td>Chưa có bản vá xác nhận</td><td>-</td><td>-</td><td><code>CREATE TEMPORARY TABLE</code> + đặt <code>format_binary_max_string_size = 0</code></td></tr>
   </tbody>
 </table>
 </div>
@@ -127,8 +127,8 @@ SELECT name, value, changed FROM system.settings
 <h3>Cách 1: Áp bản vá (Khuyến nghị)</h3>
 <ol>
   <li><strong>Oracle Database:</strong> áp bản cập nhật tháng 11/2026 (CSPU) cho 19c / 21c / 23ai. <strong>ORDS:</strong> nâng lên bản mới nhất sau 26.2.1 (CPU 2026-10-20). Vì chuỗi ORDS + Oracle Text được mô tả là không cần đăng nhập, đây là nhóm ưu tiên cao nhất nếu ORDS truy cập được từ bên ngoài.</li>
-  <li><strong>PostgreSQL:</strong> nâng minor version lên <strong>18.7 / 17.12 / 16.16 / 15.20 / 14.25</strong> rồi <strong>restart</strong> server. PostgreSQL 14 đã EOL — lên kế hoạch chuyển nhánh. Các bước chi tiết (sao lưu, REINDEX...) xem tại <a href="{{ '/featured/vulnerabilities/postgresql-cve-2026-6460/analysis/' | relative_url }}">trang PostgreSQL 11/2026</a>.</li>
-  <li><strong>MySQL Server / Cluster 26.7.0–26.7.1:</strong> nâng lên bản phát hành sau 26.7.1 thuộc CPU tháng 10/2026 (advisory không ghi số phiên bản cụ thể — đối chiếu release notes; Oracle hướng dẫn bản vá đặc biệt của dòng Innovation có thể đánh số dạng <code>26.7.0.x</code>, nên không nên chỉ so khớp chuỗi "26.7.1"), rồi restart. Nếu đang dùng 8.0 / 8.4 LTS / 9.7 thì không thuộc CVE này.</li>
+  <li><strong>PostgreSQL:</strong> nâng minor version lên <strong>18.7 / 17.12 / 16.16 / 15.20 / 14.25</strong> rồi <strong>restart</strong> server. PostgreSQL 14 đã EOL - lên kế hoạch chuyển nhánh. Các bước chi tiết (sao lưu, REINDEX...) xem tại <a href="{{ '/featured/vulnerabilities/postgresql-cve-2026-6460/analysis/' | relative_url }}">trang PostgreSQL 11/2026</a>.</li>
+  <li><strong>MySQL Server / Cluster 26.7.0–26.7.1:</strong> nâng lên bản phát hành sau 26.7.1 thuộc CPU tháng 10/2026 (advisory không ghi số phiên bản cụ thể - đối chiếu release notes; Oracle hướng dẫn bản vá đặc biệt của dòng Innovation có thể đánh số dạng <code>26.7.0.x</code>, nên không nên chỉ so khớp chuỗi "26.7.1"), rồi restart. Nếu đang dùng 8.0 / 8.4 LTS / 9.7 thì không thuộc CVE này.</li>
   <li><strong>ClickHouse:</strong> chưa có bản vá xác nhận; áp dụng biện pháp ở Cách 2 và theo dõi changelog / GitHub Security Advisories của ClickHouse.</li>
   <li><strong>Dịch vụ managed:</strong> provider vá theo lịch bảo trì. Kiểm tra engine minor version và chủ động áp bản mới khi có. Chưa xác minh từng provider đã phát hành bản vá hay chưa.</li>
 </ol>
@@ -139,12 +139,12 @@ SELECT name, value, changed FROM system.settings
 </blockquote>
 <ol>
   <li><strong>Oracle / ORDS:</strong> không để ORDS (REST / GraphQL) lộ ra internet; đặt sau VPN / allowlist IP / SSO ở tầng ingress.</li>
-  <li><strong>PostgreSQL — thu hồi <code>TEMPORARY</code> mặc định của PUBLIC</strong>, chỉ cấp lại cho role thật sự cần. <em>Lưu ý:</em> ứng dụng, ORM, migration hoặc công cụ BI dùng bảng tạm (<code>CREATE TEMP TABLE</code>) sẽ lỗi nếu chưa được cấp lại — thử trên staging trước.
+  <li><strong>PostgreSQL - thu hồi <code>TEMPORARY</code> mặc định của PUBLIC</strong>, chỉ cấp lại cho role thật sự cần. <em>Lưu ý:</em> ứng dụng, ORM, migration hoặc công cụ BI dùng bảng tạm (<code>CREATE TEMP TABLE</code>) sẽ lỗi nếu chưa được cấp lại - thử trên staging trước.
     <pre><code class="language-sql">REVOKE TEMPORARY ON DATABASE &lt;db&gt; FROM PUBLIC;
 GRANT TEMPORARY ON DATABASE &lt;db&gt; TO &lt;app_role&gt;;  -- chỉ role cần dùng</code></pre></li>
-  <li><strong>MySQL — thu hồi <code>CREATE TEMPORARY TABLES</code></strong> khỏi tài khoản không cần (đặc biệt tài khoản đọc báo cáo, tích hợp bên thứ ba):
+  <li><strong>MySQL - thu hồi <code>CREATE TEMPORARY TABLES</code></strong> khỏi tài khoản không cần (đặc biệt tài khoản đọc báo cáo, tích hợp bên thứ ba):
     <pre><code class="language-sql">REVOKE CREATE TEMPORARY TABLES ON *.* FROM '&lt;user&gt;'@'&lt;host&gt;';</code></pre></li>
-  <li><strong>ClickHouse — không cho người dùng đổi <code>format_binary_max_string_size</code></strong> bằng constraint trong settings profile, và hạn chế <code>CREATE TEMPORARY TABLE</code>:
+  <li><strong>ClickHouse - không cho người dùng đổi <code>format_binary_max_string_size</code></strong> bằng constraint trong settings profile, và hạn chế <code>CREATE TEMPORARY TABLE</code>:
     <pre><code class="language-xml">&lt;profiles&gt;
   &lt;default&gt;
     &lt;constraints&gt;
@@ -164,10 +164,10 @@ GRANT TEMPORARY ON DATABASE &lt;db&gt; TO &lt;app_role&gt;;  -- chỉ role cần
 <section class="an-sec">
 <h2 id="confidence">5. Độ tin cậy thông tin</h2>
 <ul>
-  <li><strong>Oracle — vendor và nhà nghiên cứu khác nhau:</strong> Oracle chấm CVE-2026-114819 cần "Create Session" và CVE-2026-91609 cần PR:L, cả hai đều "remote without auth: No". Depthfirst mô tả chuỗi ghép hai lỗi qua endpoint ORDS lộ ra ngoài chạy được <strong>trước khi đăng nhập</strong>. Trang này trình bày cả hai quan điểm và xếp ORDS lộ internet là ưu tiên cao nhất.</li>
-  <li><strong>MySQL — vendor và nhà nghiên cứu khác nhau:</strong> Oracle chấm PR:High (7.2); Depthfirst cho biết chỉ cần <code>CREATE TEMPORARY TABLES ON *.*</code>, hẹp hơn nhiều so với đánh giá của vendor.</li>
+  <li><strong>Oracle - vendor và nhà nghiên cứu khác nhau:</strong> Oracle chấm CVE-2026-114819 cần "Create Session" và CVE-2026-91609 cần PR:L, cả hai đều "remote without auth: No". Depthfirst mô tả chuỗi ghép hai lỗi qua endpoint ORDS lộ ra ngoài chạy được <strong>trước khi đăng nhập</strong>. Trang này trình bày cả hai quan điểm và xếp ORDS lộ internet là ưu tiên cao nhất.</li>
+  <li><strong>MySQL - vendor và nhà nghiên cứu khác nhau:</strong> Oracle chấm PR:High (7.2); Depthfirst cho biết chỉ cần <code>CREATE TEMPORARY TABLES ON *.*</code>, hẹp hơn nhiều so với đánh giá của vendor.</li>
   <li><strong>Khai thác:</strong> chưa ghi nhận khai thác thực tế; chưa có PoC đầy đủ công khai. The Hacker News chưa tự tái hiện được chuỗi khai thác đầy đủ.</li>
-  <li><strong>Chưa xác minh:</strong> số phiên bản vá cụ thể của MySQL và ORDS (advisory không ghi; các nguồn của Oracle cũng chưa thống nhất cách đánh số patch của dòng 26.7 — <code>26.7.1</code> hay <code>26.7.0.x</code>); bản vá / advisory của ClickHouse; tình trạng vá trên từng dịch vụ managed.</li>
+  <li><strong>Chưa xác minh:</strong> số phiên bản vá cụ thể của MySQL và ORDS (advisory không ghi; các nguồn của Oracle cũng chưa thống nhất cách đánh số patch của dòng 26.7 - <code>26.7.1</code> hay <code>26.7.0.x</code>); bản vá / advisory của ClickHouse; tình trạng vá trên từng dịch vụ managed.</li>
   <li><strong>Đừng nhầm lẫn:</strong> CVE-2026-6460 là một lỗi type confusion <strong>khác</strong> của PostgreSQL, được vá trong cùng bản phát hành 2026-11-12.</li>
 </ul>
 </section>
@@ -175,12 +175,12 @@ GRANT TEMPORARY ON DATABASE &lt;db&gt; TO &lt;app_role&gt;;  -- chỉ role cần
 <section class="an-sec">
 <h2 id="sources">6. Nguồn tham khảo</h2>
 <ul>
-  <li><a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" target="_blank" rel="noopener noreferrer">The Hacker News — Researcher Demonstrates Database RCE Exploits Affecting PostgreSQL, MySQL and Oracle</a></li>
-  <li><a href="https://depthfirst.com/research/narrow-grants-wide-engines" target="_blank" rel="noopener noreferrer">Depthfirst — Narrow Grants, Wide Engines</a></li>
-  <li><a href="https://www.postgresql.org/support/security/CVE-2026-116331/" target="_blank" rel="noopener noreferrer">PostgreSQL — CVE-2026-116331</a></li>
+  <li><a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" target="_blank" rel="noopener noreferrer">The Hacker News - Researcher Demonstrates Database RCE Exploits Affecting PostgreSQL, MySQL and Oracle</a></li>
+  <li><a href="https://depthfirst.com/research/narrow-grants-wide-engines" target="_blank" rel="noopener noreferrer">Depthfirst - Narrow Grants, Wide Engines</a></li>
+  <li><a href="https://www.postgresql.org/support/security/CVE-2026-116331/" target="_blank" rel="noopener noreferrer">PostgreSQL - CVE-2026-116331</a></li>
   <li><a href="https://dev.mysql.com/community/security/advisories/2026-10-20/" target="_blank" rel="noopener noreferrer">MySQL Security Advisory 2026-10-20</a></li>
-  <li><a href="https://www.oracle.com/security-alerts/cspunov2026.html" target="_blank" rel="noopener noreferrer">Oracle Critical Security Patch Update — November 2026</a></li>
-  <li><a href="https://www.oracle.com/security-alerts/cpuoct2026.html" target="_blank" rel="noopener noreferrer">Oracle Critical Patch Update — October 2026</a></li>
-  <li><a href="{{ '/featured/vulnerabilities/postgresql-cve-2026-6460/analysis/' | relative_url }}">PiraGo — Bản cập nhật bảo mật PostgreSQL tháng 11/2026</a></li>
+  <li><a href="https://www.oracle.com/security-alerts/cspunov2026.html" target="_blank" rel="noopener noreferrer">Oracle Critical Security Patch Update - November 2026</a></li>
+  <li><a href="https://www.oracle.com/security-alerts/cpuoct2026.html" target="_blank" rel="noopener noreferrer">Oracle Critical Patch Update - October 2026</a></li>
+  <li><a href="{{ '/featured/vulnerabilities/postgresql-cve-2026-6460/analysis/' | relative_url }}">PiraGo - Bản cập nhật bảo mật PostgreSQL tháng 11/2026</a></li>
 </ul>
 </section>

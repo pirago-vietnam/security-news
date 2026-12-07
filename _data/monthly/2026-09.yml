@@ -24,8 +24,8 @@ scope:
   ja: <strong>調査範囲:</strong> AWS, GCP · NodeJS, PHP, Java, .NET, JavaScript · Next.js, Nuxt, Quasar, Laravel, Spring Boot。9月の脆弱性にはその後さらに新しい修正版が出ている場合があります。<a href="@home@monthly/2026-10/">2026年10月のレポート</a>もご確認ください。
 tldr:
   title:
-    vi: 'TL;DR — Đánh giá chung tháng 09/2026'
-    ja: 'TL;DR — 2026年9月 総括評価'
+    vi: 'TL;DR - Đánh giá chung tháng 09/2026'
+    ja: 'TL;DR - 2026年9月 総括評価'
   summary:
     vi: 'Tháng 09/2026 tập trung vào các lỗ hổng <strong>Critical ở tầng Web/Framework</strong>, một <strong>zero-day trình duyệt đang bị khai thác</strong> và cảnh báo hạ tầng đám mây:'
     ja: '2026年9月は <strong>Web/フレームワーク層の Critical 脆弱性</strong>、<strong>悪用中のブラウザゼロデイ</strong>、およびクラウド基盤の警告が中心でした：'

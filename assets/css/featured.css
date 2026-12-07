@@ -39,7 +39,7 @@
 .an-sec :is(th, td) { overflow-wrap: normal; word-break: normal; }
 .callout > :last-child { margin-bottom: 0; }
 
-/* Summary cards — covers the div and definition-list variants. */
+/* Summary cards - covers the div and definition-list variants. */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
@@ -70,7 +70,7 @@ html[data-theme="dark"] .kpi-num { color: #5ab0e8; }
 .kpi .k-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .03em; }
 .kpi .k-val { font-size: 17px; font-weight: 800; margin: 4px 0 2px; }
 
-/* Diagrams — the site theme owns the vertical mobile figure primitives. */
+/* Diagrams - the site theme owns the vertical mobile figure primitives. */
 .fig { margin: 16px 0 22px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); }
 .fig svg { width: 100%; height: auto; display: block; color: var(--text); font-family: inherit; }
 .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; }

@@ -1,12 +1,12 @@
 ---
 layout: default
 image: "/featured/incidents/sap-github-nov-2026/sap-github-nov-2026-og.png"
-title: "Sự cố SAP GitHub \"Project Granite\" (11/2026) — Xâm nhập qua token nhân viên & xoay vòng khóa ký mã nguồn"
+title: "Sự cố SAP GitHub \"Project Granite\" (11/2026) - Xâm nhập qua token nhân viên & xoay vòng khóa ký mã nguồn"
 description: "Báo cáo sự cố bảo mật SAP (công bố 26–27/11/2026): kẻ tấn công dùng token GitHub nhân viên bị đánh cắp để sao chép và có nguy cơ chỉnh sửa mã nguồn trên môi trường phát triển GitHub; SAP kích hoạt ứng phó khẩn cấp Project Granite, tạm dừng CI/CD và xoay vòng khóa ký mã."
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
-  <h1>Sự cố SAP GitHub &ldquo;Project Granite&rdquo; (11/2026) — Xâm nhập qua token nhân viên &amp; xoay vòng khóa ký mã nguồn</h1>
+  <h1>Sự cố SAP GitHub &ldquo;Project Granite&rdquo; (11/2026) - Xâm nhập qua token nhân viên &amp; xoay vòng khóa ký mã nguồn</h1>
   <p class="sub">Xảy ra / Công bố: <strong>2026-11-26</strong> (Der Spiegel) · SAP xác nhận <strong>2026-11-27</strong> · Cập nhật đến <strong>2026-11-28</strong> · Nguồn: Der Spiegel, BleepingComputer · Trạng thái: <strong>Đã hạn chế truy cập GitHub, tạm dừng quy trình tự động &amp; xoay vòng khóa ký mã; chưa có bằng chứng lộ dữ liệu khách hàng</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>.</p>
 </div>
 
@@ -120,7 +120,7 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="impact">4. Tác động &amp; Rủi ro chuỗi cung ứng</h2>
 <ul>
-  <li><strong>Nguy cơ chèn mã độc vào build/release:</strong> Khi kẻ tấn công có quyền ghi vào repo phát triển, rủi ro lớn nhất là chèn thay đổi độc hại trước bước build hoặc ký gói phát hành — lý do SAP phải tạm dừng automation và xoay vòng code-signing keys ngay lập tức.</li>
+  <li><strong>Nguy cơ chèn mã độc vào build/release:</strong> Khi kẻ tấn công có quyền ghi vào repo phát triển, rủi ro lớn nhất là chèn thay đổi độc hại trước bước build hoặc ký gói phát hành - lý do SAP phải tạm dừng automation và xoay vòng code-signing keys ngay lập tức.</li>
   <li><strong>Dữ liệu khách hàng:</strong> Chưa có dấu hiệu xâm phạm hệ thống dữ liệu sản xuất của khách hàng.</li>
 </ul>
 </section>
@@ -138,7 +138,7 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="sources">6. Nguồn tham khảo</h2>
 <ul>
-  <li><a href="https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/" target="_blank" rel="noopener noreferrer">BleepingComputer — SAP confirms security incident after suspicious GitHub activity (27/11/2026)</a></li>
-  <li><em>Der Spiegel</em> (26/11/2026) — Báo cáo ban đầu về chiến dịch ứng phó nội bộ &ldquo;Project Granite&rdquo; (dẫn lại qua BleepingComputer).</li>
+  <li><a href="https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/" target="_blank" rel="noopener noreferrer">BleepingComputer - SAP confirms security incident after suspicious GitHub activity (27/11/2026)</a></li>
+  <li><em>Der Spiegel</em> (26/11/2026) - Báo cáo ban đầu về chiến dịch ứng phó nội bộ &ldquo;Project Granite&rdquo; (dẫn lại qua BleepingComputer).</li>
 </ul>
 </section>

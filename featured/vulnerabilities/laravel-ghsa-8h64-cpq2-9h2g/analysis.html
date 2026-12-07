@@ -1,12 +1,12 @@
 ---
 layout: default
-title: "Laravel Framework (GHSA-8h64-cpq2-9h2g) — DoS cạn kiệt CPU/RAM trong TransformsRequest qua JSON (CVSS 7.5)"
+title: "Laravel Framework (GHSA-8h64-cpq2-9h2g) - DoS cạn kiệt CPU/RAM trong TransformsRequest qua JSON (CVSS 7.5)"
 description: "Phân tích lỗ hổng GHSA-8h64-cpq2-9h2g (CVSS 3.1 7.5) trong middleware TransformsRequest (TrimStrings / ConvertEmptyStringsToNull) của Laravel Framework, cơ chế phình RAM/CPU qua JSON key dài, phạm vi ảnh hưởng và nâng cấp lên 12.74.0 / 13.38.0+."
 image: "/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/laravel-json-dos-og.png"
 category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
-  <h1>Laravel Framework GHSA-8h64-cpq2-9h2g — DoS cạn kiệt CPU/RAM trong TransformsRequest qua JSON</h1>
+  <h1>Laravel Framework GHSA-8h64-cpq2-9h2g - DoS cạn kiệt CPU/RAM trong TransformsRequest qua JSON</h1>
   <p class="sub">Công bố: <strong>2026-11-23</strong> (chưa có CVE) · Trạng thái tại <strong>2026-11-27</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS v3.1 <strong>7.5</strong> · <code>AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code>).</p>
 </div>
 
@@ -118,13 +118,13 @@ category: "Phân tích lỗ hổng"
   <rect x="0" y="108" width="6" height="36" rx="3" fill="var(--crit)"/>
   <text x="16" y="131" font-size="12.5" font-weight="700" fill="currentColor">Laravel 11.x</text>
   <text x="170" y="131" font-size="12" fill="var(--crit)" font-weight="700">Tất cả phiên bản (đã kiểm tra 11.57.2)</text>
-  <text x="430" y="131" font-size="12" fill="var(--crit)" font-weight="700">EOL (2026-03-12) — Không có bản vá</text>
+  <text x="430" y="131" font-size="12" fill="var(--crit)" font-weight="700">EOL (2026-03-12) - Không có bản vá</text>
 
   <rect class="box" x="0" y="150" width="740" height="36" rx="6"/>
   <rect x="0" y="150" width="6" height="36" rx="3" fill="var(--crit)"/>
   <text x="16" y="173" font-size="12.5" font-weight="700" fill="currentColor">Laravel ≤ 10.x</text>
   <text x="170" y="173" font-size="12" fill="var(--crit)" font-weight="700">Tất cả phiên bản</text>
-  <text x="430" y="173" font-size="12" fill="var(--crit)" font-weight="700">EOL — Không có bản vá</text>
+  <text x="430" y="173" font-size="12" fill="var(--crit)" font-weight="700">EOL - Không có bản vá</text>
 </svg>
 <figcaption>Đối chiếu trực tiếp từ tag/commit trên repository <code>laravel/framework</code> (tính đến 2026-11-27).</figcaption>
 </figure>
@@ -154,7 +154,7 @@ category: "Phân tích lỗ hổng"
   <text x="424" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">≤ 11.x</text>
 
   <rect class="box" x="446" y="16" width="294" height="176" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
-  <text x="593" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Nhánh EOL — Chưa có bản vá</text>
+  <text x="593" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Nhánh EOL - Chưa có bản vá</text>
   <text x="593" y="108" text-anchor="middle" font-size="11" class="mut">Nâng cấp lên 12.74.0+ hoặc 13.39.0+</text>
   <text x="593" y="126" text-anchor="middle" font-size="11" class="mut">+ giới hạn body ở WAF / reverse proxy</text>
 

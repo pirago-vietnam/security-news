@@ -1,7 +1,7 @@
 ---
 layout: default
 lang: ja
-title: "Google Chrome（2026年12月）— 2027年3月15日に ECDSA P-256 CA 鍵の信頼を停止、X25519MLKEM768・MTCs 移行を加速"
+title: "Google Chrome（2026年12月）- 2027年3月15日に ECDSA P-256 CA 鍵の信頼を停止、X25519MLKEM768・MTCs 移行を加速"
 description: "2026年12月3日の Chrome セキュリティチーム発表の分析。2027年3月15日より ECDSA P-256（secp256r1）を使用する CA 鍵の信頼を停止し全画面警告を表示。証明書の入替、サーバー鍵の脱 P-256、X25519MLKEM768 有効化、Merkle Tree Certificates（MTCs）への備えを解説。"
 image: "/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/chrome-p256-ca-distrust-pqc-2026-12-og.png"
 category: "脆弱性分析"
@@ -79,7 +79,7 @@ permalink: /ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/anal
       <rect class="box" x="0" y="24" width="740" height="36" rx="6"/>
       <rect x="0" y="24" width="6" height="36" rx="3" fill="var(--crit)"/>
       <text x="16" y="46" font-size="12.5" font-weight="700" fill="currentColor">ECDSA P-256（secp256r1）CA 鍵</text>
-      <text x="290" y="46" font-size="12" font-weight="700" fill="var(--crit)">2027-03-15 より信頼停止 — 全画面警告を表示</text>
+      <text x="290" y="46" font-size="12" font-weight="700" fill="var(--crit)">2027-03-15 より信頼停止 - 全画面警告を表示</text>
 
       <rect class="box" x="0" y="68" width="740" height="36" rx="6"/>
       <rect x="0" y="68" width="6" height="36" rx="3" fill="var(--high)"/>
@@ -156,7 +156,7 @@ permalink: /ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/anal
     <figcaption>ECDSA P-256 CA チェーンおよび Hybrid ML-KEM 対応状況の判定フロー。</figcaption>
   </figure>
 
-  <h3>方法 A — 現在の Chrome ブラウザ画面から直接確認する（CLI 不要）</h3>
+  <h3>方法 A - 現在の Chrome ブラウザ画面から直接確認する（CLI 不要）</h3>
   <ol class="featured-steps">
     <li><strong>Google Chrome</strong> で対象サイトを開き、アドレスバー左側の<strong>サイト情報アイコン</strong>（スライダー型）をクリック &rarr; <strong>「この接続は保護されています」</strong> &rarr; <strong>「証明書は有効です」</strong> を開きます。</li>
     <li><strong>「詳細」</strong>タブへ切り替え、<strong>「証明書の階層」</strong>欄でドメイン証明書の上位にある<strong>ルート CA</strong> と<strong>中間 CA</strong> をそれぞれ選択します。</li>
@@ -169,7 +169,7 @@ permalink: /ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/anal
     <li><em>Hybrid PQC の追加確認：</em> <strong>DevTools</strong>（<code>F12</code> / <code>Cmd+Opt+I</code>）&rarr; <strong>Security</strong> タブの <strong>Key exchange</strong> を確認し、<code>X25519MLKEM768</code> と表示されていれば PQC ハイブリッド鍵交換が有効です。</li>
   </ol>
 
-  <h3>方法 B — OpenSSL コマンド（CLI）で確認する</h3>
+  <h3>方法 B - OpenSSL コマンド（CLI）で確認する</h3>
   <pre><code class="language-bash"># 1. TLS 証明書チェーン全体（中間 CA / ルート CA / リーフ）に ECDSA P-256（prime256v1）がないか確認
 openssl s_client -showcerts -connect "$HOST:443" -servername "$HOST" &lt;/dev/null 2&gt;/dev/null \
   | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{ if(/BEGIN CERTIFICATE/){a++}; out="/tmp/cert_"a".pem"; print &gt; out }' \
@@ -242,8 +242,8 @@ ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;</code></pre>
 <section class="an-sec">
   <h2 id="sources">6. 参考情報</h2>
   <ul>
-    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome Security Blog — Keeping HTTPS Connections Safe in Chrome（2026-12-03）</a></li>
-    <li><a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">PiraGo Security News — Anthropic・OpenAI 暗号共同声明の分析（2026-12-05）</a></li>
-    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation（2026-12-02）</a></li>
+    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome Security Blog - Keeping HTTPS Connections Safe in Chrome（2026-12-03）</a></li>
+    <li><a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">PiraGo Security News - Anthropic・OpenAI 暗号共同声明の分析（2026-12-05）</a></li>
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA - NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation（2026-12-02）</a></li>
   </ul>
 </section>

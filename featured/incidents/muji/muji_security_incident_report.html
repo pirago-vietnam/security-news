@@ -1,14 +1,14 @@
 ---
 layout: default
 image: "/featured/incidents/muji/muji-incident-og.png"
-title: "無印良品 (MUJI / Ryohin Keikaku) — Rò rỉ tối đa 27,26 triệu tài khoản & 1,09 triệu số thẻ MUJI Card"
+title: "無印良品 (MUJI / Ryohin Keikaku) - Rò rỉ tối đa 27,26 triệu tài khoản & 1,09 triệu số thẻ MUJI Card"
 description: "Cập nhật trạng thái dịch vụ MUJI đến 25/11/2026, diễn biến sự cố, ảnh hưởng ưu đãi cổ đông (đổi sang thẻ giấy lùi lịch 11/12), hỗ trợ đổi thẻ và khuyến cáo"
 category: "Sự cố an ninh"
 redirect_from:
   - /featured/muji/muji_security_incident_report/
 ---
 <div class="report-header">
-  <h1>無印良品 (MUJI / Ryohin Keikaku) — Rò rỉ tối đa 27,26 triệu tài khoản &amp; 1,09 triệu số thẻ MUJI Card</h1>
+  <h1>無印良品 (MUJI / Ryohin Keikaku) - Rò rỉ tối đa 27,26 triệu tài khoản &amp; 1,09 triệu số thẻ MUJI Card</h1>
   <p class="sub">Xảy ra / Công bố: <strong>2026-10-30</strong> · Cập nhật tình trạng dịch vụ đến <strong>2026-11-25</strong>: Net Store tiếp tục ngừng hoạt động sang tuần thứ 3, chưa có lịch mở lại (cửa hàng vật lý vẫn hoạt động bình thường); MUJI App chỉ giữ mã vạch thành viên và ưu đãi cổ đông phải chuyển sang thẻ giấy (lùi gửi từ 24/11 sang 11/12). Trạng thái: <strong>đang diễn biến</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>.</p>
 </div>
 
@@ -236,7 +236,7 @@ redirect_from:
   <li><strong>Lưu trữ dữ liệu COD quá hạn:</strong> Hồ sơ giao dịch trả tiền khi nhận hàng (COD) từ tận tháng 01/2020 (~440.000 bản ghi) vẫn tồn tại nguyên vẹn, vi phạm nguyên tắc "chỉ lưu giữ dữ liệu cần thiết trong khoảng thời gian cần thiết" theo Luật Bảo vệ Thông tin Cá nhân Nhật Bản (APPI).</li>
 </ul>
 
-<h3>4.4. Phân tích độ trễ phản ứng (Containment Delay — 8 ngày)</h3>
+<h3>4.4. Phân tích độ trễ phản ứng (Containment Delay - 8 ngày)</h3>
 <ul>
   <li><strong>Khoảng trống ứng phó (29/10 – 06/11):</strong> Sự cố được phát hiện từ ngày 29/10, nhưng công ty chỉ áp dụng biện pháp chặn IP nước ngoài và vá lỗ hổng cục bộ. Phải mất tới <strong>8 ngày (chiều 06/11)</strong>, công ty mới ra quyết định ngắt kết nối hoàn toàn MUJI Net Store.</li>
   <li><strong>Chủ tịch Satoshi Shimizu thừa nhận:</strong> <em>"Nhìn lại, giá như chúng tôi hành động dứt khoát và sớm hơn"</em>. Việc duy trì hệ thống hoạt động trong khi chưa cô lập triệt để nguy cơ đã tạo điều kiện cho các đợt credential stuffing bùng phát, làm mức độ tổn hại tăng lên gấp bội.</li>
@@ -286,7 +286,7 @@ redirect_from:
 <p>Sự cố rò rỉ dữ liệu của MUJI để lại nhiều bài học đắt giá cho các kỹ sư PiraGo khi thiết kế và vận hành các hệ thống thương mại điện tử, ứng dụng di động và cổng hội viên:</p>
 
 <ol>
-  <li><strong>Kiến trúc Tokenization thanh toán — Tuyệt đối không lưu PAN (Zero PAN Storage):</strong>
+  <li><strong>Kiến trúc Tokenization thanh toán - Tuyệt đối không lưu PAN (Zero PAN Storage):</strong>
     <ul>
       <li>Không bao giờ cho phép số thẻ tín dụng (PAN) chạm tới máy chủ backend hoặc cơ sở dữ liệu ứng dụng.</li>
       <li>Bắt buộc sử dụng giải pháp nhúng từ các Payment Gateway uy tín (Stripe Elements, GMO Payment Gateway Hosted Fields, SB Payment Service Token SDK). Ứng dụng chỉ lưu trữ <code>payment_token</code> hoặc <code>customer_id</code> do cổng thanh toán cấp.</li>
@@ -323,40 +323,40 @@ redirect_from:
 <section class="an-sec">
 <h2 id="sources">7. Nguồn tham khảo &amp; Tài liệu chính thức</h2>
 <ul>
-  <li>Ryohin Keikaku (株式会社良品計画) — Thông cáo báo chí chính thức:
+  <li>Ryohin Keikaku (株式会社良品計画) - Thông cáo báo chí chính thức:
     <ul>
-      <li><a href="https://www.ryohin-keikaku.jp/news/articles/2026_1104_02" target="_blank" rel="noopener">Báo cáo thứ 2 (04/11/2026) — Mở rộng nguy cơ lộ số thẻ MUJI Card</a></li>
-      <li><a href="https://www.ryohin-keikaku.jp/news/articles/2026_1109_01" target="_blank" rel="noopener">Báo cáo thứ 4 (09/11/2026) — Phát hiện Credential Stuffing &amp; Hoãn mở lại Net Store</a></li>
-      <li><a href="https://prtimes.jp/main/html/rd/p/000001882.000000987.html" target="_blank" rel="noopener">PR Times — Bản sao Báo cáo thứ 4 (09/11/2026), kèm đường dây tư vấn</a></li>
+      <li><a href="https://www.ryohin-keikaku.jp/news/articles/2026_1104_02" target="_blank" rel="noopener">Báo cáo thứ 2 (04/11/2026) - Mở rộng nguy cơ lộ số thẻ MUJI Card</a></li>
+      <li><a href="https://www.ryohin-keikaku.jp/news/articles/2026_1109_01" target="_blank" rel="noopener">Báo cáo thứ 4 (09/11/2026) - Phát hiện Credential Stuffing &amp; Hoãn mở lại Net Store</a></li>
+      <li><a href="https://prtimes.jp/main/html/rd/p/000001882.000000987.html" target="_blank" rel="noopener">PR Times - Bản sao Báo cáo thứ 4 (09/11/2026), kèm đường dây tư vấn</a></li>
     </ul>
   </li>
   <li>Báo chí Nhật Bản về buổi họp báo ngày 12/11/2026:
     <ul>
-      <li><a href="https://www.wwdjapan.com/articles/2550904" target="_blank" rel="noopener">WWD Japan — Thừa nhận lỗi lưu 16 chữ số thẻ không masking suốt 5 năm</a></li>
-      <li><a href="https://www.wwdjapan.com/articles/2551414" target="_blank" rel="noopener">WWD Japan — Tuyên bố chuyển dịch chiến lược sang dữ liệu tối thiểu (Data Minimization)</a></li>
-      <li><a href="https://news.yahoo.co.jp/articles/609b0148969803c6d632a6b1c992ceb4bef448dc" target="_blank" rel="noopener">ANN News — Chi trả toàn bộ phí cấp lại thẻ MUJI Card</a></li>
-      <li><a href="https://news.yahoo.co.jp/articles/1f8417282207f974761eb4322545b233f54cd8f6" target="_blank" rel="noopener">FNN Prime Online — Lãnh đạo cúi đầu xin lỗi và thừa nhận phản ứng ban đầu chậm chạp</a></li>
-      <li><a href="https://news.yahoo.co.jp/articles/258d5301fe1ff16009677f92a0fd0e55f2e3b8a3" target="_blank" rel="noopener">FNN Prime Online — Chi tiết phạm vi rò rỉ hơn 27 triệu tài khoản</a></li>
-      <li><a href="https://news.web.nhk/newsweb/na/nd-20261112de74562" target="_blank" rel="noopener">NHK News — Bản tin họp báo tại Tokyo của Ryohin Keikaku</a></li>
-      <li><a href="https://www.sankei.com/article/20261112-5NZJP3XINNIQBMKNWFOHMSKJWE/" target="_blank" rel="noopener">Sankei Shimbun — Tường thuật buổi họp báo xin lỗi của Chủ tịch Shimizu</a></li>
-      <li><a href="https://www.asahi.com/articles/ASVCD247CVCDULFA00PM.html" target="_blank" rel="noopener">Asahi Shimbun — Phân tích sự cố rò rỉ thông tin khách hàng tại chuỗi MUJI</a></li>
-      <li><a href="https://www.japantimes.co.jp/business/2026/11/12/muji-credit-card-leak/" target="_blank" rel="noopener">The Japan Times — MUJI operator apologizes for massive data leak affecting credit cards</a></li>
+      <li><a href="https://www.wwdjapan.com/articles/2550904" target="_blank" rel="noopener">WWD Japan - Thừa nhận lỗi lưu 16 chữ số thẻ không masking suốt 5 năm</a></li>
+      <li><a href="https://www.wwdjapan.com/articles/2551414" target="_blank" rel="noopener">WWD Japan - Tuyên bố chuyển dịch chiến lược sang dữ liệu tối thiểu (Data Minimization)</a></li>
+      <li><a href="https://news.yahoo.co.jp/articles/609b0148969803c6d632a6b1c992ceb4bef448dc" target="_blank" rel="noopener">ANN News - Chi trả toàn bộ phí cấp lại thẻ MUJI Card</a></li>
+      <li><a href="https://news.yahoo.co.jp/articles/1f8417282207f974761eb4322545b233f54cd8f6" target="_blank" rel="noopener">FNN Prime Online - Lãnh đạo cúi đầu xin lỗi và thừa nhận phản ứng ban đầu chậm chạp</a></li>
+      <li><a href="https://news.yahoo.co.jp/articles/258d5301fe1ff16009677f92a0fd0e55f2e3b8a3" target="_blank" rel="noopener">FNN Prime Online - Chi tiết phạm vi rò rỉ hơn 27 triệu tài khoản</a></li>
+      <li><a href="https://news.web.nhk/newsweb/na/nd-20261112de74562" target="_blank" rel="noopener">NHK News - Bản tin họp báo tại Tokyo của Ryohin Keikaku</a></li>
+      <li><a href="https://www.sankei.com/article/20261112-5NZJP3XINNIQBMKNWFOHMSKJWE/" target="_blank" rel="noopener">Sankei Shimbun - Tường thuật buổi họp báo xin lỗi của Chủ tịch Shimizu</a></li>
+      <li><a href="https://www.asahi.com/articles/ASVCD247CVCDULFA00PM.html" target="_blank" rel="noopener">Asahi Shimbun - Phân tích sự cố rò rỉ thông tin khách hàng tại chuỗi MUJI</a></li>
+      <li><a href="https://www.japantimes.co.jp/business/2026/11/12/muji-credit-card-leak/" target="_blank" rel="noopener">The Japan Times - MUJI operator apologizes for massive data leak affecting credit cards</a></li>
     </ul>
   </li>
   <li>Đối tác tài chính &amp; Cơ quan quản lý:
     <ul>
-      <li>Credit Saison (株式会社クレディセゾン) — Thông báo hỗ trợ hội viên MUJI Card và hướng dẫn cấp lại thẻ miễn phí.</li>
-      <li>Ủy ban Bảo vệ Thông tin Cá nhân Nhật Bản (PPC / 個人情報保護委員会) — Hướng dẫn xử lý sự cố lộ lọt thông tin theo Luật APPI sửa đổi.</li>
-      <li>Bộ Kinh tế, Thương mại và Công nghiệp Nhật Bản (METI / 経済産業省) — Quy chuẩn Credit Card Security Guidelines phiên bản 5.0.</li>
+      <li>Credit Saison (株式会社クレディセゾン) - Thông báo hỗ trợ hội viên MUJI Card và hướng dẫn cấp lại thẻ miễn phí.</li>
+      <li>Ủy ban Bảo vệ Thông tin Cá nhân Nhật Bản (PPC / 個人情報保護委員会) - Hướng dẫn xử lý sự cố lộ lọt thông tin theo Luật APPI sửa đổi.</li>
+      <li>Bộ Kinh tế, Thương mại và Công nghiệp Nhật Bản (METI / 経済産業省) - Quy chuẩn Credit Card Security Guidelines phiên bản 5.0.</li>
     </ul>
   </li>
   <li>Chuyên trang kỹ thuật &amp; Theo dõi sự cố an ninh:
     <ul>
-      <li><a href="https://piyolog.hatenadiary.jp/entry/2026/11/13/162738" target="_blank" rel="noopener">piyolog — Tổng hợp diễn biến sự cố MUJI (13/11/2026)</a></li>
-      <li><a href="https://www.itmedia.co.jp/news/article/2610/30/2000002756/" target="_blank" rel="noopener">ITmedia — Công bố ban đầu về ~27,26 triệu tài khoản (30/10/2026)</a></li>
-      <li><a href="https://scan.netsecurity.ne.jp/article/2026/11/12/56758.html" target="_blank" rel="noopener">ScanNetSecurity — Tổng hợp chi tiết dòng thời gian và các mốc công bố sự cố MUJI</a></li>
-      <li><a href="https://incidentlog.jp/incidents/ryohin-keikaku-20261030" target="_blank" rel="noopener">IncidentLog — Hồ sơ sự cố Ryohin Keikaku (2026-10-30)</a></li>
-      <li><a href="https://westeria.jp/security-incidents/cases/ryohin-keikaku-muji-2026/" target="_blank" rel="noopener">Westeria Security Cases — Phân tích kỹ thuật lỗ hổng và rủi ro credential stuffing</a></li>
+      <li><a href="https://piyolog.hatenadiary.jp/entry/2026/11/13/162738" target="_blank" rel="noopener">piyolog - Tổng hợp diễn biến sự cố MUJI (13/11/2026)</a></li>
+      <li><a href="https://www.itmedia.co.jp/news/article/2610/30/2000002756/" target="_blank" rel="noopener">ITmedia - Công bố ban đầu về ~27,26 triệu tài khoản (30/10/2026)</a></li>
+      <li><a href="https://scan.netsecurity.ne.jp/article/2026/11/12/56758.html" target="_blank" rel="noopener">ScanNetSecurity - Tổng hợp chi tiết dòng thời gian và các mốc công bố sự cố MUJI</a></li>
+      <li><a href="https://incidentlog.jp/incidents/ryohin-keikaku-20261030" target="_blank" rel="noopener">IncidentLog - Hồ sơ sự cố Ryohin Keikaku (2026-10-30)</a></li>
+      <li><a href="https://westeria.jp/security-incidents/cases/ryohin-keikaku-muji-2026/" target="_blank" rel="noopener">Westeria Security Cases - Phân tích kỹ thuật lỗ hổng và rủi ro credential stuffing</a></li>
     </ul>
   </li>
 </ul>

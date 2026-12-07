@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Microsoft 365 (12–14/11/2026) — Sự cố gián đoạn toàn cầu gần 24–30 giờ do \"triple failure\" tại gateway mạng"
+title: "Microsoft 365 (12–14/11/2026) - Sự cố gián đoạn toàn cầu gần 24–30 giờ do \"triple failure\" tại gateway mạng"
 description: "Phân tích kỹ thuật sự cố vận hành Microsoft 365 (EX1550543 / MO1550821) ngày 12–14/11/2026: lỗi lock contention tiềm ẩn từ tháng 7/2026, -14% dung lượng, Teams failover, >80% gateway mất phản hồi và chiến dịch phishing ăn theo."
 image: "/featured/incidents/microsoft-365-outage-2026-11/microsoft-365-outage-og.png"
 category: "Sự cố vận hành"
@@ -8,7 +8,7 @@ redirect_from:
   - /featured/microsoft-365-outage-2026-11/incident_report/
 ---
 <div class="report-header">
-  <h1>Microsoft 365 (12–14/11/2026) — Sự cố gián đoạn toàn cầu gần 24–30 giờ do "triple failure" tại gateway mạng</h1>
+  <h1>Microsoft 365 (12–14/11/2026) - Sự cố gián đoạn toàn cầu gần 24–30 giờ do "triple failure" tại gateway mạng</h1>
   <p class="sub">Xảy ra / Công bố: <strong>2026-11-12</strong> · Cập nhật đến <strong>2026-11-25</strong>: Tổng hợp từ <strong>Final Post-Incident Report (PIR)</strong> ngày 21/11 (13 bước khắc phục), tiết lộ độc quyền của Reuters ngày 24/11 về các bản ghi nhớ nội bộ <strong>"Code Red"</strong> (mục tiêu xử lý sự cố toàn cầu trong 1 giờ, dùng AI hỗ trợ chẩn đoán), hạn nộp yêu cầu bồi thường SLA (<strong>31/12/2026</strong>) và cảnh báo phishing từ Microsoft Threat Intelligence. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>.</p>
 </div>
 
@@ -98,7 +98,7 @@ redirect_from:
 <ol>
   <li><strong>Lỗi phần mềm tiềm ẩn từ tháng 7/2026 (Lock Contention):</strong> Một bản sửa lỗi triển khai riêng cho các máy chủ gateway mạng Microsoft 365 vào tháng 7/2026 (không ảnh hưởng Windows phổ thông) chứa khiếm khuyết tiềm ẩn. Dưới tải cao đặc thù, các luồng trong tiến trình Windows nội bộ tranh chấp khóa (<em>lock contention</em>), làm cạn kiệt CPU và bộ nhớ khiến máy chủ treo hoàn toàn. <strong>Vì sao qua mặt kiểm thử?</strong> Môi trường lab load test của Microsoft chủ yếu dùng phần cứng đời cũ ít nhân CPU hơn, trong khi lỗi này chỉ bùng phát mạnh trên phần cứng production nhiều nhân (high-core-count).</li>
   <li><strong>Mất ~14% dung lượng gateway từ hôm trước:</strong> Một sự cố kỹ thuật không liên quan xảy ra trước đó đã khiến gần 14% năng lực máy chủ của gateway mạng chính rơi vào trạng thái ngoại tuyến, làm mất lớp đệm chịu tải.</li>
-  <li><strong>Teams failover dồn tải sang gateway dùng chung:</strong> Khoảng 15 giờ trước đỉnh sự cố, một vấn đề tranh chấp tài nguyên khác khiến Microsoft Teams tự động chuyển hướng lưu lượng từ gateway dự phòng sang <strong>gateway mạng chính</strong> — hạ tầng đang gánh phần lớn lưu lượng kết nối bảo mật của Exchange Online. Tổ hợp tải tăng đột biến + dung lượng suy giảm đã kích hoạt lỗi tháng 7/2026; khi health check tự động rút các node lỗi khỏi vòng quay, lưu lượng dồn sang các node sống sót tạo hiệu ứng domino khiến <strong>hơn 80% máy chủ gateway mất phản hồi</strong> chỉ trong khoảng 2 giờ.</li>
+  <li><strong>Teams failover dồn tải sang gateway dùng chung:</strong> Khoảng 15 giờ trước đỉnh sự cố, một vấn đề tranh chấp tài nguyên khác khiến Microsoft Teams tự động chuyển hướng lưu lượng từ gateway dự phòng sang <strong>gateway mạng chính</strong> - hạ tầng đang gánh phần lớn lưu lượng kết nối bảo mật của Exchange Online. Tổ hợp tải tăng đột biến + dung lượng suy giảm đã kích hoạt lỗi tháng 7/2026; khi health check tự động rút các node lỗi khỏi vòng quay, lưu lượng dồn sang các node sống sót tạo hiệu ứng domino khiến <strong>hơn 80% máy chủ gateway mất phản hồi</strong> chỉ trong khoảng 2 giờ.</li>
 </ol>
 </section>
 
@@ -203,7 +203,7 @@ redirect_from:
 
 <ol>
   <li><strong>Rà soát &amp; săn tìm phishing tại PiraGo / khách hàng dùng M365:</strong> Dùng Microsoft Defender for Office 365 (Threat Explorer / Advanced Hunting) hoặc log email gateway kiểm tra thư có tiêu đề <code>"Outage -"</code>, nội dung nhắc <code>EX1550543</code> hoặc link SendGrid trỏ ra ngoài; chặn các domain IoC đã nêu và nhắc nhân viên chỉ kiểm tra trạng thái dịch vụ trực tiếp trên Microsoft 365 Admin Center.</li>
-  <li><strong>Kiểm thử tải sát phần cứng production:</strong> Khi thiết kế dịch vụ có đồng thời cao (Go, Java, .NET, C++), không chỉ test trên VM ít vCPU — các lỗi tranh chấp khóa (lock contention) và false sharing thường chỉ lộ diện ở cấu hình nhiều nhân.</li>
+  <li><strong>Kiểm thử tải sát phần cứng production:</strong> Khi thiết kế dịch vụ có đồng thời cao (Go, Java, .NET, C++), không chỉ test trên VM ít vCPU - các lỗi tranh chấp khóa (lock contention) và false sharing thường chỉ lộ diện ở cấu hình nhiều nhân.</li>
   <li><strong>Tách biệt blast radius và kiểm soát failover:</strong> Định nghĩa ngưỡng dung lượng tối thiểu (headroom) trước khi cho phép failover chéo giữa các dịch vụ lớn dùng chung lớp gateway/proxy; trang bị cơ chế warm-up hoặc load shedding để node mới khởi động không bị sập ngược bởi retry storm.</li>
   <li><strong>Không để công cụ bảo mật phụ thuộc đơn tuyến vào 1 SaaS:</strong> Đảm bảo kênh cảnh báo SOC/SIEM có đường dự phòng khi email/Teams nội bộ gián đoạn.</li>
   <li><strong>Yêu cầu bồi thường SLA (nếu doanh nghiệp bị ảnh hưởng):</strong> Microsoft không tự động hoàn tiền SLA; khách hàng EA/Direct cần mở ticket Billing trên M365 Admin Center (khách hàng CSP liên hệ đối tác/reseller) viện dẫn mã <code>EX1550543</code> / <code>MO1550821</code> trước hạn chót <strong>31/12/2026</strong>.</li>

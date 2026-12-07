@@ -1,14 +1,14 @@
 ---
 layout: default
 lang: ja
-title: "Java（Maven / Gradle）サプライチェーン — OAuth/GitHub トークン窃取マルウェア（MAL-2025-2552・MAL-2025-191470）とビルド時コード実行リスク"
+title: "Java（Maven / Gradle）サプライチェーン - OAuth/GitHub トークン窃取マルウェア（MAL-2025-2552・MAL-2025-191470）とビルド時コード実行リスク"
 description: "2026年11月25日時点の Java/Maven/Gradle サプライチェーン脅威分析：OSV/GitHub の悪性パッケージ2件（OAuth 窃取の scribejava-core 偽装、Sha1-Hulud 感染の org.mvnpm:posthog-node）、ビルド時コード実行面（プラグイン・APT・依存関係混乱）と点検手順。"
 image: "/featured/vulnerabilities/java-maven-supply-chain-2026-11/java-maven-supply-chain-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis/
 ---
 <div class="report-header">
-  <h1>Java（Maven / Gradle）サプライチェーン — OAuth/GitHub トークン窃取マルウェア（MAL-2025-2552・MAL-2025-191470）とビルド時コード実行リスク</h1>
+  <h1>Java（Maven / Gradle）サプライチェーン - OAuth/GitHub トークン窃取マルウェア（MAL-2025-2552・MAL-2025-191470）とビルド時コード実行リスク</h1>
   <p class="sub">公開日：<strong>2026-11-25</strong> · 更新：<strong>2026-11-26</strong> · 月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a> · 重大度：<span class="badge med">中（Supply Chain）</span>（出典：Safeguard.sh、GitHub Advisories、OSV、OpenSSF）。</p>
 </div>
 
@@ -233,11 +233,11 @@ dependencyResolutionManagement {
 <section class="an-sec">
 <h2 id="sources">6. 参考情報</h2>
 <ul>
-  <li><a href="https://safeguard.sh/resources/blog/java-malware-today" target="_blank" rel="noopener noreferrer">Safeguard.sh — Java Malware Today: Malicious Maven Packages (25 Nov 2026)</a></li>
-  <li><a href="https://osv.dev/vulnerability/MAL-2025-2552" target="_blank" rel="noopener noreferrer">OSV — MAL-2025-2552 (io.github.leetcrunch:scribejava-core)</a> · <a href="https://github.com/advisories/GHSA-9c6j-xrpw-g32x" target="_blank" rel="noopener noreferrer">GHSA-9c6j-xrpw-g32x</a></li>
-  <li><a href="https://osv.dev/vulnerability/MAL-2025-191470" target="_blank" rel="noopener noreferrer">OSV — MAL-2025-191470 (org.mvnpm:posthog-node)</a> · <a href="https://github.com/advisories/GHSA-5f38-2pgv-jhg6" target="_blank" rel="noopener noreferrer">GHSA-5f38-2pgv-jhg6</a></li>
-  <li><a href="https://github.com/advisories?query=type%3Amalware+ecosystem%3Amaven" target="_blank" rel="noopener noreferrer">GitHub Advisory Database — Maven Malware Filter</a> · <a href="https://osv.dev/list?ecosystem=Maven" target="_blank" rel="noopener noreferrer">OSV Maven List</a></li>
-  <li><a href="https://docs.gradle.org/current/userguide/dependency_verification.html" target="_blank" rel="noopener noreferrer">Gradle Docs — Dependency Verification</a> · <a href="https://docs.gradle.org/current/userguide/filtering_repository_content.html" target="_blank" rel="noopener noreferrer">Filtering Repository Content</a></li>
-  <li><a href="https://maven.apache.org/guides/mini/guide-mirror-settings.html" target="_blank" rel="noopener noreferrer">Apache Maven — Mirror Settings</a> · <a href="https://google.github.io/osv-scanner/usage/scan-source" target="_blank" rel="noopener noreferrer">OSV-Scanner — Scan Source</a></li>
+  <li><a href="https://safeguard.sh/resources/blog/java-malware-today" target="_blank" rel="noopener noreferrer">Safeguard.sh - Java Malware Today: Malicious Maven Packages (25 Nov 2026)</a></li>
+  <li><a href="https://osv.dev/vulnerability/MAL-2025-2552" target="_blank" rel="noopener noreferrer">OSV - MAL-2025-2552 (io.github.leetcrunch:scribejava-core)</a> · <a href="https://github.com/advisories/GHSA-9c6j-xrpw-g32x" target="_blank" rel="noopener noreferrer">GHSA-9c6j-xrpw-g32x</a></li>
+  <li><a href="https://osv.dev/vulnerability/MAL-2025-191470" target="_blank" rel="noopener noreferrer">OSV - MAL-2025-191470 (org.mvnpm:posthog-node)</a> · <a href="https://github.com/advisories/GHSA-5f38-2pgv-jhg6" target="_blank" rel="noopener noreferrer">GHSA-5f38-2pgv-jhg6</a></li>
+  <li><a href="https://github.com/advisories?query=type%3Amalware+ecosystem%3Amaven" target="_blank" rel="noopener noreferrer">GitHub Advisory Database - Maven Malware Filter</a> · <a href="https://osv.dev/list?ecosystem=Maven" target="_blank" rel="noopener noreferrer">OSV Maven List</a></li>
+  <li><a href="https://docs.gradle.org/current/userguide/dependency_verification.html" target="_blank" rel="noopener noreferrer">Gradle Docs - Dependency Verification</a> · <a href="https://docs.gradle.org/current/userguide/filtering_repository_content.html" target="_blank" rel="noopener noreferrer">Filtering Repository Content</a></li>
+  <li><a href="https://maven.apache.org/guides/mini/guide-mirror-settings.html" target="_blank" rel="noopener noreferrer">Apache Maven - Mirror Settings</a> · <a href="https://google.github.io/osv-scanner/usage/scan-source" target="_blank" rel="noopener noreferrer">OSV-Scanner - Scan Source</a></li>
 </ul>
 </section>

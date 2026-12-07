@@ -1,14 +1,14 @@
 ---
 layout: default
 image: "/featured/incidents/binance/binance-incident-og.png"
-title: "Binance (~6,3 tỷ USD) — Rò rỉ từ laptop DevOps vào container dịch vụ"
-description: "Cập nhật 25/11/2026: Toàn cảnh vụ mất ~6,34 tỷ USD tại Binance — DOJ Mỹ khởi kiện tịch thu >1,1 tỷ USD USDC (tổng >2,9 tỷ USD phong tỏa/thu giữ), rửa tiền 3.930 BTC ($247M) Coinjoin & nối lại THORChain, kiểm toán Mandiant/SlowMist/Verichains, lịch xét xử ADGM 01/12"
+title: "Binance (~6,3 tỷ USD) - Rò rỉ từ laptop DevOps vào container dịch vụ"
+description: "Cập nhật 25/11/2026: Toàn cảnh vụ mất ~6,34 tỷ USD tại Binance - DOJ Mỹ khởi kiện tịch thu >1,1 tỷ USD USDC (tổng >2,9 tỷ USD phong tỏa/thu giữ), rửa tiền 3.930 BTC ($247M) Coinjoin & nối lại THORChain, kiểm toán Mandiant/SlowMist/Verichains, lịch xét xử ADGM 01/12"
 category: "Sự cố an ninh"
 redirect_from:
   - /featured/binance/binance_security_incident_report/
 ---
 <div class="report-header">
-  <h1>Binance (~6,3 tỷ USD) — Rò rỉ từ laptop DevOps vào container dịch vụ</h1>
+  <h1>Binance (~6,3 tỷ USD) - Rò rỉ từ laptop DevOps vào container dịch vụ</h1>
   <p class="sub">Xảy ra / Công bố: <strong>2026-10-29</strong> · Cập nhật <strong>2026-11-28</strong>. Trạng thái: <strong>đã gỡ bỏ hoàn toàn lệnh tạm ngừng rút tiền liên quan sự cố (26/11) &amp; bù đắp 100% tài sản</strong>; ngày 23/11 DOJ Mỹ khởi kiện tịch thu &gt;1,1 tỷ USD USDC (nâng tổng phong tỏa/thu giữ lên <strong>&gt;2,9 tỷ USD</strong>), tòa ADGM ấn định hạn kê khai <strong>30/11</strong> &amp; phiên tòa <strong>01/12</strong>; cập nhật Elliptic (26/11) ghi nhận tổng trộn Coinjoin tăng lên <strong>6.330 BTC (~389 triệu USD)</strong>; Binance thuê Mandiant, SlowMist, Verichains kiểm toán độc lập. Bản tin tháng: <a href="{{ '/monthly/2026-10/' | relative_url }}">Báo cáo tháng 10/2026</a>.</p>
 </div>
 
@@ -96,9 +96,9 @@ redirect_from:
 </ul>
 <h3>3.3. Chuỗi xâm nhập đa giai đoạn (cập nhật tháng 11/2026)</h3>
 <ul>
-  <li><span class="badge med">Báo cáo</span> <strong>Giai đoạn 1 — Trinh sát ban đầu (06/2026):</strong> Một kỹ sư Wallet DevOps tìm công cụ lập trình AI và cài nhầm gói Homebrew chứa trojan. Dù đội an ninh Binance phát hiện, thay máy và xoay vòng khóa kịp thời, kẻ tấn công đã kịp lập bản đồ nhân sự nhóm hạ tầng ví.</li>
-  <li><span class="badge med">Báo cáo</span> <strong>Giai đoạn 2 — Phỏng vấn giả (09/2026):</strong> Kẻ tấn công tiếp cận kỹ sư thứ hai qua nền tảng tuyển dụng hợp pháp, đóng giả Giám đốc dự án &amp; HR thực hiện phỏng vấn video, rồi yêu cầu làm bài test lập trình trên laptop công việc — thực chất cài mã độc ngụy trang dưới dạng công cụ <code>pyenv</code> trên macOS.</li>
-  <li><span class="badge med">Báo cáo</span> <strong>Giai đoạn 3 — Di chuyển ngang &amp; Rút tiền (20/10 – 29/10):</strong> Từ thiết bị bị chiếm và một công cụ AI nội bộ, kẻ tấn công di chuyển sang máy lập trình khác, đánh cắp token triển khai container để truy cập dịch vụ ký ví nóng và rút ~6,34 tỷ USD trong chưa đầy 4 giờ.</li>
+  <li><span class="badge med">Báo cáo</span> <strong>Giai đoạn 1 - Trinh sát ban đầu (06/2026):</strong> Một kỹ sư Wallet DevOps tìm công cụ lập trình AI và cài nhầm gói Homebrew chứa trojan. Dù đội an ninh Binance phát hiện, thay máy và xoay vòng khóa kịp thời, kẻ tấn công đã kịp lập bản đồ nhân sự nhóm hạ tầng ví.</li>
+  <li><span class="badge med">Báo cáo</span> <strong>Giai đoạn 2 - Phỏng vấn giả (09/2026):</strong> Kẻ tấn công tiếp cận kỹ sư thứ hai qua nền tảng tuyển dụng hợp pháp, đóng giả Giám đốc dự án &amp; HR thực hiện phỏng vấn video, rồi yêu cầu làm bài test lập trình trên laptop công việc - thực chất cài mã độc ngụy trang dưới dạng công cụ <code>pyenv</code> trên macOS.</li>
+  <li><span class="badge med">Báo cáo</span> <strong>Giai đoạn 3 - Di chuyển ngang &amp; Rút tiền (20/10 – 29/10):</strong> Từ thiết bị bị chiếm và một công cụ AI nội bộ, kẻ tấn công di chuyển sang máy lập trình khác, đánh cắp token triển khai container để truy cập dịch vụ ký ví nóng và rút ~6,34 tỷ USD trong chưa đầy 4 giờ.</li>
 </ul>
 </section>
 
@@ -183,12 +183,12 @@ redirect_from:
 <p>Cập nhật đến <strong>28/11/2026</strong>: đối chiếu thông báo gỡ hoàn toàn tạm ngừng rút tiền của Binance (26/11), cập nhật on-chain của Elliptic (26/11), thông cáo DOJ Mỹ (12/11 &amp; 23/11), thông báo kiểm toán Mandiant/SlowMist/Verichains (23/11), và Gibson Dunn / Fountain Court về lệnh ADGM.</p>
 <h3>Đã đọc được</h3>
 <ul>
-  <li><a href="https://www.binance.com/en/support/announcement/detail/95c463396a034f1ab3994814225e6d69" target="_blank" rel="noopener">Binance Official Announcement (26/11/2026)</a> — gỡ bỏ hoàn toàn lệnh tạm ngừng rút tiền sau sự cố (kèm <a href="https://financefeeds.com/binance-ends-withdrawal-suspension-after-6-3-billion-hack/" target="_blank" rel="noopener">FinanceFeeds 27/11</a>)</li>
-  <li><a href="https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/" target="_blank" rel="noopener">Elliptic (cập nhật 26/11/2026, 13:00 UTC)</a> — 6,43 tỷ USD trên 11 chain, rửa qua 16 chain &amp; 6.330 BTC CoinJoin</li>
-  <li><a href="https://www.justice.gov/opa/pr/united-states-files-action-recover-more-1-billion-cryptocurrency-assets-stolen-north-korean" target="_blank" rel="noopener">U.S. DOJ (23/11/2026)</a> — khởi kiện tịch thu &gt;1,1 tỷ USD USDC (tổng &gt;2,9 tỷ USD phong tỏa/thu giữ)</li>
-  <li><a href="https://www.gibsondunn.com/gibson-dunn-secures-6-5-billion-worldwide-freezing-order-for-binance/" target="_blank" rel="noopener">Gibson Dunn (23/11)</a> &amp; <a href="https://fountaincourt.uk/2026/11/binance-secures-largest-freezing-injunction-ever-granted-from-adgm-court-following-cryptoasset-fraud/" target="_blank" rel="noopener">Fountain Court (23/11)</a> — lệnh phong tỏa ADGM 6,5 tỷ USD</li>
-  <li><a href="https://decrypt.co/383844/north-korea-247-million-binance-hack-bitcoin-mixers" target="_blank" rel="noopener">Decrypt / Elliptic (23/11/2026)</a> — rửa tiền 3.930 BTC ($247M) Coinjoin &amp; nối lại THORChain</li>
-  <li><a href="https://www.binance.com/en/square/post/391477004415089" target="_blank" rel="noopener">Binance Square (23/11)</a> — xác nhận kiểm toán độc lập bởi Mandiant, SlowMist, Verichains</li>
+  <li><a href="https://www.binance.com/en/support/announcement/detail/95c463396a034f1ab3994814225e6d69" target="_blank" rel="noopener">Binance Official Announcement (26/11/2026)</a> - gỡ bỏ hoàn toàn lệnh tạm ngừng rút tiền sau sự cố (kèm <a href="https://financefeeds.com/binance-ends-withdrawal-suspension-after-6-3-billion-hack/" target="_blank" rel="noopener">FinanceFeeds 27/11</a>)</li>
+  <li><a href="https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/" target="_blank" rel="noopener">Elliptic (cập nhật 26/11/2026, 13:00 UTC)</a> - 6,43 tỷ USD trên 11 chain, rửa qua 16 chain &amp; 6.330 BTC CoinJoin</li>
+  <li><a href="https://www.justice.gov/opa/pr/united-states-files-action-recover-more-1-billion-cryptocurrency-assets-stolen-north-korean" target="_blank" rel="noopener">U.S. DOJ (23/11/2026)</a> - khởi kiện tịch thu &gt;1,1 tỷ USD USDC (tổng &gt;2,9 tỷ USD phong tỏa/thu giữ)</li>
+  <li><a href="https://www.gibsondunn.com/gibson-dunn-secures-6-5-billion-worldwide-freezing-order-for-binance/" target="_blank" rel="noopener">Gibson Dunn (23/11)</a> &amp; <a href="https://fountaincourt.uk/2026/11/binance-secures-largest-freezing-injunction-ever-granted-from-adgm-court-following-cryptoasset-fraud/" target="_blank" rel="noopener">Fountain Court (23/11)</a> - lệnh phong tỏa ADGM 6,5 tỷ USD</li>
+  <li><a href="https://decrypt.co/383844/north-korea-247-million-binance-hack-bitcoin-mixers" target="_blank" rel="noopener">Decrypt / Elliptic (23/11/2026)</a> - rửa tiền 3.930 BTC ($247M) Coinjoin &amp; nối lại THORChain</li>
+  <li><a href="https://www.binance.com/en/square/post/391477004415089" target="_blank" rel="noopener">Binance Square (23/11)</a> - xác nhận kiểm toán độc lập bởi Mandiant, SlowMist, Verichains</li>
   <li><a href="https://techcrunch.com/2026/10/29/binance-pauses-withdrawals-as-hackers-suspected-of-stealing-billions-in-crypto/">TechCrunch (29/10)</a></li>
   <li><a href="https://www.helpnetsecurity.com/2026/10/30/binance-crypto-hack/">Help Net Security (30/10)</a></li>
   <li><a href="https://businessupturn.com/finance/cryptocurrency/binance-withdrawals-to-resume-within-48-hours-says-yi-he-after-record-6-36-billion-crypto-hack/">Business Upturn</a></li>
@@ -200,9 +200,9 @@ redirect_from:
   <li><a href="https://finance.yahoo.com/markets/crypto/articles/binance-6-3-billion-hack-083916125.html">Yahoo Finance</a></li>
   <li><a href="https://www.tokenpost.com/news/technology/44756">TokenPost (44756)</a>, <a href="https://www.tokenpost.com/news/technology/44715">TokenPost (44715)</a>, <a href="https://www.bitbase.com/news/binance-buys-back-stolen-altcoins-after-hack">Bitbase</a> (dẫn trong dữ kiện về dự trữ và mua lại)</li>
   <li>Bối cảnh Bybit 2025: <a href="https://ic3.gov/psa/2025/psa250226">FBI IC3 PSA I-022625</a>, <a href="https://thehackernews.com/2025/02/bybit-hack-traced-to-safewallet-supply.html">The Hacker News</a></li>
-  <li><a href="https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency">U.S. DOJ (12/11/2026)</a> — xác nhận FBI quy kết TraderTraitor &amp; thu giữ &gt;1,2 tỷ USD</li>
-  <li><a href="https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/">Elliptic (20/11/2026)</a> &amp; <a href="https://www.theblock.co/news/markets/2026-11-20-binance-hack-laundering-ramps-up-149-million-bitcoin-mixed-coinjoins-elliptic-444758">The Block (20/11)</a> — rửa tiền 860M ETH &amp; 2.310 BTC Coinjoin</li>
-  <li><a href="https://cryptobriefing.com/binance-hack-frozen-funds-recovery/">Crypto Briefing (20/11)</a> &amp; <a href="https://www.altcoinbuzz.io/binance-won-a-6-5b-freezing-order-what-does-it-actually-do">Altcoin Buzz (20/11)</a> — 2,82B phong tỏa vs 32M thu hồi, chi tiết lệnh ADGM</li>
+  <li><a href="https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency">U.S. DOJ (12/11/2026)</a> - xác nhận FBI quy kết TraderTraitor &amp; thu giữ &gt;1,2 tỷ USD</li>
+  <li><a href="https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/">Elliptic (20/11/2026)</a> &amp; <a href="https://www.theblock.co/news/markets/2026-11-20-binance-hack-laundering-ramps-up-149-million-bitcoin-mixed-coinjoins-elliptic-444758">The Block (20/11)</a> - rửa tiền 860M ETH &amp; 2.310 BTC Coinjoin</li>
+  <li><a href="https://cryptobriefing.com/binance-hack-frozen-funds-recovery/">Crypto Briefing (20/11)</a> &amp; <a href="https://www.altcoinbuzz.io/binance-won-a-6-5b-freezing-order-what-does-it-actually-do">Altcoin Buzz (20/11)</a> - 2,82B phong tỏa vs 32M thu hồi, chi tiết lệnh ADGM</li>
 </ul>
 <h3>Không đọc được hoặc chỉ thấy đoạn trích</h3>
 <ul>

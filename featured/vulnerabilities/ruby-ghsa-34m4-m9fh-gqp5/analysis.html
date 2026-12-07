@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Ruby ruby2ßhell (CVE-2026-132825 / GHSA-34m4-m9fh-gqp5) — Tóm tắt trực quan & Trạng thái bản vá"
+title: "Ruby ruby2ßhell (CVE-2026-132825 / GHSA-34m4-m9fh-gqp5) - Tóm tắt trực quan & Trạng thái bản vá"
 description: "Tổng quan ngắn gọn qua sơ đồ về ruby2ßhell (CVE-2026-132825 / GHSA-34m4-m9fh-gqp5): cơ chế tràn heap 1 byte trên Ruby 2.4.0–4.0.9, bản vá 3.3.14 / 3.4.13 / 4.0.10 và cách xử lý nhanh."
 image: "/featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/ruby2shell-og.png"
 category: "Phân tích lỗ hổng"
@@ -8,7 +8,7 @@ redirect_from:
   - /featured/ruby-ghsa-34m4-m9fh-gqp5/analysis/
 ---
 <div class="report-header">
-  <h1>Ruby "ruby2ßhell" (CVE-2026-132825 / GHSA-34m4-m9fh-gqp5) — Tổng quan qua sơ đồ</h1>
+  <h1>Ruby "ruby2ßhell" (CVE-2026-132825 / GHSA-34m4-m9fh-gqp5) - Tổng quan qua sơ đồ</h1>
   <p class="sub">Công bố: <strong>2026-11-18</strong> · Cập nhật đến <strong>2026-11-25</strong> · Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a> · Mức độ: <span class="badge crit">Critical</span> · CVSS v3.1: <strong>9.8</strong> (RH) / <strong>8.1</strong> (AL) / <strong>7.4</strong> (MITRE).</p>
 </div>
 
@@ -50,7 +50,7 @@ redirect_from:
 <ul>
   <li><strong>Chuyện gì xảy ra?</strong> Khi Ruby chuyển ký tự "ß" sang chữ hoa ("SS") trong một số bảng mã cũ, bộ đệm bị tính thiếu nên ghi tràn 1 byte sang vùng nhớ kế bên, có thể làm sập ứng dụng hoặc thực thi mã từ xa (RCE).</li>
   <li><strong>Ai bị ảnh hưởng?</strong> Hệ thống chạy Ruby 2.4.0–4.0.9 (gồm cả Rails, Sinatra classic và sản phẩm đóng gói sẵn Ruby như GitLab, GHES, Mastodon, Discourse).</li>
-  <li><strong>Đã vá được chưa?</strong> Có — Ruby, Docker Hub, các distro Linux, cloud (AWS/Heroku/Render) và hầu hết sản phẩm tự host lớn đều đã có bản vá tính đến 2026-11-25.</li>
+  <li><strong>Đã vá được chưa?</strong> Có - Ruby, Docker Hub, các distro Linux, cloud (AWS/Heroku/Render) và hầu hết sản phẩm tự host lớn đều đã có bản vá tính đến 2026-11-25.</li>
   <li><strong>Cần làm gì ngay?</strong> Ưu tiên nâng cấp các dịch vụ lộ internet trước khi Veria Labs công bố PoC RCE (dự kiến từ 2026-11-25 trở đi), sau đó kiểm tra lại phiên bản Ruby thực chạy.</li>
 </ul>
 </section>
@@ -173,7 +173,7 @@ docker ps -q | xargs -I{} sh -c 'docker exec {} ruby -v 2&gt;/dev/null'
 </ol>
 
 <h3>Cách 2: Biện pháp tạm thời &amp; phòng thủ chiều sâu (khi chưa thể nâng cấp ngay)</h3>
-<blockquote class="callout"><p><code>ruby-lang.org</code> và các nhà phát triển sản phẩm khuyến nghị nâng cấp lên bản Ruby/vendor đã vá làm biện pháp triệt để; <strong>Cloudflare</strong> và <strong>CrowdSec</strong> đã phát hành luật WAF cho <code>CVE-2026-132825</code>. Các biện pháp thu hẹp truy cập, lọc bảng mã 1-byte và rà soát log dưới đây là khuyến nghị phòng thủ chiều sâu tạm thời của PiraGo — <strong>không thay thế việc nâng cấp Ruby</strong>.</p></blockquote>
+<blockquote class="callout"><p><code>ruby-lang.org</code> và các nhà phát triển sản phẩm khuyến nghị nâng cấp lên bản Ruby/vendor đã vá làm biện pháp triệt để; <strong>Cloudflare</strong> và <strong>CrowdSec</strong> đã phát hành luật WAF cho <code>CVE-2026-132825</code>. Các biện pháp thu hẹp truy cập, lọc bảng mã 1-byte và rà soát log dưới đây là khuyến nghị phòng thủ chiều sâu tạm thời của PiraGo - <strong>không thay thế việc nâng cấp Ruby</strong>.</p></blockquote>
 <ol>
   <li><strong>Thu hẹp bề mặt tiếp cận:</strong> đưa các dịch vụ nội bộ (Rails/Sinatra, GitLab, GHES, OpenProject) ra sau VPN, IP allow-list hoặc SSO nếu chưa cần mở công khai trên internet.</li>
   <li><strong>Bật WAF chặn tạm thời:</strong> kích hoạt rule bảo vệ <code>CVE-2026-132825</code> trên <strong>Cloudflare</strong> (gói Free &amp; Managed) hoặc <strong>CrowdSec</strong>.</li>

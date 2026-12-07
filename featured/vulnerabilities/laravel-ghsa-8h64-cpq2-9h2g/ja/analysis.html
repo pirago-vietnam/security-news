@@ -1,14 +1,14 @@
 ---
 layout: default
 lang: ja
-title: "Laravel Framework（GHSA-8h64-cpq2-9h2g）— TransformsRequest の JSON 処理による CPU/メモリ枯渇 DoS（CVSS 7.5）"
+title: "Laravel Framework（GHSA-8h64-cpq2-9h2g）- TransformsRequest の JSON 処理による CPU/メモリ枯渇 DoS（CVSS 7.5）"
 description: "Laravel Framework の標準ミドルウェア TransformsRequest（TrimStrings / ConvertEmptyStringsToNull）における DoS 脆弱性 GHSA-8h64-cpq2-9h2g（CVSS 3.1 7.5）の技術詳細、影響範囲、12.74.0 / 13.38.0+ への更新手順。"
 image: "/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/laravel-json-dos-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/
 ---
 <div class="report-header">
-  <h1>Laravel Framework GHSA-8h64-cpq2-9h2g — TransformsRequest の JSON 処理による DoS</h1>
+  <h1>Laravel Framework GHSA-8h64-cpq2-9h2g - TransformsRequest の JSON 処理による DoS</h1>
   <p class="sub">公開日：<strong>2026-11-23</strong>（CVE 未採番）· <strong>2026年11月27日</strong> 時点。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。重大度：<span class="badge high">高（High）</span>（CVSS v3.1 <strong>7.5</strong> · <code>AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code>）。</p>
 </div>
 
@@ -120,13 +120,13 @@ permalink: /ja/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/
   <rect x="0" y="108" width="6" height="36" rx="3" fill="var(--crit)"/>
   <text x="16" y="131" font-size="12.5" font-weight="700" fill="currentColor">Laravel 11.x</text>
   <text x="170" y="131" font-size="12" fill="var(--crit)" font-weight="700">全バージョン（11.57.2 でも未修正確認）</text>
-  <text x="430" y="131" font-size="12" fill="var(--crit)" font-weight="700">EOL（2026-03-12）— 修正版なし</text>
+  <text x="430" y="131" font-size="12" fill="var(--crit)" font-weight="700">EOL（2026-03-12）- 修正版なし</text>
 
   <rect class="box" x="0" y="150" width="740" height="36" rx="6"/>
   <rect x="0" y="150" width="6" height="36" rx="3" fill="var(--crit)"/>
   <text x="16" y="173" font-size="12.5" font-weight="700" fill="currentColor">Laravel 10.x 以前</text>
   <text x="170" y="173" font-size="12" fill="var(--crit)" font-weight="700">全バージョン</text>
-  <text x="430" y="173" font-size="12" fill="var(--crit)" font-weight="700">EOL — 修正版なし</text>
+  <text x="430" y="173" font-size="12" fill="var(--crit)" font-weight="700">EOL - 修正版なし</text>
 </svg>
 <figcaption><code>laravel/framework</code> リポジトリのタグ・コミット直接照合結果（2026-11-27 時点）。</figcaption>
 </figure>
@@ -156,7 +156,7 @@ permalink: /ja/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/
   <text x="424" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">11.x 以前</text>
 
   <rect class="box" x="446" y="16" width="294" height="176" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
-  <text x="593" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">EOL 系統 — 修正版なし</text>
+  <text x="593" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">EOL 系統 - 修正版なし</text>
   <text x="593" y="108" text-anchor="middle" font-size="11" class="mut">12.74.0+ または 13.39.0+ へ移行</text>
   <text x="593" y="126" text-anchor="middle" font-size="11" class="mut">＋ WAF/プロキシでボディ上限を設定</text>
 

@@ -2,7 +2,7 @@
 layout: default
 image: "/featured/incidents/binance/binance-incident-og.png"
 lang: ja
-title: "Binance（約63億米ドル流出）— DevOps 端末侵害からサービスコンテナへ到達"
+title: "Binance（約63億米ドル流出）- DevOps 端末侵害からサービスコンテナへ到達"
 description: "2026年11月25日更新：Binance 約63.4億ドル流出事案の最新経緯（11/23 米司法省が11億ドル超 USDC 没収訴訟を提起し押収・凍結総額29億ドル超に、3,930 BTC / 2.47億ドル Coinjoin 洗浄、Mandiant 等による独立監査、ADGM 12/1審理）"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/binance/binance_security_incident_report/
@@ -10,7 +10,7 @@ redirect_from:
   - /ja/featured/binance/binance_security_incident_report/
 ---
 <div class="report-header">
-  <h1>Binance（約63億米ドル流出）— DevOps 端末侵害からサービスコンテナへ到達</h1>
+  <h1>Binance（約63億米ドル流出）- DevOps 端末侵害からサービスコンテナへ到達</h1>
   <p class="sub">発生・公開日：<strong>2026-10-29</strong> · <strong>2026年11月28日 時点：インシデントに伴う出金停止を全面解除（11/26）・100%資産補填完了。</strong>11月23日、米司法省が11億ドル超の USDC 民事没収訴訟を提起（押収・凍結・返還累計<strong>29億ドル超</strong>）、ADGM 裁判所は11/30開示期限・12/1審理を設定。Elliptic（11/26更新）によると CoinJoin 洗浄は少なくとも<strong>6,330 BTC（3.89億ドル）</strong>に拡大。Binance は Mandiant・SlowMist・Verichains による事後監査を公表。月次レポート: <a href="{{ '/ja/monthly/2026-10/' | relative_url }}">2026年10月 セキュリティレポート</a>。</p>
 </div>
 
@@ -105,9 +105,9 @@ redirect_from:
 </ul>
 <h3>3.3. 11月調査で判明した多段階侵入チェーン</h3>
 <ul>
-  <li><strong>第1段階 — 初期偵察（2026年6月）<span class="badge med">報道</span>:</strong> Wallet DevOps エンジニアが AI コーディングツールを探していた際、トロイの木馬化された Homebrew を誤って導入。Binance は異常を検知し端末交換・認証情報ローテーションを行ったが、攻撃者はすでにチーム構成を把握していた。</li>
-  <li><strong>第2段階 — 偽装採用面接（2026年9月）<span class="badge med">報道</span>:</strong> 攻撃者は正規の求人サイト経由で別のエンジニアに接触し、架空企業のプロジェクトディレクターや人事担当を装ってビデオ面接を実施。業務 PC 上でコーディング課題を実行させ、macOS 上のトロイの木馬化 <code>pyenv</code> マルウェアを感染させた。</li>
-  <li><strong>第3段階 — 横展開と不正出金（10月20日〜29日）<span class="badge med">報道</span>:</strong> 侵害端末および社内 AI ツールを悪用して他の開発者端末へ横展開し、コンテナデプロイトークンを窃取。10月29日にウォレット署名サービスへ到達し、4時間未満で約63.4億ドルを出金した。</li>
+  <li><strong>第1段階 - 初期偵察（2026年6月）<span class="badge med">報道</span>:</strong> Wallet DevOps エンジニアが AI コーディングツールを探していた際、トロイの木馬化された Homebrew を誤って導入。Binance は異常を検知し端末交換・認証情報ローテーションを行ったが、攻撃者はすでにチーム構成を把握していた。</li>
+  <li><strong>第2段階 - 偽装採用面接（2026年9月）<span class="badge med">報道</span>:</strong> 攻撃者は正規の求人サイト経由で別のエンジニアに接触し、架空企業のプロジェクトディレクターや人事担当を装ってビデオ面接を実施。業務 PC 上でコーディング課題を実行させ、macOS 上のトロイの木馬化 <code>pyenv</code> マルウェアを感染させた。</li>
+  <li><strong>第3段階 - 横展開と不正出金（10月20日〜29日）<span class="badge med">報道</span>:</strong> 侵害端末および社内 AI ツールを悪用して他の開発者端末へ横展開し、コンテナデプロイトークンを窃取。10月29日にウォレット署名サービスへ到達し、4時間未満で約63.4億ドルを出金した。</li>
 </ul>
 </section>
 
@@ -229,12 +229,12 @@ redirect_from:
 <p>本レポートは、報道とアナリストの記事に基づく二次情報です。Binance の公式発表ページは見出し（Security Incident Update (2026-10-30)）のみで本文を読めませんでした。再確認は一次情報で行ってください。</p>
 <h3>読めた情報源</h3>
 <ul>
-  <li><a href="https://www.binance.com/en/support/announcement/detail/95c463396a034f1ab3994814225e6d69" target="_blank" rel="noopener noreferrer">Binance 公式発表（2026年11月26日）</a> — 出金停止措置の全面解除（<a href="https://financefeeds.com/binance-ends-withdrawal-suspension-after-6-3-billion-hack/" target="_blank" rel="noopener noreferrer">FinanceFeeds 11/27</a>）</li>
-  <li><a href="https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/" target="_blank" rel="noopener noreferrer">Elliptic（2026年11月26日 13:00 UTC 更新）</a> — 11チェーン64.3億ドル、16チェーン洗浄・6,330 BTC CoinJoin</li>
-  <li><a href="https://www.justice.gov/opa/pr/united-states-files-action-recover-more-1-billion-cryptocurrency-assets-stolen-north-korean" target="_blank" rel="noopener noreferrer">米司法省 DOJ（2026年11月23日）</a> — 11億ドル超 USDC 没収訴訟（凍結・押収累計29億ドル超）</li>
-  <li><a href="https://www.gibsondunn.com/gibson-dunn-secures-6-5-billion-worldwide-freezing-order-for-binance/" target="_blank" rel="noopener noreferrer">Gibson Dunn（11月23日）</a>・<a href="https://fountaincourt.uk/2026/11/binance-secures-largest-freezing-injunction-ever-granted-from-adgm-court-following-cryptoasset-fraud/" target="_blank" rel="noopener noreferrer">Fountain Court（11月23日）</a> — ADGM 65億ドル凍結命令</li>
-  <li><a href="https://decrypt.co/383844/north-korea-247-million-binance-hack-bitcoin-mixers" target="_blank" rel="noopener noreferrer">Decrypt / Elliptic（11月23日）</a> — 3,930 BTC（2.47億ドル）Coinjoin 洗浄と THORChain 再開</li>
-  <li><a href="https://www.binance.com/en/square/post/391477004415089" target="_blank" rel="noopener noreferrer">Binance Square（11月23日）</a> — Mandiant・SlowMist・Verichains による独立監査</li>
+  <li><a href="https://www.binance.com/en/support/announcement/detail/95c463396a034f1ab3994814225e6d69" target="_blank" rel="noopener noreferrer">Binance 公式発表（2026年11月26日）</a> - 出金停止措置の全面解除（<a href="https://financefeeds.com/binance-ends-withdrawal-suspension-after-6-3-billion-hack/" target="_blank" rel="noopener noreferrer">FinanceFeeds 11/27</a>）</li>
+  <li><a href="https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/" target="_blank" rel="noopener noreferrer">Elliptic（2026年11月26日 13:00 UTC 更新）</a> - 11チェーン64.3億ドル、16チェーン洗浄・6,330 BTC CoinJoin</li>
+  <li><a href="https://www.justice.gov/opa/pr/united-states-files-action-recover-more-1-billion-cryptocurrency-assets-stolen-north-korean" target="_blank" rel="noopener noreferrer">米司法省 DOJ（2026年11月23日）</a> - 11億ドル超 USDC 没収訴訟（凍結・押収累計29億ドル超）</li>
+  <li><a href="https://www.gibsondunn.com/gibson-dunn-secures-6-5-billion-worldwide-freezing-order-for-binance/" target="_blank" rel="noopener noreferrer">Gibson Dunn（11月23日）</a>・<a href="https://fountaincourt.uk/2026/11/binance-secures-largest-freezing-injunction-ever-granted-from-adgm-court-following-cryptoasset-fraud/" target="_blank" rel="noopener noreferrer">Fountain Court（11月23日）</a> - ADGM 65億ドル凍結命令</li>
+  <li><a href="https://decrypt.co/383844/north-korea-247-million-binance-hack-bitcoin-mixers" target="_blank" rel="noopener noreferrer">Decrypt / Elliptic（11月23日）</a> - 3,930 BTC（2.47億ドル）Coinjoin 洗浄と THORChain 再開</li>
+  <li><a href="https://www.binance.com/en/square/post/391477004415089" target="_blank" rel="noopener noreferrer">Binance Square（11月23日）</a> - Mandiant・SlowMist・Verichains による独立監査</li>
   <li><a href="https://techcrunch.com/2026/10/29/binance-pauses-withdrawals-as-hackers-suspected-of-stealing-billions-in-crypto/" target="_blank" rel="noopener noreferrer">TechCrunch</a></li>
   <li><a href="https://www.helpnetsecurity.com/2026/10/30/binance-crypto-hack/" target="_blank" rel="noopener noreferrer">Help Net Security</a></li>
   <li><a href="https://businessupturn.com/finance/cryptocurrency/binance-withdrawals-to-resume-within-48-hours-says-yi-he-after-record-6-36-billion-crypto-hack/" target="_blank" rel="noopener noreferrer">Business Upturn</a></li>
@@ -245,9 +245,9 @@ redirect_from:
   <li><a href="https://www.cbsnews.com/news/binance-hack-north-korea/" target="_blank" rel="noopener noreferrer">CBS News</a>、<a href="https://finance.yahoo.com/markets/crypto/articles/binance-6-3-billion-hack-083916125.html" target="_blank" rel="noopener noreferrer">Yahoo Finance</a></li>
   <li><a href="https://www.tokenpost.com/news/technology/44756" target="_blank" rel="noopener noreferrer">TokenPost (44756)</a>、<a href="https://www.tokenpost.com/news/technology/44715" target="_blank" rel="noopener noreferrer">TokenPost (44715)</a>、<a href="https://www.bitbase.com/news/binance-buys-back-stolen-altcoins-after-hack" target="_blank" rel="noopener noreferrer">Bitbase</a>（検索要約を含む）</li>
   <li>過去事例（Bybit）: <a href="https://ic3.gov/psa/2025/psa250226" target="_blank" rel="noopener noreferrer">FBI IC3 PSA</a>、<a href="https://thehackernews.com/2025/02/bybit-hack-traced-to-safewallet-supply.html" target="_blank" rel="noopener noreferrer">The Hacker News</a></li>
-  <li><a href="https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency" target="_blank" rel="noopener noreferrer">米司法省 DOJ（2026年11月12日）</a> — FBI による TraderTraitor 特定・12億ドル超押収の公式発表</li>
-  <li><a href="https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/" target="_blank" rel="noopener noreferrer">Elliptic（2026年11月20日）</a>・<a href="https://www.theblock.co/news/markets/2026-11-20-binance-hack-laundering-ramps-up-149-million-bitcoin-mixed-coinjoins-elliptic-444758" target="_blank" rel="noopener noreferrer">The Block（11月20日）</a> — 8.6億ドル相当 ETH 移動および 2,310 BTC Coinjoin 分析</li>
-  <li><a href="https://cryptobriefing.com/binance-hack-frozen-funds-recovery/" target="_blank" rel="noopener noreferrer">Crypto Briefing（11月20日）</a>・<a href="https://www.altcoinbuzz.io/binance-won-a-6-5b-freezing-order-what-does-it-actually-do" target="_blank" rel="noopener noreferrer">Altcoin Buzz（11月20日）</a> — 凍結28.2億ドル対回収3,200万ドル、ADGM 命令詳細</li>
+  <li><a href="https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency" target="_blank" rel="noopener noreferrer">米司法省 DOJ（2026年11月12日）</a> - FBI による TraderTraitor 特定・12億ドル超押収の公式発表</li>
+  <li><a href="https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/" target="_blank" rel="noopener noreferrer">Elliptic（2026年11月20日）</a>・<a href="https://www.theblock.co/news/markets/2026-11-20-binance-hack-laundering-ramps-up-149-million-bitcoin-mixed-coinjoins-elliptic-444758" target="_blank" rel="noopener noreferrer">The Block（11月20日）</a> - 8.6億ドル相当 ETH 移動および 2,310 BTC Coinjoin 分析</li>
+  <li><a href="https://cryptobriefing.com/binance-hack-frozen-funds-recovery/" target="_blank" rel="noopener noreferrer">Crypto Briefing（11月20日）</a>・<a href="https://www.altcoinbuzz.io/binance-won-a-6-5b-freezing-order-what-does-it-actually-do" target="_blank" rel="noopener noreferrer">Altcoin Buzz（11月20日）</a> - 凍結28.2億ドル対回収3,200万ドル、ADGM 命令詳細</li>
 </ul>
 <h3>読めなかった、またはスニペットのみの情報源</h3>
 <ul>

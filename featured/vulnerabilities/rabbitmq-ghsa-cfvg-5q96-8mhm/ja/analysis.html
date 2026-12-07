@@ -1,7 +1,7 @@
 ---
 layout: default
 lang: ja
-title: "RabbitMQ OAuth2（GHSA-cfvg-5q96-8mhm）— 管理インターフェースの認証回避"
+title: "RabbitMQ OAuth2（GHSA-cfvg-5q96-8mhm）- 管理インターフェースの認証回避"
 description: "特定の管理画面設定で、未認証の利用者に特権 OAuth2 トークンが発行される可能性があります。修正版は 4.4.1、4.3.8、4.2.13 です。"
 image: "/featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/rabbitmq-oauth2-og.png"
 category: "脆弱性分析"
@@ -76,7 +76,7 @@ kubectl -n "$NS" exec "$POD" -c rabbitmq -- rabbitmq-diagnostics server_version<
 <section class="an-sec">
   <h2 id="remediation">4. 恒久対策・暫定対策</h2>
   {% include rabbitmq-analysis-figure.html kind='remediation' labels='棚卸し~バージョンと構成~high|準備~バックアップ・定足数~high|順次更新~同期を待って次へ~high|確認~バージョン・疎通~low' note_title='すぐに更新できない場合（暫定対策）' note='シークレットを削除するか、管理ポートの手前で認証を必須にする。' caption='更新の流れ：次のノードへ進む前に、正常性とクォーラムを維持できることを確認します。' %}
-  <h3>方法1 — 更新、再起動、確認</h3>
+  <h3>方法1 - 更新、再起動、確認</h3>
   <ol class="featured-steps">
     <li><strong>棚卸し：</strong>全ノードの稼働バージョンと管理画面の OAuth2 構成を確認します。系列ごとに承認済みの修正版を選び、先に点検する環境を決めます。</li>
     <li><strong>準備：</strong><a href="https://www.rabbitmq.com/docs/backup" target="_blank" rel="noopener noreferrer">RabbitMQ の手順</a>に従ってバックアップを取り、Erlang との互換性、機能フラグ、サポートされる更新経路を確認します。複数ノードを同時に止めず、クォーラムの事前チェックが失敗した場合は作業を中断します。</li>
@@ -106,7 +106,7 @@ kubectl -n "$NS" exec "$POD" -c rabbitmq -- rabbitmq-diagnostics check_running</
     </li>
     <li><strong>確認：</strong>各ノードで稼働バージョン、クラスタの状態、レプリカの同期を確認します。正規のテストアカウントでログイン・更新・権限境界を確認し、テストキューでアプリから送受信できることも確かめます。旧版の再起動やキャッシュ削除では修正されません。</li>
   </ol>
-  <h3>方法2 — すぐ更新できない場合</h3>
+  <h3>方法2 - すぐ更新できない場合</h3>
   <blockquote class="callout"><strong>RabbitMQ の推奨：</strong>配備元の設定から <code>management.oauth_client_secret</code> を削除するか、管理ポートの手前で認証を必須にします。IdP がシークレットを要求する場合、削除するとログインやトークン更新ができなくなる可能性があります。事前にテストし、管理者用の代替経路を安全に確保してください。</blockquote>
   <p><strong>追加の防御：</strong>管理ポートは認証付きのリバースプロキシか信頼済み管理ネットワークからのみ接続可能とし、ファイアウォールや NetworkPolicy で直接アクセスを遮断します。プロキシ経由では、未認証アクセスが拒否され、正規管理者がログインできることを確認します。TLS やパターン照合だけの WAF ルールは認証の代わりになりません。</p>
   <p><strong>更新後の調査：</strong>IdP、プロキシ、RabbitMQ のログを照合し、不審なトークン発行、新規アカウントや権限、予定外のリソース変更を調べます。侵害の兆候があればログを保全し、関連トークンを失効させ、アカウントと権限を点検します。更新だけでは以前の変更は取り消されません。</p>
@@ -123,8 +123,8 @@ kubectl -n "$NS" exec "$POD" -c rabbitmq -- rabbitmq-diagnostics check_running</
 <section class="an-sec">
   <h2 id="sources">6. 参考情報</h2>
   <ul>
-    <li><a href="https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm" target="_blank" rel="noopener noreferrer">RabbitMQ — GHSA-cfvg-5q96-8mhm</a>（一次情報）</li>
-    <li><a href="https://www.rabbitmq.com/docs/upgrade" target="_blank" rel="noopener noreferrer">RabbitMQ — アップグレードガイド</a> · <a href="https://www.rabbitmq.com/docs/management" target="_blank" rel="noopener noreferrer">管理インターフェースの設定</a></li>
-    <li><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank" rel="noopener noreferrer">The Hacker News — 関連記事</a>（二次情報。影響範囲と修正版は RabbitMQ の情報を参照）</li>
+    <li><a href="https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm" target="_blank" rel="noopener noreferrer">RabbitMQ - GHSA-cfvg-5q96-8mhm</a>（一次情報）</li>
+    <li><a href="https://www.rabbitmq.com/docs/upgrade" target="_blank" rel="noopener noreferrer">RabbitMQ - アップグレードガイド</a> · <a href="https://www.rabbitmq.com/docs/management" target="_blank" rel="noopener noreferrer">管理インターフェースの設定</a></li>
+    <li><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank" rel="noopener noreferrer">The Hacker News - 関連記事</a>（二次情報。影響範囲と修正版は RabbitMQ の情報を参照）</li>
   </ul>
 </section>

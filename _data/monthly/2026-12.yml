@@ -14,8 +14,8 @@ h1:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 sub:
-  vi: 'Số liệu tính đến <strong>2026-12-04</strong> — Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30-11 đến 04-12-2026.'
-  ja: '<strong>2026年12月4日</strong>時点の情報です — 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月4日の国内・海外インシデントを統合。'
+  vi: 'Số liệu tính đến <strong>2026-12-04</strong> - Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30-11 đến 04-12-2026.'
+  ja: '<strong>2026年12月4日</strong>時点の情報です - 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月4日の国内・海外インシデントを統合。'
 placeholder:
   vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: Laravel, mysql2, cross-spawn, Chrome, AWS, Next.js, Spring Boot, Rakuten)...'
   ja: '🔍 CVE、フレームワーク、インシデントで検索（例: Laravel, mysql2, cross-spawn, Chrome, AWS, Next.js, Spring Boot, 楽天証券）...'
@@ -25,8 +25,8 @@ scope:
 
 tldr:
   title:
-    vi: 'TL;DR — Đánh giá chung đầu tháng 12/2026'
-    ja: 'TL;DR — 2026年12月初旬 総括評価'
+    vi: 'TL;DR - Đánh giá chung đầu tháng 12/2026'
+    ja: 'TL;DR - 2026年12月初旬 総括評価'
   summary:
     vi: 'Tuần đầu tháng 12/2026 ghi nhận đợt công bố <strong>9 CVE của Laravel</strong>, lỗ hổng <strong>SQLi trên mysql2</strong>, lỗi command injection trên <strong>npm cross-spawn</strong>, bản vá lớn của <strong>Chrome 158</strong> (229 lỗi), 4 bản tin bảo mật từ <strong>AWS</strong> cùng <strong>làn sóng sự cố tại Nhật Bản &amp; Toàn cầu</strong>. Các team kỹ thuật &amp; PM cần ưu tiên 4 nhóm hành động:'
     ja: '2026年12月第1週は、<strong>Laravel 9件のCVE</strong>、<strong>mysql2 SQLi</strong>、<strong>npm cross-spawn コマンド注入</strong>、<strong>Chrome 158 大規模修正</strong>（229件）、<strong>AWS セキュリティ情報4件</strong>、および<strong>国内・海外の大規模情報流出連鎖</strong>が重なりました。以下の4領域を優先対応してください：'
@@ -51,8 +51,8 @@ card:
   - sev: crit
     label: mysql2 (CVE-2026-139877)
     text:
-      vi: 'CVSS 4.0: <strong>9.1</strong> — Lỗi SQL Injection qua placeholder của <code>connection.query()</code> khi MySQL bật <code>NO_BACKSLASH_ESCAPES</code> (<code>mysql2 &le; 3.24.6</code>). Nâng lên <strong>3.25.0+</strong> (npm mới nhất: <code>3.26.0</code>) hoặc dùng <code>connection.execute()</code>. Xem <a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">phân tích</a>.'
-      ja: 'CVSS 4.0: <strong>9.1</strong> — MySQL で <code>NO_BACKSLASH_ESCAPES</code> 有効時に <code>connection.query()</code> で SQL インジェクション（<code>mysql2 &le; 3.24.6</code>）。<strong>3.25.0+</strong>（最新 <code>3.26.0</code>）へ更新または <code>connection.execute()</code> へ切替。<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">分析</a>を参照。'
+      vi: 'CVSS 4.0: <strong>9.1</strong> - Lỗi SQL Injection qua placeholder của <code>connection.query()</code> khi MySQL bật <code>NO_BACKSLASH_ESCAPES</code> (<code>mysql2 &le; 3.24.6</code>). Nâng lên <strong>3.25.0+</strong> (npm mới nhất: <code>3.26.0</code>) hoặc dùng <code>connection.execute()</code>. Xem <a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">phân tích</a>.'
+      ja: 'CVSS 4.0: <strong>9.1</strong> - MySQL で <code>NO_BACKSLASH_ESCAPES</code> 有効時に <code>connection.query()</code> で SQL インジェクション（<code>mysql2 &le; 3.24.6</code>）。<strong>3.25.0+</strong>（最新 <code>3.26.0</code>）へ更新または <code>connection.execute()</code> へ切替。<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">分析</a>を参照。'
   - sev: high
     label: Laravel (9 CVEs 12/2026)
     text:
@@ -61,8 +61,8 @@ card:
   - sev: crit
     label: Chrome 158 &amp; npm cross-spawn
     text:
-      vi: '<strong>Chrome</strong> (01-12) phát hành bản vá lớn <strong>229 lỗi</strong> (21 Critical, V8 15.8.62.84) lên <strong>158.0.8127.107/.108</strong>. <strong>npm cross-spawn</strong> (<code>CVE-2026-137199</code>, CVSS 4.0: 9.2) gây command injection trên Windows qua <code>cmd.exe</code> — cập nhật <strong>6.0.7+ / 7.1.0+</strong>.'
-      ja: '<strong>Chrome</strong>（12/1）は <strong>229件の脆弱性</strong>（Critical 21件、V8 15.8.62.84）を修正した <strong>158.0.8127.107/.108</strong> を公開。<strong>npm cross-spawn</strong>（<code>CVE-2026-137199</code>、CVSS 4.0: 9.2）は Windows 上の <code>cmd.exe</code> 経由でコマンド注入 — <strong>6.0.7+ / 7.1.0+</strong> へ更新。'
+      vi: '<strong>Chrome</strong> (01-12) phát hành bản vá lớn <strong>229 lỗi</strong> (21 Critical, V8 15.8.62.84) lên <strong>158.0.8127.107/.108</strong>. <strong>npm cross-spawn</strong> (<code>CVE-2026-137199</code>, CVSS 4.0: 9.2) gây command injection trên Windows qua <code>cmd.exe</code> - cập nhật <strong>6.0.7+ / 7.1.0+</strong>.'
+      ja: '<strong>Chrome</strong>（12/1）は <strong>229件の脆弱性</strong>（Critical 21件、V8 15.8.62.84）を修正した <strong>158.0.8127.107/.108</strong> を公開。<strong>npm cross-spawn</strong>（<code>CVE-2026-137199</code>、CVSS 4.0: 9.2）は Windows 上の <code>cmd.exe</code> 経由でコマンド注入 - <strong>6.0.7+ / 7.1.0+</strong> へ更新。'
   - sev: high
     label: AWS (2026-204..207-AWS)
     text:
@@ -303,8 +303,8 @@ sections:
       ja: '11月時点の GCP パッチ適用（Cloud Run / Vertex AI 等）を維持し、IAM を定期監査。'
 
 - title:
-    vi: '6. Sự cố liên quan Hạ tầng &amp; Ứng dụng (Incidents — Japan &amp; Global)'
-    ja: '6. インフラ・アプリ関連インシデント（Incidents — 国内＆海外）'
+    vi: '6. Sự cố liên quan Hạ tầng &amp; Ứng dụng (Incidents - Japan &amp; Global)'
+    ja: '6. インフラ・アプリ関連インシデント（Incidents - 国内＆海外）'
   type: provider
   rows:
   - name: Làn sóng sự cố Nhật Bản (29-11..02-12)

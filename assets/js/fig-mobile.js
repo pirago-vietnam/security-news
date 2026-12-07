@@ -360,7 +360,7 @@
           });
           var branch = makeEl('div', 'fig-m-branch');
           var bLabel = vLabel ? vLabel.text + ': ' : '';
-          var bText = child.texts.map(function (t) { return t.text; }).join(' — ');
+          var bText = child.texts.map(function (t) { return t.text; }).join(' - ');
           var branchCard = makeEl('div', 'fig-m-branch-pill', '↳ ' + bLabel + bText);
           if (isSemanticColor(child.stroke)) branchCard.style.borderColor = child.stroke;
           branch.appendChild(branchCard);

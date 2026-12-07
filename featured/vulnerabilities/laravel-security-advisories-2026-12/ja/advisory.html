@@ -1,14 +1,14 @@
 ---
 layout: default
 lang: ja
-title: "Laravel Framework（2026年12月公開 5件の CVE：CVE-2026-142610, 142612, 142634, 142636, 142650）— DoS、Sanctum 認証不備、PostgreSQL SQLi、$guarded 回避"
+title: "Laravel Framework（2026年12月公開 5件の CVE：CVE-2026-142610, 142612, 142634, 142636, 142650）- DoS、Sanctum 認証不備、PostgreSQL SQLi、$guarded 回避"
 description: "2026年12月2日に CVE.org/NVD で公開された laravel/framework の 5 件の CVE（DoS High 2件・CVSS 7.5、Sanctum 認証不備・PostgreSQL JSON SQLi・mass-assignment $guarded 回避の Medium 3件）の影響範囲と 12.74.0+ / 13.44.1+ への更新手順。"
 image: "/featured/vulnerabilities/laravel-security-advisories-2026-12/laravel-advisories-2026-12-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/
 ---
 <div class="report-header">
-  <h1>Laravel Framework — 2026年12月公開 5件の CVE まとめ：DoS、Sanctum 認証不備、PostgreSQL SQLi、<code>$guarded</code> 回避</h1>
+  <h1>Laravel Framework - 2026年12月公開 5件の CVE まとめ：DoS、Sanctum 認証不備、PostgreSQL SQLi、<code>$guarded</code> 回避</h1>
   <p class="sub">公開日：<strong>2026-12-02</strong>（GitHub アドバイザリは 2026-11-18〜2026-11-25 公開、CVE.org・NVD は 2026-12-02 公開）· <strong>2026-12-03</strong>時点 · 一覧：<a href="{{ '/ja/vulnerabilities/' | relative_url }}">脆弱性アーカイブ</a>。重大度：<span class="badge high">高（High）</span>（CVSS v3.1 最大 <strong>7.5</strong>）。</p>
 </div>
 
@@ -172,13 +172,13 @@ permalink: /ja/featured/vulnerabilities/laravel-security-advisories-2026-12/advi
   <rect x="0" y="104" width="6" height="34" rx="3" fill="var(--crit)"/>
   <text x="16" y="125" font-size="12.5" font-weight="700" fill="currentColor">Laravel 11.x</text>
   <text x="165" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">影響あり</text>
-  <text x="415" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">EOL（2026-03-12）— 修正版なし</text>
+  <text x="415" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">EOL（2026-03-12）- 修正版なし</text>
 
   <rect class="box" x="0" y="144" width="740" height="34" rx="6"/>
   <rect x="0" y="144" width="6" height="34" rx="3" fill="var(--crit)"/>
   <text x="16" y="165" font-size="12.5" font-weight="700" fill="currentColor">Laravel 10.x 以下</text>
   <text x="165" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">サポート終了</text>
-  <text x="415" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">EOL — 12.x / 13.x へのアップグレードが必要</text>
+  <text x="415" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">EOL - 12.x / 13.x へのアップグレードが必要</text>
 </svg>
 <figcaption>Composer パッケージ <code>laravel/framework</code> における 5件の CVE の一括修正バージョン。</figcaption>
 </figure>
@@ -242,7 +242,7 @@ permalink: /ja/featured/vulnerabilities/laravel-security-advisories-2026-12/advi
   <text x="428" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">≤ 11.x</text>
 
   <rect class="box" x="450" y="16" width="290" height="176" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
-  <text x="595" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">EOL 系列 — 修正版なし</text>
+  <text x="595" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">EOL 系列 - 修正版なし</text>
   <text x="595" y="106" text-anchor="middle" font-size="11" class="mut">各 CVE 向けの暫定策を適用し</text>
   <text x="595" y="124" text-anchor="middle" font-size="11" class="mut">12.x / 13.x への移行を計画</text>
 
@@ -326,10 +326,10 @@ php artisan octane:reload
 <h3>方法2：CVE 別の暫定対策・多層防御（更新までのつなぎ）</h3>
 <blockquote class="callout"><p><strong>公式見解との区別：</strong><code>CVE-2026-142610</code> と <code>CVE-2026-142636</code> には公式 GitHub アドバイザリ記載の回避策があります。残る 3 件（<code>142612</code>, <code>142634</code>, <code>142650</code>）には更新以外の公式回避策がないため、以下は多層防御（Defense-in-Depth）としての緩和策です。</p></blockquote>
 <ol class="featured-steps">
-  <li><strong><code>CVE-2026-142610</code>（バリデーション DoS — 公式回避策）：</strong><code>multiple_of</code> や <code>gt</code>/<code>gte</code>/<code>lt</code>/<code>lte</code> の前に <code>bail</code> と範囲制限（<code>min</code>/<code>max</code>/<code>between</code>）を置き、PHP の <code>memory_limit</code> も適切に設定します：
+  <li><strong><code>CVE-2026-142610</code>（バリデーション DoS - 公式回避策）：</strong><code>multiple_of</code> や <code>gt</code>/<code>gte</code>/<code>lt</code>/<code>lte</code> の前に <code>bail</code> と範囲制限（<code>min</code>/<code>max</code>/<code>between</code>）を置き、PHP の <code>memory_limit</code> も適切に設定します：
     <pre><code class="language-php">'quantity' =&gt; ['bail', 'numeric', 'min:0', 'max:100000', 'multiple_of:2'],</code></pre>
   </li>
-  <li><strong><code>CVE-2026-142636</code>（リレーション内の Sanctum 参照 — 公式回避策）：</strong>リレーション定義内で認証ユーザーを解決せず、事前にユーザー ID を取得して Eager Load のクロージャへ明示的に渡します：
+  <li><strong><code>CVE-2026-142636</code>（リレーション内の Sanctum 参照 - 公式回避策）：</strong>リレーション定義内で認証ユーザーを解決せず、事前にユーザー ID を取得して Eager Load のクロージャへ明示的に渡します：
     <pre><code class="language-php">$userId = auth('sanctum')-&gt;id();
 $posts = Post::with(['likes' =&gt; fn ($q) =&gt; $q-&gt;where('user_id', $userId)])-&gt;get();</code></pre>
   </li>

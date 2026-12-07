@@ -1,4 +1,4 @@
-# RULES — Quy chuẩn Layout & Format cho Trang Sự cố & Lỗ hổng (`featured/`)
+# RULES - Quy chuẩn Layout & Format cho Trang Sự cố & Lỗ hổng (`featured/`)
 
 Tài liệu này mô tả cấu trúc layout, CSS, dàn bài và quy trình chuẩn khi tạo mới hoặc cập nhật các trang **Phân tích lỗ hổng** (`vulnerability`) và **Báo cáo sự cố** (`incident`) trong thư mục `featured/` của PiraGo Security News.
 
@@ -26,7 +26,7 @@ Mỗi case đặt trong `featured/<type>/<case-slug>/` (`<type>` là `vulnerabil
 ```yaml
 ---
 layout: default
-title: "<Tên đối tượng / CVE> — <Tóm tắt ngắn tác động>"
+title: "<Tên đối tượng / CVE> - <Tóm tắt ngắn tác động>"
 description: "<Mô tả SEO 1–2 câu: phạm vi, nguyên nhân chính, bản vá / trạng thái>"
 image: "/featured/<type>/<case-slug>/<name>-og.png"
 category: "Phân tích lỗ hổng"   # hoặc "Sự cố an ninh" / "Sự cố vận hành"
