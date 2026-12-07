@@ -1,0 +1,249 @@
+---
+layout: default
+lang: ja
+title: "Google Chrome（2026年12月）— 2027年3月15日に ECDSA P-256 CA 鍵の信頼を停止、X25519MLKEM768・MTCs 移行を加速"
+description: "2026年12月3日の Chrome セキュリティチーム発表の分析。2027年3月15日より ECDSA P-256（secp256r1）を使用する CA 鍵の信頼を停止し全画面警告を表示。証明書の入替、サーバー鍵の脱 P-256、X25519MLKEM768 有効化、Merkle Tree Certificates（MTCs）への備えを解説。"
+image: "/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/chrome-p256-ca-distrust-pqc-2026-12-og.png"
+category: "脆弱性分析"
+permalink: /ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/
+---
+<div class="report-header">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="sub">公開日：<strong>2026-12-03</strong> · <strong>2026-12-07</strong> 時点 · 出典：Chrome Security Team（Google Security Blog） · <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a> · <span class="badge crit">期限 2027-03-15</span></p>
+</div>
+
+<blockquote class="callout"><strong>最初に：</strong> <strong>2027年3月15日</strong>をもって、Google Chrome は <strong>ECDSA P-256（<code>secp256r1</code>）を使用する認証局（CA）鍵の信頼を停止</strong>します。P-256 CA に連鎖する TLS 証明書を使い続けるサイトには Chrome で<strong>全画面警告（<em>full-page interstitial</em>）</strong>が表示されるため、非 P-256 CA（理想は <strong>CNSA 1.0 準拠</strong>）発行の証明書へ差し替える必要があります。あわせてサーバー鍵の脱 P-256、ハイブリッド鍵交換 <code>X25519MLKEM768</code> の採用、2027年初頭からの <strong>Merkle Tree Certificates（MTCs）</strong>対応が推奨されています。本ページには攻撃コードは含まれません。</blockquote>
+
+<dl class="kpi-grid kpi-grid--terms">
+  <div class="kpi-card"><dt class="kpi-label">P-256 CA 信頼停止</dt><dd class="kpi-num crit">2027-03-15</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">未対応時の影響</dt><dd class="kpi-num crit">全画面警告表示</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">推奨ハイブリッド鍵交換</dt><dd class="kpi-num low">X25519MLKEM768</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">次世代 PQC 認証</dt><dd class="kpi-num high">MTCs（2027年初頭）</dd></div>
+</dl>
+
+<nav class="an-nav" aria-label="目次"><a href="#tldr">かんたん解説</a><a href="#summary">変更の要旨</a><a href="#scope">影響範囲</a><a href="#check">チェーン点検</a><a href="#remediation">対策手順</a><a href="#confidence">確度</a><a href="#sources">参考情報</a></nav>
+
+<section class="an-sec">
+  <h2 id="tldr">TL;DR（かんたん解説）</h2>
+  <ul>
+    <li><strong>何が起きた？</strong> 2026年12月3日、Google Chrome セキュリティチームが新たな暗号リスクへの切迫度を踏まえ、Web の PQC 移行を加速する方針を発表しました（12月2日の NSA/CISA 発表および <a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">Anthropic・OpenAI 共同声明</a>と連動）。</li>
+    <li><strong>どのような影響がある？</strong> <strong>2027年3月15日</strong>以降、Chrome は <strong>ECDSA P-256</strong> の CA 鍵に連鎖する Web サイト証明書をデフォルトで信頼しなくなり、アクセス時に全画面の警告画面を表示します。</li>
+    <li><strong>自分たちの環境は対象？</strong> 本番ドメインの TLS 証明書チェーン（ルート CA または中間 CA）に <strong>ECDSA P-256（<code>secp256r1</code> / <code>prime256v1</code>）</strong>が含まれる場合、またはサーバー鍵に P-256 を使い PQC ハイブリッド鍵交換が未設定の場合に影響します。</li>
+    <li><strong>PM・テックリードがやることは？</strong> 本番ドメインの証明書チェーンを確認させ、P-256 CA が含まれる場合は <strong>2027年3月15日</strong>までに CA・ホスティング事業者と連携して証明書を入れ替え、あわせて <code>X25519MLKEM768</code> 有効化を計画してください。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="summary">1. Chrome の HTTPS 安全化方針とタイムライン</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 166" role="img" aria-label="2027年3月15日の Chrome P-256 CA 信頼停止と影響フロー">
+      <defs>
+        <marker id="ch-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="14" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="83.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">P-256 CA 連鎖証明書</text>
+      <text x="83.5" y="64" text-anchor="middle" font-size="10.5" class="mut">チェーン内に ECDSA P-256</text>
+      <line x1="167" y1="50" x2="189" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-1)"/>
+      <rect class="box" x="191" y="14" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="274.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">2027年3月15日</text>
+      <text x="274.5" y="64" text-anchor="middle" font-size="10.5" class="mut">Chrome が CA 信頼を停止</text>
+      <line x1="358" y1="50" x2="380" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-1)"/>
+      <rect class="box" x="382" y="14" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="465.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">全画面警告表示</text>
+      <text x="465.5" y="64" text-anchor="middle" font-size="10.5" class="mut">HTTPS 接続がデフォルト遮断</text>
+      <line x1="549" y1="50" x2="571" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-1)"/>
+      <rect class="box" x="573" y="14" width="167" height="72" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="656.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Web の PQC 移行</text>
+      <text x="656.5" y="64" text-anchor="middle" font-size="10.5" class="mut">X25519MLKEM768 &amp; MTCs</text>
+      <rect x="0" y="108" width="740" height="40" rx="8" fill="var(--low)" opacity=".14"/>
+      <text x="370" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">対策：2027-03-15 までに非 P-256 CA（CNSA 1.0 推奨）の証明書へ更新し、Hybrid ML-KEM を有効化</text>
+    </svg>
+    <figcaption>2026-12-03 の Chrome Security Team 発表に基づく HTTPS 証明書および PQC 移行への影響。</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>2027年3月15日の ECDSA P-256 CA 信頼停止：</strong> Google は影響を受けるすべての CA へ連絡済みです。期日以降、チェーン内に ECDSA P-256（<code>secp256r1</code>）の CA 鍵を含む証明書を提示するサイトには全画面警告（<em>full-page interstitial</em>）が表示されます。</li>
+    <li><strong>推奨される代替 CA：</strong> 新しい証明書は ECDSA P-256 鍵を使用しない CA（理想的には <strong>CNSA 1.0 準拠</strong>）から発行される必要があります。</li>
+    <li><strong>サーバー鍵とハイブリッド鍵交換：</strong> サイト運営者自身のサーバー鍵についても ECDSA P-256 からの移行が強く推奨されており、ハイブリッド ML-KEM 鍵交換（<code>X25519MLKEM768</code>）の導入が求められています。</li>
+    <li><strong>Merkle Tree Certificates（MTCs）：</strong> Web 全体の完全な PQC 移行には耐量子認証が不可欠であり、Chrome は <strong>2027年初頭</strong>の提供開始に向けて CA と連携・相互運用テストを進めています（他の主要ブラウザも支持を表明）。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="scope">2. 影響範囲と要件一覧</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 164" role="img" aria-label="Chrome 2026年12月 HTTPS 方針の対象範囲">
+      <text x="0" y="14" font-size="11" font-weight="700" class="mut">TLS / HTTPS 構成要素</text>
+      <text x="290" y="14" font-size="11" font-weight="700" class="mut">Chrome の方針・タイムライン</text>
+
+      <rect class="box" x="0" y="24" width="740" height="36" rx="6"/>
+      <rect x="0" y="24" width="6" height="36" rx="3" fill="var(--crit)"/>
+      <text x="16" y="46" font-size="12.5" font-weight="700" fill="currentColor">ECDSA P-256（secp256r1）CA 鍵</text>
+      <text x="290" y="46" font-size="12" font-weight="700" fill="var(--crit)">2027-03-15 より信頼停止 — 全画面警告を表示</text>
+
+      <rect class="box" x="0" y="68" width="740" height="36" rx="6"/>
+      <rect x="0" y="68" width="6" height="36" rx="3" fill="var(--high)"/>
+      <text x="16" y="90" font-size="12.5" font-weight="700" fill="currentColor">ECDSA P-256 サーバー鍵</text>
+      <text x="290" y="90" font-size="12" font-weight="700" fill="var(--high)">早期移行を強く推奨 + X25519MLKEM768 有効化</text>
+
+      <rect class="box" x="0" y="112" width="740" height="36" rx="6"/>
+      <rect x="0" y="112" width="6" height="36" rx="3" fill="var(--low)"/>
+      <text x="16" y="134" font-size="12.5" font-weight="700" fill="currentColor">CNSA 1.0 準拠 CA ＆ MTCs（2027年）</text>
+      <text x="290" y="134" font-size="12" font-weight="700" fill="var(--low)">信頼継続 / 耐量子 Web 認証の移行先</text>
+    </svg>
+    <figcaption>2026-12-03 の Chrome 発表に基づく CA 鍵・サーバー鍵・MTCs の扱い。</figcaption>
+  </figure>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">対象要素</th><th scope="col">方針・推奨事項</th><th scope="col">期限・時期</th><th scope="col">運用上の注意</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ECDSA P-256 のルート / 中間 CA</th><td><strong>デフォルト信頼を停止</strong>（全画面警告で遮断）</td><td><strong>2027-03-15</strong></td><td>非 P-256 CA（理想は CNSA 1.0 準拠）発行の証明書へ再発行が必要。</td></tr>
+      <tr><th scope="row">サーバー秘密鍵（リーフ証明書）</th><td>ECDSA P-256 からの移行を強く推奨</td><td>できるだけ早期</td><td>ACME / Certbot / ACM / Cloud LB の鍵アルゴリズム設定を確認してください。</td></tr>
+      <tr><th scope="row">TLS 鍵交換（Key Agreement）</th><td>Hybrid ML-KEM（<code>X25519MLKEM768</code>）の採用</td><td>順次導入</td><td>PQC ハイブリッド対応のリバースプロキシ / CDN / OpenSSL が必要です。</td></tr>
+      <tr><th scope="row">Merkle Tree Certificates（MTCs）</th><td>Web 向け耐量子認証の標準基盤</td><td>2027年初頭</td><td>Chrome と CA 間で相互運用テスト進行中。主要ブラウザも支持表明済み。</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="an-sec">
+  <h2 id="check">3. TLS 証明書チェーンの簡易点検</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 218" role="img" aria-label="ECDSA P-256 証明書チェーンおよび Hybrid ML-KEM 判定フロー">
+      <defs>
+        <marker id="ch-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="80" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">チェーン内の CA が</text>
+      <text x="80" y="68" text-anchor="middle" font-size="10.5" class="mut">ECDSA P-256 か？</text>
+      <line x1="80" y1="94" x2="80" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="106" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">いいえ</text>
+      <line x1="160" y1="56" x2="198" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="179" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+
+      <rect class="box" x="200" y="18" width="160" height="76" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="280" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">CA 切替が必須</text>
+      <text x="280" y="68" text-anchor="middle" font-size="10.5" class="mut">2027-03-15 までに実施</text>
+      <line x1="280" y1="94" x2="280" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="308" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">対応済</text>
+      <line x1="360" y1="56" x2="398" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="379" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">未対応</text>
+
+      <rect class="box" x="400" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="480" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">X25519MLKEM768</text>
+      <text x="480" y="68" text-anchor="middle" font-size="10.5" class="mut">＆ 脱 P-256 実施？</text>
+      <line x1="480" y1="94" x2="480" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="504" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+      <line x1="560" y1="56" x2="598" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="582" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">いいえ</text>
+
+      <rect class="box" x="0" y="148" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="80" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2027/03/15 は安全</text>
+      <text x="80" y="189" text-anchor="middle" font-size="10.5" class="mut">ML-KEM 対応を確認</text>
+
+      <rect class="box" x="200" y="148" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="280" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">新 CA へ更新完了</text>
+      <text x="280" y="189" text-anchor="middle" font-size="10.5" class="mut">Chrome で検証</text>
+
+      <rect class="box" x="400" y="148" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="480" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">PQC Hybrid 対応済</text>
+      <text x="480" y="189" text-anchor="middle" font-size="10.5" class="mut">MTCs 動向を監視</text>
+
+      <rect class="box" x="600" y="18" width="140" height="182" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="670" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">要優先対応</text>
+      <text x="670" y="116" text-anchor="middle" font-size="10.5" class="mut">2027-03-15 以降</text>
+      <text x="670" y="132" text-anchor="middle" font-size="10.5" class="mut">警告表示のリスク</text>
+    </svg>
+    <figcaption>ECDSA P-256 CA チェーンおよび Hybrid ML-KEM 対応状況の判定フロー。</figcaption>
+  </figure>
+
+  <h3>方法 A — 現在の Chrome ブラウザ画面から直接確認する（CLI 不要）</h3>
+  <ol class="featured-steps">
+    <li><strong>Google Chrome</strong> で対象サイトを開き、アドレスバー左側の<strong>サイト情報アイコン</strong>（スライダー型）をクリック &rarr; <strong>「この接続は保護されています」</strong> &rarr; <strong>「証明書は有効です」</strong> を開きます。</li>
+    <li><strong>「詳細」</strong>タブへ切り替え、<strong>「証明書の階層」</strong>欄でドメイン証明書の上位にある<strong>ルート CA</strong> と<strong>中間 CA</strong> をそれぞれ選択します。</li>
+    <li><strong>「証明書のフィールド」</strong> &rarr; <strong>Subject Public Key Info</strong> &rarr; <strong>Algorithm Parameters</strong> を確認します：
+      <ul>
+        <li>CA に <code>P-256</code> / <code>secp256r1</code> / <code>prime256v1</code>（OID <code>1.2.840.10045.3.1.7</code>）が表示される場合：<strong>2027年3月15日までに証明書の入替が必要</strong>です。</li>
+        <li>CA が <code>RSA</code> または <code>ECDSA P-384</code>（<code>secp384r1</code>、Let's Encrypt 等）の場合：<strong>2027年3月15日の信頼停止対象外</strong>です。</li>
+      </ul>
+    </li>
+    <li><em>Hybrid PQC の追加確認：</em> <strong>DevTools</strong>（<code>F12</code> / <code>Cmd+Opt+I</code>）&rarr; <strong>Security</strong> タブの <strong>Key exchange</strong> を確認し、<code>X25519MLKEM768</code> と表示されていれば PQC ハイブリッド鍵交換が有効です。</li>
+  </ol>
+
+  <h3>方法 B — OpenSSL コマンド（CLI）で確認する</h3>
+  <pre><code class="language-bash"># 1. TLS 証明書チェーン全体（中間 CA / ルート CA / リーフ）に ECDSA P-256（prime256v1）がないか確認
+openssl s_client -showcerts -connect "$HOST:443" -servername "$HOST" &lt;/dev/null 2&gt;/dev/null \
+  | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{ if(/BEGIN CERTIFICATE/){a++}; out="/tmp/cert_"a".pem"; print &gt; out }' \
+  &amp;&amp; for f in /tmp/cert_*.pem; do echo "=== $f ==="; openssl x509 -in "$f" -noout -subject -issuer -text | grep -E "Subject:|Issuer:|Public Key Algorithm|ASN1 OID"; done; rm -f /tmp/cert_*.pem
+
+# 2. エンドポイントが X25519MLKEM768 ハイブリッド鍵交換に対応しているか確認（OpenSSL 3.5+）
+openssl s_client -connect "$HOST:443" -groups X25519MLKEM768 &lt;/dev/null 2&gt;/dev/null \
+  | grep -E "Protocol|Cipher|Server Temp Key"</code></pre>
+  <p>注意：リーフ証明書が RSA であっても、中間 CA が ECDSA P-256（<code>ASN1 OID: prime256v1</code> / <code>NIST CURVE: P-256</code>）を使用している場合があるため、必ずチェーン全体を確認してください。</p>
+</section>
+
+<section class="an-sec">
+  <h2 id="remediation">4. 対策手順と HTTPS 移行ロードマップ</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 198" role="img" aria-label="Chrome HTTPS 方針への 4 ステップ対策">
+      <defs>
+        <marker id="ch-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="83.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">チェーン点検</text>
+      <text x="83.5" y="66" text-anchor="middle" font-size="10.5" class="mut">P-256 CA の有無を確認</text>
+      <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+
+      <line x1="167" y1="52" x2="189" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-4)"/>
+      <rect class="box" x="191" y="16" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="274.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">3/15 前に証明書入替</text>
+      <text x="274.5" y="66" text-anchor="middle" font-size="10.5" class="mut">非 P-256 CA（CNSA 1.0）</text>
+      <circle cx="207" cy="16" r="12" fill="var(--crit)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+
+      <line x1="358" y1="52" x2="380" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-4)"/>
+      <rect class="box" x="382" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="465.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">X25519MLKEM768</text>
+      <text x="465.5" y="66" text-anchor="middle" font-size="10.5" class="mut">＆ サーバー鍵の脱 P-256</text>
+      <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+
+      <line x1="549" y1="52" x2="571" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-4)"/>
+      <rect class="box" x="573" y="16" width="167" height="72" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="656.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">検証・MTCs 備え</text>
+      <text x="656.5" y="66" text-anchor="middle" font-size="10.5" class="mut">接続確認と 2027年対応</text>
+      <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+      <rect x="0" y="114" width="740" height="70" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="370" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">マネージド TLS / CDN（Cloudflare・AWS ACM・GCP 等）利用時の注意：</text>
+      <text x="370" y="163" text-anchor="middle" font-size="11.5" fill="currentColor">既定の発行 CA 設定とエッジ側での PQC ハイブリッド鍵交換の有効化状況を確認してください</text>
+    </svg>
+    <figcaption>Chrome の 2027年3月15日締切および Web PQC 移行に対応する 4 ステップ。</figcaption>
+  </figure>
+
+  <h3>インフラ・Web チーム向け実施手順</h3>
+  <ol class="featured-steps">
+    <li><strong>公開ドメインの証明書チェーン棚卸し：</strong> 本番・ステージング・API ゲートウェイの全エンドポイントで証明書チェーンを確認し、ECDSA P-256 CA に連鎖しているものをリストアップします。</li>
+    <li><strong>2027年3月15日までの証明書再発行・適用：</strong> CA またはホスティング/CDN 事業者と調整し、ECDSA P-256 を使用しない CA（理想は <strong>CNSA 1.0 準拠</strong>）の証明書を取得・インストールします。ACME（Certbot/acme.sh）利用時は更新時の <code>--preferred-chain</code> や鍵種別設定を見直してください。</li>
+    <li><strong>サーバー鍵の移行と <code>X25519MLKEM768</code> 有効化：</strong> サーバー自身の秘密鍵を ECDSA P-256 から移行し、リバースプロキシ（nginx/Envoy/HAProxy）や CDN でハイブリッド ML-KEM 鍵交換を有効にします。
+      <pre><code class="language-nginx"># nginx（OpenSSL 3.5+）で X25519MLKEM768 を優先する設定例
+ssl_protocols TLSv1.3;
+ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;</code></pre>
+    </li>
+    <li><strong>検証と MTCs 対応の継続監視：</strong> 差し替え後のチェーンを検証し、2027年初頭から CA/CDN および Chrome で展開される <strong>Merkle Tree Certificates（MTCs）</strong>の対応状況を追跡します。</li>
+  </ol>
+</section>
+
+<section class="an-sec">
+  <h2 id="confidence">5. 情報の確度</h2>
+  <ul>
+    <li><strong>一次情報で確認済み：</strong> <strong>2027年3月15日</strong>の期限、全画面警告（<em>full-page interstitial</em>）、CNSA 1.0 準拠 CA の推奨、サーバー鍵の脱 ECDSA P-256、<code>X25519MLKEM768</code> および Merkle Tree Certificates（MTCs）の計画は、<code>blog.google</code> 上の Chrome Security Team 公式記事（2026-12-03）から直接確認しています。</li>
+    <li><strong>関連動向：</strong> 本発表は 2026年12月2日の NSA/CISA 発表の翌日、および <a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">Anthropic・OpenAI 共同声明（2026-12-05）</a>と同時期に公開されました。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="sources">6. 参考情報</h2>
+  <ul>
+    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome Security Blog — Keeping HTTPS Connections Safe in Chrome（2026-12-03）</a></li>
+    <li><a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">PiraGo Security News — Anthropic・OpenAI 暗号共同声明の分析（2026-12-05）</a></li>
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation（2026-12-02）</a></li>
+  </ul>
+</section>

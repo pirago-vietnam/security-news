@@ -1,0 +1,244 @@
+---
+layout: default
+title: "Tuyên bố chung Anthropic & OpenAI (12/2026) — AI phát hiện điểm yếu toán học trong mật mã truyền thống & đẩy nhanh lộ trình Post-Quantum"
+description: "Phân tích tuyên bố chung ngày 05/12/2026 của Anthropic và OpenAI về việc các mô hình AI chưa phát hành độc lập tìm ra điểm yếu toán học trong mật mã bảo vệ Internet, không ảnh hưởng chuẩn NIST PQC, và quyết định đẩy nhanh chuyển đổi Post-Quantum lên nửa đầu năm 2027."
+image: "/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/anthropic-openai-cryptography-statement-2026-12-og.png"
+category: "Phân tích lỗ hổng"
+---
+<div class="report-header">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="sub">Công bố: <strong>2026-12-05</strong> · Cập nhật đến <strong>2026-12-07</strong> · Nguồn: Anthropic &amp; OpenAI Joint Statement (tham chiếu thông báo NSA/CISA <strong>2026-12-02</strong>) · <a href="{{ '/monthly/2026-12/' | relative_url }}">Bản tin 12/2026</a> · <span class="badge high">KHUYẾN CÁO CHIẾN LƯỢC</span></p>
+</div>
+
+<blockquote class="callout"><strong>Đọc trước:</strong> Chưa có lỗ hổng khai thác tức thời nào nhắm vào công chúng, và <strong>chuẩn mật mã hậu lượng tử của NIST (PQC) không bị ảnh hưởng</strong>. Tuy nhiên, đây là tín hiệu cảnh báo chiến lược: cả Anthropic và OpenAI đều kéo lịch chuyển đổi nội bộ sang PQC từ vài năm tới về <strong>nửa đầu năm 2027 (H1 2027)</strong>. Đội ngũ kỹ sư PiraGo cần bắt đầu kiểm kê thuật toán mật mã truyền thống (RSA/ECC/TLS/SSH/JWT/KMS) và chuẩn bị kiến trúc linh hoạt mật mã (<em>crypto-agility</em>). Xem thêm phân tích riêng về <a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">mốc Chrome ngừng tin cậy CA ECDSA P-256 từ 15/03/2027</a>. Trang này chỉ phân tích tuyên bố công khai và không chứa chi tiết kỹ thuật hay mã khai thác.</blockquote>
+
+<dl class="kpi-grid kpi-grid--terms">
+  <div class="kpi-card"><dt class="kpi-label">Rủi ro công cộng tức thời</dt><dd class="kpi-num low">Chưa có</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Phạm vi phát hiện</dt><dd class="kpi-num high">Mật mã truyền thống</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Chuẩn NIST PQC</dt><dd class="kpi-num low">An toàn (Không ảnh hưởng)</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Mốc chuyển đổi PQC (Labs)</dt><dd class="kpi-num high">H1 2027</dd></div>
+</dl>
+
+<nav class="an-nav" aria-label="Mục lục"><a href="#tldr">Đọc nhanh</a><a href="#summary">Tóm tắt tuyên bố</a><a href="#scope">Phạm vi &amp; đối chiếu</a><a href="#check">Kiểm kê hệ thống</a><a href="#remediation">Lộ trình PQC</a><a href="#confidence">Độ tin cậy</a><a href="#sources">Nguồn</a></nav>
+
+<section class="an-sec">
+  <h2 id="tldr">TL;DR (dễ hiểu)</h2>
+  <ul>
+    <li><strong>Chuyện gì xảy ra?</strong> Ngày 05/12/2026, Anthropic và OpenAI ra tuyên bố chung xác nhận: khi thử nghiệm các mô hình AI chưa phát hành, nhóm nghiên cứu của cả hai bên đã <strong>độc lập phát hiện</strong> những điểm yếu toán học có sẵn từ lâu trong một số cơ chế mật mã đang bảo vệ Internet.</li>
+    <li><strong>Có nguy hiểm ngay lúc này không?</strong> <strong>Chưa phải mối đe dọa tức thời</strong> cho người dùng phổ thông. Các điểm yếu này nằm ở nền tảng toán học truyền thống, không phải lỗi mới bị AI tạo ra, và <strong>không ảnh hưởng đến chuẩn mật mã hậu lượng tử (PQC) của NIST</strong>.</li>
+    <li><strong>Vì sao đáng chú ý với dự án?</strong> Nếu dữ liệu hiện tại bị thu thập và lưu trữ chờ giải mã sau này (<em>Harvest Now, Decrypt Later</em>), hoặc nếu tốc độ nghiên cứu AI tiếp tục tăng nhanh, thời gian an toàn của mật mã truyền thống (RSA/ECC) sẽ bị rút ngắn. Cả hai hãng AI đã đẩy mốc chuyển sang PQC lên <strong>nửa đầu năm 2027</strong>.</li>
+    <li><strong>PM &amp; Tech Lead cần làm gì?</strong> Chưa cần dừng hệ thống hay vá khẩn cấp trong đêm, nhưng cần đưa việc <strong>kiểm kê nơi đang dùng RSA/ECC</strong> (TLS, SSH, chữ ký số, JWT, mã hóa dữ liệu dài hạn) và kế hoạch hỗ trợ <strong>Hybrid PQC / Crypto-agility</strong> vào lộ trình kỹ thuật 2027 (kết hợp kiểm tra riêng <a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">yêu cầu CA P-256 của Chrome trước 15/03/2027</a>).</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="summary">1. Tóm tắt tuyên bố &amp; bối cảnh công bố</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 166" role="img" aria-label="Chuỗi sự kiện từ phát hiện nội bộ đến tuyên bố chung 05/12/2026">
+      <defs>
+        <marker id="ao-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="14" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="83.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Thử nghiệm AI nội bộ</text>
+      <text x="83.5" y="64" text-anchor="middle" font-size="10.5" class="mut">Anthropic &amp; OpenAI độc lập</text>
+      <line x1="167" y1="50" x2="189" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-1)"/>
+      <rect class="box" x="191" y="14" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="274.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Điểm yếu toán học</text>
+      <text x="274.5" y="64" text-anchor="middle" font-size="10.5" class="mut">Có sẵn trong mật mã Internet</text>
+      <line x1="358" y1="50" x2="380" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-1)"/>
+      <rect class="box" x="382" y="14" width="167" height="72" rx="8" style="stroke:var(--pirago-blue);stroke-width:1.6"/>
+      <text x="465.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Báo cáo Chính phủ Mỹ</text>
+      <text x="465.5" y="64" text-anchor="middle" font-size="10.5" class="mut">Thông báo NSA/CISA (02/12)</text>
+      <line x1="549" y1="50" x2="571" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-1)"/>
+      <rect class="box" x="573" y="14" width="167" height="72" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="656.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Tuyên bố chung (05/12)</text>
+      <text x="656.5" y="64" text-anchor="middle" font-size="10.5" class="mut">Siết safeguard &amp; PQC H1 2027</text>
+      <rect x="0" y="108" width="740" height="40" rx="8" fill="var(--low)" opacity=".14"/>
+      <text x="370" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Nguyên tắc: Phát hiện sớm để bên phòng thủ có thời gian chuyển sang Post-Quantum (NIST PQC)</text>
+    </svg>
+    <figcaption>Diễn biến phối hợp công bố có trách nhiệm giữa Anthropic, OpenAI và cơ quan an ninh mạng Hoa Kỳ (NSA/CISA) đầu tháng 12/2026.</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Bản chất phát hiện:</strong> Trong quá trình đánh giá năng lực mật mã của các mô hình AI chưa phát hành, Anthropic và OpenAI đã <em>riêng rẽ</em> phát hiện điểm yếu trong phần toán học nền tảng của một số hệ mật mã bảo vệ Internet. Đây là các khiếm khuyết toán học tồn tại từ trước, không phải lỗ hổng phần mềm thông thường.</li>
+    <li><strong>Kiểm soát thông tin &amp; an toàn mô hình:</strong> Hai công ty đã báo cáo sớm cho Chính phủ Mỹ (được nhắc tới trong thông báo ngày 02/12/2026 của NSA/CISA), giới hạn quyền tiếp cận kết quả nghiên cứu, siết chặt bảo mật quanh các mô hình mạnh nhất, không công bố phương pháp hay mốc thời gian chi tiết, đồng thời tăng cường rào chắn (<em>safeguards</em>) trên cả mô hình thương mại lẫn nội bộ.</li>
+    <li><strong>Đẩy nhanh lộ trình Post-Quantum:</strong> Cả hai phòng lab ủng hộ lời kêu gọi của chính phủ Mỹ về việc đẩy nhanh chuyển đổi sang PQC theo các bước do NSA đề ra, và tự kéo kế hoạch chuyển đổi hệ thống của chính mình từ vài năm tới về <strong>nửa đầu năm 2027</strong> (các hệ thống trọng yếu hoàn thành sớm hơn).</li>
+    <li><strong>Quan điểm nghiên cứu mở có kiểm soát:</strong> Tuyên bố nhấn mạnh việc kiểm thử năng lực mật mã trước khi phát hành mô hình giúp bên phòng thủ đi trước một bước, dẫn lại nhận định của nhà mật mã học đạt giải Turing <strong>Shafi Goldwasser</strong> rằng việc làm chậm nghiên cứu hợp pháp sẽ không ngăn được đối thủ tìm ra kết quả tương tự.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="scope">2. Phạm vi ảnh hưởng &amp; đối chiếu các công bố liên quan</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 164" role="img" aria-label="Đối chiếu phạm vi ảnh hưởng theo tuyên bố chung 05/12/2026">
+      <text x="0" y="14" font-size="11" font-weight="700" class="mut">Nhóm mật mã / Nghiên cứu</text>
+      <text x="300" y="14" font-size="11" font-weight="700" class="mut">Trạng thái theo tuyên bố chung</text>
+
+      <rect class="box" x="0" y="24" width="740" height="36" rx="6"/>
+      <rect x="0" y="24" width="6" height="36" rx="3" fill="var(--high)"/>
+      <text x="16" y="46" font-size="12.5" font-weight="700" fill="currentColor">Một số mật mã Internet truyền thống</text>
+      <text x="300" y="46" font-size="12" font-weight="700" fill="var(--high)">Tìm thấy điểm yếu toán học — chưa đe dọa tức thời, cần chuyển PQC</text>
+
+      <rect class="box" x="0" y="68" width="740" height="36" rx="6"/>
+      <rect x="0" y="68" width="6" height="36" rx="3" fill="var(--low)"/>
+      <text x="16" y="90" font-size="12.5" font-weight="700" fill="currentColor">Chuẩn NIST Post-Quantum (PQC)</text>
+      <text x="300" y="90" font-size="12" font-weight="700" fill="var(--low)">Không bị ảnh hưởng — dựa trên nguyên lý toán học khác</text>
+
+      <rect class="box" x="0" y="112" width="740" height="36" rx="6"/>
+      <rect x="0" y="112" width="6" height="36" rx="3" fill="var(--low)"/>
+      <text x="16" y="134" font-size="12.5" font-weight="700" fill="currentColor">Loạt bài lattice của Anthropic (formal-math)</text>
+      <text x="300" y="134" font-size="12" font-weight="700" fill="var(--low)">Không liên quan — tuyên bố xác nhận tách biệt hoàn toàn</text>
+    </svg>
+    <figcaption>Phân tách rõ các lớp mật mã và nghiên cứu dựa trên tuyên bố chính thức ngày 2026-12-05 của Anthropic &amp; OpenAI.</figcaption>
+  </figure>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Đối tượng</th><th scope="col">Trạng thái công bố</th><th scope="col">Ý nghĩa thực tế</th><th scope="col">Hành động khuyến nghị</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Mật mã truyền thống (bảo vệ Internet)</th><td>Phát hiện điểm yếu toán học nền tảng (chưa nêu thuật toán cụ thể)</td><td>Không gây sụp đổ tức thời, nhưng làm tăng rủi ro dài hạn &amp; <em>Harvest Now, Decrypt Later</em></td><td>Kiểm kê toàn bộ RSA/ECC (TLS, SSH, JWT, KMS) và lập kế hoạch thay thế</td></tr>
+      <tr><th scope="row">Chuẩn NIST PQC (ML-KEM, ML-DSA...)</th><td><strong>Không bị ảnh hưởng</strong></td><td>Dựa trên nguyên lý toán học khác, là đích đến an toàn được khuyến nghị</td><td>Chuẩn bị hỗ trợ Hybrid PQC trong TLS/VPN và thư viện mật mã</td></tr>
+      <tr><th scope="row">Anthropic <code>formal-math/lattices</code></th><td><strong>Không liên quan</strong></td><td>Các bài nghiên cứu lattice trước đó không phải nguồn của cảnh báo 02/12–05/12</td><td>Tránh nhầm lẫn giữa hai sự kiện khi đánh giá rủi ro chuẩn PQC</td></tr>
+      <tr><th scope="row">Mô hình AI thương mại &amp; nội bộ</th><td>Tăng cường rào chắn (<em>safeguards</em>)</td><td>Giảm nguy cơ mô hình bị lợi dụng để phát triển tấn công mật mã mới</td><td>Không dựa vào rào chắn mô hình thay thế cho việc nâng cấp mật mã hệ thống</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="an-sec">
+  <h2 id="check">3. Kiểm kê mức độ phụ thuộc mật mã trên hệ thống</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 218" role="img" aria-label="Cây quyết định đánh giá mức độ sẵn sàng Post-Quantum cho dự án">
+      <defs>
+        <marker id="ao-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="80" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Dữ liệu lưu dài hạn</text>
+      <text x="80" y="68" text-anchor="middle" font-size="10.5" class="mut">hoặc hạ tầng cốt lõi?</text>
+      <line x1="80" y1="94" x2="80" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-3)"/>
+      <text x="104" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">Không</text>
+      <line x1="160" y1="56" x2="198" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-3)"/>
+      <text x="179" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+
+      <rect class="box" x="200" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="280" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Còn dùng RSA / ECC</text>
+      <text x="280" y="68" text-anchor="middle" font-size="10.5" class="mut">TLS, SSH, JWT, KMS?</text>
+      <line x1="280" y1="94" x2="280" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-3)"/>
+      <text x="304" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">Không</text>
+      <line x1="360" y1="56" x2="398" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-3)"/>
+      <text x="379" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+
+      <rect class="box" x="400" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="480" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Hỗ trợ cập nhật</text>
+      <text x="480" y="68" text-anchor="middle" font-size="10.5" class="mut">Crypto-agility / PQC?</text>
+      <line x1="480" y1="94" x2="480" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-3)"/>
+      <text x="504" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+      <line x1="560" y1="56" x2="598" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-3)"/>
+      <text x="579" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">Không</text>
+
+      <rect class="box" x="0" y="148" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="80" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Rủi ro thấp hơn</text>
+      <text x="80" y="189" text-anchor="middle" font-size="10.5" class="mut">Theo dõi lịch nâng cấp</text>
+
+      <rect class="box" x="200" y="148" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="280" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Đã tách / Sẵn sàng</text>
+      <text x="280" y="189" text-anchor="middle" font-size="10.5" class="mut">Duy trì chuẩn PQC</text>
+
+      <rect class="box" x="400" y="148" width="160" height="52" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="480" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Lập kế hoạch 2027</text>
+      <text x="480" y="189" text-anchor="middle" font-size="10.5" class="mut">Bật Hybrid PQC sớm</text>
+
+      <rect class="box" x="600" y="18" width="140" height="182" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="670" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">Ưu tiên tái cấu trúc</text>
+      <text x="670" y="116" text-anchor="middle" font-size="10.5" class="mut">Hardcode thuật toán</text>
+      <text x="670" y="132" text-anchor="middle" font-size="10.5" class="mut">hoặc thư viện cũ</text>
+    </svg>
+    <figcaption>Cây quyết định đánh giá mức độ ưu tiên kiểm kê và hiện đại hóa mật mã tại các dự án sản phẩm &amp; hạ tầng.</figcaption>
+  </figure>
+
+  <pre><code class="language-bash"># 1. Kiểm tra phiên bản OpenSSL và nhóm trao đổi khóa PQC/Hybrid (ví dụ X25519MLKEM768)
+openssl version -a
+openssl list -kem-algorithms 2&gt;/dev/null | grep -iE "mlkem|kyber|x25519"
+
+# 2. Kiểm tra toàn bộ chuỗi chứng chỉ TLS xem có CA hoặc server dùng ECDSA P-256 (secp256r1 / prime256v1) không
+openssl s_client -showcerts -connect "$HOST:443" -servername "$HOST" &lt;/dev/null 2&gt;/dev/null \
+  | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{ if(/BEGIN CERTIFICATE/){a++}; out="/tmp/cert_"a".pem"; print &gt; out }' \
+  &amp;&amp; for f in /tmp/cert_*.pem; do echo "=== $f ==="; openssl x509 -in "$f" -noout -subject -issuer -text | grep -E "Subject:|Issuer:|Public Key Algorithm|ASN1 OID"; done; rm -f /tmp/cert_*.pem
+
+# 3. Rà nhanh mã nguồn tìm khóa bất đối xứng hoặc cấu hình JWT/SSH cứng (hardcoded)
+rg -n "RS256|ES256|BEGIN RSA PRIVATE KEY|ssh-rsa" src/ config/ infra/</code></pre>
+  <p>Mục tiêu kiểm kê là lập danh sách đầy đủ nơi đang dùng mật mã bất đối xứng (đặc biệt là <strong>chuỗi chứng chỉ CA dùng ECDSA P-256 / <code>prime256v1</code></strong> cho deadline 15/03/2027 của Chrome, cùng các điểm ký JWT, SSH, KMS) và xác định thư viện nào chưa hỗ trợ thuật toán mới.</p>
+</section>
+
+<section class="an-sec">
+  <h2 id="remediation">4. Lộ trình chuẩn bị chuyển đổi Post-Quantum (PQC)</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 198" role="img" aria-label="Quy trình 4 bước chuẩn bị chuyển đổi Post-Quantum">
+      <defs>
+        <marker id="ao-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="83.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Kiểm kê mật mã</text>
+      <text x="83.5" y="66" text-anchor="middle" font-size="10.5" class="mut">CBOM: TLS, JWT, KMS</text>
+      <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+
+      <line x1="167" y1="52" x2="189" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-4)"/>
+      <rect class="box" x="191" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="274.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Crypto-Agility</text>
+      <text x="274.5" y="66" text-anchor="middle" font-size="10.5" class="mut">Trừu tượng hóa thuật toán</text>
+      <circle cx="207" cy="16" r="12" fill="var(--high)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+
+      <line x1="358" y1="52" x2="380" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-4)"/>
+      <rect class="box" x="382" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="465.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Thử nghiệm Hybrid</text>
+      <text x="465.5" y="66" text-anchor="middle" font-size="10.5" class="mut">ML-KEM / ML-DSA staging</text>
+      <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+
+      <line x1="549" y1="52" x2="571" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ao-4)"/>
+      <rect class="box" x="573" y="16" width="167" height="72" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="656.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Chuyển đổi 2027</text>
+      <text x="656.5" y="66" text-anchor="middle" font-size="10.5" class="mut">Ưu tiên hệ thống lõi</text>
+      <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+      <rect x="0" y="114" width="740" height="70" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="370" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">Giảm thiểu rủi ro ngay (khi chưa chuyển hẳn sang PQC):</text>
+      <text x="370" y="163" text-anchor="middle" font-size="11.5" fill="currentColor">Cập nhật TLS 1.3 / OpenSSL mới, bật Forward Secrecy, rút ngắn vòng đời khóa &amp; theo dõi khuyến cáo CNSA 2.0</text>
+    </svg>
+    <figcaption>Quy trình 4 bước chuẩn bị chuyển đổi Post-Quantum tham chiếu theo thông điệp của Anthropic, OpenAI và hướng dẫn NSA/CISA.</figcaption>
+  </figure>
+
+  <h3>Hành động trung hạn — Xây dựng lộ trình PQC theo chuẩn NIST / NSA</h3>
+  <ol class="featured-steps">
+    <li><strong>Kiểm kê mật mã (CBOM):</strong> Lập bản đồ toàn bộ điểm sử dụng mật mã bất đối xứng (chứng chỉ TLS, kết nối VPN/SSH, chữ ký JWT/code-signing, khóa KMS) và ưu tiên nhóm chứa dữ liệu cần bảo mật nhiều năm.</li>
+    <li><strong>Thiết kế linh hoạt mật mã (Crypto-Agility):</strong> Loại bỏ việc hardcode tên thuật toán hoặc độ dài khóa trong mã nguồn; đưa cấu hình thuật toán ra lớp quản lý tập trung để có thể thay đổi nhanh khi cần.</li>
+    <li><strong>Thay chứng chỉ CA P-256 trước 15/03/2027 &amp; thử nghiệm Hybrid PQC:</strong> Nếu phát hiện chứng chỉ TLS nối chuỗi tới CA dùng ECDSA P-256, làm việc ngay với CA hoặc nhà cung cấp hosting/CDN để cấp và cài chứng chỉ mới từ CA không dùng P-256 (lý tưởng là đạt chuẩn <strong>CNSA 1.0</strong>) trước ngày <strong>15/03/2027</strong>. Đồng thời cập nhật reverse proxy (nginx/Envoy/CDN) và runtime (OpenSSL 3.5+, Go, Java, Node.js) để di chuyển khóa server khỏi P-256 và bật trao đổi khóa lai <code>X25519MLKEM768</code>.
+      <pre><code class="language-bash"># Ví dụ kiểm tra khả năng đàm phán Hybrid PQC TLS 1.3 trên nginx / OpenSSL 3.5+
+openssl s_client -connect "$STAGING_HOST:443" -groups X25519MLKEM768 &lt;/dev/null 2&gt;/dev/null \
+  | grep -E "Protocol|Cipher|Server Temp Key"</code></pre>
+    </li>
+    <li><strong>Lên lịch chuyển đổi 2027 &amp; theo dõi MTCs:</strong> Đồng bộ lộ trình nâng cấp các hệ thống trọng yếu theo mốc nửa đầu năm 2027 (H1 2027) của Anthropic và OpenAI; theo dõi hỗ trợ <strong>Merkle Tree Certificates (MTCs)</strong> trên Chrome và các trình duyệt lớn từ đầu năm 2027 cùng hướng dẫn tiếp theo từ NSA (CNSA 2.0) và CISA.</li>
+  </ol>
+
+  <h3>Giảm rủi ro ngắn hạn — Tăng cường vệ sinh mật mã hiện tại</h3>
+  <blockquote class="callout"><strong>Điểm mấu chốt từ tuyên bố:</strong> Tuyên bố chung khẳng định hiện chưa có mối đe dọa tức thời với công chúng, nhưng nhấn mạnh cần <em>hành động có trách nhiệm và nhanh chóng</em> theo các bước NSA đã vạch ra.</blockquote>
+  <p><strong>Khuyến nghị thực hành (PiraGo):</strong> Đảm bảo toàn bộ dịch vụ công khai bắt buộc dùng TLS 1.3 với Perfect Forward Secrecy (PFS), không giữ chứng chỉ/khóa ký có thời hạn quá dài, và áp dụng mã hóa lớp ứng dụng (AEAD như AES-256-GCM) kết hợp quản lý khóa tập trung trên AWS KMS / GCP KMS để dễ xoay vòng thuật toán khi nhà cung cấp cloud mở rộng hỗ trợ PQC.</p>
+</section>
+
+<section class="an-sec">
+  <h2 id="confidence">5. Độ tin cậy &amp; các điểm chưa công bố</h2>
+  <ul>
+    <li><strong>Đã xác minh trực tiếp:</strong> Toàn bộ nội dung về việc phát hiện độc lập trên mô hình chưa phát hành, tính chất toán học có sẵn, việc không ảnh hưởng NIST PQC, việc tách biệt với loạt bài lattice của Anthropic, mốc chuyển đổi H1 2027 và trích dẫn Shafi Goldwasser được lấy trực tiếp từ tuyên bố chung trên <code>anthropic.com</code> (05/12/2026).</li>
+    <li><strong>Điểm cố ý giữ kín:</strong> Anthropic và OpenAI không công bố thuật toán mật mã truyền thống cụ thể nào bị ảnh hưởng, phương pháp phát hiện hay mốc thời gian chi tiết, nhằm tránh tạo lợi thế cho kẻ tấn công trước khi hạ tầng kịp chuyển đổi.</li>
+    <li><strong>Lưu ý đọc nguồn chính phủ:</strong> Các link dẫn tới thông báo ngày 02/12/2026 của NSA và CISA được gắn trực tiếp trong bài gốc của Anthropic (một số hệ thống tường lửa CDN của cơ quan chính phủ Mỹ chặn bot/CLI tự động).</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="sources">6. Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">Anthropic — Joint statement from Anthropic and OpenAI on recent advances in cryptography (2026-12-05)</a></li>
+    <li><a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">PiraGo Security News — Phân tích kế hoạch Chrome ngừng tin cậy CA ECDSA P-256 &amp; Web PQC (2026-12-03)</a></li>
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation (2026-12-02)</a></li>
+    <li><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener noreferrer">CISA — Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (2026-12-02)</a></li>
+    <li><a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener noreferrer">GitHub anthropics/formal-math — Lattices (bài nghiên cứu tách biệt được nhắc trong tuyên bố)</a></li>
+    <li><a href="https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/?googsrc=ai-uk" target="_blank" rel="noopener noreferrer">Fortune — Bình luận của Shafi Goldwasser về nghiên cứu AI &amp; mật mã học (2026-12-04)</a></li>
+  </ul>
+</section>

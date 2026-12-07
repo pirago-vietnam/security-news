@@ -1,0 +1,247 @@
+---
+layout: default
+title: "Google Chrome (12/2026) — Ngừng tin cậy CA ECDSA P-256 từ 15/03/2027, đẩy nhanh X25519MLKEM768 & Merkle Tree Certificates"
+description: "Phân tích thông báo ngày 03/12/2026 của Chrome Security Team: từ 15/03/2027 Chrome ngừng tin cậy khóa CA dùng ECDSA P-256 (secp256r1) và hiện cảnh báo toàn trang; khuyến cáo đổi chứng chỉ, bỏ P-256 trên server, bật X25519MLKEM768 và chuẩn bị Merkle Tree Certificates (MTCs)."
+image: "/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/chrome-p256-ca-distrust-pqc-2026-12-og.png"
+category: "Phân tích lỗ hổng"
+---
+<div class="report-header">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="sub">Công bố: <strong>2026-12-03</strong> · Cập nhật đến <strong>2026-12-07</strong> · Nguồn: Chrome Security Team (Google Security Blog) · <a href="{{ '/monthly/2026-12/' | relative_url }}">Bản tin 12/2026</a> · <span class="badge crit">MỐC CHẶN 2027-03-15</span></p>
+</div>
+
+<blockquote class="callout"><strong>Đọc trước:</strong> Từ ngày <strong>15/03/2027</strong>, Google Chrome sẽ <strong>ngừng tin cậy các khóa Certification Authority (CA) dùng ECDSA P-256 (<code>secp256r1</code>)</strong>. Website có chứng chỉ TLS nối chuỗi tới một CA P-256 sẽ bị Chrome hiển thị <strong>cảnh báo toàn trang (<em>full-page interstitial</em>)</strong> nếu chưa thay bằng chứng chỉ từ CA không dùng P-256 (lý tưởng là đạt chuẩn <strong>CNSA 1.0</strong>). Đồng thời, Chrome khuyến cáo chuyển khóa server khỏi ECDSA P-256, bật trao đổi khóa lai <code>X25519MLKEM768</code> và chuẩn bị cho <strong>Merkle Tree Certificates (MTCs)</strong> từ đầu năm 2027. Trang này không chứa mã khai thác.</blockquote>
+
+<dl class="kpi-grid kpi-grid--terms">
+  <div class="kpi-card"><dt class="kpi-label">Ngừng tin cậy CA P-256</dt><dd class="kpi-num crit">2027-03-15</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Tác động nếu chưa đổi</dt><dd class="kpi-num crit">Full-page Interstitial</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Trao đổi khóa khuyến nghị</dt><dd class="kpi-num low">X25519MLKEM768</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Xác thực PQC dài hạn</dt><dd class="kpi-num high">MTCs (Đầu 2027)</dd></div>
+</dl>
+
+<nav class="an-nav" aria-label="Mục lục"><a href="#tldr">Đọc nhanh</a><a href="#summary">Tóm tắt thay đổi</a><a href="#scope">Phạm vi &amp; tác động</a><a href="#check">Kiểm tra chuỗi TLS</a><a href="#remediation">Khắc phục &amp; lộ trình</a><a href="#confidence">Độ tin cậy</a><a href="#sources">Nguồn</a></nav>
+
+<section class="an-sec">
+  <h2 id="tldr">TL;DR (dễ hiểu)</h2>
+  <ul>
+    <li><strong>Chuyện gì xảy ra?</strong> Ngày 03/12/2026, đội ngũ bảo mật Google Chrome thông báo đẩy nhanh lộ trình bảo vệ HTTPS trước các rủi ro mật mã mới nổi (sau cảnh báo 02/12/2026 của NSA/CISA và song song với <a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">tuyên bố chung Anthropic &amp; OpenAI</a>).</li>
+    <li><strong>Nguy hiểm / Tác động thực tế thế nào?</strong> Kể từ <strong>15/03/2027</strong>, Chrome sẽ không còn tin cậy mặc định bất kỳ chứng chỉ website nào nối chuỗi tới khóa CA dùng <strong>ECDSA P-256</strong>. Người dùng truy cập các site chưa đổi chứng chỉ sẽ thấy màn hình cảnh báo chặn toàn trang.</li>
+    <li><strong>Dự án có bị ảnh hưởng không?</strong> Có nguy cơ nếu chuỗi chứng chỉ TLS (Root CA hoặc Intermediate CA) của domain đang dùng thuật toán <strong>ECDSA P-256 (<code>secp256r1</code> / <code>prime256v1</code>)</strong>, hoặc nếu server/CDN đang dùng khóa P-256 và chưa bật trao đổi khóa lai PQC.</li>
+    <li><strong>PM &amp; Tech Lead cần làm gì?</strong> Cho kỹ sư chạy lệnh kiểm tra chuỗi chứng chỉ của toàn bộ domain production; nếu có CA P-256, liên hệ CA/hosting/CDN để cấp lại chứng chỉ mới trước <strong>15/03/2027</strong>, đồng thời lên kế hoạch bật <code>X25519MLKEM768</code>.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="summary">1. Tóm tắt thay đổi &amp; lộ trình HTTPS của Chrome</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 166" role="img" aria-label="Chuỗi tác động khi Chrome ngừng tin cậy CA ECDSA P-256 từ 15/03/2027">
+      <defs>
+        <marker id="ch-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="14" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="83.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Cert nối CA P-256</text>
+      <text x="83.5" y="64" text-anchor="middle" font-size="10.5" class="mut">ECDSA secp256r1 trên chuỗi</text>
+      <line x1="167" y1="50" x2="189" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-1)"/>
+      <rect class="box" x="191" y="14" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="274.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Mốc 15/03/2027</text>
+      <text x="274.5" y="64" text-anchor="middle" font-size="10.5" class="mut">Chrome ngừng tin cậy CA</text>
+      <line x1="358" y1="50" x2="380" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-1)"/>
+      <rect class="box" x="382" y="14" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="465.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Full-page Interstitial</text>
+      <text x="465.5" y="64" text-anchor="middle" font-size="10.5" class="mut">Chặn truy cập HTTPS mặc định</text>
+      <line x1="549" y1="50" x2="571" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-1)"/>
+      <rect class="box" x="573" y="14" width="167" height="72" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="656.5" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Lộ trình PQC Web</text>
+      <text x="656.5" y="64" text-anchor="middle" font-size="10.5" class="mut">X25519MLKEM768 &amp; MTCs</text>
+      <rect x="0" y="108" width="740" height="40" rx="8" fill="var(--low)" opacity=".14"/>
+      <text x="370" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Phòng ngừa: Thay chứng chỉ từ CA không dùng P-256 (CNSA 1.0) trước 2027-03-15 &amp; chuyển sang Hybrid ML-KEM</text>
+    </svg>
+    <figcaption>Tác động vận hành từ chính sách ngày 2026-12-03 của Chrome Security Team đối với chứng chỉ HTTPS và lộ trình PQC.</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Ngừng tin cậy CA ECDSA P-256 từ 15/03/2027:</strong> Google đã làm việc với các CA bị ảnh hưởng; mọi chứng chỉ TLS có bất kỳ CA nào trong chuỗi dùng khóa ECDSA P-256 (<code>secp256r1</code>) sẽ mất độ tin cậy mặc định trên Chrome sau mốc này và kích hoạt cảnh báo toàn trang.</li>
+    <li><strong>Chuẩn thay thế khuyến nghị:</strong> Chứng chỉ mới phải được cấp bởi CA không dùng khóa ECDSA P-256, lý tưởng nhất là CA tuân thủ bộ thuật toán <strong>CNSA 1.0</strong>.</li>
+    <li><strong>Khóa server &amp; trao đổi khóa lai:</strong> Chrome khuyến khích mạnh mẽ các đơn vị vận hành web di chuyển khóa riêng của chính server (leaf key) khỏi ECDSA P-256 và bật cơ chế thỏa thuận khóa lai <strong>ML-KEM (<code>X25519MLKEM768</code>)</strong> để bảo vệ lưu lượng khỏi các tấn công mới nổi.</li>
+    <li><strong>Merkle Tree Certificates (MTCs):</strong> Để hoàn tất chuyển đổi xác thực web sang hậu lượng tử, Chrome đang phối hợp với các CA đưa MTCs vào hoạt động từ <strong>đầu năm 2027</strong> (đang thử nghiệm tương thích liên thông); phần lớn trình duyệt lớn khác cũng đã công bố hỗ trợ MTCs.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="scope">2. Phạm vi ảnh hưởng &amp; trạng thái yêu cầu</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 164" role="img" aria-label="Phạm vi thay đổi chính sách HTTPS của Chrome 12/2026">
+      <text x="0" y="14" font-size="11" font-weight="700" class="mut">Thành phần TLS / HTTPS</text>
+      <text x="290" y="14" font-size="11" font-weight="700" class="mut">Trạng thái &amp; mốc thời gian của Chrome</text>
+
+      <rect class="box" x="0" y="24" width="740" height="36" rx="6"/>
+      <rect x="0" y="24" width="6" height="36" rx="3" fill="var(--crit)"/>
+      <text x="16" y="46" font-size="12.5" font-weight="700" fill="currentColor">Khóa CA dùng ECDSA P-256 (secp256r1)</text>
+      <text x="290" y="46" font-size="12" font-weight="700" fill="var(--crit)">Ngừng tin cậy từ 2027-03-15 — hiện cảnh báo toàn trang</text>
+
+      <rect class="box" x="0" y="68" width="740" height="36" rx="6"/>
+      <rect x="0" y="68" width="6" height="36" rx="3" fill="var(--high)"/>
+      <text x="16" y="90" font-size="12.5" font-weight="700" fill="currentColor">Khóa server dùng ECDSA P-256</text>
+      <text x="290" y="90" font-size="12" font-weight="700" fill="var(--high)">Khuyến khích chuyển đổi sớm + bật X25519MLKEM768</text>
+
+      <rect class="box" x="0" y="112" width="740" height="36" rx="6"/>
+      <rect x="0" y="112" width="6" height="36" rx="3" fill="var(--low)"/>
+      <text x="16" y="134" font-size="12.5" font-weight="700" fill="currentColor">CA chuẩn CNSA 1.0 &amp; MTCs (2027)</text>
+      <text x="290" y="134" font-size="12" font-weight="700" fill="var(--low)">Được tin cậy / đích đến xác thực hậu lượng tử</text>
+    </svg>
+    <figcaption>Phân loại tác động đối với chuỗi CA, khóa server và lộ trình MTCs theo bài viết của Chrome Security Team ngày 2026-12-03.</figcaption>
+  </figure>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Thành phần</th><th scope="col">Chính sách / Khuyến nghị</th><th scope="col">Mốc thời gian</th><th scope="col">Ghi chú triển khai</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Root / Intermediate CA dùng ECDSA P-256</th><td><strong>Ngừng tin cậy mặc định</strong> (chặn bằng interstitial)</td><td><strong>2027-03-15</strong></td><td>Bắt buộc cấp lại chứng chỉ từ CA khác không dùng P-256 (ưu tiên CNSA 1.0).</td></tr>
+      <tr><th scope="row">Khóa riêng server (Leaf Certificate)</th><td>Khuyến khích mạnh mẽ chuyển khỏi ECDSA P-256</td><td>Sớm nhất có thể</td><td>Kiểm tra cấu hình ACME / Certbot / ACM / Cloud Load Balancer để chọn thuật toán phù hợp.</td></tr>
+      <tr><th scope="row">TLS Key Agreement</th><td>Áp dụng Hybrid ML-KEM (<code>X25519MLKEM768</code>)</td><td>Đang triển khai</td><td>Cần reverse proxy / CDN / OpenSSL phiên bản hỗ trợ PQC hybrid.</td></tr>
+      <tr><th scope="row">Merkle Tree Certificates (MTCs)</th><td>Hỗ trợ xác thực hậu lượng tử cho web</td><td>Đầu năm 2027</td><td>Chrome đang test interop cùng các CA; các trình duyệt lớn khác cũng đã công bố hỗ trợ.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="an-sec">
+  <h2 id="check">3. Kiểm tra nhanh chuỗi chứng chỉ TLS trên hệ thống</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 218" role="img" aria-label="Cây quyết định kiểm tra chuỗi chứng chỉ ECDSA P-256 và Hybrid ML-KEM">
+      <defs>
+        <marker id="ch-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="80" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">CA trong chuỗi dùng</text>
+      <text x="80" y="68" text-anchor="middle" font-size="10.5" class="mut">ECDSA P-256?</text>
+      <line x1="80" y1="94" x2="80" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="104" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">Không</text>
+      <line x1="160" y1="56" x2="198" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="179" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+
+      <rect class="box" x="200" y="18" width="160" height="76" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="280" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">Bắt buộc đổi CA</text>
+      <text x="280" y="68" text-anchor="middle" font-size="10.5" class="mut">Trước 2027-03-15</text>
+      <line x1="280" y1="94" x2="280" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="308" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">Sau đổi</text>
+      <line x1="360" y1="56" x2="398" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="379" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">Chưa</text>
+
+      <rect class="box" x="400" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="480" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Bật X25519MLKEM768</text>
+      <text x="480" y="68" text-anchor="middle" font-size="10.5" class="mut">&amp; đổi leaf key?</text>
+      <line x1="480" y1="94" x2="480" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="504" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+      <line x1="560" y1="56" x2="598" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-3)"/>
+      <text x="579" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">Không</text>
+
+      <rect class="box" x="0" y="148" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="80" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">An toàn mốc 03/2027</text>
+      <text x="80" y="189" text-anchor="middle" font-size="10.5" class="mut">Kiểm tra tiếp ML-KEM</text>
+
+      <rect class="box" x="200" y="148" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="280" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Đã cập nhật CA mới</text>
+      <text x="280" y="189" text-anchor="middle" font-size="10.5" class="mut">Xác minh bằng Chrome</text>
+
+      <rect class="box" x="400" y="148" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="480" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Sẵn sàng PQC Hybrid</text>
+      <text x="480" y="189" text-anchor="middle" font-size="10.5" class="mut">Theo dõi MTCs 2027</text>
+
+      <rect class="box" x="600" y="18" width="140" height="182" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="670" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">Cần xử lý ngay</text>
+      <text x="670" y="116" text-anchor="middle" font-size="10.5" class="mut">Nguy cơ bị chặn</text>
+      <text x="670" y="132" text-anchor="middle" font-size="10.5" class="mut">sau 15/03/2027</text>
+    </svg>
+    <figcaption>Cây quyết định kiểm tra chuỗi chứng chỉ CA ECDSA P-256 và trạng thái sẵn sàng PQC Hybrid trên endpoint HTTPS.</figcaption>
+  </figure>
+
+  <h3>Cách A — Kiểm tra trực tiếp bằng trình duyệt Chrome hiện tại (không cần CLI)</h3>
+  <ol class="featured-steps">
+    <li>Mở website bằng <strong>Google Chrome</strong>, bấm vào biểu tượng <strong>cài đặt trang</strong> (hình thanh trượt bên trái thanh địa chỉ) &rarr; chọn <strong>Connection is secure</strong> (<em>Kết nối an toàn</em>) &rarr; <strong>Certificate is valid</strong> (<em>Chứng chỉ hợp lệ</em>).</li>
+    <li>Chuyển sang tab <strong>Details</strong> (<em>Chi tiết</em>). Trong khung <strong>Certificate Hierarchy</strong> (<em>Phân cấp chứng chỉ</em>), lần lượt bấm vào từng chứng chỉ <strong>Root CA</strong> và <strong>Intermediate CA</strong> ở phía trên chứng chỉ domain.</li>
+    <li>Xem mục <strong>Certificate Fields</strong> &rarr; <strong>Subject Public Key Info</strong> &rarr; <strong>Algorithm Parameters</strong>:
+      <ul>
+        <li>Nếu CA hiển thị <code>P-256</code> / <code>secp256r1</code> / <code>prime256v1</code> (OID <code>1.2.840.10045.3.1.7</code>): <strong>Cần thay thế chứng chỉ trước 15/03/2027</strong>.</li>
+        <li>Nếu CA dùng <code>RSA</code> hoặc <code>ECDSA P-384</code> (<code>secp384r1</code>, như Let's Encrypt): <strong>Không bị chặn</strong> bởi mốc 15/03/2027.</li>
+      </ul>
+    </li>
+    <li><em>Kiểm tra thêm Hybrid PQC:</em> Mở <strong>DevTools</strong> (<code>F12</code> / <code>Cmd+Opt+I</code>) &rarr; tab <strong>Security</strong> &rarr; xem dòng <strong>Key exchange</strong>; nếu hiển thị <code>X25519MLKEM768</code> nghĩa là server/CDN đã bật thỏa thuận khóa lai PQC.</li>
+  </ol>
+
+  <h3>Cách B — Kiểm tra bằng lệnh OpenSSL (CLI)</h3>
+  <pre><code class="language-bash"># 1. Kiểm tra toàn bộ chuỗi chứng chỉ TLS xem CA (Intermediate/Root) hoặc leaf có dùng ECDSA P-256 (prime256v1) không
+openssl s_client -showcerts -connect "$HOST:443" -servername "$HOST" &lt;/dev/null 2&gt;/dev/null \
+  | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{ if(/BEGIN CERTIFICATE/){a++}; out="/tmp/cert_"a".pem"; print &gt; out }' \
+  &amp;&amp; for f in /tmp/cert_*.pem; do echo "=== $f ==="; openssl x509 -in "$f" -noout -subject -issuer -text | grep -E "Subject:|Issuer:|Public Key Algorithm|ASN1 OID"; done; rm -f /tmp/cert_*.pem
+
+# 2. Kiểm tra endpoint đã hỗ trợ thỏa thuận khóa lai X25519MLKEM768 chưa (cần OpenSSL 3.5+)
+openssl s_client -connect "$HOST:443" -groups X25519MLKEM768 &lt;/dev/null 2&gt;/dev/null \
+  | grep -E "Protocol|Cipher|Server Temp Key"</code></pre>
+  <p>Lưu ý: cần kiểm tra cả <strong>Intermediate CA</strong> và <strong>Root CA</strong> trong chuỗi (<code>ASN1 OID: prime256v1</code> hoặc <code>NIST CURVE: P-256</code>), vì nhiều hệ thống dùng khóa leaf RSA nhưng vẫn nối chuỗi qua một Intermediate CA dùng ECDSA P-256.</p>
+</section>
+
+<section class="an-sec">
+  <h2 id="remediation">4. Khắc phục &amp; lộ trình chuyển đổi HTTPS</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 198" role="img" aria-label="Quy trình 4 bước xử lý thay đổi HTTPS của Chrome">
+      <defs>
+        <marker id="ch-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="83.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Kiểm tra chuỗi</text>
+      <text x="83.5" y="66" text-anchor="middle" font-size="10.5" class="mut">Tìm CA ECDSA P-256</text>
+      <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+
+      <line x1="167" y1="52" x2="189" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-4)"/>
+      <rect class="box" x="191" y="16" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="274.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Đổi cert trước 03/27</text>
+      <text x="274.5" y="66" text-anchor="middle" font-size="10.5" class="mut">CA không P-256 (CNSA 1.0)</text>
+      <circle cx="207" cy="16" r="12" fill="var(--crit)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+
+      <line x1="358" y1="52" x2="380" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-4)"/>
+      <rect class="box" x="382" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="465.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Bật X25519MLKEM768</text>
+      <text x="465.5" y="66" text-anchor="middle" font-size="10.5" class="mut">&amp; rời server key P-256</text>
+      <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+
+      <line x1="549" y1="52" x2="571" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ch-4)"/>
+      <rect class="box" x="573" y="16" width="167" height="72" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="656.5" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Xác minh &amp; MTCs</text>
+      <text x="656.5" y="66" text-anchor="middle" font-size="10.5" class="mut">Test chuỗi &amp; theo dõi 2027</text>
+      <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+      <rect x="0" y="114" width="740" height="70" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="370" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">Lưu ý khi dùng Managed TLS / CDN (Cloudflare, AWS ACM, GCP):</text>
+      <text x="370" y="163" text-anchor="middle" font-size="11.5" fill="currentColor">Kiểm tra cấu hình CA issuer mặc định (Let's Encrypt, Google Trust Services, DigiCert...) và bật PQC key agreement trên edge</text>
+    </svg>
+    <figcaption>Quy trình 4 bước đáp ứng mốc 15/03/2027 của Chrome và chuyển đổi HTTPS sang hậu lượng tử.</figcaption>
+  </figure>
+
+  <h3>Các bước triển khai cho đội ngũ hạ tầng &amp; web</h3>
+  <ol class="featured-steps">
+    <li><strong>Kiểm kê toàn bộ domain &amp; endpoint HTTPS:</strong> Chạy kiểm tra chuỗi chứng chỉ trên tất cả domain production, staging công khai và API gateway; đánh dấu mọi endpoint nối chuỗi tới CA ECDSA P-256.</li>
+    <li><strong>Cấp lại &amp; cài đặt chứng chỉ mới trước 15/03/2027:</strong> Phối hợp với CA hoặc nhà cung cấp hosting/CDN để chuyển sang chuỗi CA không dùng ECDSA P-256 (lý tưởng là CA tuân thủ <strong>CNSA 1.0</strong>). Với hệ thống dùng ACME (Certbot/acme.sh), kiểm tra lại tham số <code>--preferred-chain</code> và loại khóa khi gia hạn.</li>
+    <li><strong>Di chuyển server key &amp; bật <code>X25519MLKEM768</code>:</strong> Đổi khóa riêng của server khỏi ECDSA P-256 và cập nhật reverse proxy (nginx/Envoy/HAProxy) hoặc CDN để hỗ trợ thỏa thuận khóa lai ML-KEM.
+      <pre><code class="language-nginx"># Ví dụ cấu hình nginx (với OpenSSL 3.5+) ưu tiên X25519MLKEM768
+ssl_protocols TLSv1.3;
+ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;</code></pre>
+    </li>
+    <li><strong>Xác minh &amp; chuẩn bị cho MTCs (2027):</strong> Kiểm tra lại chuỗi chứng chỉ sau khi deploy, theo dõi thông báo hỗ trợ <strong>Merkle Tree Certificates (MTCs)</strong> từ CA/CDN và Chrome từ đầu năm 2027.</li>
+  </ol>
+</section>
+
+<section class="an-sec">
+  <h2 id="confidence">5. Độ tin cậy thông tin</h2>
+  <ul>
+    <li><strong>Đã xác minh trực tiếp:</strong> Toàn bộ mốc ngày <strong>2027-03-15</strong>, cơ chế cảnh báo toàn trang (<em>full-page interstitial</em>), khuyến nghị CA chuẩn CNSA 1.0, chuyển khóa server khỏi ECDSA P-256, <code>X25519MLKEM768</code> và lộ trình Merkle Tree Certificates (MTCs) được lấy trực tiếp từ bài đăng ngày <strong>2026-12-03</strong> của Chrome Security Team trên <code>blog.google</code>.</li>
+    <li><strong>Bối cảnh liên quan:</strong> Thông báo này được công bố ngay sau cảnh báo ngày 02/12/2026 của NSA/CISA và song song với <a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">tuyên bố chung ngày 05/12/2026 của Anthropic &amp; OpenAI</a> về việc đẩy nhanh chuyển đổi PQC.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="sources">6. Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome Security Blog — Keeping HTTPS Connections Safe in Chrome (2026-12-03)</a></li>
+    <li><a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">PiraGo Security News — Phân tích tuyên bố chung Anthropic &amp; OpenAI về mật mã học (2026-12-05)</a></li>
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation (2026-12-02)</a></li>
+  </ul>
+</section>
