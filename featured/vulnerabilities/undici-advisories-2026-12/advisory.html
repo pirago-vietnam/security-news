@@ -1,0 +1,400 @@
+---
+layout: default
+title: "Node.js undici (14 CVE tháng 12/2026) - DoS sập tiến trình, Vượt kiểm tra TLS & Đầu độc Cache"
+description: "Tổng hợp 14 CVE trong thư viện HTTP client Node.js undici công bố ngày 2026-12-05 (tối đa CVSS 7.5 High): sập tiến trình DoS trên HTTP/1.1, HTTP/2 & retry, bỏ qua xác thực TLS trên redirect/proxy và đầu độc shared cache. Đã vá ở 6.29.2, 7.30.4 và 8.14.1."
+image: "/featured/vulnerabilities/undici-advisories-2026-12/undici-advisories-2026-12-og.png"
+category: "Phân tích lỗ hổng"
+---
+<div class="report-header">
+  <h1>Node.js <code>undici</code> - Tổng hợp 14 CVE (12/2026): DoS sập tiến trình, Vượt kiểm tra TLS &amp; Đầu độc Cache</h1>
+  <p class="sub">Công bố: <strong>2026-12-05</strong> (OpenJS / Node.js Security &amp; CVE.org / NVD) · Cập nhật đến <strong>2026-12-08</strong> · Lưu trữ: <a href="{{ '/vulnerabilities/' | relative_url }}">Danh mục lỗ hổng</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS v3.1 tối đa <strong>7.5</strong>).</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>Đọc trước:</strong> Nâng cấp <code>undici</code> lên tối thiểu <strong><code>6.29.2</code></strong> (nhánh 6.x), <strong><code>7.30.4</code></strong> (nhánh 7.x) hoặc <strong><code>8.14.1</code></strong> (nhánh 8.x) để vá đồng thời toàn bộ 14 CVE. Nếu ứng dụng chỉ dùng <code>fetch()</code> tích hợp sẵn của Node.js, hãy kiểm tra thêm bản vá runtime Node.js tương ứng. Trang này không chứa mã khai thác.</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Số lượng lỗ hổng</div>
+    <div class="kpi-value">14 CVE</div>
+    <div class="kpi-note">8 High · 6 Medium / Low</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">CVSS v3.1 cao nhất</div>
+    <div class="kpi-value">7.5</div>
+    <div class="kpi-note">5 lỗi DoS sập tiến trình Node.js</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Bản vá gộp tối thiểu</div>
+    <div class="kpi-value">6.29.2 / 7.30.4 / 8.14.1</div>
+    <div class="kpi-note">Tương ứng nhánh 6.x, 7.x, 8.x</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Khai thác thực tế</div>
+    <div class="kpi-value">Chưa ghi nhận</div>
+    <div class="kpi-note">Không có trong CISA KEV</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">1. Tóm tắt 14 CVE</a>
+  <a href="#scope">2. Phạm vi &amp; Bản vá</a>
+  <a href="#check">3. Kiểm tra nhanh</a>
+  <a href="#remediation">4. Khắc phục &amp; Tạm thời</a>
+  <a href="#confidence">5. Độ tin cậy</a>
+  <a href="#sources">6. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR (dễ hiểu)</h2>
+<ul>
+  <li><strong>Là gì?</strong> Ngày 05/12/2026, đội ngũ bảo mật Node.js / OpenJS công bố đợt vá lớn gồm <strong>14 lỗ hổng</strong> trong <code>undici</code> - thư viện HTTP client cốt lõi cho hệ sinh thái Node.js (đồng thời là nền tảng cho hàm <code>fetch()</code> tích hợp sẵn của Node.js).</li>
+  <li><strong>Nguy hiểm thế nào?</strong> Nhóm lỗi mức Cao (CVSS 7.4-7.5) có thể khiến tiến trình Node.js sập đột ngột (DoS) khi gọi tới server độc hại/bị gián đoạn, làm mất hiệu lực kiểm tra chứng chỉ TLS khi redirect hoặc đi qua proxy (nguy cơ nghe lén MitM), hoặc gây đầu độc bộ nhớ đệm dùng chung khiến dữ liệu người dùng này lộ sang người dùng khác.</li>
+  <li><strong>Dự án có bị ảnh hưởng không?</strong> Mọi dự án Node.js cài trực tiếp hoặc gián tiếp <code>undici</code> từ nhánh <code>6.x</code> (&le; 6.29.1), <code>7.x</code> (&le; 7.30.3) hoặc <code>8.x</code> (&le; 8.14.0) đều có khả năng chịu ảnh hưởng tùy theo tính năng sử dụng (HTTP/2, redirect, cache interceptor, proxy agent).</li>
+  <li><strong>PM / Tech Lead cần làm gì?</strong> Yêu cầu team chạy <code>npm ls undici</code> (hoặc <code>pnpm</code>/<code>yarn</code>) để kiểm tra phiên bản trong lockfile, cập nhật lên <strong><code>6.29.2+</code></strong>, <strong><code>7.30.4+</code></strong> hoặc <strong><code>8.14.1+</code></strong> (dùng <code>overrides</code>/<code>resolutions</code> nếu là dependency bắc cầu), rồi build lại và restart service.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt kỹ thuật 14 CVE</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 218" role="img" aria-label="Phân nhóm 14 CVE undici theo bề mặt tấn công">
+  <defs>
+    <marker id="un1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="236" height="104" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="12" y="34" font-size="12" font-weight="700" fill="var(--crit)">1. DoS sập tiến trình (CVSS 7.5)</text>
+  <text x="12" y="53" font-size="10.5" fill="currentColor">• 141997: HTTP/1.1 parser assertion</text>
+  <text x="12" y="70" font-size="10.5" fill="currentColor">• 139829: HTTP/2 stream TypeError</text>
+  <text x="12" y="87" font-size="10.5" fill="currentColor">• 138000 / 137987 / 137980 (+135194)</text>
+  <text x="12" y="104" font-size="10" class="mut">→ Uncaught exception / cạn RAM</text>
+
+  <rect class="box" x="252" y="12" width="236" height="104" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="264" y="34" font-size="12" font-weight="700" fill="var(--high)">2. Vượt TLS &amp; Proxy (CVSS 7.4)</text>
+  <text x="264" y="53" font-size="10.5" fill="currentColor">• 141996: Giữ SNI cũ khi redirect</text>
+  <text x="264" y="70" font-size="10.5" fill="currentColor">• 139849: EnvHttpProxyAgent mất TLS</text>
+  <text x="264" y="87" font-size="10.5" fill="currentColor">• 144348: Lộ proxy-auth header (Low)</text>
+  <text x="264" y="104" font-size="10" class="mut">→ Sai lệch xác thực host / MitM</text>
+
+  <rect class="box" x="504" y="12" width="236" height="104" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="516" y="34" font-size="12" font-weight="700" fill="var(--high)">3. Cache Poisoning (CVSS ≤ 7.4)</text>
+  <text x="516" y="53" font-size="10.5" fill="currentColor">• 133890: Nhầm URL // khi redirect</text>
+  <text x="516" y="70" font-size="10.5" fill="currentColor">• 139839 / 139823: Lệch Vary / Host</text>
+  <text x="516" y="87" font-size="10.5" fill="currentColor">• 129981 (+ 2 Med/Low): ETag / 304</text>
+  <text x="516" y="104" font-size="10" class="mut">→ Trả nhầm dữ liệu giữa các user</text>
+
+  <line x1="118" y1="116" x2="118" y2="144" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#un1)"/>
+  <line x1="370" y1="116" x2="370" y2="144" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#un1)"/>
+  <line x1="622" y1="116" x2="622" y2="144" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#un1)"/>
+
+  <rect x="0" y="146" width="740" height="58" rx="8" fill="var(--low)" opacity=".14"/>
+  <rect class="box" x="0" y="146" width="740" height="58" rx="8" style="stroke:var(--low);stroke-width:1.5;fill:none"/>
+  <text x="370" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Vá đồng bộ toàn bộ 14 CVE trong một lần nâng cấp</text>
+  <text x="370" y="190" text-anchor="middle" font-size="11.5" class="mut">undici 6.x → 6.29.2+ · undici 7.x → 7.30.4+ · undici 8.x → 8.14.1+</text>
+</svg>
+<figcaption>Phân nhóm 14 CVE của <code>undici</code> công bố ngày 2026-12-05 theo bề mặt tấn công và bản vá gộp.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>CVE</th>
+      <th>CVSS 3.1 &amp; Mức độ</th>
+      <th>Thành phần &amp; Cơ chế lỗi</th>
+      <th>Điều kiện kích hoạt</th>
+      <th>Bản vá tối thiểu</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>CVE-2026-141997</code></strong></td>
+      <td><span class="badge high">7.5 High</span><br><code>CWE-617</code></td>
+      <td>Parser HTTP/1.1 khẳng định (assert) trạng thái không tạm dừng khi đóng kết nối. Nếu server đóng/reset kết nối đúng lúc parser đang pause do backpressure sẽ ném <code>AssertionError</code> không bắt được, làm sập tiến trình Node.js.</td>
+      <td>Ứng dụng đọc response lớn có backpressure từ upstream/server HTTP/1.1 độc hại hoặc ngắt kết nối đột ngột.</td>
+      <td style="white-space:nowrap"><code>6.29.2</code><br><code>7.30.4</code><br><code>8.4.1+</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-139829</code></strong></td>
+      <td><span class="badge high">7.5 High</span></td>
+      <td>API <code>stream</code> với request body dạng <code>Readable</code> qua HTTP/2 gọi vào nhánh xử lý lỗi hai lần nếu server hủy session giữa chừng, làm xóa callback theo dõi và ném <code>TypeError</code> không bắt được (sập tiến trình).</td>
+      <td>Dùng <code>undici.stream()</code> với <code>Readable</code> body qua HTTP/2 tới server không tin cậy (nhánh 6.x không bị).</td>
+      <td style="white-space:nowrap"><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-138000</code></strong></td>
+      <td><span class="badge high">7.5 High</span></td>
+      <td>Retry interceptor khi khôi phục kết nối byte-range bị ngắt đã xử lý sai header truyền vào dạng mảng cặp <code>[name, value][]</code>, ném <code>TypeError</code> trong retry timer và làm sập tiến trình.</td>
+      <td>Chỉ ảnh hưởng <code>8.12.0 - 8.14.0</code> khi dùng retry interceptor bọc ngoài với header dạng tuple array.</td>
+      <td style="white-space:nowrap"><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-137987</code></strong></td>
+      <td><span class="badge high">7.5 High</span></td>
+      <td>Kết nối HTTP/2 bị server giữ mở không tạo stream (hoặc ngắt bằng <code>GOAWAY</code> liên tục) khiến <code>undici</code> tự kết nối lại và replay request vô hạn mà không trừ vào replay budget, gây cạn CPU.</td>
+      <td>Giao tiếp HTTP/2 với origin độc hại/lỗi trong nhánh <code>7.17.0 - 7.30.3</code> hoặc <code>8.0.0 - 8.14.0</code>.</td>
+      <td style="white-space:nowrap"><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-137980</code></strong></td>
+      <td><span class="badge high">7.5 High</span><br><code>CWE-770</code></td>
+      <td><code>MemoryCacheStore</code> và <code>SqliteCacheStore</code> kiểm soát tổng số byte body nhưng lưu mỗi chunk nhận được thành một <code>Buffer</code> riêng, cho phép hàng triệu chunk 1-byte gây tràn heap/OOM.</td>
+      <td>Dùng built-in cache store với phản hồi từ server không tin cậy trên nhánh 7.x / 8.x.</td>
+      <td style="white-space:nowrap"><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-141996</code></strong></td>
+      <td><span class="badge high">7.4 High</span><br><code>CWE-295</code></td>
+      <td>Redirect interceptor giữ nguyên TLS <code>servername</code> (SNI) của request đầu tiên khi chuyển hướng sang origin khác, làm chứng chỉ host đích được xác thực theo tên host ban đầu (nguy cơ MitM).</td>
+      <td>Bật redirect interceptor kèm <code>servername</code> tùy chỉnh, DNS interceptor bọc ngoài, hoặc tunnel <code>ProxyAgent</code> thiếu <code>requestTls</code>.</td>
+      <td style="white-space:nowrap"><code>6.29.2</code><br><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-139849</code></strong></td>
+      <td><span class="badge high">7.4 High</span></td>
+      <td><code>EnvHttpProxyAgent</code> áp dụng không đồng nhất cấu hình TLS đích (<code>requestTls</code>, <code>ca</code>, <code>rejectUnauthorized</code>, <code>servername</code>) giữa tuyến đi qua proxy và tuyến đi thẳng, âm thầm rơi về trust store mặc định.</td>
+      <td>Dùng <code>EnvHttpProxyAgent</code> (<code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code> / <code>NO_PROXY</code>) kèm TLS pinning hoặc CA nội bộ.</td>
+      <td style="white-space:nowrap"><code>6.29.2</code><br><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-133890</code></strong></td>
+      <td><span class="badge high">7.4 High</span></td>
+      <td>Logic theo dõi lịch sử redirect hiểu nhầm đường dẫn bắt đầu bằng dấu gạch chéo kép (<code>//</code>) là URL tương đối theo giao thức, dẫn tới đầu độc cache và lộ phản hồi giữa người dùng.</td>
+      <td>Dùng cache interceptor kèm redirect interceptor trên <code>7.30.1 - 7.30.3</code> hoặc <code>8.12.2 - 8.14.0</code>.</td>
+      <td style="white-space:nowrap"><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong>6 CVE còn lại</strong><br><code>139839</code>, <code>139823</code>, <code>135194</code>, <code>129981</code>, <code>144348</code> + 1 Med/Low</td>
+      <td><span class="badge med">3.7 - 5.9</span><br>Med / Low</td>
+      <td>Nhóm lỗi mức Trung bình &amp; Thấp: đầu độc shared cache / lộ dữ liệu chéo qua header <code>Host</code> lệch (<code>139823</code>), <code>Vary</code> mới khi 304 <code>stale-while-revalidate</code> (<code>139839</code>), ETag 304 (<code>129981</code>); DoS khi ghép <code>dump</code> + <code>retry</code> interceptor (<code>135194</code>); và <code>ProxyAgent</code> sửa trực tiếp object <code>headers</code> dùng chung làm rò rỉ <code>proxy-authorization</code> giữa các proxy (<code>144348</code>).</td>
+      <td>Phụ thuộc cấu hình cache interceptor dùng chung, ghép <code>dump</code>+<code>retry</code> hoặc tái sử dụng object <code>headers</code> qua nhiều proxy.</td>
+      <td style="white-space:nowrap"><code>6.29.2</code><br><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<ul>
+  <li><strong>Điểm rủi ro lớn nhất:</strong> 5 lỗi DoS làm sập tiến trình (<code>AssertionError</code> / <code>TypeError</code> không bắt được trong event loop) có thể khiến toàn bộ dịch vụ Node.js khởi động lại liên tục nếu gọi ra endpoint bên ngoài bị kiểm soát.</li>
+  <li><strong>Rủi ro dữ liệu &amp; TLS:</strong> Các dịch vụ dùng chung cache interceptor cho nhiều tenant hoặc đi qua proxy doanh nghiệp (<code>EnvHttpProxyAgent</code>) cần ưu tiên vá ngay và xóa cache bền vững cũ sau khi nâng cấp.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. Phạm vi ảnh hưởng &amp; Trạng thái bản vá</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 186" role="img" aria-label="Phạm vi phiên bản và bản vá cho 14 CVE undici">
+  <text x="0" y="14" font-size="11" font-weight="700" class="mut">Nhánh undici / Runtime</text>
+  <text x="195" y="14" font-size="11" font-weight="700" class="mut">Phạm vi bị ảnh hưởng</text>
+  <text x="440" y="14" font-size="11" font-weight="700" class="mut">Bản vá gộp đủ 14 CVE / Trạng thái</text>
+
+  <rect class="box" x="0" y="24" width="740" height="34" rx="6"/>
+  <rect x="0" y="24" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="45" font-size="12.5" font-weight="700" fill="currentColor">undici 8.x</text>
+  <text x="195" y="45" font-size="11.5" fill="var(--crit)" font-weight="700">8.0.0 - 8.14.0 (tùy CVE)</text>
+  <text x="440" y="45" font-size="11.5" fill="var(--low)" font-weight="700">8.14.1+ (vá toàn bộ 14 CVE)</text>
+
+  <rect class="box" x="0" y="64" width="740" height="34" rx="6"/>
+  <rect x="0" y="64" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="85" font-size="12.5" font-weight="700" fill="currentColor">undici 7.x</text>
+  <text x="195" y="85" font-size="11.5" fill="var(--crit)" font-weight="700">7.0.0 - 7.30.3 (trừ 138000)</text>
+  <text x="440" y="85" font-size="11.5" fill="var(--low)" font-weight="700">7.30.4+ (vá toàn bộ CVE nhánh 7.x)</text>
+
+  <rect class="box" x="0" y="104" width="740" height="34" rx="6"/>
+  <rect x="0" y="104" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="125" font-size="12.5" font-weight="700" fill="currentColor">undici 6.x</text>
+  <text x="195" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">6.8.0 - 6.29.1 (nhóm TLS/H1/Proxy)</text>
+  <text x="440" y="125" font-size="11.5" fill="var(--low)" font-weight="700">6.29.2+ (vá đầy đủ các CVE ảnh hưởng 6.x)</text>
+
+  <rect class="box" x="0" y="144" width="740" height="34" rx="6"/>
+  <rect x="0" y="144" width="6" height="34" rx="3" fill="var(--high)"/>
+  <text x="16" y="165" font-size="12.5" font-weight="700" fill="currentColor">Node.js built-in fetch</text>
+  <text x="195" y="165" font-size="11.5" fill="var(--high)" font-weight="700">Nhúng undici nội bộ</text>
+  <text x="440" y="165" font-size="11.5" fill="var(--high)" font-weight="700">Chỉ bị một phần (H1/TLS) - Theo dõi bản Node.js mới</text>
+</svg>
+<figcaption>Mốc phiên bản ảnh hưởng và bản vá gộp cho từng nhánh <code>undici</code> (npm).</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Nhánh / Thành phần</th>
+      <th>Phạm vi bị ảnh hưởng</th>
+      <th>Phiên bản đã vá</th>
+      <th>Ghi chú triển khai</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>undici</code> 8.x</strong></td>
+      <td><code>8.0.0 - 8.14.0</code> (riêng <code>CVE-2026-138000</code> chỉ từ <code>8.12.0</code>; <code>133890</code> từ <code>8.12.2</code>)</td>
+      <td><strong><code>8.14.1+</code></strong></td>
+      <td>Nhánh chịu ảnh hưởng đầy đủ nhất (bao gồm cả 8 High và các lỗi cache/retry mới). Nâng thẳng lên <code>8.14.1+</code>.</td>
+    </tr>
+    <tr>
+      <td><strong><code>undici</code> 7.x</strong></td>
+      <td><code>7.0.0 - 7.30.3</code> (không bị <code>CVE-2026-138000</code>)</td>
+      <td><strong><code>7.30.4+</code></strong></td>
+      <td>Vá đồng bộ cả HTTP/1.1, HTTP/2, cache store, redirect và proxy TLS.</td>
+    </tr>
+    <tr>
+      <td><strong><code>undici</code> 6.x</strong></td>
+      <td><code>6.8.0 - 6.29.1</code> (các lỗi <code>141997</code>, <code>141996</code>, <code>139849</code>, <code>144348</code>)</td>
+      <td><strong><code>6.29.2+</code></strong></td>
+      <td>Nhánh 6.x không có các tính năng HTTP/2/cache mới của 7.x/8.x nhưng vẫn chịu 3 lỗi High (H1 DoS, Redirect SNI, EnvHttpProxyAgent TLS).</td>
+    </tr>
+    <tr>
+      <td><strong><code>undici</code> &le; 5.x &amp; <code>fetch()</code></strong></td>
+      <td>5.x (EOL, riêng <code>144348</code> từ <code>5.16.0</code>); Node.js <code>fetch()</code> nhúng bản undici nội bộ</td>
+      <td><strong>Nâng lên 6.x+ / Cập nhật Node.js</strong></td>
+      <td>Global <code>fetch()</code> không dùng trực tiếp một số interceptor nâng cao, nhưng vẫn dùng parser HTTP/1.1 và cần bản vá Node.js upstream khi phát hành.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. Kiểm tra nhanh trên dự án &amp; máy chủ</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 212" role="img" aria-label="Cây quyết định kiểm tra nhanh 14 CVE undici">
+  <defs>
+    <marker id="un2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="190" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="95" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">npm ls undici</text>
+  <text x="95" y="64" text-anchor="middle" font-size="10.5" class="mut">Có cài trong lockfile?</text>
+  <line x1="95" y1="88" x2="95" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#un2)"/>
+  <text x="122" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">Không</text>
+  <line x1="190" y1="52" x2="232" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#un2)"/>
+  <text x="211" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+
+  <rect class="box" x="234" y="16" width="212" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="340" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Phiên bản đạt chuẩn?</text>
+  <text x="340" y="64" text-anchor="middle" font-size="10.5" class="mut">&ge; 6.29.2 / 7.30.4 / 8.14.1 ?</text>
+  <line x1="340" y1="88" x2="340" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#un2)"/>
+  <text x="366" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">Đạt</text>
+  <line x1="446" y1="52" x2="486" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#un2)"/>
+  <text x="466" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">Thấp hơn</text>
+
+  <rect class="box" x="488" y="16" width="252" height="176" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="614" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Cần nâng cấp ngay</text>
+  <text x="614" y="98" text-anchor="middle" font-size="11" class="mut">Cập nhật npm / pnpm / yarn</text>
+  <text x="614" y="116" text-anchor="middle" font-size="11" class="mut">hoặc ép qua overrides / resolutions</text>
+  <text x="614" y="134" text-anchor="middle" font-size="11" class="mut">+ xóa SqliteCacheStore nếu có</text>
+
+  <rect class="box" x="0" y="142" width="190" height="50" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="95" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Chỉ dùng built-in fetch</text>
+  <text x="95" y="181" text-anchor="middle" font-size="10" class="mut">Kiểm tra process.versions.undici</text>
+
+  <rect class="box" x="234" y="142" width="212" height="50" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="340" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Đã vá an toàn</text>
+</svg>
+<figcaption>Cây quyết định kiểm tra nhanh <code>undici</code> trên dự án Node.js và container.</figcaption>
+</figure>
+
+<pre><code class="language-bash"># 1. Kiểm tra mọi bản undici đang cài (kể cả dependency bắc cầu) và audit CVE
+npm ls undici
+npm audit --omit=dev
+# Nếu dùng pnpm hoặc yarn:
+# pnpm list undici --depth=5
+# yarn why undici
+
+# 2. Kiểm tra phiên bản undici nhúng sẵn trong runtime Node.js
+node -p "process.versions.undici"
+
+# 3. Rà nhanh mã nguồn xem có dùng các thành phần nhạy cảm hay không
+grep -RInE "EnvHttpProxyAgent|ProxyAgent|MemoryCacheStore|SqliteCacheStore|interceptors\.(redirect|cache|retry|dump)" src/</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. Khắc phục triệt để &amp; Biện pháp tạm thời</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 202" role="img" aria-label="Quy trình xử lý 4 bước cho 14 CVE undici">
+  <defs>
+    <marker id="un3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Kiểm kê lockfile</text>
+  <text x="83.5" y="68" text-anchor="middle" font-size="11" class="mut">npm ls undici &amp; Node</text>
+  <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#un3)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Nâng cấp undici</text>
+  <text x="274.5" y="68" text-anchor="middle" font-size="11" class="mut">6.29.2 / 7.30.4 / 8.14.1</text>
+  <circle cx="207" cy="16" r="12" fill="var(--high)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#un3)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="465.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Build &amp; Restart</text>
+  <text x="465.5" y="68" text-anchor="middle" font-size="11" class="mut">Xóa SqliteCacheStore cũ</text>
+  <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#un3)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="656.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Xác minh &amp; Theo dõi</text>
+  <text x="656.5" y="68" text-anchor="middle" font-size="11" class="mut">npm audit · crash logs</text>
+  <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+  <rect x="0" y="116" width="740" height="72" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="141" font-size="12.5" font-weight="700" fill="currentColor">Chưa nâng cấp được ngay:</text>
+  <text x="16" y="162" font-size="11" class="mut">• Tránh stream() với Readable body qua HTTP/2 (chuyển sang request()); không truyền header dạng mảng cặp [k, v];</text>
+  <text x="16" y="178" font-size="11" class="mut">• Tắt auto-redirect (redirect: 'manual'), không dùng shared cache cho multi-tenant/Host động, tách object headers theo proxy.</text>
+</svg>
+<figcaption>Quy trình 4 bước xử lý triệt để và biện pháp tạm thời cho 14 CVE <code>undici</code>.</figcaption>
+</figure>
+
+<h3>Cách 1: Nâng cấp lên phiên bản đã vá (Khuyến nghị)</h3>
+<ol class="featured-steps">
+  <li><strong>Cập nhật trực tiếp hoặc ép phiên bản qua <code>overrides</code> / <code>resolutions</code>:</strong> nâng <code>undici</code> lên <code>6.29.2+</code>, <code>7.30.4+</code> hoặc <code>8.14.1+</code> tùy nhánh chính của dự án. Nếu <code>undici</code> nằm sâu trong cây dependency của package khác, khai báo <code>overrides</code> trong <code>package.json</code> rồi cập nhật lockfile:
+    <pre><code class="language-bash"># Nếu cài trực tiếp (ví dụ nhánh 8.x):
+npm install undici@^8.14.1
+
+# Nếu là dependency bắc cầu, thêm vào package.json rồi chạy npm install:
+# "overrides": { "undici": "^8.14.1" }   (hoặc ^7.30.4 / ^6.29.2)
+npm update undici</code></pre>
+  </li>
+  <li><strong>Kiểm tra lại lockfile trước khi build:</strong> đảm bảo không còn bản <code>undici</code> cũ nào sót lại trong <code>node_modules</code> hoặc <code>package-lock.json</code>:
+    <pre><code class="language-bash">npm ls undici
+npm audit</code></pre>
+  </li>
+  <li><strong>Build lại container, dọn cache bền vững &amp; khởi động lại tiến trình:</strong> nếu ứng dụng có bật <code>SqliteCacheStore</code> trên đĩa, hãy xóa hoặc xoay vòng tệp cache để loại bỏ các entry cũ có khả năng bị đầu độc trước khi vá, sau đó restart service (PM2 / systemd / Kubernetes pod).</li>
+  <li><strong>Xác minh sau deploy:</strong> kiểm tra log tiến trình Node.js không còn lỗi <code>AssertionError</code> / <code>TypeError</code> bất thường và xác thực kết nối qua proxy (<code>EnvHttpProxyAgent</code>) vẫn dùng đúng CA / TLS pinning đã cấu hình.</li>
+</ol>
+
+<h3>Cách 2: Biện pháp tạm thời theo từng nhóm lỗi (khi chưa nâng cấp kịp)</h3>
+<blockquote class="callout"><p><strong>Phân biệt khuyến nghị:</strong> Các workaround về đổi <code>stream</code> sang <code>request</code>, đổi định dạng header khỏi mảng cặp, tắt auto-redirect và sắp xếp thứ tự DNS interceptor được nêu trong các advisory chính thức của <code>undici</code>. Các khuyến nghị về tắt shared cache cho dữ liệu nhạy cảm và cô lập object <code>headers</code> là biện pháp phòng thủ theo chiều sâu (defense-in-depth) từ PiraGo.</p></blockquote>
+<ol class="featured-steps">
+  <li><strong><code>CVE-2026-139829</code> (HTTP/2 stream upload crash):</strong> chuyển các lệnh upload streaming qua HTTP/2 tới server bên ngoài từ <code>undici.stream()</code> sang <code>undici.request()</code> hoặc buffer body trước khi gửi.</li>
+  <li><strong><code>CVE-2026-138000</code> (Retry interceptor với header dạng tuple):</strong> truyền request headers dưới dạng plain object (<code>{ 'x-key': 'val' }</code>) hoặc mảng phẳng thay vì mảng cặp <code>[['x-key', 'val']]</code>.</li>
+  <li><strong><code>CVE-2026-141996</code> (Redirect TLS SNI mismatch):</strong> đặt <code>redirect: 'manual'</code> và tự xử lý chuyển hướng trong code ứng dụng, không truyền <code>servername</code> tường minh trên request có thể redirect, hoặc đặt DNS interceptor <em>bên trong</em> redirect interceptor.</li>
+  <li><strong><code>CVE-2026-139849</code> &amp; <code>CVE-2026-144348</code> (Proxy TLS &amp; Credential leak):</strong> truyền cấu hình TLS tường minh ở mức từng dispatcher/tuyến thay vì phụ thuộc hoàn toàn vào <code>EnvHttpProxyAgent</code> với CA nội bộ, và luôn clone object <code>headers</code> trước khi truyền vào <code>ProxyAgent</code>.</li>
+  <li><strong>Nhóm lỗi Cache (<code>137980</code>, <code>133890</code>, <code>139839</code>, <code>139823</code>):</strong> tạm tắt shared cache interceptor (<code>MemoryCacheStore</code> / <code>SqliteCacheStore</code>) cho các luồng đa người dùng (multi-tenant), định tuyến nhiều <code>Host</code> trên cùng origin, hoặc phản hồi từ upstream không tin cậy.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. Độ tin cậy thông tin &amp; Trạng thái khai thác</h2>
+<ul>
+  <li><strong>Nguồn xác minh trực tiếp:</strong> Thông tin mã CVE, phạm vi phiên bản ảnh hưởng và mốc bản vá <code>6.29.2</code>, <code>7.30.4</code>, <code>8.14.1</code> được đối chiếu từ các GitHub Security Advisories chính thức của <code>nodejs/undici</code>, bản ghi CVE.org và NVD công bố ngày <code>2026-12-05</code>.</li>
+  <li><strong>Phạm vi đối chiếu:</strong> 8 CVE mức High và các CVE tiêu biểu trong nhóm 6 Med/Low (<code>139839</code>, <code>139823</code>, <code>135194</code>, <code>129981</code>, <code>144348</code>) đã được xác minh trực tiếp; toàn bộ 14 CVE đều được vá đồng bộ trong 3 bản phát hành nêu trên.</li>
+  <li><strong>Trạng thái khai thác:</strong> Chưa có CVE nào trong đợt này bị đưa vào danh mục <strong>CISA KEV</strong> và chưa ghi nhận chiến dịch khai thác đại trà ngoài thực tế.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><strong>Phát hành chính thức <code>nodejs/undici</code>:</strong> <a href="https://github.com/nodejs/undici/releases/tag/v8.14.1" target="_blank" rel="noopener noreferrer">v8.14.1</a> · <a href="https://github.com/nodejs/undici/releases/tag/v7.30.4" target="_blank" rel="noopener noreferrer">v7.30.4</a> · <a href="https://github.com/nodejs/undici/releases/tag/v6.29.2" target="_blank" rel="noopener noreferrer">v6.29.2</a> · <a href="https://github.com/nodejs/undici/security/advisories" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a></li>
+  <li><strong>Nhóm DoS sập tiến trình:</strong> <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141997" target="_blank" rel="noopener noreferrer">CVE-2026-141997</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139829" target="_blank" rel="noopener noreferrer">CVE-2026-139829</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-138000" target="_blank" rel="noopener noreferrer">CVE-2026-138000</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137987" target="_blank" rel="noopener noreferrer">CVE-2026-137987</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137980" target="_blank" rel="noopener noreferrer">CVE-2026-137980</a></li>
+  <li><strong>Nhóm TLS, Proxy &amp; Cache:</strong> <a href="https://www.cve.org/CVERecord?id=CVE-2026-141996" target="_blank" rel="noopener noreferrer">CVE-2026-141996</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139849" target="_blank" rel="noopener noreferrer">CVE-2026-139849</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133890" target="_blank" rel="noopener noreferrer">CVE-2026-133890</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139839" target="_blank" rel="noopener noreferrer">CVE-2026-139839</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139823" target="_blank" rel="noopener noreferrer">CVE-2026-139823</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-144348" target="_blank" rel="noopener noreferrer">CVE-2026-144348</a></li>
+</ul>
+</section>

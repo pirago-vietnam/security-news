@@ -1,0 +1,402 @@
+---
+layout: default
+lang: ja
+title: "Node.js undici（2026年12月公開 14件の CVE）- プロセス停止 DoS、TLS 検証回避、キャッシュポイズニング"
+description: "2026年12月5日に公開された Node.js undici の 14件の CVE（最大 CVSS 7.5 High）のまとめ。HTTP/1.1・HTTP/2・retry によるプロセス停止 DoS、リダイレクト/プロキシ経由の TLS 検証回避、共有キャッシュ汚染の影響範囲と 6.29.2 / 7.30.4 / 8.14.1 への更新手順。"
+image: "/featured/vulnerabilities/undici-advisories-2026-12/undici-advisories-2026-12-og.png"
+category: "脆弱性分析"
+permalink: /ja/featured/vulnerabilities/undici-advisories-2026-12/advisory/
+---
+<div class="report-header">
+  <h1>Node.js <code>undici</code> - 2026年12月公開 14件の CVE まとめ：プロセス停止 DoS、TLS 検証回避、キャッシュポイズニング</h1>
+  <p class="sub">公開日：<strong>2026-12-05</strong>（OpenJS / Node.js Security・CVE.org / NVD）· <strong>2026-12-08</strong>時点 · 一覧：<a href="{{ '/ja/vulnerabilities/' | relative_url }}">脆弱性アーカイブ</a>。重大度：<span class="badge high">高（High）</span>（CVSS v3.1 最大 <strong>7.5</strong>）。</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>先にお読みください：</strong>14件すべての CVE をまとめて修正するため、<code>undici</code> を <strong><code>6.29.2+</code></strong>（6.x 系）、<strong><code>7.30.4+</code></strong>（7.x 系）または <strong><code>8.14.1+</code></strong>（8.x 系）へ更新してください。Node.js 組み込みの <code>fetch()</code> のみを利用している場合は、対応する Node.js ランタイムのセキュリティ修正もあわせて確認してください。本ページには攻撃コードは含まれません。</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">対象脆弱性数</div>
+    <div class="kpi-value">14 CVE</div>
+    <div class="kpi-note">High 8件 · Medium / Low 6件</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">最大 CVSS v3.1</div>
+    <div class="kpi-value">7.5</div>
+    <div class="kpi-note">プロセス停止 DoS 5件</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">一括修正バージョン</div>
+    <div class="kpi-value">6.29.2 / 7.30.4 / 8.14.1</div>
+    <div class="kpi-note">6.x / 7.x / 8.x 各系統</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">実環境での悪用</div>
+    <div class="kpi-value">未確認</div>
+    <div class="kpi-note">CISA KEV 登録なし</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">1. 14件の CVE 概要</a>
+  <a href="#scope">2. 影響範囲と修正版</a>
+  <a href="#check">3. 簡易チェック</a>
+  <a href="#remediation">4. 恒久対策・暫定策</a>
+  <a href="#confidence">5. 情報の信頼性</a>
+  <a href="#sources">6. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR（かんたん解説）</h2>
+<ul>
+  <li><strong>何が起きた？</strong> 2026年12月5日、Node.js / OpenJS セキュリティチームが HTTP クライアントライブラリ <code>undici</code>（Node.js 標準 <code>fetch()</code> の基盤）の <strong>14件の脆弱性</strong> を一斉公開しました。</li>
+  <li><strong>どれくらい危険？</strong> High クラス（CVSS 7.4〜7.5）の脆弱性により、悪意ある外部サーバーとの通信時に Node.js プロセスが異常終了（DoS）したり、リダイレクトやプロキシ経由で TLS 証明書検証が弱まり盗聴（MitM）リスクが生じたり、共有キャッシュ汚染で別ユーザーの応答が漏洩したりする恐れがあります。</li>
+  <li><strong>影響を受けるプロジェクトは？</strong> 直接または間接的に <code>undici</code> の <code>6.x</code>（6.29.1 以下）、<code>7.x</code>（7.30.3 以下）、<code>8.x</code>（8.14.0 以下）を含む Node.js プロジェクトが、利用機能（HTTP/2、リダイレクト、キャッシュ、プロキシエージェント等）に応じて影響を受けます。</li>
+  <li><strong>PM / リードは何をすべき？</strong> <code>npm ls undici</code>（または <code>pnpm</code> / <code>yarn</code>）でロックファイル内のバージョンを確認し、<strong><code>6.29.2+</code></strong>、<strong><code>7.30.4+</code></strong>、<strong><code>8.14.1+</code></strong> へ更新（推移的依存は <code>overrides</code> / <code>resolutions</code> を活用）して再ビルド・再起動を手配してください。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. 14件の CVE 技術概要</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 218" role="img" aria-label="undici 14件の CVE の攻撃面別グルーピング">
+  <defs>
+    <marker id="unj1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="236" height="104" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="12" y="34" font-size="12" font-weight="700" fill="var(--crit)">1. プロセス停止 DoS（CVSS 7.5）</text>
+  <text x="12" y="53" font-size="10.5" fill="currentColor">• 141997: HTTP/1.1 パーサー assertion</text>
+  <text x="12" y="70" font-size="10.5" fill="currentColor">• 139829: HTTP/2 stream TypeError</text>
+  <text x="12" y="87" font-size="10.5" fill="currentColor">• 138000 / 137987 / 137980 (+135194)</text>
+  <text x="12" y="104" font-size="10" class="mut">→ 未捕捉例外・ヒープ枯渇による停止</text>
+
+  <rect class="box" x="252" y="12" width="236" height="104" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="264" y="34" font-size="12" font-weight="700" fill="var(--high)">2. TLS・プロキシ回避（CVSS 7.4）</text>
+  <text x="264" y="53" font-size="10.5" fill="currentColor">• 141996: リダイレクト時の SNI 引き継ぎ</text>
+  <text x="264" y="70" font-size="10.5" fill="currentColor">• 139849: EnvHttpProxyAgent TLS 欠落</text>
+  <text x="264" y="87" font-size="10.5" fill="currentColor">• 144348: proxy-auth ヘッダ漏洩 (Low)</text>
+  <text x="264" y="104" font-size="10" class="mut">→ ホスト検証不整合・MitM リスク</text>
+
+  <rect class="box" x="504" y="12" width="236" height="104" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="516" y="34" font-size="12" font-weight="700" fill="var(--high)">3. キャッシュ汚染（CVSS 7.4以下）</text>
+  <text x="516" y="53" font-size="10.5" fill="currentColor">• 133890: リダイレクト時の // URL 誤認</text>
+  <text x="516" y="70" font-size="10.5" fill="currentColor">• 139839 / 139823: Vary / Host 不整合</text>
+  <text x="516" y="87" font-size="10.5" fill="currentColor">• 129981 (+ Med/Low 2件): ETag / 304</text>
+  <text x="516" y="104" font-size="10" class="mut">→ 別ユーザーへの誤応答・情報漏洩</text>
+
+  <line x1="118" y1="116" x2="118" y2="144" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#unj1)"/>
+  <line x1="370" y1="116" x2="370" y2="144" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#unj1)"/>
+  <line x1="622" y1="116" x2="622" y2="144" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#unj1)"/>
+
+  <rect x="0" y="146" width="740" height="58" rx="8" fill="var(--low)" opacity=".14"/>
+  <rect class="box" x="0" y="146" width="740" height="58" rx="8" style="stroke:var(--low);stroke-width:1.5;fill:none"/>
+  <text x="370" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">1回のアップデートで 14件の CVE をまとめて修正</text>
+  <text x="370" y="190" text-anchor="middle" font-size="11.5" class="mut">undici 6.x → 6.29.2+ · undici 7.x → 7.30.4+ · undici 8.x → 8.14.1+</text>
+</svg>
+<figcaption>2026年12月5日に公開された <code>undici</code> 14件の CVE の攻撃面別分類と一括修正版。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>CVE</th>
+      <th>CVSS 3.1・重大度</th>
+      <th>コンポーネント・発生メカニズム</th>
+      <th>発動条件</th>
+      <th>最小修正版</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>CVE-2026-141997</code></strong></td>
+      <td><span class="badge high">7.5 High</span><br><code>CWE-617</code></td>
+      <td>HTTP/1.1 パーサーが接続終了時に「一時停止中でない」ことをアサートする。バックプレッシャーにより一時停止中にサーバーが接続を切断・リセットすると、未捕捉の <code>AssertionError</code> が発生し Node.js プロセスが停止する。</td>
+      <td>バックプレッシャーを伴う大容量応答の受信中に、HTTP/1.1 サーバーが接続を強制終了した場合。</td>
+      <td style="white-space:nowrap"><code>6.29.2</code><br><code>7.30.4</code><br><code>8.4.1+</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-139829</code></strong></td>
+      <td><span class="badge high">7.5 High</span></td>
+      <td>HTTP/2 で <code>Readable</code> ボディを用いた <code>stream</code> API 実行中にサーバーがセッションを破棄すると、エラーハンドラが二重実行されてコールバックが消去され、未捕捉の <code>TypeError</code> でプロセスがクラッシュする。</td>
+      <td>非信頼 HTTP/2 サーバーへ <code>undici.stream()</code> + <code>Readable</code> ボディで送信する場合（6.x は非該当）。</td>
+      <td style="white-space:nowrap"><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-138000</code></strong></td>
+      <td><span class="badge high">7.5 High</span></td>
+      <td>リトライインターセプターが byte-range 再開時のヘッダを再構築する際、ペア配列（<code>[name, value][]</code>）形式のヘッダを誤処理し、リトライタイマー内で未捕捉の <code>TypeError</code> を送出してプロセスを停止させる。</td>
+      <td><code>8.12.0 - 8.14.0</code> のみ該当。ペア配列形式のヘッダで retry インターセプターを外側に構成した場合。</td>
+      <td style="white-space:nowrap"><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-137987</code></strong></td>
+      <td><span class="badge high">7.5 High</span></td>
+      <td>HTTP/2 オリジンがストリームを開かず接続を維持したり <code>GOAWAY</code> で繰り返し切断したりすると、<code>undici</code> がリプレイ上限を消費せずに無限再接続・再送を行い、CPU を枯渇させる。</td>
+      <td><code>7.17.0 - 7.30.3</code> または <code>8.0.0 - 8.14.0</code> で悪意ある HTTP/2 オリジンと通信する場合。</td>
+      <td style="white-space:nowrap"><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-137980</code></strong></td>
+      <td><span class="badge high">7.5 High</span><br><code>CWE-770</code></td>
+      <td><code>MemoryCacheStore</code> および <code>SqliteCacheStore</code> は合計バイト数を検証する一方、受信チャンクごとに個別の <code>Buffer</code> を保持するため、数百万個の 1 バイトチャンクでヒープ枯渇（OOM）を引き起こす。</td>
+      <td>7.x / 8.x で組み込みキャッシュストアを用い、非信頼サーバーからの応答をキャッシュする場合。</td>
+      <td style="white-space:nowrap"><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-141996</code></strong></td>
+      <td><span class="badge high">7.4 High</span><br><code>CWE-295</code></td>
+      <td>リダイレクトインターセプターがクロスオリジン転送時に初回リクエストの TLS <code>servername</code>（SNI）を保持してしまい、転送先ホストの証明書を初回ホスト名で検証してしまう（MitM の恐れ）。</td>
+      <td>リダイレクトインターセプターで明示的 <code>servername</code> や外側 DNS インターセプター、または <code>requestTls</code> なしの <code>ProxyAgent</code> を使用する場合。</td>
+      <td style="white-space:nowrap"><code>6.29.2</code><br><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-139849</code></strong></td>
+      <td><span class="badge high">7.4 High</span></td>
+      <td><code>EnvHttpProxyAgent</code>（<code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code> / <code>NO_PROXY</code>）がプロキシ経由と直接接続の間でターゲット TLS 設定（<code>requestTls</code>, <code>ca</code>, <code>rejectUnauthorized</code> 等）を一貫して適用せず、既定のトラストストアへフォールバックする。</td>
+      <td><code>EnvHttpProxyAgent</code> を利用し、独自 CA や証明書ピンニングを設定している環境。</td>
+      <td style="white-space:nowrap"><code>6.29.2</code><br><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-133890</code></strong></td>
+      <td><span class="badge high">7.4 High</span></td>
+      <td>リダイレクト履歴追跡ロジックが <code>//</code> で始まるパスをプロトコル相対 URL として誤解釈し、信頼済みオリジンのキー配下に不正な応答をキャッシュさせて別ユーザーへ配信する。</td>
+      <td><code>7.30.1 - 7.30.3</code> または <code>8.12.2 - 8.14.0</code> でキャッシュとリダイレクトの両インターセプターを使用する場合。</td>
+      <td style="white-space:nowrap"><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+    <tr>
+      <td><strong>残りの 6 CVE</strong><br><code>139839</code>, <code>139823</code>, <code>135194</code>, <code>129981</code>, <code>144348</code> + Med/Low 1件</td>
+      <td><span class="badge med">3.7 - 5.9</span><br>Med / Low</td>
+      <td>Medium・Low 群：<code>Host</code> ヘッダ不一致による共有キャッシュ汚染（<code>139823</code>）、304 <code>stale-while-revalidate</code> 時の新規 <code>Vary</code> 誤処理（<code>139839</code>）、ETag 304 再検証不備（<code>129981</code>）、<code>dump</code>+<code>retry</code> 組み合わせ時の DoS（<code>135194</code>）、<code>ProxyAgent</code> が共有 <code>headers</code> オブジェクトを直接書き換える認証情報漏洩（<code>144348</code>）。</td>
+      <td>共有キャッシュインターセプターの利用、<code>dump</code>+<code>retry</code> 併用、または複数プロキシ間での <code>headers</code> 再利用時。</td>
+      <td style="white-space:nowrap"><code>6.29.2</code><br><code>7.30.4</code><br><code>8.14.1</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<ul>
+  <li><strong>最大のリスク：</strong>プロセス停止 DoS 5件はいずれもイベントループ内の未捕捉例外（<code>AssertionError</code> / <code>TypeError</code>）を引き起こし、外部エンドポイントとの通信を契機に Node.js サービス全体を連続再起動させ得ます。</li>
+  <li><strong>データ・TLS リスク：</strong>マルチテナントで共有キャッシュを利用している環境や社内プロキシ（<code>EnvHttpProxyAgent</code>）経由の環境は、速やかなパッチ適用と古い永続キャッシュの削除が不可欠です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. 影響範囲と修正バージョン</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 186" role="img" aria-label="undici 14件の CVE の影響範囲と修正バージョン">
+  <text x="0" y="14" font-size="11" font-weight="700" class="mut">undici 系統 / ランタイム</text>
+  <text x="195" y="14" font-size="11" font-weight="700" class="mut">影響を受ける範囲</text>
+  <text x="440" y="14" font-size="11" font-weight="700" class="mut">一括修正版 / ステータス</text>
+
+  <rect class="box" x="0" y="24" width="740" height="34" rx="6"/>
+  <rect x="0" y="24" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="45" font-size="12.5" font-weight="700" fill="currentColor">undici 8.x</text>
+  <text x="195" y="45" font-size="11.5" fill="var(--crit)" font-weight="700">8.0.0 - 8.14.0（CVE により異なる）</text>
+  <text x="440" y="45" font-size="11.5" fill="var(--low)" font-weight="700">8.14.1+（14件すべて修正）</text>
+
+  <rect class="box" x="0" y="64" width="740" height="34" rx="6"/>
+  <rect x="0" y="64" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="85" font-size="12.5" font-weight="700" fill="currentColor">undici 7.x</text>
+  <text x="195" y="85" font-size="11.5" fill="var(--crit)" font-weight="700">7.0.0 - 7.30.3（138000 は非該当）</text>
+  <text x="440" y="85" font-size="11.5" fill="var(--low)" font-weight="700">7.30.4+（7.x 該当分をすべて修正）</text>
+
+  <rect class="box" x="0" y="104" width="740" height="34" rx="6"/>
+  <rect x="0" y="104" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="125" font-size="12.5" font-weight="700" fill="currentColor">undici 6.x</text>
+  <text x="195" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">6.8.0 - 6.29.1（TLS / H1 / Proxy 等）</text>
+  <text x="440" y="125" font-size="11.5" fill="var(--low)" font-weight="700">6.29.2+（6.x 該当分をすべて修正）</text>
+
+  <rect class="box" x="0" y="144" width="740" height="34" rx="6"/>
+  <rect x="0" y="144" width="6" height="34" rx="3" fill="var(--high)"/>
+  <text x="16" y="165" font-size="12.5" font-weight="700" fill="currentColor">Node.js 組み込み fetch</text>
+  <text x="195" y="165" font-size="11.5" fill="var(--high)" font-weight="700">内蔵 undici を利用</text>
+  <text x="440" y="165" font-size="11.5" fill="var(--high)" font-weight="700">一部のみ該当（H1/TLS）- Node.js 更新を確認</text>
+</svg>
+<figcaption><code>undici</code>（npm）各系統の影響範囲と一括修正バージョン。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>系統 / コンポーネント</th>
+      <th>影響を受ける範囲</th>
+      <th>修正済みバージョン</th>
+      <th>展開時の注意点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>undici</code> 8.x</strong></td>
+      <td><code>8.0.0 - 8.14.0</code>（<code>CVE-2026-138000</code> は <code>8.12.0</code> 以降、<code>133890</code> は <code>8.12.2</code> 以降）</td>
+      <td><strong><code>8.14.1+</code></strong></td>
+      <td>High 8件を含むほぼすべての対象 CVE に該当。<code>8.14.1+</code> へ直接更新してください。</td>
+    </tr>
+    <tr>
+      <td><strong><code>undici</code> 7.x</strong></td>
+      <td><code>7.0.0 - 7.30.3</code>（<code>CVE-2026-138000</code> は非該当）</td>
+      <td><strong><code>7.30.4+</code></strong></td>
+      <td>HTTP/1.1、HTTP/2、キャッシュストア、リダイレクト、プロキシ TLS を一括修正。</td>
+    </tr>
+    <tr>
+      <td><strong><code>undici</code> 6.x</strong></td>
+      <td><code>6.8.0 - 6.29.1</code>（<code>141997</code>, <code>141996</code>, <code>139849</code>, <code>144348</code> が該当）</td>
+      <td><strong><code>6.29.2+</code></strong></td>
+      <td>7.x/8.x の新機能（キャッシュ/HTTP2 インターセプター）は非搭載ですが、High 3件（H1 DoS・SNI・Proxy TLS）の影響を受けます。</td>
+    </tr>
+    <tr>
+      <td><strong><code>undici</code> 5.x 以下 &amp; <code>fetch()</code></strong></td>
+      <td>5.x（EOL、<code>144348</code> は <code>5.16.0</code> 以降該当）、Node.js <code>fetch()</code> は内蔵 undici を使用</td>
+      <td><strong>6.x+ へ更新 / Node.js 更新</strong></td>
+      <td>標準 <code>fetch()</code> では高度なインターセプターは使いませんが、HTTP/1.1 パーサー等は共有するため Node.js 本体のセキュリティ更新を追跡してください。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. プロジェクト・サーバーでの簡易チェック</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 212" role="img" aria-label="undici 14件の CVE 簡易チェックフローチャート">
+  <defs>
+    <marker id="unj2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="190" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="95" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">npm ls undici</text>
+  <text x="95" y="64" text-anchor="middle" font-size="10.5" class="mut">ロックファイルに存在？</text>
+  <line x1="95" y1="88" x2="95" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#unj2)"/>
+  <text x="122" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">なし</text>
+  <line x1="190" y1="52" x2="232" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#unj2)"/>
+  <text x="211" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">あり</text>
+
+  <rect class="box" x="234" y="16" width="212" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="340" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">修正版以上か？</text>
+  <text x="340" y="64" text-anchor="middle" font-size="10.5" class="mut">&ge; 6.29.2 / 7.30.4 / 8.14.1 ?</text>
+  <line x1="340" y1="88" x2="340" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#unj2)"/>
+  <text x="366" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+  <line x1="446" y1="52" x2="486" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#unj2)"/>
+  <text x="466" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">未満</text>
+
+  <rect class="box" x="488" y="16" width="252" height="176" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="614" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">直ちに更新が必要</text>
+  <text x="614" y="98" text-anchor="middle" font-size="11" class="mut">npm / pnpm / yarn で更新</text>
+  <text x="614" y="116" text-anchor="middle" font-size="11" class="mut">または overrides / resolutions 指定</text>
+  <text x="614" y="134" text-anchor="middle" font-size="11" class="mut">+ SqliteCacheStore のキャッシュ削除</text>
+
+  <rect class="box" x="0" y="142" width="190" height="50" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="95" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">組み込み fetch のみ</text>
+  <text x="95" y="181" text-anchor="middle" font-size="10" class="mut">process.versions.undici を確認</text>
+
+  <rect class="box" x="234" y="142" width="212" height="50" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="340" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">修正済み（安全）</text>
+</svg>
+<figcaption>Node.js プロジェクト・コンテナ向けの <code>undici</code> 簡易判定フロー。</figcaption>
+</figure>
+
+<pre><code class="language-bash"># 1. 依存ツリー内の全 undici バージョン（推移的依存含む）と脆弱性を確認
+npm ls undici
+npm audit --omit=dev
+# pnpm / yarn の場合:
+# pnpm list undici --depth=5
+# yarn why undici
+
+# 2. Node.js ランタイム内蔵の undici バージョンを確認
+node -p "process.versions.undici"
+
+# 3. 該当コンポーネントの使用箇所をソースコードから簡易検索
+grep -RInE "EnvHttpProxyAgent|ProxyAgent|MemoryCacheStore|SqliteCacheStore|interceptors\.(redirect|cache|retry|dump)" src/</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. 恒久対策・暫定対策</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 202" role="img" aria-label="undici 14件の CVE に対する 4ステップ対応フロー">
+  <defs>
+    <marker id="unj3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">依存関係の棚卸し</text>
+  <text x="83.5" y="68" text-anchor="middle" font-size="11" class="mut">npm ls undici &amp; Node</text>
+  <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#unj3)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">undici を更新</text>
+  <text x="274.5" y="68" text-anchor="middle" font-size="11" class="mut">6.29.2 / 7.30.4 / 8.14.1</text>
+  <circle cx="207" cy="16" r="12" fill="var(--high)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#unj3)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="465.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">ビルド・再起動</text>
+  <text x="465.5" y="68" text-anchor="middle" font-size="11" class="mut">SqliteCacheStore 削除</text>
+  <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#unj3)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="656.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">検証・監視</text>
+  <text x="656.5" y="68" text-anchor="middle" font-size="11" class="mut">npm audit · crash logs</text>
+  <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+  <rect x="0" y="116" width="740" height="72" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="141" font-size="12.5" font-weight="700" fill="currentColor">即時アップデートが困難な場合の暫定策：</text>
+  <text x="16" y="162" font-size="11" class="mut">• HTTP/2 での Readable stream() を request() へ変更、ヘッダのペア配列 [k, v] 指定を回避；</text>
+  <text x="16" y="178" font-size="11" class="mut">• 自動リダイレクト無効化（redirect: 'manual'）、マルチテナント共有キャッシュ停止、headers オブジェクト分離。</text>
+</svg>
+<figcaption>14件の CVE に対する 4ステップの恒久対策と暫定回避策。</figcaption>
+</figure>
+
+<h3>方法1：修正済みバージョンへのアップグレード（推奨）</h3>
+<ol class="featured-steps">
+  <li><strong><code>undici</code> を直接更新、または <code>overrides</code> / <code>resolutions</code> で固定：</strong>利用中のメジャー系統に応じて <code>6.29.2+</code>、<code>7.30.4+</code>、<code>8.14.1+</code> へ更新します。他パッケージの推移的依存として入っている場合は <code>package.json</code> に <code>overrides</code> を追記してロックファイルを更新してください：
+    <pre><code class="language-bash"># 直接依存の場合（例：8.x 系）
+npm install undici@^8.14.1
+
+# 推移的依存の場合、package.json に追記後に実行:
+# "overrides": { "undici": "^8.14.1" }   （または ^7.30.4 / ^6.29.2）
+npm update undici</code></pre>
+  </li>
+  <li><strong>ビルド前にロックファイルを再確認：</strong><code>node_modules</code> や <code>package-lock.json</code> に古い <code>undici</code> が残っていないことを確認します：
+    <pre><code class="language-bash">npm ls undici
+npm audit</code></pre>
+  </li>
+  <li><strong>コンテナ再ビルド・永続キャッシュ削除・プロセス再起動：</strong>ディスク上の <code>SqliteCacheStore</code> を有効にしている場合は、アップデート前に汚染された可能性のあるキャッシュファイルを削除・ローテーションしたうえで、サービス（PM2 / systemd / Kubernetes Pod）を再起動してください。</li>
+  <li><strong>適用後の検証：</strong>Node.js ログに異常な <code>AssertionError</code> / <code>TypeError</code> が出ていないこと、および <code>EnvHttpProxyAgent</code> 経由の接続で独自 CA / TLS 設定が正しく適用されていることを確認します。</li>
+</ol>
+
+<h3>方法2：脆弱性グループ別の暫定回避策（即時更新できない場合）</h3>
+<blockquote class="callout"><p><strong>推奨事項の区別：</strong><code>stream</code> から <code>request</code> への切り替え、ヘッダ形式の変更、自動リダイレクト無効化、DNS インターセプターの順序変更は <code>undici</code> 公式アドバイザリに記載されたワークアラウンドです。機微データでの共有キャッシュ停止や <code>headers</code> オブジェクトの分離は、PiraGo による多層防御（Defense-in-Depth）推奨策です。</p></blockquote>
+<ol class="featured-steps">
+  <li><strong><code>CVE-2026-139829</code>（HTTP/2 stream アップロードクラッシュ）：</strong>外部サーバーへの HTTP/2 ストリーミング送信を <code>undici.stream()</code> から <code>undici.request()</code> へ切り替えるか、リクエストボディを事前にバッファリングして送信します。</li>
+  <li><strong><code>CVE-2026-138000</code>（ペア配列ヘッダでのリトライ DoS）：</strong>リクエストヘッダをペア配列（<code>[['x-key', 'val']]</code>）ではなく通常のプレーンオブジェクト（<code>{ 'x-key': 'val' }</code>）またはフラット配列で渡します。</li>
+  <li><strong><code>CVE-2026-141996</code>（リダイレクト時の TLS SNI 不整合）：</strong><code>redirect: 'manual'</code> を設定してアプリ側でリダイレクトを処理するか、リダイレクトが発生し得るリクエストで明示的な <code>servername</code> を渡さない、または DNS インターセプターをリダイレクトインターセプターの <em>内側</em> に配置します。</li>
+  <li><strong><code>CVE-2026-139849</code>・<code>CVE-2026-144348</code>（プロキシ TLS 欠落・認証情報漏洩）：</strong>独自 CA を使う環境では <code>EnvHttpProxyAgent</code> の自動切替に依存せずディスパッチャー単位で明示的に TLS 設定を渡し、<code>ProxyAgent</code> へ渡す <code>headers</code> オブジェクトは毎回複製します。</li>
+  <li><strong>キャッシュ関連 CVE（<code>137980</code>, <code>133890</code>, <code>139839</code>, <code>139823</code>）：</strong>マルチテナント環境、同一オリジン上で複数 <code>Host</code> を切り替える構成、または非信頼アップストリームとの通信では共有キャッシュインターセプター（<code>MemoryCacheStore</code> / <code>SqliteCacheStore</code>）を一時無効化します。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. 情報の信頼性と悪用状況</h2>
+<ul>
+  <li><strong>一次ソース照合：</strong>CVE 番号、影響範囲、修正バージョン <code>6.29.2</code> / <code>7.30.4</code> / <code>8.14.1</code> は 2026年12月5日公開の <code>nodejs/undici</code> 公式 GitHub Security Advisories、CVE.org および NVD レコードと照合済みです。</li>
+  <li><strong>網羅範囲：</strong>High 8件および Medium/Low 6件の主要 CVE（<code>139839</code>, <code>139823</code>, <code>135194</code>, <code>129981</code>, <code>144348</code>）の機構と影響範囲を直接確認済みであり、14件すべてが上記3バージョンで一括修正されています。</li>
+  <li><strong>悪用状況：</strong>本件の 14 CVE はいずれも <strong>CISA KEV</strong> への登録はなく、現時点で公的な実環境悪用キャンペーンは確認されていません。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 参考情報</h2>
+<ul>
+  <li><strong><code>nodejs/undici</code> 公式リリース：</strong> <a href="https://github.com/nodejs/undici/releases/tag/v8.14.1" target="_blank" rel="noopener noreferrer">v8.14.1</a> · <a href="https://github.com/nodejs/undici/releases/tag/v7.30.4" target="_blank" rel="noopener noreferrer">v7.30.4</a> · <a href="https://github.com/nodejs/undici/releases/tag/v6.29.2" target="_blank" rel="noopener noreferrer">v6.29.2</a> · <a href="https://github.com/nodejs/undici/security/advisories" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a></li>
+  <li><strong>プロセス停止 DoS 群：</strong> <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141997" target="_blank" rel="noopener noreferrer">CVE-2026-141997</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139829" target="_blank" rel="noopener noreferrer">CVE-2026-139829</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-138000" target="_blank" rel="noopener noreferrer">CVE-2026-138000</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137987" target="_blank" rel="noopener noreferrer">CVE-2026-137987</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137980" target="_blank" rel="noopener noreferrer">CVE-2026-137980</a></li>
+  <li><strong>TLS・プロキシ・キャッシュ群：</strong> <a href="https://www.cve.org/CVERecord?id=CVE-2026-141996" target="_blank" rel="noopener noreferrer">CVE-2026-141996</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139849" target="_blank" rel="noopener noreferrer">CVE-2026-139849</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133890" target="_blank" rel="noopener noreferrer">CVE-2026-133890</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139839" target="_blank" rel="noopener noreferrer">CVE-2026-139839</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139823" target="_blank" rel="noopener noreferrer">CVE-2026-139823</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-144348" target="_blank" rel="noopener noreferrer">CVE-2026-144348</a></li>
+</ul>
+</section>

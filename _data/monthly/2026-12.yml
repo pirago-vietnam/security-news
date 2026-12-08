@@ -2,8 +2,8 @@ title:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 description:
-  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng đầu tháng 12/2026 (cập nhật đến 2026-12-04) theo nhóm công nghệ trọng tâm: Laravel (9 CVE tháng 12/2026), mysql2 (CVE-2026-139877), npm cross-spawn (CVE-2026-137199), Chrome 158 (229 bản sửa), AWS (2026-204..207-AWS), thông báo vá Node.js (09-12) & Next.js (15-12), Spring Boot (CVE-2026-59414), cùng làn sóng sự cố Nhật Bản & Toàn cầu (easyDNS AWS keys, Rakuten Securities báo cáo lần 3, NHK Cultural, Medical Note, IIJ, Tabechoku, Acquia, Woolworths).'
-  ja: '2026年12月 セキュリティレポート（2026年12月4日時点）：主要技術スタック別に Laravel（12月公開9件のCVE）、mysql2（CVE-2026-139877）、npm cross-spawn（CVE-2026-137199）、Chrome 158（229件修正）、AWS（2026-204〜207-AWS）、Node.js（12/9）＆ Next.js（12/15）事前通知、Spring Boot（CVE-2026-59414）、および国内・海外インシデント連鎖（easyDNS AWS鍵、楽天証券第3報、NHKカルチャー、メディカルノート、IIJ、食べチョク、Acquia、Woolworths）を網羅。'
+  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 2026-12-08) theo nhóm công nghệ trọng tâm: pnpm RCE (CVE-2026-145650, CVSS 10.0), undici 14 CVE, Laravel (9 CVE) &amp; Carbon, mustache Ruby RCE (CVE-2026-130001), mysql2, cross-spawn, Chrome 158 &amp; lộ trình ngừng tin cậy CA P-256, tuyên bố PQC Anthropic/OpenAI, AWS (2026-204..209-AWS), GCP (GCP-2026-092/093), Exchange OWA 0-day &amp; HashiCorp CI, cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu (PAL CLOSET, NHN Techorus/Cygames, 109 Cinemas, SEIBU PRINCE CLUB, Oro applog, PLAID KARTE >200M, Woolworths lần 2, LG Energy Solution).'
+  ja: '2026年12月 セキュリティレポート（2026年12月8日時点）：主要技術スタック別に pnpm RCE（CVE-2026-145650、CVSS 10.0）、undici 14件のCVE、Laravel（9件）＆ Carbon、Ruby mustache RCE（CVE-2026-130001）、mysql2、cross-spawn、Chrome 158 ＆ P-256 CA信頼停止、Anthropic/OpenAI PQC声明、AWS（2026-204〜209-AWS）、GCP（GCP-2026-092/093）、Exchange OWA ゼロデイ＆ HashiCorp CI、および国内・海外インシデント（PAL CLOSET、NHNテコラス/Cygames、109シネマズ、SEIBU PRINCE CLUB、Oro applog、プレイド KARTE 2億件超、Woolworths 第2事案、LG Energy Solution）を網羅。'
 nav:
   vi: Tháng 12/2026
   ja: 2026年12月
@@ -14,70 +14,70 @@ h1:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 sub:
-  vi: 'Số liệu tính đến <strong>2026-12-04</strong> - Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30-11 đến 04-12-2026.'
-  ja: '<strong>2026年12月4日</strong>時点の情報です - 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月4日の国内・海外インシデントを統合。'
+  vi: 'Số liệu tính đến <strong>2026-12-08</strong> - Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30-11 đến 08-12-2026.'
+  ja: '<strong>2026年12月8日</strong>時点の情報です - 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月8日の国内・海外インシデントを統合。'
 placeholder:
-  vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: Laravel, mysql2, cross-spawn, Chrome, AWS, Next.js, Spring Boot, Rakuten)...'
-  ja: '🔍 CVE、フレームワーク、インシデントで検索（例: Laravel, mysql2, cross-spawn, Chrome, AWS, Next.js, Spring Boot, 楽天証券）...'
+  vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET, NHN)...'
+  ja: '🔍 CVE、フレームワーク、インシデントで検索（例: pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET, NHN）...'
 scope:
   vi: '<strong>Phạm vi rà soát:</strong> Hạ tầng (AWS, GCP) · Ngôn ngữ &amp; Runtime (NodeJS, PHP, Java, Ruby, JavaScript) · Frameworks (Next.js, Nuxt, Quasar, Laravel, Spring Boot) · Trình duyệt &amp; Package (Chrome/V8, npm, Composer, Maven).'
   ja: '<strong>調査範囲:</strong> インフラ（AWS, GCP） · 言語・ランタイム（NodeJS, PHP, Java, Ruby, JavaScript） · フレームワーク（Next.js, Nuxt, Quasar, Laravel, Spring Boot） · ブラウザ・パッケージ（Chrome/V8, npm, Composer, Maven）。'
 
 tldr:
   title:
-    vi: 'TL;DR - Đánh giá chung đầu tháng 12/2026'
-    ja: 'TL;DR - 2026年12月初旬 総括評価'
+    vi: 'TL;DR - Đánh giá chung tháng 12/2026 (cập nhật 08-12)'
+    ja: 'TL;DR - 2026年12月 総括評価（12/8更新）'
   summary:
-    vi: 'Tuần đầu tháng 12/2026 ghi nhận đợt công bố <strong>9 CVE của Laravel</strong>, lỗ hổng <strong>SQLi trên mysql2</strong>, lỗi command injection trên <strong>npm cross-spawn</strong>, bản vá lớn của <strong>Chrome 158</strong> (229 lỗi), 4 bản tin bảo mật từ <strong>AWS</strong> cùng <strong>làn sóng sự cố tại Nhật Bản &amp; Toàn cầu</strong>. Các team kỹ thuật &amp; PM cần ưu tiên 4 nhóm hành động:'
-    ja: '2026年12月第1週は、<strong>Laravel 9件のCVE</strong>、<strong>mysql2 SQLi</strong>、<strong>npm cross-spawn コマンド注入</strong>、<strong>Chrome 158 大規模修正</strong>（229件）、<strong>AWS セキュリティ情報4件</strong>、および<strong>国内・海外の大規模情報流出連鎖</strong>が重なりました。以下の4領域を優先対応してください：'
+    vi: 'Tuần đầu và đầu tuần thứ 2 tháng 12/2026 (30-11..08-12) ghi nhận loạt lỗ hổng nghiêm trọng trên <strong>pnpm</strong> (CVSS 10.0), <strong>undici</strong> (14 CVE), <strong>Ruby mustache</strong> (CVSS 9.8), <strong>mysql2</strong>, <strong>cross-spawn</strong>, <strong>Laravel</strong> (9 CVE) &amp; <strong>Carbon</strong>, bản tin mới từ <strong>GCP</strong> (<code>GCP-2026-092/093</code>) &amp; <strong>AWS</strong> (<code>2026-204..209-AWS</code>), zero-day <strong>Exchange OWA</strong>, sự cố CI của <strong>HashiCorp</strong>, lộ trình <strong>Chrome ngừng tin cậy CA P-256</strong> cùng <strong>làn sóng sự cố leo thang tại Nhật Bản &amp; Toàn cầu</strong>. Các team kỹ thuật &amp; PM cần ưu tiên 4 nhóm hành động:'
+    ja: '2026年12月第1週〜第2週初頭（11/30〜12/8）は、<strong>pnpm</strong>（CVSS 10.0）、<strong>undici</strong>（14件のCVE）、<strong>Ruby mustache</strong>（CVSS 9.8）、<strong>mysql2</strong>、<strong>cross-spawn</strong>、<strong>Laravel</strong>（9件）＆ <strong>Carbon</strong>、<strong>GCP</strong>（<code>GCP-2026-092/093</code>）・<strong>AWS</strong>（<code>2026-204〜209-AWS</code>）、<strong>Exchange OWA</strong> ゼロデイ、<strong>HashiCorp CI</strong> インシデント、<strong>Chrome P-256 CA信頼停止</strong>、さらに<strong>国内・海外の大規模インシデント連鎖</strong>が重なりました。以下の4領域を優先対応してください：'
   points:
-  - vi: '<strong>Package npm &amp; Trình duyệt:</strong> Kiểm tra ngay <strong>mysql2</strong> (<code>CVE-2026-139877</code>, CVSS 4.0: 9.1 → nâng <code>3.25.0+</code>), <strong>cross-spawn</strong> trên Windows (<code>CVE-2026-137199</code>, CVSS 4.0: 9.2 → nâng <code>6.0.7+ / 7.1.0+</code>) và cập nhật <strong>Chrome</strong> lên <code>158.0.8127.107/.108+</code> (229 bản vá, V8 <code>15.8.62.84</code>).'
-    ja: '<strong>npm パッケージ・ブラウザ：</strong> <strong>mysql2</strong>（<code>CVE-2026-139877</code>、CVSS 4.0: 9.1 → <code>3.25.0+</code>）、Windows 版 <strong>cross-spawn</strong>（<code>CVE-2026-137199</code>、CVSS 4.0: 9.2 → <code>6.0.7+ / 7.1.0+</code>）を即時点検し、<strong>Chrome</strong> を <code>158.0.8127.107/.108+</code>（229件修正、V8 <code>15.8.62.84</code>）へ更新。'
-  - vi: '<strong>Framework &amp; Runtime:</strong> Nâng <strong>Laravel</strong> lên <code>12.74.0+</code> / <code>13.44.1+</code> (11.x đã EOL), kiểm tra <strong>Spring Boot</strong> (<code>CVE-2026-59414</code> → <code>4.1.3 / 4.0.10 / 4.2.0</code>), lên lịch vá cho <strong>Node.js</strong> (phát hành <strong>09-12</strong>) &amp; <strong>Next.js</strong> (phát hành <strong>15-12</strong>), và lưu ý <strong>PHP 8.2 EOL</strong> vào <strong>31-12-2026</strong>.'
-    ja: '<strong>FW・ランタイム：</strong> <strong>Laravel</strong> を <code>12.74.0+</code> / <code>13.44.1+</code>（11.x EOL）へ更新、<strong>Spring Boot</strong>（<code>CVE-2026-59414</code> → <code>4.1.3 / 4.0.10 / 4.2.0</code>）を確認し、<strong>Node.js</strong>（<strong>12/9</strong>公開）・<strong>Next.js</strong>（<strong>12/15</strong>公開）の更新準備と <strong>PHP 8.2 EOL（12/31）</strong>への移行を計画。'
-  - vi: '<strong>Hạ tầng AWS &amp; GCP:</strong> Cập nhật <strong>AWS Language Servers / Amazon Q</strong> (<code>@aws/lsp-codewhisperer 0.0.130+</code> / <code>1.81.0+</code>), <strong>Strands Box macOS</strong> (<code>0.2.0+</code>), <strong>postgresql-logfdw</strong> (<code>1.5+</code>) và <strong>strands-agents-tools</strong> (<code>0.8.8+</code>). GCP không có bản tin mới trong kỳ.'
-    ja: '<strong>AWS・GCP インフラ：</strong> <strong>AWS Language Servers / Amazon Q</strong>（<code>@aws/lsp-codewhisperer 0.0.130+</code> / <code>1.81.0+</code>）、<strong>Strands Box macOS</strong>（<code>0.2.0+</code>）、<strong>postgresql-logfdw</strong>（<code>1.5+</code>）、<strong>strands-agents-tools</strong>（<code>0.8.8+</code>）を更新。GCP は新規通知なし。'
-  - vi: '<strong>Sự cố &amp; Quản trị AWS/Staging:</strong> Xoay vòng ngay static AWS IAM key nếu từng cấp cho <strong>easyDNS</strong> (và secrets trên <strong>Acquia</strong>); cấm tuyệt đối dữ liệu thật ở môi trường dev/staging (bài học <strong>Rakuten Securities</strong> báo cáo lần 3); cảnh giác phishing tại Nhật sau làn sóng rò rỉ.'
-    ja: '<strong>インシデント・AWS/検証環境管理：</strong> <strong>easyDNS</strong> に付与した静的 AWS 鍵や <strong>Acquia</strong> の認証情報を即時ローテーション。検証環境での本番データ利用を厳禁（<strong>楽天証券第3報</strong>の教訓）とし、国内流出に伴うフィッシングを警戒。'
+  - vi: '<strong>Package npm, RubyGems &amp; Trình duyệt:</strong> Nâng ngay <strong>pnpm</strong> lên <code>12.10.0+</code> (<code>CVE-2026-145650</code>, CVSS 10.0), <strong>undici</strong> lên <code>6.29.2 / 7.30.4 / 8.14.1+</code> (14 CVE), <strong>mysql2</strong> lên <code>3.25.0+</code>, <strong>cross-spawn</strong> Windows lên <code>6.0.7+ / 7.1.0+</code>, <strong>Ruby mustache</strong> lên <code>1.1.3+</code> (<code>CVE-2026-130001</code>, CVSS 9.8), và cập nhật <strong>Chrome</strong> lên <code>158.0.8127.107/.108+</code> (kiểm kê chứng chỉ CA P-256 trước <strong>15-03-2027</strong>).'
+    ja: '<strong>npm・RubyGems・ブラウザ：</strong> <strong>pnpm</strong>（<code>12.10.0+</code>、CVSS 10.0）、<strong>undici</strong>（<code>6.29.2 / 7.30.4 / 8.14.1+</code>、14件のCVE）、<strong>mysql2</strong>（<code>3.25.0+</code>）、Windows版 <strong>cross-spawn</strong>（<code>6.0.7+ / 7.1.0+</code>）、<strong>Ruby mustache</strong>（<code>1.1.3+</code>、CVSS 9.8）を即時更新し、<strong>Chrome</strong> を <code>158.0.8127.107/.108+</code> へ更新（P-256 CA証明書の棚卸しも <strong>2027/03/15</strong> までに実施）。'
+  - vi: '<strong>Framework, Runtime &amp; Mật mã (PQC):</strong> Nâng <strong>Laravel</strong> lên <code>12.74.0+ / 13.44.1+</code> kèm <code>nesbot/carbon 3.15.2+</code>, kiểm tra <strong>react-router</strong> (<code>7.18.5 / 8.5.1+</code>) &amp; <strong>Spring Boot</strong> (<code>4.1.3 / 4.0.10 / 4.2.0</code>), chuẩn bị vá <strong>Node.js</strong> (<strong>09-12</strong>) &amp; <strong>Next.js</strong> (<strong>15-12</strong>), chuyển khỏi <strong>PHP 8.2</strong> (EOL 31-12) và kiểm kê RSA/ECC theo tuyên bố PQC của <strong>Anthropic &amp; OpenAI</strong>.'
+    ja: '<strong>FW・ランタイム・暗号（PQC）：</strong> <strong>Laravel</strong>（<code>12.74.0+ / 13.44.1+</code>）と <code>nesbot/carbon 3.15.2+</code> へ更新し、<strong>react-router</strong>（<code>7.18.5 / 8.5.1+</code>）・<strong>Spring Boot</strong>（<code>4.1.3 / 4.0.10 / 4.2.0</code>）を点検。<strong>Node.js</strong>（<strong>12/9</strong>）・<strong>Next.js</strong>（<strong>12/15</strong>）のパッチ適用準備、<strong>PHP 8.2 EOL（12/31）</strong>移行、<strong>Anthropic/OpenAI</strong> 声明を踏まえた PQC 棚卸しを推進。'
+  - vi: '<strong>Hạ tầng AWS, GCP &amp; Doanh nghiệp:</strong> Cập nhật <strong>GCP Cloud Service Mesh / Istio</strong> (<code>GCP-2026-093</code>), rà soát <strong>AWS</strong> (<code>2026-204..209-AWS</code>: Amazon Q/LSP, Strands Box, HealthOmics MCP, Kiro Crew), vá <strong>TeamViewer</strong> (<code>15.84.7+</code>, CVSS 10.0), áp dụng mitigation <strong>Exchange OWA</strong> (<code>CVE-2026-145693</code>, CISA KEV), và ghim lockfile trước sự cố CI <strong>HashiCorp</strong> (<code>HCSEC-2026-64</code>).'
+    ja: '<strong>AWS・GCP・企業インフラ：</strong> <strong>GCP Cloud Service Mesh / Istio</strong>（<code>GCP-2026-093</code>）および <strong>AWS</strong>（<code>2026-204〜209-AWS</code>：Amazon Q/LSP、Strands Box、HealthOmics MCP、Kiro Crew）を更新。<strong>TeamViewer</strong>（<code>15.84.7+</code>、CVSS 10.0）適用、<strong>Exchange OWA</strong>（<code>CVE-2026-145693</code>、CISA KEV）緩和策、<strong>HashiCorp CI</strong>（<code>HCSEC-2026-64</code>）に伴うロックファイル固定を実施。'
+  - vi: '<strong>Sự cố &amp; Quản trị Secret/Vendor:</strong> Xoay vòng ngay credentials/API key nếu dùng <strong>Oro applog</strong>, <strong>Josys</strong>, <strong>easyDNS</strong>, <strong>Acquia</strong> hoặc <strong>Azure APIM</strong>; lưu ý gián đoạn từ <strong>NHN Techorus</strong> (Cygames), <strong>109 Cinemas</strong> (đóng 19 rạp), <strong>PAL CLOSET</strong> (~9,6M), <strong>PLAID KARTE</strong> (&gt;200M) và <strong>Woolworths</strong> (sự cố lần 2), <strong>LG Energy Solution</strong> (15 nhà máy).'
+    ja: '<strong>インシデント・シークレット/委託先管理：</strong> <strong>Oro applog</strong>、<strong>Josys</strong>、<strong>easyDNS</strong>、<strong>Acquia</strong>、<strong>Azure APIM</strong> 利用時は API 鍵・認証情報を即時ローテーション。<strong>NHNテコラス</strong>（Cygames 停止）、<strong>109シネマズ</strong>（全19館休館）、<strong>PAL CLOSET</strong>（約960万件）、<strong>プレイド KARTE</strong>（2億件超）、<strong>Woolworths</strong>（第2事案）、<strong>LG Energy Solution</strong>（全15工場停止）の動向に注意。'
 
 card:
   title:
     vi: Báo cáo tháng 12/2026
     ja: 2026年12月レポート
   date:
-    vi: Cập nhật đến 2026-12-04 · Định kỳ hàng tháng
-    ja: 2026年12月4日 時点 · 月次定期レポート
+    vi: Cập nhật đến 2026-12-08 · Định kỳ hàng tháng
+    ja: 2026年12月8日 時点 · 月次定期レポート
   items:
   - sev: crit
-    label: mysql2 (CVE-2026-139877)
+    label: pnpm, undici &amp; mysql2
     text:
-      vi: 'CVSS 4.0: <strong>9.1</strong> - Lỗi SQL Injection qua placeholder của <code>connection.query()</code> khi MySQL bật <code>NO_BACKSLASH_ESCAPES</code> (<code>mysql2 &le; 3.24.6</code>). Nâng lên <strong>3.25.0+</strong> (npm mới nhất: <code>3.26.0</code>) hoặc dùng <code>connection.execute()</code>. Xem <a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">phân tích</a>.'
-      ja: 'CVSS 4.0: <strong>9.1</strong> - MySQL で <code>NO_BACKSLASH_ESCAPES</code> 有効時に <code>connection.query()</code> で SQL インジェクション（<code>mysql2 &le; 3.24.6</code>）。<strong>3.25.0+</strong>（最新 <code>3.26.0</code>）へ更新または <code>connection.execute()</code> へ切替。<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">分析</a>を参照。'
-  - sev: high
-    label: Laravel (9 CVEs 12/2026)
-    text:
-      vi: 'Công bố 02-12: 5 CVE chính (<strong>CVE-2026-142612</strong>, <strong>142610</strong> DoS CVSS 7.5; <strong>142636</strong> Sanctum AuthZ; <strong>142650</strong> PostgreSQL SQLi; <strong>142634</strong> bypass <code>$guarded</code>) và 4 CVE phụ (<code>142625/142642/142644/142626</code>). Nâng <code>laravel/framework</code> lên <strong>12.74.0+ / 13.44.1+</strong> (11.x đã EOL). Xem <a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">tổng hợp</a>.'
-      ja: '12/2公開：主要5件（<strong>CVE-2026-142612</strong>・<strong>142610</strong> DoS CVSS 7.5、<strong>142636</strong> Sanctum 認証不備、<strong>142650</strong> PostgreSQL SQLi、<strong>142634</strong> <code>$guarded</code> 回避）および関連4件（<code>142625/142642/142644/142626</code>）。<strong>12.74.0+ / 13.44.1+</strong> へ更新（11.x は EOL）。<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">まとめ</a>を参照。'
+      vi: '<strong>pnpm</strong> (<code>CVE-2026-145650</code>, CVSS <strong>10.0</strong>) RCE qua git hook → <code>12.10.0+</code> (<a href="@home@featured/vulnerabilities/pnpm-cve-2026-145650/analysis/">phân tích</a>); <strong>undici</strong> (14 CVE 05-12, High 7.5) → <code>6.29.2 / 7.30.4 / 8.14.1+</code> (<a href="@home@featured/vulnerabilities/undici-advisories-2026-12/advisory/">chi tiết</a>); <strong>mysql2</strong> (<code>CVE-2026-139877</code>, CVSS 9.1) → <code>3.25.0+</code> (<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">phân tích</a>); <strong>cross-spawn</strong> Win → <code>6.0.7+ / 7.1.0+</code>.'
+      ja: '<strong>pnpm</strong>（<code>CVE-2026-145650</code>、CVSS <strong>10.0</strong>）RCE → <code>12.10.0+</code>（<a href="@home@featured/vulnerabilities/pnpm-cve-2026-145650/analysis/">分析</a>）、<strong>undici</strong>（14件、High 7.5）→ <code>6.29.2 / 7.30.4 / 8.14.1+</code>（<a href="@home@featured/vulnerabilities/undici-advisories-2026-12/advisory/">詳細</a>）、<strong>mysql2</strong>（<code>CVE-2026-139877</code>、9.1）→ <code>3.25.0+</code>（<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">分析</a>）、<strong>cross-spawn</strong> Win → <code>6.0.7+ / 7.1.0+</code>。'
   - sev: crit
-    label: Chrome 158 &amp; npm cross-spawn
+    label: Chrome 158 &amp; CA P-256
     text:
-      vi: '<strong>Chrome</strong> (01-12) phát hành bản vá lớn <strong>229 lỗi</strong> (21 Critical, V8 15.8.62.84) lên <strong>158.0.8127.107/.108</strong>. <strong>npm cross-spawn</strong> (<code>CVE-2026-137199</code>, CVSS 4.0: 9.2) gây command injection trên Windows qua <code>cmd.exe</code> - cập nhật <strong>6.0.7+ / 7.1.0+</strong>.'
-      ja: '<strong>Chrome</strong>（12/1）は <strong>229件の脆弱性</strong>（Critical 21件、V8 15.8.62.84）を修正した <strong>158.0.8127.107/.108</strong> を公開。<strong>npm cross-spawn</strong>（<code>CVE-2026-137199</code>、CVSS 4.0: 9.2）は Windows 上の <code>cmd.exe</code> 経由でコマンド注入 - <strong>6.0.7+ / 7.1.0+</strong> へ更新。'
+      vi: '<strong>Chrome 158</strong> (229 bản vá, V8 <code>15.8.62.84</code>) → <code>158.0.8127.107/.108+</code>. Chrome công bố ngừng tin cậy CA dùng <strong>ECDSA P-256</strong> từ <strong>15-03-2027</strong> &amp; đẩy nhanh <code>X25519MLKEM768</code>. Xem <a href="@home@featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/">hướng dẫn P-256</a> &amp; <a href="@home@featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/">tuyên bố PQC Anthropic/OpenAI</a>.'
+      ja: '<strong>Chrome 158</strong>（229件修正）→ <code>158.0.8127.107/.108+</code>。さらに <strong>2027年3月15日</strong> より <strong>ECDSA P-256</strong> CA 鍵の信頼停止を発表（<code>X25519MLKEM768</code> 推奨）。<a href="@home@featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/">P-256 解説</a>・<a href="@home@featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/">Anthropic/OpenAI PQC 声明</a>を参照。'
+  - sev: crit
+    label: Ruby mustache, Laravel &amp; Carbon
+    text:
+      vi: '<strong>Ruby mustache</strong> (<code>CVE-2026-130001</code>, CVSS <strong>9.8</strong>, 07-12) RCE qua template → <code>1.1.3+</code> (<a href="@home@featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/">phân tích</a>). <strong>Laravel</strong> 9 CVE (02-12) → <code>12.74.0+ / 13.44.1+</code> kèm <code>nesbot/carbon 3.15.2+</code> (<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">tổng hợp</a>).'
+      ja: '<strong>Ruby mustache</strong>（<code>CVE-2026-130001</code>、CVSS <strong>9.8</strong>、12/7）テンプレート経由 RCE → <code>1.1.3+</code>（<a href="@home@featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/">分析</a>）。<strong>Laravel</strong> 9件（12/2）→ <code>12.74.0+ / 13.44.1+</code> および <code>nesbot/carbon 3.15.2+</code>（<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">まとめ</a>）。'
   - sev: high
-    label: AWS (2026-204..207-AWS)
+    label: AWS, GCP &amp; Infra/CI (05–08/12)
     text:
-      vi: '4 bản tin đầu tháng 12: <strong>Language Servers / Amazon Q</strong> (<code>CVE-2026-137931..137935</code>, CVSS 8.5 → <code>1.81.0+ / 0.0.130+</code>), <strong>Strands Box macOS</strong> (<code>CVE-2026-141517</code> → <code>0.2.0+</code>), <strong>postgresql-logfdw</strong> (<code>CVE-2026-139820</code> → <code>1.5+</code>), <strong>strands-agents-tools</strong> (<code>CVE-2026-137930</code> → <code>0.8.8+</code>).'
-      ja: '12月初旬に4件公開：<strong>Language Servers / Amazon Q</strong>（<code>CVE-2026-137931〜137935</code>、CVSS 8.5 → <code>1.81.0+ / 0.0.130+</code>）、<strong>Strands Box macOS</strong>（<code>CVE-2026-141517</code> → <code>0.2.0+</code>）、<strong>postgresql-logfdw</strong>（<code>CVE-2026-139820</code> → <code>1.5+</code>）、<strong>strands-agents-tools</strong>（<code>CVE-2026-137930</code> → <code>0.8.8+</code>）。'
+      vi: '<strong>GCP</strong> (<code>GCP-2026-093</code> Istio/Service Mesh 5 CVE High 8.6; <code>092</code> BigQuery/Dataform) &amp; <strong>AWS</strong> (<code>2026-204..209-AWS</code>). Khẩn cấp: <strong>Exchange OWA 0-day</strong> (<a href="@home@featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/">CVE-2026-145693</a>, CISA KEV), <strong>TeamViewer</strong> (<a href="@home@featured/vulnerabilities/teamviewer-cve-2026-125690/analysis/">15.84.7+</a>, CVSS 10.0) &amp; <strong>HashiCorp CI</strong> (<code>HCSEC-2026-64</code>).'
+      ja: '<strong>GCP</strong>（<code>GCP-2026-093</code> Istio 5件 High 8.6、<code>092</code> BigQuery/Dataform）＆ <strong>AWS</strong>（<code>2026-204〜209-AWS</code>）。緊急対応：<strong>Exchange OWA ゼロデイ</strong>（<a href="@home@featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/">CVE-2026-145693</a>、CISA KEV）、<strong>TeamViewer</strong>（<a href="@home@featured/vulnerabilities/teamviewer-cve-2026-125690/analysis/">15.84.7+</a>、CVSS 10.0）、<strong>HashiCorp CI</strong>（<code>HCSEC-2026-64</code>）。'
   - sev: high
-    label: Node.js &amp; Next.js (Lịch vá)
+    label: Node.js (09-12) &amp; Next.js (15-12)
     text:
-      vi: 'Thông báo trước bản vá bảo mật: <strong>Node.js</strong> (<code>26.x / 24.x / 22.x</code>, mức High) phát hành ngày <strong>09-12-2026</strong>; <strong>Next.js</strong> (10 lỗi trên <code>16.5.x</code>, 8 High) phát hành ngày <strong>15-12-2026</strong>. <strong>PHP 8.2</strong> chính thức EOL vào <strong>31-12-2026</strong>.'
-      ja: 'セキュリティリリース事前通知：<strong>Node.js</strong>（<code>26.x / 24.x / 22.x</code>、High）は <strong>12月9日</strong>、<strong>Next.js</strong>（<code>16.5.x</code> の10件、High 8件）は <strong>12月15日</strong> に公開予定。<strong>PHP 8.2</strong> は <strong>12月31日</strong> で EOL。'
+      vi: 'Lịch vá sắp tới: <strong>Node.js</strong> (<code>26.x / 24.x / 22.x</code>, High) phát hành ngày <strong>09-12-2026</strong>; <strong>Next.js</strong> (10 lỗi <code>16.5.x</code>) phát hành <strong>15-12-2026</strong>. Kiểm tra thêm <code>react-router</code> (<code>7.18.5 / 8.5.1+</code>) &amp; <strong>PHP 8.2 EOL 31-12-2026</strong>.'
+      ja: '予定パッチ：<strong>Node.js</strong>（<code>26.x / 24.x / 22.x</code>、High）<strong>12月9日</strong>公開、<strong>Next.js</strong>（<code>16.5.x</code> 10件）<strong>12月15日</strong>公開。<code>react-router</code>（<code>7.18.5 / 8.5.1+</code>）確認と <strong>PHP 8.2 EOL（12/31）</strong>移行も必須。'
   - sev: crit
     label: Làn sóng sự cố Nhật Bản &amp; Toàn cầu
     text:
-      vi: 'Nhật Bản: <strong>NHK Cultural</strong> (~1,21M), <strong>Medical Note</strong> (~577K ID), <strong>IIJ MailSaaS</strong> (309K), <strong>Tabechoku</strong>, <strong>Autobacs Autostyle</strong> (04-12), <strong>Rakuten Securities</strong> báo cáo lần 3 (04-12, xác nhận SQLi staging). Toàn cầu: <strong>easyDNS</strong> (~600 AWS key), <strong>Acquia</strong> (lộ env/credentials), <strong>Woolworths</strong> (14M). Xem <a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">báo cáo</a>.'
-      ja: '国内：<strong>NHKカルチャー</strong>（約121万人）、<strong>メディカルノート</strong>（約57.7万ID）、<strong>IIJ MailSaaS</strong>（30.9万件）、<strong>食べチョク</strong>、<strong>オートバックス Autostyle</strong>（12/4）、<strong>楽天証券第3報</strong>（12/4、検証環境 SQLi 確認）。海外：<strong>easyDNS</strong>（顧客 AWS 鍵約600件）、<strong>Acquia</strong>（設定・環境変数流出）、<strong>Woolworths</strong>（1,400万人）。<a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">報告</a>を参照。'
+      vi: 'Nhật Bản (05–08/12): <strong>PAL CLOSET</strong> (~9,6M), <strong>NHN Techorus</strong> (Cygames bảo trì khẩn), <strong>109 Cinemas</strong> (~1,7M, đóng 19 rạp), <strong>SEIBU PRINCE CLUB</strong> (2,86M), <strong>Oro applog</strong> &amp; <strong>Josys</strong> (lộ API key), <strong>PLAID KARTE</strong> (&gt;200M). Toàn cầu: <strong>Woolworths</strong> (lần 2, đóng online), <strong>LG Energy</strong> (15 nhà máy), <strong>easyDNS/Acquia</strong>. Xem <a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">báo cáo</a>.'
+      ja: '国内（12/5〜8）：<strong>PAL CLOSET</strong>（約960万件）、<strong>NHNテコラス</strong>（Cygames 緊急停止）、<strong>109シネマズ</strong>（170万件・全19館休館）、<strong>SEIBU PRINCE CLUB</strong>（286万件）、<strong>Oro applog</strong>・<strong>Josys</strong>（API鍵流出）、<strong>プレイド KARTE</strong>（2億件超）。海外：<strong>Woolworths</strong>（第2事案）、<strong>LG Energy</strong>（15工場停止）、<strong>easyDNS/Acquia</strong>。<a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">報告</a>を参照。'
 
 sections:
 - title:
@@ -86,176 +86,220 @@ sections:
   type: actions
   rows:
   - task:
-      vi: 'Xoay vòng ngay toàn bộ static <strong>AWS IAM key</strong> nếu từng cấp cho <strong>easyDNS</strong> (chuyển sang IAM Role/OIDC) và xoay vòng API key, SSH key, DB password nếu dự án dùng <strong>Acquia Cloud / Code Studio</strong>.'
-      ja: '<strong>easyDNS</strong> に付与した静的 <strong>AWS IAM キー</strong>を直ちにローテーション（IAM ロール/OIDC へ移行）し、<strong>Acquia Cloud / Code Studio</strong> 利用時は API・SSH・DB 資格情報を再発行。'
+      vi: 'Xoay vòng ngay secrets/API key nếu từng cấp cho <strong>Oro applog</strong>, <strong>Josys</strong>, <strong>easyDNS</strong> (static AWS IAM key → chuyển IAM Role/OIDC), <strong>Acquia Cloud / Code Studio</strong> hoặc <strong>Azure APIM Classic</strong> (<code>CVE-2026-139934</code>).'
+      ja: '<strong>Oro applog</strong>、<strong>Josys</strong>、<strong>easyDNS</strong>（静的 AWS 鍵 → IAM ロール/OIDC 移行）、<strong>Acquia Cloud / Code Studio</strong>、<strong>Azure APIM Classic</strong>（<code>CVE-2026-139934</code>）に紐づく API キー・シークレットを即時ローテーション。'
     sev: crit
     due:
       vi: Ngay lập tức
       ja: 即時
   - task:
-      vi: 'Kiểm tra lockfile Node.js (<code>npm ls mysql2</code>) &amp; MySQL <code>sql_mode</code>: nếu bật <code>NO_BACKSLASH_ESCAPES</code>, nâng <strong>mysql2</strong> lên <strong>3.25.0+</strong> (<code>3.26.0</code>) để vá <code>CVE-2026-139877</code> (CVSS 4.0: 9.1) hoặc chuyển sang <code>connection.execute()</code>. Xem <a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">phân tích</a>.'
-      ja: 'Node.js の <code>npm ls mysql2</code> と MySQL <code>sql_mode</code> を確認し、<code>NO_BACKSLASH_ESCAPES</code> 有効時は <strong>mysql2</strong> を <strong>3.25.0+</strong>（<code>3.26.0</code>）へ更新（<code>CVE-2026-139877</code>、CVSS 4.0: 9.1）、または <code>connection.execute()</code> へ切替（<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">分析</a>）。'
+      vi: 'Nâng ngay <strong>pnpm</strong> lên <strong>12.10.0+</strong> (<a href="@home@featured/vulnerabilities/pnpm-cve-2026-145650/analysis/">CVE-2026-145650</a>, CVSS 10.0 RCE), <strong>undici</strong> lên <strong>6.29.2 / 7.30.4 / 8.14.1+</strong> (<a href="@home@featured/vulnerabilities/undici-advisories-2026-12/advisory/">14 CVE</a>), <strong>mysql2</strong> lên <strong>3.25.0+</strong> (<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">CVE-2026-139877</a>) và <strong>cross-spawn</strong> Windows lên <strong>6.0.7+ / 7.1.0+</strong> (<code>CVE-2026-137199</code>).'
+      ja: '<strong>pnpm</strong> を <strong>12.10.0+</strong>（<a href="@home@featured/vulnerabilities/pnpm-cve-2026-145650/analysis/">CVE-2026-145650</a>、CVSS 10.0 RCE）、<strong>undici</strong> を <strong>6.29.2 / 7.30.4 / 8.14.1+</strong>（<a href="@home@featured/vulnerabilities/undici-advisories-2026-12/advisory/">14件</a>）、<strong>mysql2</strong> を <strong>3.25.0+</strong>（<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">分析</a>）、Windows版 <strong>cross-spawn</strong> を <strong>6.0.7+ / 7.1.0+</strong> へ即時更新。'
     sev: crit
     due:
-      vi: Trước khi deploy / Trước 08-12-2026
-      ja: デプロイ前 / 2026-12-08 まで
+      vi: Ngay lập tức / Trước khi deploy
+      ja: 即時 / デプロイ前
   - task:
-      vi: 'Cập nhật <strong>Google Chrome</strong> trên toàn bộ máy trạm lên <strong>158.0.8127.107 / .108+</strong> (229 bản sửa) và nâng npm <code>cross-spawn</code> trên máy/CI Windows lên <strong>6.0.7+ / 7.1.0+</strong> (<code>CVE-2026-137199</code>, CVSS 4.0: 9.2).'
-      ja: '全端末の <strong>Google Chrome</strong> を <strong>158.0.8127.107 / .108+</strong>（229件修正）へ更新し、Windows 端末/CI の npm <code>cross-spawn</code> を <strong>6.0.7+ / 7.1.0+</strong>（<code>CVE-2026-137199</code>、CVSS 4.0: 9.2）へ更新。'
+      vi: 'Vá <strong>Ruby mustache</strong> lên <strong>1.1.3+</strong> (<a href="@home@featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/">CVE-2026-130001</a>, CVSS 9.8 RCE), cập nhật <strong>TeamViewer</strong> lên <strong>15.84.7+</strong> (<a href="@home@featured/vulnerabilities/teamviewer-cve-2026-125690/analysis/">CVE-2026-125690</a>, CVSS 10.0), áp dụng mitigation CSP/EOMT cho <strong>Exchange Server OWA</strong> (<a href="@home@featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/">CVE-2026-145693</a>, CISA KEV), và cập nhật <strong>Chrome</strong> lên <strong>158.0.8127.107/.108+</strong>.'
+      ja: '<strong>Ruby mustache</strong> を <strong>1.1.3+</strong>（<a href="@home@featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/">CVE-2026-130001</a>、CVSS 9.8 RCE）、<strong>TeamViewer</strong> を <strong>15.84.7+</strong>（<a href="@home@featured/vulnerabilities/teamviewer-cve-2026-125690/analysis/">CVE-2026-125690</a>、CVSS 10.0）へ更新し、<strong>Exchange OWA</strong>（<a href="@home@featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/">CVE-2026-145693</a>、CISA KEV）緩和策および <strong>Chrome</strong>（<strong>158.0.8127.107/.108+</strong>）を適用。'
     sev: crit
-    due:
-      vi: Trước 08-12-2026
-      ja: 2026-12-08 まで
-  - task:
-      vi: 'Cập nhật <strong>Laravel</strong> (<code>composer update laravel/framework --with-all-dependencies</code>) lên <strong>12.74.0+</strong> hoặc <strong>13.44.1+</strong> và restart PHP-FPM / Octane để vá trọn 9 CVE tháng 12/2026 (11.x đã EOL). Xem <a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">hướng dẫn</a>.'
-      ja: '<strong>Laravel</strong> を <strong>12.74.0+</strong> または <strong>13.44.1+</strong> へ更新し PHP-FPM / Octane を再起動（2026年12月公開9件の CVE 対応、11.x は EOL；<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">手順</a>）。'
-    sev: high
-    due:
-      vi: Trước khi deploy / Trước 10-12-2026
-      ja: デプロイ前 / 2026-12-10 まで
-  - task:
-      vi: 'Cập nhật <strong>AWS Language Servers / Amazon Q</strong> (<code>@aws/lsp-codewhisperer 0.0.130+</code> / <code>1.81.0+</code>), <strong>Strands Box macOS</strong> (<code>0.2.0+</code>), <strong>postgresql-logfdw</strong> (<code>1.5+</code>) và <strong>strands-agents-tools</strong> (<code>0.8.8+</code>).'
-      ja: '<strong>AWS Language Servers / Amazon Q</strong>（<code>@aws/lsp-codewhisperer 0.0.130+</code> / <code>1.81.0+</code>）、<strong>Strands Box macOS</strong>（<code>0.2.0+</code>）、<strong>postgresql-logfdw</strong>（<code>1.5+</code>）、<strong>strands-agents-tools</strong>（<code>0.8.8+</code>）を更新。'
-    sev: high
     due:
       vi: Trước 10-12-2026
       ja: 2026-12-10 まで
   - task:
-      vi: 'Bố trí lịch CI/CD để cập nhật ngay khi <strong>Node.js</strong> phát hành bản vá bảo mật (<strong>09-12-2026</strong>) và <strong>Next.js</strong> phát hành bản vá bảo mật (<strong>15-12-2026</strong>).'
-      ja: '<strong>Node.js</strong>（<strong>2026年12月9日</strong>公開）および <strong>Next.js</strong>（<strong>2026年12月15日</strong>公開）のセキュリティリリースを速やかに適用できるよう CI/CD スケジュールを確保。'
+      vi: 'Cập nhật <strong>Laravel</strong> lên <strong>12.74.0+ / 13.44.1+</strong> (<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">9 CVE</a>) kèm <strong>nesbot/carbon 3.15.2+</strong>, kiểm tra <strong>react-router</strong> (<code>7.18.5 / 8.5.1+</code>), <strong>XWiki</strong> (<code>17.10.9 / 18.4.0</code>) và <strong>GCP Cloud Service Mesh</strong> (<code>GCP-2026-093</code>) / <strong>AWS</strong> (<code>2026-204..209-AWS</code>).'
+      ja: '<strong>Laravel</strong>（<strong>12.74.0+ / 13.44.1+</strong>、<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">9件</a>）＋ <strong>nesbot/carbon 3.15.2+</strong>、<strong>react-router</strong>（<code>7.18.5 / 8.5.1+</code>）、<strong>XWiki</strong>（<code>17.10.9 / 18.4.0</code>）、<strong>GCP Cloud Service Mesh</strong>（<code>GCP-2026-093</code>）、<strong>AWS</strong>（<code>2026-204〜209-AWS</code>）を更新。'
+    sev: high
+    due:
+      vi: Trước 12-12-2026
+      ja: 2026-12-12 まで
+  - task:
+      vi: 'Ghim lockfile Terraform/HashiCorp (<code>-lockfile=readonly</code>) &amp; tạm dừng auto-upgrade trong khi xử lý sự cố <strong>HashiCorp CI</strong> (<code>HCSEC-2026-64</code>); bố trí lịch CI/CD vá <strong>Node.js</strong> (<strong>09-12</strong>) và <strong>Next.js</strong> (<strong>15-12</strong>).'
+      ja: '<strong>HashiCorp CI</strong> 事案（<code>HCSEC-2026-64</code>）を受け Terraform 等のロックファイルを固定（<code>-lockfile=readonly</code>）し自動更新を一時停止。<strong>Node.js</strong>（<strong>12/9</strong>）・<strong>Next.js</strong>（<strong>12/15</strong>）のパッチ適用枠を確保。'
     sev: high
     due:
       vi: Trước 15-12-2026
       ja: 2026-12-15 まで
   - task:
-      vi: 'Rà soát nghiêm ngặt <strong>không chứa dữ liệu thật chưa che ở môi trường dev/staging</strong> (bài học Rakuten Securities báo cáo lần 3), lên kế hoạch nâng cấp <strong>PHP 8.2</strong> (EOL 31-12-2026) và nộp SLA credit <strong>Microsoft 365 (EX1550543)</strong> nếu bị ảnh hưởng.'
-      ja: '<strong>検証環境での非マスク本番データ禁止</strong>（楽天証券第3報の教訓）を徹底し、<strong>PHP 8.2</strong>（12/31 EOL）からの移行計画と <strong>M365（EX1550543）SLA クレジット</strong>申請を実施。'
+      vi: 'Cấm tuyệt đối dữ liệu thật chưa che ở môi trường dev/staging (bài học <strong>Rakuten Securities</strong>), lên kế hoạch nâng cấp <strong>PHP 8.2</strong> (EOL 31-12-2026) và nộp SLA credit <strong>Microsoft 365 (EX1550543)</strong>.'
+      ja: '<strong>検証環境での非マスク本番データ禁止</strong>（楽天証券の教訓）を徹底し、<strong>PHP 8.2</strong>（12/31 EOL）移行計画と <strong>M365（EX1550543）SLA クレジット</strong>申請を実施。'
     sev: high
     due:
       vi: Trước 31-12-2026
       ja: 2026-12-31 まで
+  - task:
+      vi: 'Kiểm kê chứng chỉ TLS dùng khóa CA <strong>ECDSA P-256</strong> và chuyển sang CA không dùng P-256 (CNSA 1.0) trước mốc Chrome ngừng tin cậy <strong>15-03-2027</strong> (<a href="@home@featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/">hướng dẫn</a>); lập lộ trình crypto-agility PQC theo tuyên bố <strong>Anthropic &amp; OpenAI</strong> (<a href="@home@featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/">phân tích</a>).'
+      ja: 'Chrome の <strong>ECDSA P-256</strong> CA 信頼停止（<strong>2027-03-15</strong>）に向け TLS 証明書を棚卸し・置換（<a href="@home@featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/">手順</a>）。<strong>Anthropic &amp; OpenAI</strong> 声明を踏まえ PQC 暗号アジリティ計画を策定（<a href="@home@featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/">分析</a>）。'
+    sev: med
+    due:
+      vi: Trước 15-03-2027
+      ja: 2027-03-15 まで
 
 - title:
     vi: 2. Trình duyệt &amp; Package (Chrome/V8, npm, Composer, Maven)
     ja: 2. ブラウザ・パッケージ（Chrome/V8, npm, Composer, Maven）
   type: component
   rows:
-  - name: Google Chrome &amp; V8
+  - name: Google Chrome &amp; V8 + CA P-256
     sev: crit
     summary:
-      vi: 'Ngày 01-12, Google phát hành Chrome 158 Stable (V8 <code>15.8.62.31</code> &rarr; <code>15.8.62.84</code>) vá <strong>229 lỗi bảo mật</strong>, gồm <strong>21 lỗi Critical</strong> (như <code>CVE-2026-121229</code>, <code>CVE-2026-141687</code> SVG UAF, <code>CVE-2026-141690</code>–<code>141903</code>).'
-      ja: '12月1日、Google は Chrome 158 Stable（V8 <code>15.8.62.31</code> &rarr; <code>15.8.62.84</code>）を公開し、<strong>21件の Critical</strong>（<code>CVE-2026-121229</code>、SVG UAF <code>CVE-2026-141687</code>、<code>CVE-2026-141690</code>〜<code>141903</code> 等）を含む計 <strong>229件</strong>を修正。'
+      vi: 'Ngày 01-12, Chrome 158 Stable (V8 <code>15.8.62.31</code> &rarr; <code>15.8.62.84</code>) vá <strong>229 lỗi</strong> (21 Critical). Không có bản vá mới trong 05–08/12. Ngoài ra ngày 03-12, Chrome Security Team thông báo sẽ <strong>ngừng tin cậy khóa CA ECDSA P-256 (<code>secp256r1</code>) từ 15-03-2027</strong> và đẩy nhanh <code>X25519MLKEM768</code> / Merkle Tree Certificates.'
+      ja: '12/1 公開の Chrome 158 Stable（V8 <code>15.8.62.84</code>）で <strong>229件</strong>修正（Critical 21件、12/5〜8の新規公開はなし）。なお 12/3 に Chrome Team は <strong>2027年3月15日より ECDSA P-256 CA 鍵を信頼停止</strong>し <code>X25519MLKEM768</code>・MTCs 移行を加速すると発表。'
     impact:
-      vi: 'Toàn bộ máy trạm kỹ sư, QA, PM dùng Chrome Desktop (Windows/macOS/Linux) và Android bản <code>&lt; 158.0.8127.107</code>.'
-      ja: 'Chrome Desktop（Windows/macOS/Linux）および Android の <code>158.0.8127.107</code> 未満を利用する全端末。'
+      vi: 'Toàn bộ máy trạm dùng Chrome &lt; <code>158.0.8127.107</code> và mọi hệ thống web/API dùng chứng chỉ TLS từ CA ECDSA P-256.'
+      ja: '<code>158.0.8127.107</code> 未満の Chrome 全端末、および ECDSA P-256 CA 証明書を利用する全 Web/API 環境。'
     fix:
-      vi: 'Cập nhật ngay lên <strong>158.0.8127.107 / .108</strong> (Win/macOS) hoặc <strong>158.0.8127.107</strong> (Linux/Android) và khởi động lại trình duyệt.'
-      ja: '直ちに <strong>158.0.8127.107 / .108</strong>（Win/macOS）または <strong>158.0.8127.107</strong>（Linux/Android）へ更新し再起動。'
-  - name: 'npm: mysql2'
+      vi: 'Cập nhật Chrome lên <strong>158.0.8127.107/.108+</strong>; kiểm kê và cấp lại chứng chỉ TLS từ CA không dùng P-256 trước <strong>15-03-2027</strong>. Xem <a href="@home@featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/">phân tích Chrome P-256</a>.'
+      ja: 'Chrome を <strong>158.0.8127.107/.108+</strong> へ更新し、<strong>2027/03/15</strong> までに非 P-256 CA 証明書へ切替（<a href="@home@featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/">Chrome P-256 解説</a>）。'
+  - name: 'npm: pnpm (CVE-2026-145650)'
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-139877</strong> (<code>GHSA-f763-mv98-7rv9</code>, CVSS 4.0: <strong>9.1</strong> / 3.1: 7.4, công bố 30-11): <code>mysql2 &le; 3.24.6</code> luôn escape bằng <code>\</code> bất kể <code>sql_mode</code>; khi MySQL bật <code>NO_BACKSLASH_ESCAPES</code>, kẻ tấn công có thể chèn SQL qua <code>connection.query()</code> / <code>escape()</code>.'
-      ja: '<strong>CVE-2026-139877</strong>（<code>GHSA-f763-mv98-7rv9</code>、CVSS 4.0: <strong>9.1</strong> / 3.1: 7.4、11/30公開）：<code>mysql2 &le; 3.24.6</code> は <code>sql_mode</code> に関わらず <code>\</code> でエスケープするため、MySQL で <code>NO_BACKSLASH_ESCAPES</code> 有効時に <code>connection.query()</code> 等で SQL インジェクションの恐れ。'
+      vi: '<strong>CVE-2026-145650</strong> (<code>GHSA-jg5c-8mvg-5wph</code>, CVSS 4.0/3.1: <strong>10.0 Critical</strong>, công bố 06-12): Lỗ hổng path traversal trong <code>pnpm</code> cho phép thực thi mã từ xa (RCE) thông qua git hook khi cài đặt/xử lý repo độc hại.'
+      ja: '<strong>CVE-2026-145650</strong>（<code>GHSA-jg5c-8mvg-5wph</code>、CVSS 4.0/3.1: <strong>10.0 Critical</strong>、12/6公開）：<code>pnpm</code> のパストラバーサルにより git hook 経由で RCE が成立する恐れ。'
     impact:
-      vi: 'Ứng dụng Node.js/ORM dùng <code>mysql2 &le; 3.24.6</code> kết nối MySQL có <code>NO_BACKSLASH_ESCAPES</code> qua text protocol (<code>connection.execute()</code> không bị ảnh hưởng).'
-      ja: '<code>mysql2 &le; 3.24.6</code> を用い <code>NO_BACKSLASH_ESCAPES</code> 有効な MySQL へテキストプロトコルで接続する Node.js アプリ（<code>connection.execute()</code> は対象外）。'
+      vi: 'Máy dev và pipeline CI/CD sử dụng <code>pnpm &ge; 12.0.0, &lt; 12.10.0</code>.'
+      ja: '<code>pnpm &ge; 12.0.0, &lt; 12.10.0</code> を使用する開発端末および CI/CD パイプライン。'
     fix:
-      vi: 'Nâng cấp lên <strong>3.25.0+</strong> (npm mới nhất: <code>3.26.0</code>), build lại &amp; restart; tạm thời chuyển sang <code>connection.execute()</code>. Xem <a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">phân tích chi tiết</a>.'
-      ja: '<strong>3.25.0+</strong>（最新 <code>3.26.0</code>）へ更新し再ビルド・再起動。暫定的に <code>connection.execute()</code> へ切替（<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">詳細分析</a>）。'
-  - name: 'npm: cross-spawn (Windows)'
+      vi: 'Cập nhật ngay <code>pnpm</code> lên <strong>12.10.0+</strong> (<code>corepack prepare pnpm@12.10.0 --activate</code> hoặc <code>npm i -g pnpm@12.10.0</code>).'
+      ja: '直ちに <code>pnpm</code> を <strong>12.10.0+</strong> へ更新。'
+  - name: 'npm: undici (14 CVEs 05-12)'
+    sev: high
+    summary:
+      vi: 'Ngày 05-12 công bố <strong>14 CVE</strong> trên <code>undici</code> (HTTP/fetch client của Node.js): 8 lỗi <strong>High (7.4–7.5)</strong> gồm DoS HTTP/1.1 parser (<code>CVE-2026-141997</code>), bypass xác minh TLS khi redirect tái sử dụng <code>servername</code> (<code>CVE-2026-141996</code>), <code>EnvHttpProxyAgent</code> bỏ qua tùy chọn TLS (<code>CVE-2026-139849</code>), cache poisoning (<code>CVE-2026-133890</code>) &amp; các lỗi DoS stream/HTTP2/cache (<code>139829, 138000, 137987, 137980</code>), cùng 6 lỗi Medium/Low.'
+      ja: '12/5 に Node.js HTTP/fetch クライアント <code>undici</code> で <strong>14件の CVE</strong> が公開：<strong>High（7.4〜7.5）8件</strong>（HTTP/1.1 パーサー DoS <code>CVE-2026-141997</code>、リダイレクト時 TLS <code>servername</code> 検証回避 <code>CVE-2026-141996</code>、<code>EnvHttpProxyAgent</code> TLS 不備 <code>139849</code>、キャッシュポイズニング <code>133890</code> 等）＋ Medium/Low 6件。'
+    impact:
+      vi: 'Dự án Node.js dùng <code>undici</code> nhánh <code>5.x / 6.x &lt; 6.29.2</code>, <code>7.x &lt; 7.30.4</code>, <code>8.x &lt; 8.14.1</code>.'
+      ja: '<code>undici</code> <code>5.x / 6.x &lt; 6.29.2</code>、<code>7.x &lt; 7.30.4</code>、<code>8.x &lt; 8.14.1</code> を使用する Node.js 環境。'
+    fix:
+      vi: 'Nâng cấp <code>undici</code> lên <strong>6.29.2 / 7.30.4 / 8.14.1+</strong> và theo dõi bản vá Node.js ngày 09-12 cho fetch tích hợp sẵn.'
+      ja: '<code>undici</code> を <strong>6.29.2 / 7.30.4 / 8.14.1+</strong> へ更新し、12/9 の Node.js 本体パッチも確認。'
+  - name: 'npm: mysql2 &amp; cross-spawn (Windows)'
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-137199</strong> (<code>GHSA-ghv9-86vm-4v8m</code>, CVSS 4.0: <strong>9.2</strong>, công bố 30-11): OS Command Injection khi truyền tham số chưa kiểm soát tới batch file qua <code>cmd.exe</code> trên Windows.'
-      ja: '<strong>CVE-2026-137199</strong>（<code>GHSA-ghv9-86vm-4v8m</code>、CVSS 4.0: <strong>9.2</strong>、11/30公開）：Windows 上で <code>cmd.exe</code> 経由のバッチファイル実行時に OS コマンドインジェクション。'
+      vi: '<strong>mysql2</strong> (<code>CVE-2026-139877</code>, CVSS 4.0: <strong>9.1</strong>, 30-11): SQL Injection qua <code>connection.query()</code> khi MySQL bật <code>NO_BACKSLASH_ESCAPES</code> (<code>&le; 3.24.6</code>). <strong>cross-spawn</strong> (<code>CVE-2026-137199</code>, CVSS 4.0: <strong>9.2</strong>, 30-11): OS Command Injection qua <code>cmd.exe</code> trên Windows.'
+      ja: '<strong>mysql2</strong>（<code>CVE-2026-139877</code>、CVSS 4.0: <strong>9.1</strong>、11/30）：MySQL で <code>NO_BACKSLASH_ESCAPES</code> 有効時に <code>connection.query()</code> で SQLi（<code>&le; 3.24.6</code>）。<strong>cross-spawn</strong>（<code>CVE-2026-137199</code>、CVSS 4.0: <strong>9.2</strong>）：Windows <code>cmd.exe</code> 経由でコマンド注入。'
     impact:
-      vi: 'Công cụ build/CLI và project Node.js chạy trên Windows dùng <code>cross-spawn &lt; 6.0.7</code> hoặc <code>7.0.0 .. &lt; 7.1.0</code> (Linux/macOS không bị).'
-      ja: '<code>cross-spawn &lt; 6.0.7</code> または <code>7.0.0 .. &lt; 7.1.0</code> を含む Windows 上の Node.js ツール・CI（Linux/macOS は対象外）。'
+      vi: 'Node.js dùng <code>mysql2 &le; 3.24.6</code>; công cụ CLI/build Windows dùng <code>cross-spawn &lt; 6.0.7</code> hoặc <code>7.0.0..&lt;7.1.0</code>.'
+      ja: '<code>mysql2 &le; 3.24.6</code> 利用アプリ、および Windows 上で <code>cross-spawn &lt; 6.0.7</code> / <code>7.0.0..&lt;7.1.0</code> を含む環境。'
     fix:
-      vi: 'Kiểm tra cây phụ thuộc (<code>npm ls cross-spawn</code>) và nâng lên <strong>6.0.7+ / 7.1.0+</strong> (<code>6.0.8 / 7.1.1+</code>).'
-      ja: '<code>npm ls cross-spawn</code> で依存を確認し <strong>6.0.7+ / 7.1.0+</strong>（<code>6.0.8 / 7.1.1+</code>）へ更新。'
-  - name: 'Composer &amp; Maven'
-    sev: low
+      vi: 'Nâng <strong>mysql2</strong> lên <strong>3.25.0+</strong> (<code>3.26.0</code>) hoặc dùng <code>connection.execute()</code> (<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">phân tích</a>); nâng <strong>cross-spawn</strong> lên <strong>6.0.7+ / 7.1.0+</strong>.'
+      ja: '<strong>mysql2</strong> を <strong>3.25.0+</strong>（<code>3.26.0</code>）へ更新または <code>connection.execute()</code> へ切替（<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">分析</a>）；<strong>cross-spawn</strong> を <strong>6.0.7+ / 7.1.0+</strong> へ更新。'
+  - name: 'npm khác (05–08/12): node-fetch, react-router, tar, unzipper'
+    sev: high
     summary:
-      vi: 'Không có CVE mới trên hạ tầng registry Composer/Maven trong giai đoạn 30-11..04-12. Lưu ý: gói Composer <code>laravel/framework</code> có 9 CVE công bố ngày 02-12 (xem mục Framework); phía Maven/RHEL có bản cập nhật Maven 3.9 đóng gói Guava vá <code>CVE-2026-102554</code> (01-12).'
-      ja: '11/30〜12/4に Composer/Maven レジストリ自体の新規 CVE はなし。なお Composer パッケージ <code>laravel/framework</code> は 12/2 に9件の CVE が公開（フレームワーク欄参照）、Maven 周辺では RHEL/Oracle Linux 向けに Guava <code>CVE-2026-102554</code> 修正版を含む Maven 3.9 更新が 12/1 に配信。'
+      vi: 'Loạt CVE npm mới 05–08/12: <strong>node-fetch</strong> (<code>CVE-2026-146588</code>, CVSS 4.0: <strong>8.2</strong>, lộ credential qua cross-port redirect, <code>&le; 3.3.2</code> chưa có bản vá); <strong>unzipper</strong> (<code>CVE-2026-59972</code>, <strong>8.1</strong>, Zip Slip &rarr; <code>0.12.4</code>); <strong>react-router</strong> (<code>CVE-2026-139995</code>, <strong>7.5</strong>, SSR DoS &rarr; <code>7.18.5 / 8.5.1</code>); <strong>node-tar</strong> (<code>CVE-2026-140229/140118/140119</code>, 7.1 DoS &rarr; <code>8.0.0</code>); <strong>tar-fs</strong> (<code>CVE-2026-145489</code>, 7.1 symlink bypass &rarr; <code>2.1.6 / 3.1.4</code>); <strong>next-auth</strong> (<code>CVE-2026-145493</code>, 6.3 bypass middleware, <code>4.2.0..4.24.15</code>).'
+      ja: '12/5〜8の新規 npm CVE：<strong>node-fetch</strong>（<code>CVE-2026-146588</code>、CVSS 4.0: <strong>8.2</strong>、別ポートリダイレクトで認証情報漏洩、<code>&le; 3.3.2</code> 修正版未公開）、<strong>unzipper</strong>（<code>CVE-2026-59972</code>、<strong>8.1</strong> → <code>0.12.4</code>）、<strong>react-router</strong>（<code>CVE-2026-139995</code>、<strong>7.5</strong> SSR DoS → <code>7.18.5 / 8.5.1</code>）、<strong>node-tar</strong>（3件 High DoS → <code>8.0.0</code>）、<strong>tar-fs</strong>（7.1 → <code>2.1.6 / 3.1.4</code>）、<strong>next-auth</strong>（<code>CVE-2026-145493</code>、6.3 → 4.x修正なし）。'
     impact:
-      vi: 'Dự án PHP/Composer dùng Laravel; dự án Java/Maven dùng thư viện Guava cũ.'
-      ja: 'Laravel を利用する PHP/Composer プロジェクト、および旧 Guava を利用する Java/Maven プロジェクト。'
+      vi: 'Ứng dụng Node.js/Frontend dùng các gói trên (đặc biệt <code>node-fetch</code> có redirect, <code>react-router</code> SSR, <code>next-auth v4</code>).'
+      ja: '該当パッケージを利用する Node.js / フロントエンド（特にリダイレクトを伴う <code>node-fetch</code>、<code>react-router</code> SSR、<code>next-auth v4</code>）。'
     fix:
-      vi: 'Chạy <code>composer audit</code> khi nâng cấp Laravel; duy trì <code>osv-scanner</code> để kiểm tra dependency Maven.'
-      ja: 'Laravel 更新時に <code>composer audit</code> を実行し、Maven 依存関係は <code>osv-scanner</code> で継続監査。'
+      vi: 'Nâng <code>react-router</code> (<strong>7.18.5 / 8.5.1+</strong>), <code>tar</code> (<strong>8.0.0+</strong>), <code>tar-fs</code> (<strong>2.1.6 / 3.1.4+</strong>), <code>unzipper</code> (<strong>0.12.4+</strong>); thay <code>node-fetch</code> bằng native <code>fetch</code> (đã vá <code>undici</code>) hoặc chặn cross-port redirect; rà soát middleware <code>next-auth v4</code>.'
+      ja: '<code>react-router</code>（<strong>7.18.5 / 8.5.1+</strong>）・<code>tar</code>（<strong>8.0.0+</strong>）・<code>tar-fs</code>（<strong>2.1.6 / 3.1.4+</strong>）・<code>unzipper</code>（<strong>0.12.4+</strong>）を更新。<code>node-fetch</code> は標準 <code>fetch</code> 等へ移行、<code>next-auth v4</code> はミドルウェア設定を点検。'
+  - name: 'Composer &amp; Maven (05–08/12)'
+    sev: high
+    summary:
+      vi: '<strong>Composer:</strong> <strong>nesbot/carbon</strong> (<code>CVE-2026-140253</code> &amp; <code>141398</code>, CVSS 4.0: 6.3, 07-12) DoS bậc hai qua chuỗi duration/format; <strong>verbb/formie</strong> (<code>CVE-2026-145572</code>, CVSS 4.0: <strong>8.8</strong>, 05-12) SSTI; <strong>vrana/adminer</strong> (<code>CVE-2026-145605</code>, <strong>7.6</strong>, 06-12) SQLite <code>file:</code> URI RCE; <strong>contao/contao</strong> (<code>CVE-2026-104883</code>, <strong>8.8</strong>, 07-12) leo thang đặc quyền. <strong>Maven:</strong> <strong>xwiki-platform</strong> (<code>CVE-2026-144296</code>, CVSS 4.0: <strong>8.7</strong>, 08-12) RCE; <strong>OpenDJ</strong> (<code>CVE-2026-62375</code> High <strong>7.5</strong> &amp; <code>62373</code> Med 6.6, 07-12).'
+      ja: '<strong>Composer：</strong> <strong>nesbot/carbon</strong>（<code>CVE-2026-140253/141398</code>、CVSS 4.0: 6.3、12/7）DoS、<strong>verbb/formie</strong>（<code>CVE-2026-145572</code>、<strong>8.8</strong>、12/5）SSTI、<strong>vrana/adminer</strong>（<code>CVE-2026-145605</code>、<strong>7.6</strong>、12/6）SQLite RCE、<strong>contao/contao</strong>（<code>CVE-2026-104883</code>、<strong>8.8</strong>、12/7）。<strong>Maven：</strong> <strong>xwiki-platform</strong>（<code>CVE-2026-144296</code>、<strong>8.7</strong>、12/8）RCE、<strong>OpenDJ</strong>（<code>CVE-2026-62375</code> High <strong>7.5</strong>・<code>62373</code>、12/7）。'
+    impact:
+      vi: 'Dự án PHP/Laravel dùng <code>nesbot/carbon &lt; 3.15.2</code>, công cụ quản trị DB <code>adminer &lt; 6.3.1</code>; hệ thống Java dùng <code>xwiki-platform</code>, <code>opendj &le; 5.1.1</code>.'
+      ja: '<code>nesbot/carbon &lt; 3.15.2</code> を含む PHP/Laravel、<code>adminer &lt; 6.3.1</code>、および <code>xwiki-platform</code>・<code>opendj &le; 5.1.1</code> 利用の Java 環境。'
+    fix:
+      vi: 'Nâng <code>nesbot/carbon</code> lên <strong>3.15.2+</strong>, <code>adminer</code> lên <strong>6.3.1+</strong>, <code>verbb/formie</code> lên <strong>1.7.0 / 2.2.34 / 3.1.37</strong>, <code>contao</code> lên <strong>5.3.50 / 5.7.12</strong>, <code>xwiki</code> lên <strong>17.10.9 / 18.4.0</strong>, <code>opendj</code> lên <strong>5.1.2</strong>.'
+      ja: '<code>nesbot/carbon</code> <strong>3.15.2+</strong>、<code>adminer</code> <strong>6.3.1+</strong>、<code>verbb/formie</code>（<strong>1.7.0 / 2.2.34 / 3.1.37</strong>）、<code>contao</code>（<strong>5.3.50 / 5.7.12</strong>）、<code>xwiki</code>（<strong>17.10.9 / 18.4.0</strong>）、<code>opendj</code>（<strong>5.1.2</strong>）へ更新。'
 
 - title:
-    vi: 3. Ngôn ngữ &amp; Runtime (NodeJS, PHP, Java, Ruby, JavaScript)
-    ja: 3. 言語・ランタイム（NodeJS, PHP, Java, Ruby, JavaScript）
+    vi: 3. Ngôn ngữ, Runtime &amp; Mật mã (NodeJS, PHP, Java, Ruby, PQC)
+    ja: 3. 言語・ランタイム・暗号（NodeJS, PHP, Java, Ruby, PQC）
   type: component
   rows:
   - name: Node.js &amp; JavaScript
     sev: high
     summary:
-      vi: 'Ngày 02-12, Node.js phát thông báo trước cho đợt phát hành bảo mật vào <strong>09-12-2026</strong> cho các nhánh <strong>26.x, 24.x, 22.x</strong> (mức độ cao nhất: <strong>High</strong>). Chưa có CVE runtime mới trong 30-11..04-12; trọng tâm hiện tại là các gói npm (<code>mysql2</code>, <code>cross-spawn</code>, <code>@aws/lsp-codewhisperer</code>).'
-      ja: '12月2日、Node.js は <strong>26.x / 24.x / 22.x</strong> 向けのセキュリティリリースを <strong>2026年12月9日</strong> に公開する事前通知を発表（最高深刻度：<strong>High</strong>）。11/30〜12/4の新規ランタイム CVE はなく、当面は npm パッケージ（<code>mysql2</code>・<code>cross-spawn</code>・<code>@aws/lsp-codewhisperer</code>）が焦点。'
+      vi: 'Chưa có bản phát hành runtime mới trong 05–08/12; thông báo trước cho đợt vá <strong>09-12-2026</strong> (nhánh <strong>26.x, 24.x, 22.x</strong>, mức <strong>High</strong>) vẫn giữ nguyên. Tuy nhiên gói HTTP lõi <code>undici</code> vừa công bố <strong>14 CVE</strong> ngày 05-12 cùng <code>pnpm</code> (CVSS 10.0) và <code>node-fetch</code> (8.2).'
+      ja: '12/5〜8の新規ランタイム公開はなく、<strong>2026年12月9日</strong>（<strong>26.x / 24.x / 22.x</strong>、最高 <strong>High</strong>）の事前通知通り。一方、コア HTTP ライブラリの <code>undici</code> で 12/5 に <strong>14件の CVE</strong>、<code>pnpm</code>（10.0）、<code>node-fetch</code>（8.2）が公開。'
     impact:
-      vi: 'Tất cả dịch vụ Node.js 22.x, 24.x, 26.x và hệ sinh thái JavaScript.'
-      ja: '稼働中のすべての Node.js 22.x / 24.x / 26.x サービスおよび JavaScript エコシステム。'
+      vi: 'Tất cả dịch vụ Node.js 22.x, 24.x, 26.x và hệ sinh thái JavaScript/TypeScript.'
+      ja: '稼働中の全 Node.js 22.x / 24.x / 26.x サービスおよび JS/TS エコシステム。'
     fix:
-      vi: 'Bố trí sẵn lịch CI/CD để cập nhật ngay khi bản vá Node.js phát hành vào ngày <strong>09-12-2026</strong>.'
-      ja: '<strong>2026年12月9日</strong> の公開後すぐに適用できるよう CI/CD・検証スケジュールを確保。'
+      vi: 'Cập nhật ngay <code>pnpm</code>, <code>undici</code> và sẵn sàng CI/CD để nâng cấp runtime Node.js ngay khi bản vá phát hành ngày <strong>09-12-2026</strong>.'
+      ja: '<code>pnpm</code>・<code>undici</code> を先行更新し、<strong>2026年12月9日</strong> の Node.js 本体パッチ公開後すぐに適用できるよう準備。'
+  - name: 'Ruby &amp; RubyGems: mustache (CVE-2026-130001)'
+    sev: crit
+    summary:
+      vi: 'Core Ruby/Rails không có CVE mới (08-12 chỉ gắn tag preview <code>v4.1.0-preview2</code>). Nhưng gem <strong>mustache</strong> vừa công bố trên CVE/NVD ngày 07-12 lỗ hổng <strong>CVE-2026-130001</strong> (<code>GHSA-5hrj-7fc3-cmx9</code>, CVSS 3.1: <strong>9.8 Critical</strong>): RCE qua reflection/metaprogramming khi render template do người dùng kiểm soát. Ngoài ra gem <strong>dragonfly</strong> có <code>CVE-2026-97379</code> (CVSS 6.0, CRLF injection, 07-12).'
+      ja: 'Ruby/Rails コアの新規 CVE はなし（12/8 は非セキュリティ <code>v4.1.0-preview2</code> のみ）。ただし gem <strong>mustache</strong> で 12/7 に CVE/NVD 公開された <strong>CVE-2026-130001</strong>（<code>GHSA-5hrj-7fc3-cmx9</code>、CVSS 3.1: <strong>9.8 Critical</strong>）は、外部入力テンプレート経由で RCE が成立。また <strong>dragonfly</strong> に <code>CVE-2026-97379</code>（CVSS 6.0、12/7）。'
+    impact:
+      vi: 'Ứng dụng Ruby/Rails dùng <code>mustache &le; 1.1.2</code> (nếu render template từ input ngoài) hoặc <code>dragonfly &lt; 1.4.2</code>.'
+      ja: '<code>mustache &le; 1.1.2</code>（外部テンプレート処理時）または <code>dragonfly &lt; 1.4.2</code> を使用する Ruby/Rails アプリ。'
+    fix:
+      vi: 'Nâng cấp ngay <code>mustache</code> lên <strong>1.1.3+</strong> và <code>dragonfly</code> lên <strong>1.4.2+</strong> (<code>bundle update mustache dragonfly</code>).'
+      ja: '直ちに <code>mustache</code> を <strong>1.1.3+</strong>、<code>dragonfly</code> を <strong>1.4.2+</strong> へ更新（<code>bundle update mustache dragonfly</code>）。'
   - name: PHP
     sev: med
     summary:
-      vi: 'Không có CVE lõi mới trong 30-11..04-12 (nối tiếp bản vá 17 CVE ngày 19-11). Lưu ý quan trọng: <strong>PHP 8.2 sẽ chính thức End-of-Life vào 31-12-2026</strong>.'
-      ja: '11/30〜12/4の新規コア CVE 公開はなし（11/19の17件修正に続く）。重要なお知らせ：<strong>PHP 8.2 は 2026年12月31日に公式 EOL</strong> となります。'
+      vi: 'Không có CVE lõi PHP mới trong 05–08/12 (nối tiếp bản vá 17 CVE ngày 19-11). Lưu ý hệ sinh thái có <code>nesbot/carbon</code> (2 CVE DoS, 07-12) và <code>vrana/adminer</code> (RCE, 06-12), cùng mốc <strong>PHP 8.2 chính thức End-of-Life vào 31-12-2026</strong>.'
+      ja: '12/5〜8の PHP コア新規 CVE はなし。周辺では <code>nesbot/carbon</code>（DoS 2件、12/7）・<code>vrana/adminer</code>（RCE、12/6）が公開され、<strong>PHP 8.2 は 2026年12月31日に公式 EOL</strong>。'
     impact:
-      vi: 'Các hệ thống vẫn đang chạy PHP 8.2 trở xuống (8.1 đã hết hỗ trợ bảo mật).'
-      ja: 'PHP 8.2 以前（8.1 以前は既にサポート終了）で稼働中のシステム。'
+      vi: 'Các hệ thống vẫn đang chạy PHP 8.2 trở xuống (8.1 đã hết hỗ trợ).'
+      ja: 'PHP 8.2 以前（8.1 以前はサポート終了）で稼働中のシステム。'
     fix:
-      vi: 'Duy trì bản vá 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 và lên kế hoạch nâng cấp các dự án PHP 8.2 lên 8.3/8.4 trước cuối năm.'
-      ja: '8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 を維持しつつ、PHP 8.2 環境の 8.3/8.4 への移行計画を推進。'
-  - name: Java &amp; Ruby (RoR)
+      vi: 'Duy trì bản vá 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 và hoàn tất kế hoạch nâng cấp PHP 8.2 lên 8.3/8.4 trước 31-12.'
+      ja: '8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 を維持しつつ、PHP 8.2 環境の 8.3/8.4 移行計画を年内推進。'
+  - name: Java (OpenJDK)
     sev: low
     summary:
-      vi: 'Không ghi nhận CVE lõi mới cho Java/OpenJDK hoặc Ruby/Rails trong giai đoạn 30-11..04-12.'
-      ja: '11/30〜12/4において Java/OpenJDK および Ruby/Rails の新規コア CVE は確認されず。'
+      vi: 'Không ghi nhận CVE lõi mới cho Java/OpenJDK trong 05–08/12; các cập nhật mới tập trung ở hệ sinh thái Maven (<code>xwiki-platform</code>, <code>OpenDJ</code>).'
+      ja: '12/5〜8において Java/OpenJDK 本体の新規 CVE はなく、Maven 周辺（<code>xwiki-platform</code>・<code>OpenDJ</code>）の更新が中心。'
     impact:
-      vi: 'Không có rủi ro mới phát sinh đầu tháng 12.'
-      ja: '12月初旬における新規リスクはなし。'
+      vi: 'Không có rủi ro runtime JDK mới phát sinh.'
+      ja: 'JDK ランタイム本体の新規リスクはなし。'
     fix:
-      vi: 'Đảm bảo các hệ thống đã hoàn tất vá Java4Shell (<code>CVE-2026-114938</code>) và Ruby <code>ruby2ßhell</code> (<code>CVE-2026-132825</code>) từ cuối tháng 11.'
-      ja: '11月末までの Java4Shell（<code>CVE-2026-114938</code>）および Ruby <code>ruby2ßhell</code>（<code>CVE-2026-132825</code>）の適用完了を再確認。'
+      vi: 'Duy trì bản vá Java4Shell (<code>CVE-2026-114938</code>) và kiểm tra dependency Maven bằng <code>osv-scanner</code>.'
+      ja: 'Java4Shell（<code>CVE-2026-114938</code>）適用済みを確認し、Maven 依存を <code>osv-scanner</code> で監査。'
+  - name: 'Mật mã &amp; PQC (Anthropic &amp; OpenAI 05-12)'
+    sev: high
+    summary:
+      vi: 'Ngày 05-12, <strong>Anthropic &amp; OpenAI</strong> ra tuyên bố chung: các mô hình AI chưa phát hành của hai hãng độc lập tìm ra điểm yếu toán học có sẵn trong một số mật mã bảo vệ Internet truyền thống (không phải mối đe dọa tức thời; tách biệt với loạt bài <code>formal-math</code>). Chuẩn <strong>NIST PQC không bị ảnh hưởng</strong>. Hai hãng đẩy lịch chuyển đổi sang PQC lên <strong>nửa đầu năm 2027</strong>.'
+      ja: '12/5、<strong>Anthropic と OpenAI</strong> が共同声明を発表：両社の未公開 AI モデルが従来型インターネット暗号の既存の数学的弱点を独自に発見（差し迫った脅威ではなく、<code>formal-math</code> 論文とも無関係）。<strong>NIST PQC 標準は影響なし</strong>。両社は PQC 移行を <strong>2027年上半期</strong>へ前倒し。'
+    impact:
+      vi: 'Mọi hệ thống đang phụ thuộc RSA/ECC (TLS, chữ ký số, VPN, lưu trữ dài hạn có rủi ro Harvest-Now-Decrypt-Later).'
+      ja: 'RSA/ECC に依存する全システム（TLS、署名、VPN、長期保管データなど）。'
+    fix:
+      vi: 'Kiểm kê tài sản mật mã RSA/ECC, ưu tiên crypto-agility và chuẩn bị lộ trình chuyển sang NIST PQC (ML-KEM / ML-DSA). Xem <a href="@home@featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/">phân tích chi tiết</a>.'
+      ja: 'RSA/ECC 資産を棚卸しし、暗号アジリティと NIST PQC（ML-KEM / ML-DSA）移行計画を準備（<a href="@home@featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/">詳細分析</a>）。'
 
 - title:
     vi: 4. Frameworks Web (Next.js, Nuxt, Quasar, Laravel, Spring Boot)
     ja: 4. Webフレームワーク（Next.js, Nuxt, Quasar, Laravel, Spring Boot）
   type: component
   rows:
-  - name: Laravel (9 CVEs 12/2026)
+  - name: 'Laravel (9 CVEs + Carbon)'
     sev: high
     summary:
-      vi: 'Công bố 02-12 trên CVE.org/NVD: 5 CVE chính gồm <strong>CVE-2026-142612</strong> &amp; <strong>142610</strong> (DoS CPU/RAM, CVSS 7.5), <strong>142636</strong> (Sanctum trong relation trả user ID thấp nhất, 6.8), <strong>142650</strong> (PostgreSQL JSON path SQLi, 5.9), <strong>142634</strong> (bypass <code>$guarded</code>, 5.3); kèm 4 CVE khác: <strong>142625</strong> (email validation DoS, 5.3), <strong>142642</strong> (ComponentAttributeBag XSS, 5.4), <strong>142644</strong> (decimal ReDoS, 5.3), <strong>142626</strong> (Markdown cache bypass, 3.1).'
-      ja: '12/2 公開の主要5件：<strong>CVE-2026-142612</strong>・<strong>142610</strong>（CPU/RAM DoS、CVSS 7.5）、<strong>142636</strong>（Sanctum 最小ID誤認、6.8）、<strong>142650</strong>（PostgreSQL JSON SQLi、5.9）、<strong>142634</strong>（<code>$guarded</code> 回避、5.3）、および関連4件（<strong>142625</strong>・<strong>142642</strong> XSS・<strong>142644</strong> ReDoS・<strong>142626</strong>）。'
+      vi: 'Không có CVE mới trên core <code>laravel/framework</code> trong 05–08/12 sau đợt công bố <strong>9 CVE ngày 02-12</strong> (<code>CVE-2026-142612</code>, <code>142610</code> DoS CVSS 7.5; <code>142636</code> Sanctum AuthZ; <code>142650</code> PostgreSQL SQLi; <code>142634</code> bypass <code>$guarded</code>; <code>142625/142642/142644/142626</code>). Tuy nhiên dependency mặc định <strong>nesbot/carbon</strong> vừa có 2 CVE DoS (<code>CVE-2026-140253</code> &amp; <code>141398</code>, CVSS 4.0: 6.3) công bố ngày 07-12.'
+      ja: '12/2 の <strong>9件の CVE</strong>（<code>CVE-2026-142612/142610</code> DoS CVSS 7.5、<code>142636</code> Sanctum、<code>142650</code> SQLi、<code>142634</code> <code>$guarded</code> 回避等）以降、12/5〜8に本体新規 CVE はなし。ただし標準依存の <strong>nesbot/carbon</strong> で 12/7 に DoS 2件（<code>CVE-2026-140253/141398</code>、CVSS 4.0: 6.3）が公開。'
     impact:
-      vi: '<code>laravel/framework</code> <code>12.0.0–12.73.x</code>, <code>13.0.0–13.44.0</code> và các nhánh EOL <code>&le; 11.x</code> (11.x đã EOL từ 12-03-2026).'
-      ja: '<code>laravel/framework</code> <code>12.0.0〜12.73.x</code>、<code>13.0.0〜13.44.0</code>、および <code>11.x</code> 以下の EOL 版（11.x は 2026-03-12 EOL）。'
+      vi: '<code>laravel/framework</code> <code>12.0.0–12.73.x</code>, <code>13.0.0–13.44.0</code>, các nhánh EOL <code>&le; 11.x</code>, và mọi dự án dùng <code>nesbot/carbon &lt; 3.15.2</code>.'
+      ja: '<code>laravel/framework</code> <code>12.0.0〜12.73.x</code>・<code>13.0.0〜13.44.0</code>・<code>11.x</code> 以下（EOL）、および <code>nesbot/carbon &lt; 3.15.2</code> 利用環境。'
     fix:
-      vi: 'Chạy <code>composer update laravel/framework --with-all-dependencies</code> lên <strong>12.74.0+</strong> hoặc <strong>13.44.1+</strong>, <code>php artisan optimize:clear</code> và restart PHP-FPM / Octane. Xem <a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">chi tiết 5 CVE &amp; workaround</a>.'
-      ja: '<code>composer update laravel/framework --with-all-dependencies</code> で <strong>12.74.0+</strong> または <strong>13.44.1+</strong> へ更新し、<code>php artisan optimize:clear</code> と PHP-FPM / Octane 再起動を実施（<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">詳細・回避策</a>）。'
-  - name: Next.js (Thông báo trước bản vá 15-12)
+      vi: 'Chạy <code>composer update laravel/framework nesbot/carbon --with-all-dependencies</code> lên <strong>12.74.0+ / 13.44.1+</strong> và <strong>Carbon 3.15.2+</strong>, sau đó <code>php artisan optimize:clear</code> và restart PHP-FPM / Octane (<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">chi tiết</a>).'
+      ja: '<code>composer update laravel/framework nesbot/carbon --with-all-dependencies</code> で <strong>12.74.0+ / 13.44.1+</strong> および <strong>Carbon 3.15.2+</strong> へ更新し、<code>php artisan optimize:clear</code> と再起動を実施（<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">詳細</a>）。'
+  - name: Next.js (Lịch vá 15-12 &amp; v16.5.1)
     sev: high
     summary:
-      vi: 'Ngày 01-12, Vercel phát thông báo trước cho đợt phát hành bảo mật ngày <strong>15-12-2026</strong> gồm <strong>10 lỗi trên Next.js</strong> (8 High, 1 Medium, 1 Low) + 1 Medium trên Vercel integration, vá trên nhánh <code>16.5.x</code>.'
-      ja: '12月1日、Vercel は <strong>2026年12月15日</strong> 公開予定のセキュリティリリース（<strong>Next.js 10件</strong>：High 8・Medium 1・Low 1 ＋ Vercel 連携 Medium 1件、<code>16.5.x</code> で修正）を事前通知。'
+      vi: 'Ngày 07-12, Vercel phát hành <code>next@16.5.1</code> (chỉ sửa lỗi non-security). Đợt phát hành bảo mật ngày <strong>15-12-2026</strong> (thông báo trước ngày 01-12) gồm <strong>10 lỗi trên Next.js</strong> (8 High, 1 Medium, 1 Low) + 1 Medium Vercel integration trên nhánh <code>16.5.x</code> vẫn giữ nguyên lịch. Lưu ý thêm <code>next-auth v4</code> có <code>CVE-2026-145493</code> (05-12).'
+      ja: '12/7 に <code>next@16.5.1</code> が公開（非セキュリティ修正のみ）。12/1 事前通知の <strong>2026年12月15日</strong> セキュリティリリース（<strong>Next.js 10件</strong>：High 8等、<code>16.5.x</code> で修正）の予定は変更なし。あわせて <code>next-auth v4</code> の <code>CVE-2026-145493</code>（12/5）も確認。'
     impact:
-      vi: 'Các ứng dụng Next.js đang vận hành (chi tiết phiên bản bị ảnh hưởng sẽ công bố ngày 15-12).'
-      ja: '稼働中の Next.js アプリケーション（対象バージョンの詳細は 12/15 公表予定）。'
+      vi: 'Các ứng dụng Next.js đang vận hành (chi tiết CVE sẽ công bố ngày 15-12).'
+      ja: '稼働中の Next.js アプリケーション（詳細 CVE は 12/15 公表予定）。'
     fix:
-      vi: 'Chuẩn bị kế hoạch nâng cấp nhánh <code>16.5.x</code> ngay khi bản vá phát hành vào ngày <strong>15-12-2026</strong>.'
+      vi: 'Chuẩn bị sẵn lịch CI/CD nâng cấp nhánh <code>16.5.x</code> ngay khi bản vá phát hành vào ngày <strong>15-12-2026</strong>.'
       ja: '<strong>2026年12月15日</strong> の公開後速やかに <code>16.5.x</code> へ更新できるよう準備。'
-  - name: Spring Boot (Cập nhật 03-12)
+  - name: Spring Boot
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-59414</strong> (CVSS 3.1: <strong>9.1</strong>, công bố 19-11, cập nhật xác minh <strong>03-12</strong>): bypass xác thực <code>EndpointRequest</code> &amp; <code>PathRequest.toH2Console()</code> qua trailing slash. Chưa có PoC công khai và chưa vào CISA KEV tính đến 03-12.'
-      ja: '<strong>CVE-2026-59414</strong>（CVSS 3.1: <strong>9.1</strong>、11/19公開・<strong>12/3</strong>更新）：末尾スラッシュによる <code>EndpointRequest</code> / <code>PathRequest.toH2Console()</code> 認証回避。12/3時点で公開 PoC・CISA KEV 登録は未確認。'
+      vi: 'Không có CVE Spring mới trong 05–08/12. Duy trì theo dõi <strong>CVE-2026-59414</strong> (CVSS 3.1: <strong>9.1</strong>, cập nhật xác minh 03-12): bypass xác thực <code>EndpointRequest</code> &amp; <code>PathRequest.toH2Console()</code> qua trailing slash.'
+      ja: '12/5〜8の新規 Spring CVE はなし。引き続き <strong>CVE-2026-59414</strong>（CVSS 3.1: <strong>9.1</strong>、12/3検証更新）：末尾スラッシュによる <code>EndpointRequest</code> / H2 Console 認証回避に注意。'
     impact:
       vi: 'Spring Boot <code>4.1.0–4.1.2</code>, <code>4.0.0–4.0.9</code>, <code>3.x</code>, <code>&le; 2.7.35</code> khi dùng <code>EndpointRequest</code> / H2 Console.'
       ja: '<code>EndpointRequest</code> / H2 Console を使用する Spring Boot <code>4.1.0〜4.1.2</code>・<code>4.0.0〜4.0.9</code>・<code>3.x</code>・<code>2.7.35</code> 以前。'
@@ -265,88 +309,99 @@ sections:
   - name: 'Nuxt &amp; Quasar'
     sev: low
     summary:
-      vi: 'Không ghi nhận lỗ hổng bảo mật mới cho Nuxt hoặc Quasar trong giai đoạn 30-11..04-12.'
-      ja: '11/30〜12/4において Nuxt および Quasar の新規脆弱性は確認されず。'
+      vi: 'Không ghi nhận lỗ hổng bảo mật mới cho Nuxt hoặc Quasar trong giai đoạn 30-11..08-12.'
+      ja: '11/30〜12/8において Nuxt および Quasar の新規脆弱性は確認されず。'
     impact:
-      vi: 'Không có tác động mới đầu tháng 12.'
-      ja: '12月初旬における新規影響はなし。'
+      vi: 'Không có tác động mới.'
+      ja: '新規影響はなし。'
     fix:
-      vi: 'Duy trì Nuxt <code>4.6.3+</code> và kiểm tra các gói npm phụ thuộc (như <code>cross-spawn</code> trên máy dev Windows).'
-      ja: 'Nuxt <code>4.6.3+</code> を維持し、依存 npm パッケージ（Windows 開発環境の <code>cross-spawn</code> 等）を点検。'
+      vi: 'Duy trì Nuxt <code>4.6.3+</code> và kiểm tra dependency npm (<code>pnpm</code>, <code>undici</code>, <code>cross-spawn</code>).'
+      ja: 'Nuxt <code>4.6.3+</code> を維持し、依存 npm（<code>pnpm</code>・<code>undici</code>・<code>cross-spawn</code> 等）を点検。'
 
 - title:
-    vi: '5. Hạ tầng đám mây (Infrastructure: AWS &amp; GCP)'
-    ja: '5. クラウドインフラ（Infrastructure: AWS &amp; GCP）'
+    vi: '5. Hạ tầng đám mây &amp; Doanh nghiệp (AWS, GCP, CI/CD &amp; Zero-Day)'
+    ja: '5. クラウド・企業インフラ（AWS, GCP, CI/CD ＆ ゼロデイ）'
   type: provider
   rows:
-  - name: 'AWS (2026-204..207-AWS)'
+  - name: 'GCP (GCP-2026-092 &amp; GCP-2026-093)'
     sev: high
     summary:
-      vi: 'AWS công bố 4 bản tin đầu tháng 12: (1) <strong>2026-206-AWS</strong> (01-12, <code>CVE-2026-137931..137935</code>, CVSS tối đa <strong>8.5</strong>): tiêm lệnh OS, bỏ qua kiểm tra MCP consent &amp; ghi file qua symlink trong Language Servers / Amazon Q Developer; (2) <strong>2026-207-AWS</strong> (02-12, <code>CVE-2026-141517</code>, CVSS 7.8): thoát containment trên Strands Box macOS; (3) <strong>2026-205-AWS</strong> (01-12, <code>CVE-2026-139820</code>, CVSS 6.5): path traversal trong <code>postgresql-logfdw</code>; (4) <strong>2026-204-AWS</strong> (30-11, <code>CVE-2026-137930</code>, CVSS 6.5): <code>http_request</code> rò rỉ <code>X-API-Key</code> qua redirect 3xx.'
-      ja: 'AWS が12月初旬に4件公開：(1) <strong>2026-206-AWS</strong>（12/1、<code>CVE-2026-137931〜137935</code>、CVSS 最大 <strong>8.5</strong>）：Language Servers / Amazon Q の OS コマンド注入・MCP 同意検証不備・symlink 任意ファイル作成；(2) <strong>2026-207-AWS</strong>（12/2、<code>CVE-2026-141517</code>、CVSS 7.8）：macOS 版 Strands Box 隔離回避；(3) <strong>2026-205-AWS</strong>（12/1、<code>CVE-2026-139820</code>、CVSS 6.5）：<code>postgresql-logfdw</code> パストラバーサル；(4) <strong>2026-204-AWS</strong>（11/30、<code>CVE-2026-137930</code>、CVSS 6.5）：<code>http_request</code> による <code>X-API-Key</code> 漏洩。'
+      vi: 'Ngày 07-12, GCP phát hành 2 bản tin: (1) <strong>GCP-2026-093</strong> (<code>ISTIO-SECURITY-2026-010</code>, 5 CVE trên Cloud Service Mesh / Istio): <code>CVE-2026-145368</code> (DoS xDS NACK, CVSS <strong>8.6</strong>), <code>CVE-2026-145366</code> (mạo danh workload identity, <strong>8.2</strong>), <code>145370</code> (OOM JWKS/OIDC, 7.7), <code>145372</code> (crash loop Gateway API, 7.7), <code>145369</code> (6.4); (2) <strong>GCP-2026-092</strong> (<code>CVE-2026-110740</code>, CVSS 4.0: <strong>8.5</strong>): path traversal nhánh Git trong BigQuery Studio / Colab Enterprise / Dataform (đã vá phía server ngày 01-10).'
+      ja: '12/7 に GCP が2件公開：(1) <strong>GCP-2026-093</strong>（<code>ISTIO-SECURITY-2026-010</code>、Cloud Service Mesh / Istio 5件）：<code>CVE-2026-145368</code>（xDS NACK DoS、CVSS <strong>8.6</strong>）、<code>CVE-2026-145366</code>（Workload Identity なりすまし、<strong>8.2</strong>）、<code>145370</code>（OOM、7.7）、<code>145372</code>（7.7）、<code>145369</code>（6.4）；(2) <strong>GCP-2026-092</strong>（<code>CVE-2026-110740</code>、CVSS 4.0: <strong>8.5</strong>）：BigQuery Studio / Colab Enterprise / Dataform（10/1 サーバー側修正済み）。'
     impact:
-      vi: 'IDE cài Amazon Q Developer / <code>@aws/lsp-codewhisperer &lt; 0.0.130</code> (<code>&lt; 1.81.0</code>); Strands Box macOS <code>&lt; 0.2.0</code>; <code>postgresql-logfdw &lt; 1.5</code>; <code>strands-agents-tools &lt; 0.8.8</code>.'
-      ja: 'Amazon Q Developer / <code>@aws/lsp-codewhisperer &lt; 0.0.130</code>（<code>&lt; 1.81.0</code>）、macOS 版 Strands Box <code>&lt; 0.2.0</code>、<code>postgresql-logfdw &lt; 1.5</code>、<code>strands-agents-tools &lt; 0.8.8</code>。'
+      vi: 'Cụm GKE dùng In-cluster Cloud Service Mesh <code>v1.29–v1.32</code> hoặc Istio <code>1.30–1.32.0</code> (Managed Service Mesh tự động vá).'
+      ja: 'In-cluster Cloud Service Mesh <code>v1.29〜v1.32</code> または Istio <code>1.30〜1.32.0</code> を利用する GKE クラスタ（Managed 版は自動更新）。'
     fix:
-      vi: 'Cập nhật plugin Amazon Q / <code>@aws/lsp-codewhisperer</code> lên <strong>0.0.130+</strong> (<code>1.81.0+</code>) &amp; restart IDE; nâng Strands Box lên <strong>0.2.0+</strong>; nâng <code>postgresql-logfdw</code> lên <strong>1.5+</strong>; nâng <code>strands-agents-tools</code> lên <strong>0.8.8+</strong> và xoay API key nếu từng bị redirect.'
-      ja: 'Amazon Q / <code>@aws/lsp-codewhisperer</code> を <strong>0.0.130+</strong>（<code>1.81.0+</code>）へ更新し IDE 再起動、Strands Box を <strong>0.2.0+</strong>、<code>postgresql-logfdw</code> を <strong>1.5+</strong>、<code>strands-agents-tools</code> を <strong>0.8.8+</strong> へ更新し必要に応じて API キーを再発行。'
-  - name: GCP
-    sev: low
+      vi: 'Nâng In-cluster Cloud Service Mesh lên <strong>1.32.0-asm.26 / 1.31.3-asm.26 / 1.30.7-asm.26 / 1.29.10-asm.23</strong> (upstream Istio: <code>1.32.1 / 1.31.5 / 1.30.9</code>).'
+      ja: 'In-cluster Cloud Service Mesh を <strong>1.32.0-asm.26 / 1.31.3-asm.26 / 1.30.7-asm.26 / 1.29.10-asm.23</strong>（Istio 本体：<code>1.32.1 / 1.31.5 / 1.30.9</code>）へ更新。'
+  - name: 'AWS (2026-204..209-AWS)'
+    sev: high
     summary:
-      vi: 'Không ghi nhận bản tin bảo mật hay sự cố diện rộng mới trong giai đoạn 30-11..04-12 (bản tin gần nhất là <code>GCP-2026-091</code> ngày 25-11).'
-      ja: '11/30〜12/4において新規セキュリティ情報・広範囲障害は確認されず（直近は 11/25 の <code>GCP-2026-091</code>）。'
+      vi: 'Không có bản tin mới trong 05–08/12; cập nhật bổ sung 2 bản tin nối tiếp đầu tháng: <strong>2026-208-AWS</strong> (02/03-12, <code>CVE-2026-142134</code>, CVSS 4.0: <strong>8.4</strong>): thực thi mã tùy ý trong <code>awslabs.aws-healthomics-mcp-server</code>; <strong>2026-209-AWS</strong> (03-12, <code>CVE-2026-144226</code>, CVSS 4.0: 6.8): sai quyền thư mục cục bộ trên <strong>Kiro Crew</strong> macOS/Linux. Cùng 4 bản tin trước đó: <strong>2026-206-AWS</strong> (Amazon Q / Language Servers, CVSS 8.5), <strong>207-AWS</strong> (Strands Box macOS, 7.8), <strong>205-AWS</strong> (<code>postgresql-logfdw</code>, 6.5), <strong>204-AWS</strong> (<code>strands-agents-tools</code>, 6.5).'
+      ja: '12/5〜8の新規公開はなし。12月初旬の追加2件：<strong>2026-208-AWS</strong>（12/2-3、<code>CVE-2026-142134</code>、CVSS 4.0: <strong>8.4</strong>）HealthOmics MCP Server 任意コード実行；<strong>2026-209-AWS</strong>（12/3、<code>CVE-2026-144226</code>、6.8）<strong>Kiro Crew</strong> macOS/Linux ローカル権限不備。既報4件：<strong>2026-206-AWS</strong>（Amazon Q / Language Servers、8.5）、<strong>207-AWS</strong>（Strands Box）、<strong>205-AWS</strong>（<code>postgresql-logfdw</code>）、<strong>204-AWS</strong>（<code>strands-agents-tools</code>）。'
     impact:
-      vi: 'Không có tác động mới đầu tháng 12.'
-      ja: '12月初旬における新規影響はなし。'
+      vi: 'IDE cài Amazon Q / <code>@aws/lsp-codewhisperer &lt; 0.0.130</code> (<code>&lt; 1.81.0</code>); Kiro Crew <code>&lt; 0.9.0</code>; HealthOmics MCP <code>&lt; 0.1.10</code>; Strands Box <code>&lt; 0.2.0</code>; <code>postgresql-logfdw &lt; 1.5</code>; <code>strands-agents-tools &lt; 0.8.8</code>.'
+      ja: 'Amazon Q / <code>@aws/lsp-codewhisperer &lt; 0.0.130</code>（<code>&lt; 1.81.0</code>）、Kiro Crew <code>&lt; 0.9.0</code>、HealthOmics MCP <code>&lt; 0.1.10</code>、Strands Box <code>&lt; 0.2.0</code>、<code>postgresql-logfdw &lt; 1.5</code>、<code>strands-agents-tools &lt; 0.8.8</code>。'
     fix:
-      vi: 'Tiếp tục duy trì các bản vá GCP từ tháng 11 (như Cloud Run / Vertex AI) và kiểm tra IAM định kỳ.'
-      ja: '11月時点の GCP パッチ適用（Cloud Run / Vertex AI 等）を維持し、IAM を定期監査。'
+      vi: 'Nâng Amazon Q / LSP lên <strong>0.0.130+</strong> (<code>1.81.0+</code>), Kiro Crew lên <strong>0.9.0+</strong> (tạm: <code>chmod -R go-rwx ~/.kiro/crew</code>), HealthOmics MCP lên <strong>0.1.10+</strong>, Strands Box <strong>0.2.0+</strong>, <code>postgresql-logfdw 1.5+</code>, <code>strands-agents-tools 0.8.8+</code>.'
+      ja: 'Amazon Q / LSP <strong>0.0.130+</strong>（<code>1.81.0+</code>）、Kiro Crew <strong>0.9.0+</strong>、HealthOmics MCP <strong>0.1.10+</strong>、Strands Box <strong>0.2.0+</strong>、<code>postgresql-logfdw 1.5+</code>、<code>strands-agents-tools 0.8.8+</code> へ更新。'
+  - name: 'Doanh nghiệp &amp; CI/CD (05–08/12): Exchange 0-day, HashiCorp CI, TeamViewer'
+    sev: crit
+    summary:
+      vi: '<strong>Exchange Server OWA Zero-Day</strong> (<code>CVE-2026-145693</code>, CVSS <strong>9.3 Critical</strong>, công bố 06-12, vào CISA KEV 07-12): đang bị khai thác thực tế qua email độc hại mở trên OWA, chưa có bản vá chính thức. <strong>HashiCorp CI</strong> (<code>HCSEC-2026-64</code>, phát hiện 05-12, công bố 07-12): tài khoản bot GitHub CI bị xâm nhập (chưa thấy bản phát hành bị nhiễm). <strong>TeamViewer</strong> (<code>TV-2026-1017 / CVE-2026-125690</code>, CVSS <strong>10.0</strong>, 07-12): chuỗi RCE trên bản <code>&lt; 15.84.7</code>. <strong>Azure APIM</strong> (<code>CVE-2026-139934</code>, CVSS <strong>9.8</strong>, hạn CISA KEV 07-12).'
+      ja: '<strong>Exchange Server OWA ゼロデイ</strong>（<code>CVE-2026-145693</code>、CVSS <strong>9.3</strong>、12/6公開、12/7 CISA KEV）：悪用確認済み・恒久パッチ未公開。<strong>HashiCorp CI</strong>（<code>HCSEC-2026-64</code>、12/5検知・12/7公開）：GitHub CI ボット侵害（公開バイナリ改ざん未確認）。<strong>TeamViewer</strong>（<code>CVE-2026-125690</code>、CVSS <strong>10.0</strong>、12/7）：<code>&lt; 15.84.7</code> で RCE。<strong>Azure APIM</strong>（<code>CVE-2026-139934</code>、CVSS <strong>9.8</strong>、CISA KEV 期限 12/7）。'
+    impact:
+      vi: 'Máy chủ Exchange on-prem; máy trạm/support dùng TeamViewer <code>&lt; 15.84.7</code>; pipeline Terraform/Vault/Packer; Azure APIM Classic.'
+      ja: 'オンプレミス Exchange、TeamViewer <code>&lt; 15.84.7</code> 利用端末、Terraform/Vault CI、Azure APIM Classic。'
+    fix:
+      vi: 'Bật mitigation CSP/EOMT cho Exchange OWA; nâng TeamViewer lên <strong>15.84.7+</strong>; ghim <code>-lockfile=readonly</code> &amp; tạm dừng auto-upgrade HashiCorp; xoay Named Values trên Azure APIM Classic.'
+      ja: 'Exchange OWA に CSP/EOMT 緩和策を適用、TeamViewer <strong>15.84.7+</strong> 更新、HashiCorp ロックファイル固定（<code>-lockfile=readonly</code>）、Azure APIM Classic のシークレット再発行。'
 
 - title:
     vi: '6. Sự cố liên quan Hạ tầng &amp; Ứng dụng (Incidents - Japan &amp; Global)'
     ja: '6. インフラ・アプリ関連インシデント（Incidents - 国内＆海外）'
   type: provider
   rows:
-  - name: Làn sóng sự cố Nhật Bản (29-11..02-12)
+  - name: 'Nhật Bản (05–08/12): PAL CLOSET, NHN Techorus, 109 Cinemas, SEIBU, Oro'
     sev: crit
     summary:
-      vi: 'Chuỗi rò rỉ quy mô lớn cuối 11 – đầu 12/2026: <strong>NHK Cultural Center</strong> (~1,21M hồ sơ), <strong>Medical Note</strong> (~577K ID, 12.428 lịch khám), <strong>IIJ MailSaaS</strong> (13 ISP, 309.342 email+MK), <strong>Tabechoku</strong> (dump DB, đóng web/app), <strong>109 Cinemas</strong> (~91K), <strong>Kyoto Bank / NTT DATA LDPf</strong> (10.638 người, 26 ảnh CCCD/My Number), <strong>View Card</strong> (4.838), <strong>AOKI / ORIHICA</strong> (nhà thầu cấp 2 ASUKA), <strong>PPIH App</strong>, <strong>Takuma</strong> (Fireworks AI), <strong>JERA</strong> &amp; <strong>Kanken</strong>.'
-      ja: '11月末〜12月初旬の国内インシデント連鎖：<strong>NHKカルチャー</strong>（約121万人）、<strong>メディカルノート</strong>（約57.7万ID・予約12,428件）、<strong>IIJ MailSaaS</strong>（13 ISP・309,342件）、<strong>食べチョク</strong>（DB流出・停止）、<strong>109シネマズ</strong>（約9.1万件）、<strong>京都銀行 / NTTデータ LDPf</strong>（10,638人・本人確認画像26件）、<strong>ビューカード</strong>（4,838件）、<strong>AOKI / ORIHICA</strong>（二次委託先経由）、<strong>PPIH アプリ</strong>、<strong>タクマ</strong>（Fireworks AI 経由）、<strong>JERA</strong>、<strong>漢検</strong>。'
+      vi: 'Chuỗi sự cố mới đầu tuần 2 tháng 12: <strong>PAL CLOSET</strong> (08-12): ~<strong>9,6 triệu</strong> tài khoản (4,08M có đơn hàng) qua lỗ hổng EC; <strong>NHN Techorus</strong> (07–08-12): xâm nhập server quản lý khiến <strong>Cygames</strong> (<em>Uma Musume, Granblue Fantasy</em>...) &amp; Nippon-Ham Fighters phải bảo trì khẩn ("chưa rõ thời điểm mở lại"); <strong>109 Cinemas</strong> (05–08-12): ~<strong>1,7 triệu</strong> hội viên, <strong>đóng toàn bộ 19 rạp</strong> ngày 08–09/12; <strong>SEIBU PRINCE CLUB</strong> (07-12): ~<strong>2,86 triệu</strong> hội viên (PASMO tạm dừng chuyển đổi Mobile PASMO); <strong>Oro "applog"</strong> (07-12) &amp; <strong>Josys</strong> (04/08-12): lộ API key/credentials tích hợp ngoài; <strong>Tomizawa Shoten</strong> (07-12, 766K), <strong>ISB FiT SDM</strong> (07-12, ransomware), <strong>Bộ Y tế Nhật MHLW</strong> (07-12, ~5.700 mục).'
+      ja: '12月第2週の国内新規事案：<strong>PAL CLOSET</strong>（12/8）：EC脆弱性で約<strong>960万件</strong>（注文情報408万件）；<strong>NHNテコラス</strong>（12/7-8）：管理サーバー侵害により <strong>Cygames</strong>（ウマ娘・グラブル等）＆日本ハムが緊急メンテ（終了時刻未定）；<strong>109シネマズ</strong>（12/5-8）：会員約<strong>170万人</strong>・<strong>全19館を12/8-9休館</strong>；<strong>SEIBU PRINCE CLUB</strong>（12/7）：約<strong>286万件</strong>（PASMO 移行一時停止）；<strong>Oro「applog」</strong>（12/7）＆ <strong>Josys</strong>（12/4・8）：外部連携 API 鍵・認証情報流出；<strong>富澤商店</strong>（76.6万件）、<strong>ISB FiT SDM</strong>（ランサムウェア確定）、<strong>厚労省</strong>（非公開情報約5,700件）。'
     impact:
-      vi: 'Nguy cơ phishing mạo danh nhắm vào nhân sự/khách hàng tại Nhật và rủi ro chuỗi cung ứng qua nhà thầu phụ, SaaS &amp; AI vendor.'
-      ja: '日本国内のユーザー・取引先を標的としたフィッシング二次被害、および委託先・SaaS・AI ベンダー経由の流出リスク。'
+      vi: 'Nguy cơ lạm dụng API key/credentials tích hợp (Oro applog, Josys), gián đoạn dịch vụ vendor/data center (NHN Techorus), và phishing mạo danh tại Nhật.'
+      ja: '外部連携 API 鍵悪用（Oro applog・Josys）、DC/運用委託先経由の停止（NHNテコラス）、国内向けフィッシング二次被害。'
     fix:
-      vi: 'Rà soát nhà thầu phụ &amp; quyền truy cập AI/SaaS, cảnh báo nhân sự về phishing giả mạo các dịch vụ trên. Xem <a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">báo cáo tổng hợp đầy đủ</a>.'
-      ja: '委託先・AI/SaaS のデータアクセス権限を監査し、上記サービスを騙るフィッシングへの警戒を周知（<a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">詳細レポート</a>）。'
-  - name: 'Nhật Bản (04-12): Rakuten Sec báo cáo lần 3 &amp; Autostyle'
+      vi: 'Xoay vòng ngay API key/credentials đã cấp cho Oro applog &amp; Josys; rà soát quyền truy cập nhà thầu vận hành; cảnh giác phishing mạo danh PAL CLOSET, 109 Cinemas, SEIBU.'
+      ja: 'Oro applog・Josys 登録済みの API 鍵・認証情報を即時ローテーションし、委託先アクセス権限とフィッシング警戒を徹底。'
+  - name: 'Nhật Bản (cập nhật 29-11..08-12): PLAID KARTE, Rakuten Sec, Tabechoku'
     sev: crit
     summary:
-      vi: '<strong>Rakuten Securities</strong> (báo cáo lần 3, 04-12): xác nhận xâm nhập từ 27-10 qua <strong>SQLi + bypass WAF</strong> vào API staging của vendor chứa dữ liệu thật chưa che (~4,41M hồ sơ cá nhân, ~11,98M login ID), xem xét bồi thường từng trường hợp. <strong>Autobacs "Autostyle"</strong> (04-12): lộ tối đa 38.510 thành viên + 117.170 địa chỉ giao hàng &amp; bị lợi dụng gửi ~32.700 email reset MK.'
-      ja: '<strong>楽天証券</strong>（第3報・12/4）：10/27より外部委託先開発のテスト環境 API に対する <strong>SQLi＋WAF 回避</strong> で侵入されたと確定（非マスク本番データ約441万件・約1,198万口座情報）、実損害時は個別補償を検討。<strong>オートバックス「Autostyle」</strong>（12/4）：会員最大38,510件・配送先117,170件流出の恐れ、約32,700通の不審パスワードリセットメール送信。'
+      vi: '<strong>PLAID KARTE</strong> (cập nhật 07–08-12): tổng số bản ghi có khả năng bị ảnh hưởng trên các doanh nghiệp khách hàng có thể <strong>vượt 200 triệu</strong> (thêm Raksul ~5,11M, Mitsui Isetan 121K), dự kiến mở lại từng phần từ giữa 01/2027. <strong>Tabechoku</strong> (06-12): mở lại trên hạ tầng mới đã vá lỗ hổng, bắt buộc đổi mật khẩu. <strong>Rakuten Group</strong> (07-12): phủ nhận dữ liệu rao bán trên dark web liên quan vụ <strong>Rakuten Securities</strong> (báo cáo lần 3 ngày 04-12 xác nhận SQLi staging ~4,41M/~11,98M). Trước đó (29-11..04-12): <strong>NHK Cultural</strong> (~1,21M), <strong>Medical Note</strong> (~577K), <strong>IIJ MailSaaS</strong> (309K), <strong>Autobacs Autostyle</strong> (38,5K).'
+      ja: '<strong>プレイド KARTE</strong>（12/7-8続報）：顧客企業全体の流出懸念が<strong>2億件超</strong>規模へ拡大（ラクスル約511万件等）、2027年1月中旬の段階的再開を目標。<strong>食べチョク</strong>（12/6）：脆弱性対策済みの新環境で再開（初回 PW 変更必須）。<strong>楽天グループ</strong>（12/7）：ダークウェブ売買報道と<strong>楽天証券</strong>事案（12/4第3報で検証環境 SQLi 確定）との関連を否定。既報：<strong>NHKカルチャー</strong>（121万）、<strong>メディカルノート</strong>（57.7万）、<strong>IIJ</strong>（30.9万）、<strong>Autostyle</strong>。'
     impact:
-      vi: 'Các hệ thống staging/test API và luồng gửi mail reset mật khẩu.'
-      ja: '検証環境 API およびパスワードリセットメール送信基盤。'
+      vi: 'Các hệ thống staging/test API, dịch vụ SaaS gắn tag/SDK bên thứ ba (như KARTE) và luồng reset mật khẩu.'
+      ja: '検証環境 API、サードパーティ SaaS/SDK 連携（KARTE 等）、およびパスワードリセット基盤。'
     fix:
-      vi: 'Cấm tuyệt đối dữ liệu thật ở staging/test, kiểm tra WAF &amp; parameterized SQL trên mọi API; giới hạn tần suất mail reset MK. Xem <a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">báo cáo Rakuten Sec</a>.'
-      ja: '検証環境での本番データ利用を厳禁とし、全 API の WAF・SQL 対策を点検。メール送信機能のレート制限を徹底（<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">楽天証券報告</a>）。'
-  - name: 'Toàn cầu: easyDNS (AWS keys), Acquia &amp; Woolworths'
+      vi: 'Cấm dữ liệu thật ở staging, kiểm tra SQLi &amp; WAF trên mọi API, rà soát SDK/tag tích hợp. Xem <a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">báo cáo Rakuten Sec</a> &amp; <a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">tổng hợp làn sóng sự cố</a>.'
+      ja: '検証環境での本番データ利用を厳禁とし、API の SQLi/WAF 点検と外部タグ管理を実施（<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">楽天証券</a>・<a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">インシデント総括</a>）。'
+  - name: 'Toàn cầu (05–08/12): Woolworths lần 2, LG Energy, Nestlé, Apereo CAS'
     sev: crit
     summary:
-      vi: '<strong>easyDNS</strong> (27-11): ~100K user &amp; ~600 <strong>AWS key khách hàng</strong> (BYOK) bị lạm dụng. <strong>Acquia</strong> (04-12): kẻ tấn công sao chép config &amp; biến môi trường (lộ API/SSH/DB key), tạm đóng Cloud UI &amp; Code Studio. <strong>Woolworths Group Australia</strong> (04-12): lộ CSDL Everyday Rewards tối đa <strong>14 triệu bản ghi</strong> (không lộ thẻ/MK).'
-      ja: '<strong>easyDNS</strong>（11/27）：約10万人・顧客 <strong>AWS 鍵約600件</strong>悪用。<strong>Acquia</strong>（12/4）：設定データおよび環境変数（API/SSH/DB 鍵等）への不正アクセスを確認し Cloud UI・Code Studio を一時停止。<strong>Woolworths Group 豪州</strong>（12/4）：Everyday Rewards 顧客 DB 最大 <strong>1,400万件</strong>流出の恐れ（カード・パスワードは対象外）。'
+      vi: '<strong>Woolworths Group</strong> (07–08-12): xảy ra <strong>sự cố bảo mật thứ 2</strong> (sau vụ lộ ~14M bản ghi ngày 04-12), buộc đóng toàn bộ mua sắm online tại Úc/NZ khi hacker rao 10,3M bản ghi lên dark web. <strong>LG Energy Solution</strong> (07-12): tấn công mạng làm tạm dừng toàn bộ <strong>15 nhà máy pin EV toàn cầu</strong>. <strong>Nestlé</strong> (06–07-12): nhóm Emperador đòi chuộc 80 triệu USD (51 GB), đang điều tra. <strong>AGCO PTx</strong> (07-12, SEC 8-K), <strong>Principal Financial</strong> (05–06-12, chủ động ngắt hệ thống), <strong>Transnet</strong> Nam Phi (06-12, cảng biển), <strong>Apereo CAS</strong> (07-12, CrowdStrike: tấn công có hỗ trợ LLM đánh cắp ~9.000 MFA/TOTP seed). Duy trì xử lý <strong>easyDNS</strong> &amp; <strong>Acquia</strong>.'
+      ja: '<strong>Woolworths Group</strong>（12/7-8）：12/4の約1,400万件流出に続き<strong>第2のサイバー攻撃</strong>を受け豪州/NZ のオンライン販売を全面停止（ダークウェブに1,030万件出品）。<strong>LG Energy Solution</strong>（12/7）：サイバー攻撃で<strong>世界15か所の EV 電池工場</strong>が一時稼働停止。<strong>Nestlé</strong>（12/6-7）：Emperador による8,000万ドル要求を調査中。<strong>AGCO PTx</strong>（12/7）、<strong>Principal Financial</strong>（12/5-6）、<strong>Transnet</strong> 南ア港湾（12/6）、<strong>Apereo CAS</strong>（12/7 CrowdStrike：LLM 支援攻撃で約9,000件の MFA シード窃取）。<strong>easyDNS・Acquia</strong> 鍵更新も継続対応。'
     impact:
-      vi: 'Dự án từng cấp BYOK AWS key cho easyDNS hoặc dùng Acquia Cloud / Code Studio.'
-      ja: 'easyDNS に静的 AWS 鍵を登録していた環境、および Acquia Cloud / Code Studio 利用環境。'
+      vi: 'Chuỗi cung ứng sản xuất/logistics, hệ thống SSO/CAS lưu TOTP seed, và dự án dùng BYOK/secrets trên easyDNS &amp; Acquia.'
+      ja: '製造・物流サプライチェーン、TOTP シードを保持する SSO/CAS、easyDNS・Acquia 利用環境。'
     fix:
-      vi: 'Xoay vòng ngay AWS IAM key trên easyDNS (chuyển sang IAM Role/OIDC) và secrets trên Acquia; tiếp tục theo dõi <strong>PLAID KARTE</strong> &amp; hạn SLA credit <strong>M365 EX1550543</strong> trước <strong>31-12-2026</strong>.'
-      ja: 'easyDNS 関連の AWS 鍵（IAM ロール/OIDC 移行）と Acquia のシークレットを即時ローテーション。<strong>プレイド KARTE</strong> 続報および <strong>M365 EX1550543</strong> の SLA クレジット申請期限（<strong>12/31</strong>）も確認。'
+      vi: 'Xoay vòng secrets trên easyDNS/Acquia, bảo vệ/mã hóa chặt TOTP seed trên hệ thống auth, và hoàn tất SLA credit <strong>M365 EX1550543</strong> trước <strong>31-12-2026</strong>.'
+      ja: 'easyDNS・Acquia の鍵再発行、認証基盤の TOTP シード保護強化、および <strong>M365 EX1550543</strong> SLA クレジット申請（<strong>12/31</strong> 期限）を実施。'
 
 - title:
     vi: 7. Ghi chú về độ tin cậy &amp; Nguồn tham khảo
     ja: 7. 情報の信頼性に関する注記 &amp; 参考情報
   type: list
   items:
-  - vi: '<strong>Đối chiếu nguồn chính thức CVE.org, NVD &amp; GitHub Advisories (Laravel, mysql2, cross-spawn, Spring Boot):</strong> Toàn bộ mã CVE/GHSA, điểm CVSS và phiên bản vá được đối chiếu trực tiếp với NVD, CVE.org, GitHub Security Advisories, AWS Security Bulletins (<code>2026-204..207-AWS</code>), Node.js Security Release Notice, Vercel Next.js Security Notice và Chrome Releases tính đến ngày <strong>2026-12-04</strong>.'
-    ja: '<strong>CVE.org・NVD・GitHub Advisories 公式照合済み：</strong> Laravel 9件、mysql2（CVE-2026-139877）、cross-spawn（CVE-2026-137199）、Spring Boot（CVE-2026-59414）、AWS（2026-204〜207-AWS）、Node.js・Next.js 事前通知、Chrome 158 は <strong>2026年12月4日</strong> 時点で公式情報と照合済み。'
-  - vi: '<strong>Sự cố Nhật Bản &amp; Toàn cầu (27-11..04-12-2026):</strong> Số liệu từ thông cáo chính thức của doanh nghiệp (Rakuten Securities báo cáo lần 3 ngày 04-12, Woolworths Group 04-12, NHK Cultural, Medical Note, IIJ, Tabechoku, Acquia, easyDNS) và báo chí uy tín (ITmedia, SecurityWeek, The Guardian).'
-    ja: '<strong>国内・海外インシデント（2026年11月27日〜12月4日）：</strong> 各社公式発表（楽天証券第3報 12/4、Woolworths 12/4、NHKカルチャー、メディカルノート、IIJ、食べチョク、Acquia、easyDNS 等）および専門メディア（ITmedia、SecurityWeek、The Guardian）より集計。'
+  - vi: '<strong>Đối chiếu nguồn chính thức CVE.org, NVD &amp; GitHub Advisories (05–08/12/2026):</strong> Toàn bộ mã CVE/GHSA mới (<code>pnpm</code> <code>CVE-2026-145650</code>, <code>undici</code> 14 CVE, <code>mustache</code> <code>CVE-2026-130001</code>, <code>nesbot/carbon</code> <code>CVE-2026-140253/141398</code>, <code>node-fetch</code>, <code>react-router</code>, <code>xwiki-platform</code>, <code>OpenDJ</code>, <code>Exchange OWA</code> <code>CVE-2026-145693</code>, <code>TeamViewer</code> <code>TV-2026-1017</code>), bản tin <strong>GCP</strong> (<code>GCP-2026-092/093</code>), <strong>AWS</strong> (<code>2026-204..209-AWS</code>), <strong>HashiCorp</strong> (<code>HCSEC-2026-64</code>), <strong>Chrome Security Blog</strong> (P-256) và tuyên bố chung <strong>Anthropic &amp; OpenAI</strong> đã được đối chiếu trực tiếp đến ngày <strong>2026-12-08</strong>.'
+    ja: '<strong>CVE.org・NVD・GitHub Advisories 公式照合済み（2026年12月5日〜8日）：</strong> 新規 CVE/GHSA（<code>pnpm</code>、<code>undici</code> 14件、<code>mustache</code>、<code>nesbot/carbon</code>、<code>node-fetch</code>、<code>react-router</code>、<code>xwiki-platform</code>、<code>OpenDJ</code>、<code>Exchange OWA</code>、<code>TeamViewer</code>）、<strong>GCP</strong>（<code>GCP-2026-092/093</code>）、<strong>AWS</strong>（<code>2026-204〜209-AWS</code>）、<strong>HashiCorp</strong>（<code>HCSEC-2026-64</code>）、<strong>Chrome Security Blog</strong>（P-256）、<strong>Anthropic &amp; OpenAI</strong> 共同声明を <strong>2026年12月8日</strong> 時点で公式情報と照合済み。'
+  - vi: '<strong>Sự cố Nhật Bản &amp; Toàn cầu (27-11..08-12-2026):</strong> Tổng hợp từ thông cáo chính thức của doanh nghiệp/cơ quan (Pal Group, NHN Techorus, Cygames, Oro, Seibu, Tokyu Recreation, Tomizawa Shoten, ISB, MHLW, Josys, Rakuten Group, Tabechoku, Woolworths Group, LG Energy Solution, AGCO) và báo chí uy tín (ITmedia, Impress Watch, Yomiuri, BleepingComputer, The Guardian, The Record, The Hacker News).'
+    ja: '<strong>国内・海外インシデント（2026年11月27日〜12月8日）：</strong> 各社・公的機関の公式発表（パルグループ、NHNテコラス、Cygames、オロ、西武、東急レクリエーション、富澤商店、ISB、厚労省、ジョーシス、楽天グループ、食べチョク、Woolworths、LG Energy Solution、AGCO）および専門メディア（ITmedia、Impress Watch、読売新聞、BleepingComputer、The Guardian 等）より集計。'

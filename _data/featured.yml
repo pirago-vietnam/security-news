@@ -3,6 +3,121 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-12-07
+- id: teamviewer-cve-2026-125690
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/teamviewer-cve-2026-125690/analysis/"
+  icon: "🖥️"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 10.0 · RCE"}
+  nav: {vi: "TeamViewer CVE-2026-125690", ja: "TeamViewer CVE-2026-125690"}
+  title: {vi: "TeamViewer (TV-2026-1017 / CVE-2026-125690) - Chuỗi lỗ hổng thực thi mã từ xa (RCE, CVSS 10.0)", ja: "TeamViewer（TV-2026-1017 / CVE-2026-125690）- 遠隔コード実行（RCE）脆弱性チェーン（CVSS 10.0）"}
+  date: {vi: "Công bố 2026-12-07 · TeamViewer Trust Center", ja: "2026年12月7日公開 · TeamViewer Trust Center"}
+  link: {vi: "Xem chi tiết & hướng dẫn nâng cấp →", ja: "詳細とアップデート手順を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Mức độ", ja: "深刻度"}
+      text: {vi: "CVSS v3.1: <strong>10.0 (Critical)</strong> - chuỗi RCE ảnh hưởng Full Client, Host, QuickSupport, Portable và Assist AR/SDK.", ja: "CVSS v3.1: <strong>10.0 (Critical)</strong> - Full Client・Host・QuickSupport・Portable 等に影響する RCE チェーン。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象版"}
+      text: {vi: "Mọi phiên bản <code>&lt; 15.84.7</code> (cùng các nhánh cũ v15.64 / v14.7 / v13.2 chưa vá).", ja: "<code>15.84.7</code> 未満（および未修正の旧系列 v15.64 / v14.7 / v13.2）。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng cấp ngay lên <strong><code>15.84.7+</code></strong> (hoặc bản vá nhánh cũ tương ứng) trên toàn bộ máy trạm &amp; support.", ja: "全端末・サポート PC を直ちに <strong><code>15.84.7+</code></strong> へ更新。"}
+
+# disclosed: 2026-12-07
+- id: ruby-mustache-cve-2026-130001
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/"
+  icon: "💎"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 9.8 · RCE"}
+  nav: {vi: "Ruby mustache CVE-2026-130001", ja: "Ruby mustache CVE-2026-130001"}
+  title: {vi: "Ruby mustache gem (CVE-2026-130001 / GHSA-5hrj-7fc3-cmx9) - RCE qua reflection trong template (CVSS 9.8)", ja: "Ruby mustache gem（CVE-2026-130001 / GHSA-5hrj-7fc3-cmx9）- テンプレート処理経由の RCE（CVSS 9.8）"}
+  date: {vi: "Công bố CVE/NVD 2026-12-07 · GHSA 2026-11-18 · RubyGems", ja: "CVE/NVD 2026年12月7日公開 · GHSA 2026-11-18 · RubyGems"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析と修正手順を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Cơ chế", ja: "原因"}
+      text: {vi: "CVSS v3.1: <strong>9.8 (Critical)</strong> - cho phép gọi các phương thức reflection/metaprogramming của Ruby khi render template từ input ngoài.", ja: "CVSS v3.1: <strong>9.8 (Critical)</strong> - 外部入力テンプレートから Ruby のリフレクション機能へアクセス可能。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象版"}
+      text: {vi: "Gem <code>mustache &le; 1.1.2</code> trong các ứng dụng Ruby / Ruby on Rails.", ja: "Ruby / Ruby on Rails アプリで利用中の <code>mustache &le; 1.1.2</code>。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Chạy <code>bundle update mustache</code> để nâng lên <strong><code>1.1.3+</code></strong> và restart Puma / Sidekiq.", ja: "<code>bundle update mustache</code> で <strong><code>1.1.3+</code></strong> へ更新し再起動。"}
+
+# disclosed: 2026-12-06
+- id: exchange-owa-cve-2026-145693
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/"
+  icon: "📧"
+  accent: true
+  badge: {sev: crit, text: "0-DAY · 9.3 · CISA KEV"}
+  nav: {vi: "Exchange OWA CVE-2026-145693", ja: "Exchange OWA CVE-2026-145693"}
+  title: {vi: "Microsoft Exchange Server OWA (CVE-2026-145693) - Lỗ hổng Zero-Day XSS/Spoofing đang bị khai thác (CVSS 9.3)", ja: "Microsoft Exchange Server OWA（CVE-2026-145693）- 実環境で悪用中のゼロデイ脆弱性（CVSS 9.3）"}
+  date: {vi: "Công bố 2026-12-06 · CISA KEV 2026-12-07 · MSRC", ja: "2026年12月6日公開 · CISA KEV 2026-12-07 · MSRC"}
+  link: {vi: "Xem hướng dẫn EOMT/CSP & mitigation →", ja: "EOMT/CSP 緩和策を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Trạng thái", ja: "状況"}
+      text: {vi: "<strong>Zero-day đang khai thác thực tế</strong> (vào <strong>CISA KEV 07-12</strong>); kích hoạt qua email độc hại mở trên OWA.", ja: "<strong>実環境で悪用中（12/7 CISA KEV 登録）</strong>。細工されたメールを OWA で閲覧すると発火。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Exchange Server on-premises (Subscription Edition RTM và cả 2016/2019 đã EOL); Exchange Online không bị ảnh hưởng.", ja: "オンプレミス Exchange Server（SE RTM および EOL の 2016/2019 含む）。Exchange Online は対象外。"}
+    - sev: high
+      label: {vi: "Mitigation", ja: "緩和策"}
+      text: {vi: "Chưa có bản vá vĩnh viễn; bật ngay <strong>EEMS / EOMT CSP</strong> theo hướng dẫn MSRC và giới hạn OWA qua VPN.", ja: "恒久パッチ未公開のため、MSRC 手順に従い <strong>EEMS / EOMT CSP</strong> を即時有効化。"}
+
+# disclosed: 2026-12-06
+- id: pnpm-cve-2026-145650
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/pnpm-cve-2026-145650/analysis/"
+  icon: "📦"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 10.0 · RCE"}
+  nav: {vi: "pnpm CVE-2026-145650", ja: "pnpm CVE-2026-145650"}
+  title: {vi: "pnpm (CVE-2026-145650 / GHSA-jg5c-8mvg-5wph) - Path Traversal qua git hook gây RCE (CVSS 10.0)", ja: "pnpm（CVE-2026-145650 / GHSA-jg5c-8mvg-5wph）- git hook 経由パストラバーサルによる RCE（CVSS 10.0）"}
+  date: {vi: "Công bố 2026-12-06 · GitHub Security Advisory", ja: "2026年12月6日公開 · GitHub Security Advisory"}
+  link: {vi: "Xem chi tiết & hướng dẫn vá →", ja: "詳細と対策手順を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Mức độ", ja: "深刻度"}
+      text: {vi: "CVSS 4.0/3.1: <strong>10.0 (Critical)</strong> - cho phép ghi đè file qua path traversal và thực thi mã tùy ý thông qua git hook.", ja: "CVSS 4.0/3.1: <strong>10.0 (Critical)</strong> - パストラバーサルと git hook 悪用により任意コード実行。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象版"}
+      text: {vi: "Máy dev và CI runner chạy <code>pnpm &ge; 12.0.0, &lt; 12.10.0</code>.", ja: "<code>pnpm &ge; 12.0.0, &lt; 12.10.0</code> を利用する開発端末および CI ランナー。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Cập nhật ngay lên <strong><code>pnpm 12.10.0+</code></strong> (<code>corepack prepare pnpm@12.10.0 --activate</code>).", ja: "直ちに <strong><code>pnpm 12.10.0+</code></strong> へ更新（<code>corepack prepare pnpm@12.10.0 --activate</code>）。"}
+
+# disclosed: 2026-12-05
+- id: undici-advisories-2026-12
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/undici-advisories-2026-12/advisory/"
+  icon: "🌐"
+  accent: true
+  badge: {sev: high, text: "HIGH · 7.5 · 14 CVE"}
+  nav: {vi: "Node.js undici (14 CVE)", ja: "Node.js undici (14件)"}
+  title: {vi: "Node.js undici (14 CVE tháng 12/2026) - DoS HTTP/1.1/HTTP2, Bypass TLS & Cache Poisoning (CVSS 7.5)", ja: "Node.js undici（2026年12月 14件の CVE）- DoS・TLS 検証回避・キャッシュ汚染（CVSS 7.5）"}
+  date: {vi: "Công bố 2026-12-05 · Tag vá 2026-12-04 · nodejs/undici", ja: "2026年12月5日公開 · 修正リリース 2026-12-04 · nodejs/undici"}
+  link: {vi: "Xem danh sách 14 CVE & cách vá →", ja: "14件の CVE 一覧と対策を見る →"}
+  items:
+    - sev: high
+      label: {vi: "Nhóm lỗi", ja: "主な影響"}
+      text: {vi: "8 CVE <strong>High (7.4–7.5)</strong> (DoS parser/stream/HTTP2, bypass TLS <code>servername</code>/<code>EnvHttpProxyAgent</code>, cache poisoning) + 6 Med/Low.", ja: "<strong>High（7.4–7.5）8件</strong>（パーサー/HTTP2 DoS、TLS <code>servername</code>/<code>EnvHttpProxyAgent</code> 回避、キャッシュ汚染）＋ Med/Low 6件。"}
+    - sev: med
+      label: {vi: "Phạm vi", ja: "対象版"}
+      text: {vi: "<code>undici</code> <code>&lt; 6.29.2</code>, <code>&lt; 7.30.4</code>, <code>&lt; 8.14.1</code> (kèm <code>fetch</code> tích hợp trên Node.js).", ja: "<code>undici</code> <code>&lt; 6.29.2</code>・<code>&lt; 7.30.4</code>・<code>&lt; 8.14.1</code>（Node.js 内蔵 <code>fetch</code> 含む）。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng lên <strong><code>6.29.2 / 7.30.4 / 8.14.1+</code></strong> và theo dõi bản vá Node.js ngày 09-12-2026.", ja: "<strong><code>6.29.2 / 7.30.4 / 8.14.1+</code></strong> へ更新し、12/9 公開の Node.js 本体パッチも適用。"}
+
 # disclosed: 2026-12-05
 - id: anthropic-openai-cryptography-statement-2026-12
   category: vulnerability
