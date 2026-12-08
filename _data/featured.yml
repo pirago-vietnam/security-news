@@ -4,6 +4,29 @@
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
 # disclosed: 2026-12-07
+- id: linux-cve-2026-143532
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/linux-cve-2026-143532/analysis/"
+  icon: "🐧"
+  accent: true
+  badge: {sev: high, text: "HIGH · 7.8 · PORT HIJACK"}
+  nav: {vi: "Linux TCP CVE-2026-143532", ja: "Linux TCP CVE-2026-143532"}
+  title: {vi: "Linux Kernel (CVE-2026-143532) - Chiếm quyền cổng TCP 0.0.0.0 bởi người dùng không đặc quyền (CVSS 7.8)", ja: "Linux Kernel（CVE-2026-143532）- 非特権ユーザーによる TCP ポートハイジャック（CVSS 7.8）"}
+  date: {vi: "Công bố 2026-12-07 · Openwall oss-security / Linux CNA", ja: "2026年12月7日公開 · Openwall oss-security / Linux CNA"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析と修正手順を見る →"}
+  items:
+    - sev: high
+      label: {vi: "Mức độ", ja: "深刻度"}
+      text: {vi: "CVSS v3.1: <strong>7.8 (High)</strong> - lỗi cache <code>SO_REUSEPORT</code> cho phép user thường chiếm toàn bộ kết nối mới tới dịch vụ TCP <code>0.0.0.0</code>.", ja: "CVSS v3.1: <strong>7.8 (High)</strong> - <code>SO_REUSEPORT</code> キャッシュ不備により一般ユーザーが <code>0.0.0.0</code> TCP 接続を奪取。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象版"}
+      text: {vi: "Linux kernel <code>4.11 - 7.4-rc3</code> (mọi cấu hình); có PoC công khai, chưa vào CISA KEV.", ja: "Linux カーネル <code>4.11〜7.4-rc3</code>（設定不問）。PoC 公開済み、CISA KEV 未登録。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng cấp kernel lên <strong><code>6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8 / 7.4-rc4</code></strong> (Debian 12/13 đã có DLA/DSA) và reboot.", ja: "<strong><code>6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8 / 7.4-rc4</code></strong>（Debian 12/13 は修正済み）へ更新し再起動。"}
+
+# disclosed: 2026-12-07
 - id: teamviewer-cve-2026-125690
   category: vulnerability
   month: "2026-12"
