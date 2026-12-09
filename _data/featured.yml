@@ -27,6 +27,29 @@
       text: {vi: "Cập nhật Chrome lên <strong><code>158.0.8127.107+</code></strong> và nhấn <strong>Relaunch</strong>, rồi xác minh build tại <code>chrome://settings/help</code>.", ja: "Chrome を <strong><code>158.0.8127.107+</code></strong> へ更新し <strong>Relaunch</strong>、<code>chrome://settings/help</code> でビルドを確認。"}
 
 # disclosed: 2026-12-07
+- id: hashicorp-hcsec-2026-64
+  category: incident
+  month: "2026-12"
+  path: "featured/incidents/hashicorp-hcsec-2026-64/incident_report/"
+  icon: "🔐"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL INCIDENT"}
+  nav: {vi: "Sự cố HashiCorp (HCSEC-2026-64)", ja: "HashiCorp インシデント"}
+  title: {vi: "HashiCorp (HCSEC-2026-64) - Xâm nhập CI/CD trên 12 repo GitHub & tạm ngưng HCP Terraform", ja: "HashiCorp（HCSEC-2026-64）- GitHub 12リポジトリ CI/CD 侵害と HCP Terraform 停止"}
+  date: {vi: "Công bố 2026-12-07 (CI 05/12) · Cập nhật 2026-12-09 · Tạm ngưng HCP Terraform SaaS", ja: "2026年12月7日公開（CI侵入12/5）· 12月9日更新 · HCP Terraform 一時停止"}
+  link: {vi: "Xem báo cáo sự cố & IoC →", ja: "インシデント詳細・IoC を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Leo thang (09/12)", ja: "拡大（12/9）"}
+      text: {vi: "HashiCorp xác nhận <strong>truy cập trái phép trong môi trường HCP Terraform</strong> và <strong>tạm ngưng dịch vụ SaaS</strong> để cô lập (incident <code>01M9DS6RZCX399J3JDHHHVJ65W</code>).", ja: "<strong>HCP Terraform 環境内の不正アクセス</strong>を確認し、封じ込めのため <strong>SaaS サービスを一時停止</strong>（<code>01M9DS6RZCX399J3JDHHHVJ65W</code>）。"}
+    - sev: high
+      label: {vi: "Nguồn gốc CI", ja: "CI 侵害"}
+      text: {vi: "2 bot GitHub (<code>hc-github-team-secure-vault-core</code>, <code>hashibot-web</code>) bị chiếm quyền ngày 05/12, đẩy 7 đợt workflow/PR hút bí mật trên <strong>12 repo công khai</strong>.", ja: "12/5 に GitHub ボット2件が侵害され、<strong>公開12リポジトリ</strong>で計7波のシークレット窃取を実施。"}
+    - sev: low
+      label: {vi: "Toàn vẹn &amp; Ứng phó", ja: "完全性・対策"}
+      text: {vi: "Bản phát hành chính thức, khóa <code>Signore1</code> và sản phẩm <strong>Self-Hosted</strong> xác minh nguyên vẹn. Tạm dừng auto-upgrade, ghim <code>-lockfile=readonly</code> &amp; SHA, quét 5 IoC.", ja: "公式バイナリ・<code>Signore1</code> 鍵・<strong>Self-Hosted</strong> 製品は正常と確認。自動更新停止、<code>-lockfile=readonly</code> ＆ SHA 固定、公式 IoC 5件を監査。"}
+
+# disclosed: 2026-12-07
 - id: linux-cve-2026-143532
   category: vulnerability
   month: "2026-12"

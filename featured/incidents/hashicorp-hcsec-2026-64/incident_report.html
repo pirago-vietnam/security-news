@@ -1,0 +1,303 @@
+---
+layout: default
+title: "Sự cố HashiCorp (HCSEC-2026-64) - Xâm nhập CI/CD trên 12 repo GitHub & tạm ngưng HCP Terraform"
+description: "Báo cáo sự cố bảo mật HashiCorp HCSEC-2026-64 (05-09/12/2026): 2 tài khoản bot GitHub CI bị xâm nhập trên 12 kho mã nguồn công khai (Vault, Terraform providers, Packer, Consul) và leo thang sang truy cập trái phép môi trường HCP Terraform khiến dịch vụ SaaS phải tạm ngưng."
+image: "/featured/incidents/hashicorp-hcsec-2026-64/hashicorp-hcsec-2026-64-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Sự cố HashiCorp (HCSEC-2026-64) - Xâm nhập CI/CD trên 12 repo GitHub &amp; tạm ngưng HCP Terraform</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-07</strong> (xâm nhập CI từ <strong>2026-12-05</strong>) · Cập nhật đến <strong>2026-12-09</strong> · Nguồn: HashiCorp (HCSEC-2026-64), HashiCorp Status, Aikido Security, StepSecurity, SafeDep · Trạng thái: <strong>HCP Terraform tạm ngưng để cô lập; binary phát hành &amp; bản Self-Hosted chưa ghi nhận bị nhiễm</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Từ ngày <strong>05/12/2026</strong>, kẻ tấn công chiếm quyền 2 tài khoản bot tự động hóa GitHub của <strong>HashiCorp</strong> để đánh cắp hàng loạt bí mật CI/CD trên <strong>12 kho mã nguồn công khai</strong> (Vault, Terraform providers, Packer, Consul...). Đến ngày <strong>09/12/2026</strong>, sự cố leo thang nghiêm trọng khi HashiCorp xác nhận <strong>truy cập trái phép trong môi trường HCP Terraform (SaaS)</strong> và phải <strong>tạm ngưng dịch vụ HCP Terraform</strong> để cô lập.</p>
+  <ul>
+    <li><strong>Bản phát hành &amp; Self-Hosted có an toàn không?</strong> HashiCorp xác nhận <strong>không có mã độc nào được merge vào nhánh <code>main</code>/release</strong>, khóa ký <code>Signore1</code> chưa ghi nhận bị xâm phạm hay ký trái phép, các gói trên <code>releases.hashicorp.com</code> / Terraform Registry đều nguyên vẹn, và sản phẩm tự vận hành (<strong>Vault/Terraform Self Hosted, Packer, Boundary, Consul, Nomad</strong>) không thuộc phạm vi sự cố HCP Terraform.</li>
+    <li><strong>Cần làm gì ngay?</strong> Tạm dừng tự động nâng cấp (auto-upgrade) Terraform/Vault/providers, ghim lockfile (<code>-lockfile=readonly</code>) và GitHub Actions theo full commit SHA, rà soát 5 IoC mạng chính thức từ HashiCorp, và theo dõi <code>status.hashicorp.com</code> nếu dự án dùng HCP Terraform.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">HCP Terraform</div>
+    <div class="kpi-label">Tạm ngưng dịch vụ (09/12) sau khi phát hiện truy cập trái phép môi trường SaaS</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">12 Repo / 7 Đợt</div>
+    <div class="kpi-label">12 repo công khai HashiCorp bị đẩy workflow/PR độc hại trong 6 giờ (05/12)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">2 Bot GitHub</div>
+    <div class="kpi-label"><code>hc-github-team-secure-vault-core</code> &amp; <code>hashibot-web</code> bị chiếm quyền</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0 Binary nhiễm</div>
+    <div class="kpi-label">Bản phát hành &amp; sản phẩm Self-Hosted xác minh nguyên vẹn đến 09/12</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Cơ chế xâm nhập &amp; Leo thang</a>
+  <a href="#timeline">3. Mốc thời gian (05-09/12)</a>
+  <a href="#iocs">4. Chỉ dấu xâm nhập (IoCs)</a>
+  <a href="#recommendations">5. Biện pháp cho doanh nghiệp</a>
+  <a href="#sources">6. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thành phần / Dịch vụ</th><th>Trạng thái (09/12)</th><th>Chi tiết phạm vi</th></tr></thead>
+  <tbody>
+    <tr><td><strong>HCP Terraform (SaaS)</strong></td><td><span class="badge crit">Tạm ngưng</span></td><td>HashiCorp xác nhận truy cập trái phép trong môi trường HCP Terraform ngày 09/12 và chủ động tạm ngưng dịch vụ để cô lập (incident <code>01M9DS6RZCX399J3JDHHHVJ65W</code>).</td></tr>
+    <tr><td><strong>12 kho GitHub công khai</strong></td><td><span class="badge high">Lộ bí mật CI</span></td><td><code>vault</code>, <code>consul</code>, <code>packer</code>, <code>enos</code>, <code>go-discover</code>, <code>hcp</code>, <code>dev-portal</code> (trả về 404 ngày 09/12), và 5 Terraform provider (<code>aws</code>, <code>google</code>, <code>google-beta</code>, <code>azurerm</code>, <code>hcp</code>).</td></tr>
+    <tr><td><strong>Bí mật CI/CD bị truy xuất</strong></td><td><span class="badge high">Đã lộ trong log/artifact</span></td><td>Token AWS/Azure/GCP acceptance-test, Artifactory, Vercel/CloudIDP, GitHub App/PAT, OIDC JWT và các biến môi trường Signore/Registry sync (đang được xoay vòng).</td></tr>
+    <tr><td><strong>Binary &amp; Provider phát hành</strong></td><td><span class="badge low">Xác minh nguyên vẹn</span></td><td>Không có commit độc hại trên nhánh chính/release; khóa ký <code>Signore1</code> không có dấu hiệu bị trích xuất hay ký trái phép giai đoạn 04-08/12; các bản trên <code>releases.hashicorp.com</code> và Terraform Registry giữ nguyên vẹn.</td></tr>
+    <tr><td><strong>Sản phẩm Self-Hosted / On-Prem</strong></td><td><span class="badge low">Ngoài phạm vi</span></td><td>Vault Self Hosted, Terraform Self Hosted, Packer, Boundary, Consul, Nomad và các Terraform provider bên thứ ba / cộng đồng không bị ảnh hưởng bởi sự cố HCP Terraform.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Cơ chế xâm nhập &amp; Chuỗi leo thang</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 162" role="img" aria-label="Chuỗi tấn công sự cố HashiCorp HCSEC-2026-64 từ xâm nhập 2 bot GitHub đến tạm ngưng HCP Terraform">
+  <defs>
+    <marker id="arr-hc-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L8 5 L0 9 Z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="8" y="20" width="160" height="94" rx="8" class="box" stroke="var(--crit)" stroke-width="1.6"/>
+  <text x="88" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">1. Chiếm 2 bot CI</text>
+  <text x="88" y="65" text-anchor="middle" font-size="11" fill="currentColor">vault-core &amp; hashibot-web</text>
+  <text x="88" y="82" text-anchor="middle" font-size="10.5" class="mut">Tài khoản máy 2020-2021</text>
+  <text x="88" y="98" text-anchor="middle" font-size="10.5" class="mut">05/12 · 13:59 UTC</text>
+
+  <line x1="168" y1="67" x2="194" y2="67" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hc-vi)"/>
+
+  <rect x="197" y="20" width="162" height="94" rx="8" class="box" stroke="var(--crit)" stroke-width="1.6"/>
+  <text x="278" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2. Hút bí mật (7 đợt)</text>
+  <text x="278" y="65" text-anchor="middle" font-size="11" fill="currentColor">Workflow, Go init(),</text>
+  <text x="278" y="82" text-anchor="middle" font-size="11" fill="currentColor">Action &amp; Vercel hook</text>
+  <text x="278" y="98" text-anchor="middle" font-size="10.5" class="mut">12 repo · tunnel/artifact/log</text>
+
+  <line x1="359" y1="67" x2="385" y2="67" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hc-vi)"/>
+
+  <rect x="388" y="20" width="160" height="94" rx="8" class="box" stroke="var(--low)" stroke-width="1.6"/>
+  <text x="468" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">3. Cô lập CI (07-08/12)</text>
+  <text x="468" y="65" text-anchor="middle" font-size="11" fill="currentColor">HCSEC-2026-64 &amp; hạn</text>
+  <text x="468" y="82" text-anchor="middle" font-size="11" fill="currentColor">chế phát hành mới</text>
+  <text x="468" y="98" text-anchor="middle" font-size="10.5" class="mut">Signore1 &amp; binary nguyên vẹn</text>
+
+  <line x1="548" y1="67" x2="574" y2="67" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hc-vi)"/>
+
+  <rect x="577" y="20" width="155" height="94" rx="8" class="box" stroke="var(--high)" stroke-width="1.6"/>
+  <text x="654" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">4. Leo thang (09/12)</text>
+  <text x="654" y="65" text-anchor="middle" font-size="11" fill="currentColor">Truy cập trái phép</text>
+  <text x="654" y="82" text-anchor="middle" font-size="11" fill="currentColor">HCP Terraform SaaS</text>
+  <text x="654" y="98" text-anchor="middle" font-size="10.5" class="mut">Tạm ngưng dịch vụ</text>
+
+  <text x="10" y="144" font-size="10.5" class="mut">Nguồn gốc lộ token 2 bot chưa được công bố; kẻ tấn công né kiểm soát qua tunnel HTTPS, artifact 1 ngày và log hex/base64.</text>
+</svg>
+<figcaption>Chuỗi xâm nhập 2 bot GitHub CI ngày 05/12, công bố HCSEC-2026-64 ngày 07-08/12 và diễn biến leo thang sang HCP Terraform ngày 09/12/2026.</figcaption>
+</figure>
+<ul>
+  <li><strong>Hai tài khoản bot bị xâm nhập:</strong> <code>hc-github-team-secure-vault-core</code> (ID <code>82990506</code>, có quyền ghi nhánh chính/release trên <code>hashicorp/vault</code>) và <code>hashibot-web</code> (ID <code>62622282</code>, đồng bộ tài liệu). Cả hai là tài khoản máy lâu năm (tạo từ 2020-2021); hiện chưa công bố nguồn gốc lộ token ban đầu.</li>
+  <li><strong>Bốn kỹ thuật thực thi né kiểm soát nhánh:</strong> (1) đẩy workflow <code>on: push</code> lên nhánh tạm <code>probe-*</code> trên 8 repo để vượt qua branch protection trên <code>main</code>; (2) chèn hàm <code>init()</code> trong file <code>*_test.go</code> qua PR cùng repo (<code>terraform-provider-azurerm</code> #34090, <code>terraform-provider-hcp</code> #1560); (3) sửa composite action <code>.github/actions/acctest/action.yml</code> trong <code>go-discover</code> (#366); và (4) sửa <code>next.config.ts</code> kèm <code>[skip ci]</code> trên <code>dev-portal</code> để kích hoạt build trên Vercel.</li>
+  <li><strong>Né lọc egress &amp; che log:</strong> Khi GitHub chặn workflow kết hợp <code>toJSON(secrets)</code> với OIDC (trạng thái <code>action_required</code>) hoặc tường lửa chặn IP thô, kẻ tấn công chuyển sang tunnel <code>app.lhr[.]life</code>, <code>webhook[.]site</code>, tải bí mật lên workflow artifact 1 ngày (<code>t2</code>-<code>t5</code>) và cuối cùng mã hóa base64/hex (<code>xxd -p</code>) in thẳng ra log công khai để qua mặt cơ chế mask của GitHub.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Mốc thời gian diễn biến (05-09/12/2026)</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Thời điểm (UTC)</th><th>Diễn biến chính</th><th>Nguồn</th></tr></thead>
+  <tbody>
+    <tr><td><strong>05/12 · 13:59-16:49</strong></td><td>Đợt 1-6: <code>hc-github-team-secure-vault-core</code> đẩy nhánh <code>probe-*</code> và PR vào <code>vault</code>, <code>consul</code>, <code>enos</code>, <code>go-discover</code>, <code>hcp</code> và 5 Terraform provider; trích xuất bí mật AWS/Azure/Artifactory/Signore/Registry qua tunnel <code>app.lhr[.]life</code>, <code>webhook[.]site</code>, artifact 1 ngày và log base64.</td><td><span class="badge med">Aikido / StepSecurity / SafeDep</span></td></tr>
+    <tr><td><strong>05/12 · 18:47-19:54</strong></td><td>Đợt 7: <code>hashibot-web</code> khai thác preview Vercel trên <code>dev-portal</code> và in 4 bí mật AWS acceptance-test dạng hex (<code>xxd -p</code>) vào log công khai của <code>hashicorp/packer</code>.</td><td><span class="badge med">StepSecurity / SafeDep</span></td></tr>
+    <tr><td><strong>07/12 · 18:51</strong></td><td>Aikido Security, StepSecurity và SafeDep công bố phân tích; HashiCorp phát hành bản tin <strong>HCSEC-2026-64</strong>, xác nhận hoạt động CI độc hại, tạm siết phát hành phần mềm mới và công bố 5 IoC mạng.</td><td><span class="badge low">HashiCorp (HCSEC-2026-64)</span></td></tr>
+    <tr><td><strong>08/12</strong></td><td>HashiCorp xóa các nhánh tấn công còn sót lại và cập nhật <strong>HCSEC-2026-64</strong>: xác nhận khóa ký <code>Signore1</code> không có bằng chứng bị xâm phạm/trích xuất, không có hoạt động ký phát hành trái phép từ 04-08/12, binary Vault nguyên vẹn.</td><td><span class="badge low">HashiCorp</span></td></tr>
+    <tr><td><strong>09/12 · ~16:11</strong></td><td>HashiCorp cập nhật <strong>HCSEC-2026-64</strong> và mở sự cố <code>01M9DS6RZCX399J3JDHHHVJ65W</code> trên Status Page: xác nhận <strong>truy cập trái phép trong môi trường HCP Terraform</strong> và <strong>tạm ngưng dịch vụ HCP Terraform</strong> để cô lập; tái khẳng định tính toàn vẹn của các bản phát hành chính thức và sản phẩm Self-Hosted.</td><td><span class="badge crit">HashiCorp Status / HCSEC-2026-64</span></td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="iocs">4. Chỉ dấu xâm nhập (IoCs) cần rà soát</h2>
+<ul>
+  <li><strong>IoC mạng chính thức (HCSEC-2026-64):</strong> IP <code>154.192.25[.]245</code>, <code>32.197.127[.]15</code> (cổng 80/8080/8443/18739), <code>84.75.40[.]249</code>; tên miền <code>euploading[.]com</code> và <code>app.lhr[.]life</code> (<code>196135808be492.app.lhr[.]life</code>, <code>7feffc3d6d4b50.app.lhr[.]life</code>).</li>
+  <li><strong>IoC bổ sung từ nhà nghiên cứu:</strong> VPS <code>82.47.0[.]124</code> (<code>curl/8.18.0</code>); nhánh <code>probe-[0-9]{4}-*</code>, <code>ci/preview-env-*</code>, <code>ci/envprobe-*</code>, <code>ci/awsex-*</code>; workflow <code>zz-probe-*.yml</code>, <code>zz-6223-check.yml</code>, <code>ci-exfil-17396.yml</code>; chuỗi log <code>PROBE6404B:</code>, <code>TOKEN_B64:</code>, <code>H0:TESTACC_</code>.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">5. Biện pháp ứng phó cho doanh nghiệp sử dụng sản phẩm HashiCorp</h2>
+<blockquote class="callout">
+  <p><strong>Phân biệt nguồn khuyến nghị:</strong> HashiCorp (<code>HCSEC-2026-64</code>) hiện yêu cầu chính thức 4 điểm: (1) tạm tránh nâng cấp tự động, (2) ghim phụ thuộc bằng <code>.terraform.lock.hcl</code>, (3) chỉ tải từ kênh chính thức (<code>releases.hashicorp.com</code>, <code>registry.terraform.io</code>, IBM Passport Advantage), và (4) rà soát 5 IoC mạng đồng thời theo dõi <code>status.hashicorp.com</code>. Các biện pháp xoay vòng khóa HCP Terraform, ghim SHA GitHub Actions và truy vấn hunting bên dưới là <strong>khuyến nghị phòng thủ sâu (defense-in-depth)</strong> tổng hợp từ Aikido Security, StepSecurity, SafeDep và quy trình ứng phó chuẩn của PiraGo.</p>
+</blockquote>
+
+<figure class="fig">
+<svg viewBox="0 0 740 218" role="img" aria-label="Quy trình 4 bước ứng phó sự cố HashiCorp HCSEC-2026-64 cho doanh nghiệp sử dụng sản phẩm HashiCorp">
+  <defs>
+    <marker id="arr-hc-rem-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L8 5 L0 9 Z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="8" y="16" width="162" height="94" rx="8" class="box" stroke="var(--crit)" stroke-width="1.6"/>
+  <circle cx="28" cy="36" r="11" fill="var(--crit)"/>
+  <text x="28" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+  <text x="102" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">Cô lập HCP TF</text>
+  <text x="89" y="64" text-anchor="middle" font-size="11" fill="currentColor">Xoay static cloud keys,</text>
+  <text x="89" y="80" text-anchor="middle" font-size="11" fill="currentColor">tạm khóa OIDC/VCS,</text>
+  <text x="89" y="96" text-anchor="middle" font-size="10.5" fill="currentColor">dừng tfc-agent</text>
+
+  <line x1="170" y1="63" x2="195" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hc-rem-vi)"/>
+
+  <rect x="198" y="16" width="162" height="94" rx="8" class="box" stroke="var(--high)" stroke-width="1.6"/>
+  <circle cx="218" cy="36" r="11" fill="var(--high)"/>
+  <text x="218" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+  <text x="292" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">Đóng băng &amp; Ghim</text>
+  <text x="279" y="64" text-anchor="middle" font-size="11" fill="currentColor">Tắt auto-upgrade,</text>
+  <text x="279" y="80" text-anchor="middle" font-size="11" fill="currentColor">bật -lockfile=readonly</text>
+  <text x="279" y="96" text-anchor="middle" font-size="11" fill="currentColor">&amp; SHA GitHub Actions</text>
+
+  <line x1="360" y1="63" x2="385" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hc-rem-vi)"/>
+
+  <rect x="388" y="16" width="162" height="94" rx="8" class="box" stroke="var(--low)" stroke-width="1.6"/>
+  <circle cx="408" cy="36" r="11" fill="var(--low)"/>
+  <text x="408" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
+  <text x="482" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">Xác minh Binary</text>
+  <text x="469" y="64" text-anchor="middle" font-size="11" fill="currentColor">Kiểm tra PGP &amp; SHA256</text>
+  <text x="469" y="80" text-anchor="middle" font-size="11" fill="currentColor">từ releases.hashicorp,</text>
+  <text x="469" y="96" text-anchor="middle" font-size="11" fill="currentColor">ghim digest container</text>
+
+  <line x1="550" y1="63" x2="575" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hc-rem-vi)"/>
+
+  <rect x="578" y="16" width="154" height="94" rx="8" class="box" stroke="var(--low)" stroke-width="1.6"/>
+  <circle cx="598" cy="36" r="11" fill="var(--low)"/>
+  <text x="598" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">4</text>
+  <text x="666" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">Hunting &amp; Siết CI</text>
+  <text x="655" y="64" text-anchor="middle" font-size="11" fill="currentColor">Quét IoC + CloudTrail,</text>
+  <text x="655" y="80" text-anchor="middle" font-size="11" fill="currentColor">GCP/Azure Audit,</text>
+  <text x="655" y="96" text-anchor="middle" font-size="11" fill="currentColor">egress &amp; GitHub Env</text>
+
+  <rect x="8" y="128" width="724" height="76" rx="8" fill="var(--bg-subtle)" stroke="var(--high)" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="22" y="150" font-size="11.5" font-weight="700" fill="var(--high)">Lưu ý phạm vi vận hành (tạm thời đến khi HashiCorp đóng HCSEC-2026-64):</text>
+  <text x="22" y="170" font-size="11" fill="currentColor">• Sản phẩm Self-Hosted (Vault, Terraform, Packer, Consul, Nomad, Boundary) và các dịch vụ HCP khác chưa ghi nhận ảnh hưởng.</text>
+  <text x="22" y="188" font-size="11" fill="currentColor">• Với HCP Terraform (đang tạm ngưng): không khởi tạo state backend mới mù quáng để tránh lệch trạng thái (split-brain) khi mở lại.</text>
+</svg>
+<figcaption>Quy trình 4 bước ứng phó theo kịch bản sử dụng cho các doanh nghiệp đang vận hành sản phẩm HashiCorp.</figcaption>
+</figure>
+
+<h3>5.1. Doanh nghiệp dùng HCP Terraform (SaaS - đang tạm ngưng từ 09/12)</h3>
+<p>Trong thời gian HashiCorp cô lập và điều tra truy cập trái phép tại HCP Terraform, doanh nghiệp không thể thao tác trên UI/API HCP Terraform nên cần chủ động cô lập từ phía cloud và VCS của mình:</p>
+<ol class="featured-steps">
+  <li><strong>Xoay vòng ngay khóa tĩnh (static credentials) lưu trong Workspace / Variable Sets:</strong> Xoay trực tiếp tại nhà cung cấp cloud/bí mật đối với <code>AWS_ACCESS_KEY_ID</code> / <code>AWS_SECRET_ACCESS_KEY</code>, Azure Service Principal (<code>ARM_CLIENT_SECRET</code>), GCP Service Account key (<code>GOOGLE_CREDENTIALS</code>), Vault token/AppRole và SSH/API keys bên thứ ba.</li>
+  <li><strong>Tạm vô hiệu hóa hoặc siết OIDC / Dynamic Provider Credentials tin cậy <code>app.terraform.io</code>:</strong>
+    <ul>
+      <li><strong>AWS:</strong> Tạm gỡ hoặc thêm chính sách <code>Deny</code> vào trust policy của IAM Role tin cậy OIDC provider <code>app.terraform.io</code> cho đến khi HashiCorp xác nhận hệ thống sạch.</li>
+      <li><strong>GCP:</strong> Tạm disable Workload Identity Provider ánh xạ tới <code>https://app.terraform.io</code> trong Workload Identity Pool.</li>
+      <li><strong>Azure:</strong> Tạm xóa/vô hiệu hóa Federated Identity Credentials có issuer <code>https://app.terraform.io</code> trên Entra ID App Registrations.</li>
+    </ul>
+  </li>
+  <li><strong>Thu hồi token tích hợp VCS &amp; dừng self-hosted <code>tfc-agent</code>:</strong> Thu hồi OAuth token, PAT hoặc quyền GitHub App cấp cho HCP Terraform trên GitHub/GitLab/Bitbucket/Azure DevOps; dừng ngay các agent nội bộ và lên kế hoạch xoay User/Team/Org API token cùng <code>TFC_AGENT_TOKEN</code> ngay khi dịch vụ hoạt động lại.
+    <pre><code># Tạm dừng self-hosted tfc-agent để tránh tự kết nối lại trước khi xoay token
+kubectl scale deployment tfc-agent --replicas=0</code></pre>
+  </li>
+  <li><strong>Bảo toàn Terraform State:</strong> Đóng băng các thay đổi hạ tầng không khẩn cấp. Không khởi tạo state backend mới rồi apply/re-import mù quáng vì dễ gây xung đột state (split-brain) khi HCP Terraform mở lại; trường hợp khẩn cấp (break-glass), chỉ xử lý có kiểm soát và ghi nhật ký để đồng bộ lại bằng <code>terraform import</code> sau.</li>
+</ol>
+
+<h3>5.2. Doanh nghiệp dùng Terraform CLI &amp; Terraform Providers</h3>
+<p>HashiCorp đã xác minh tính toàn vẹn của bản phát hành Terraform và các provider chính thức (AWS, Azure, GCP) đến ngày 09/12, nhưng nhiều bí mật phát hành/đồng bộ Registry đã lộ trong sự cố CI ngày 05/12 nên cần đóng băng nâng cấp đến khi hoàn tất xoay vòng khóa:</p>
+<ol class="featured-steps">
+  <li><strong>Tạm dừng tự động nâng cấp (Dependabot / Renovate / CI auto-upgrade):</strong> Giữ nguyên các phiên bản ổn định phát hành trước 05/12/2026: <code>hashicorp/aws = 6.75.0</code> (03/12), <code>hashicorp/azurerm = 5.16.0</code> (03/12), <code>hashicorp/google</code> &amp; <code>google-beta = 8.12.0</code> (17/11), <code>hashicorp/hcp = 0.115.0</code> (22/10).</li>
+  <li><strong>Ghim chặt phiên bản provider và cả remote <code>module</code>:</strong> Lưu ý <code>.terraform.lock.hcl</code> <em>không</em> khóa phiên bản module từ xa, nên cần ghim <code>version = "= X.Y.Z"</code> trực tiếp trong cấu hình HCL và bắt buộc chạy <code>-lockfile=readonly</code> trên mọi pipeline CI:
+    <pre><code># 1. Cố định phiên bản trong required_providers (tránh toán tử &gt;=)
+# version = "= 6.75.0"
+
+# 2. Chạy init chỉ đọc trên CI (tuyệt đối không dùng -upgrade)
+terraform init -lockfile=readonly
+
+# 3. Bổ sung checksum đa nền tảng từ registry gốc trước khi đẩy lên Git
+terraform providers lock \
+  -platform=linux_amd64 -platform=darwin_arm64 -platform=darwin_amd64
+
+# 4. (Tùy chọn) Tạo mirror nội bộ cho các provider đã xác minh
+terraform providers mirror -platform=linux_amd64 ./tf-mirror</code></pre>
+  </li>
+</ol>
+
+<h3>5.3. Doanh nghiệp dùng Vault, Consul, Packer, Nomad, Boundary (Self-Hosted) &amp; các dịch vụ HCP khác</h3>
+<ul>
+  <li><strong>Phạm vi:</strong> Toàn bộ sản phẩm <strong>Self-Hosted / On-Prem</strong> (Vault, Terraform Self Hosted, Packer, Boundary, Consul, Nomad) nằm <strong>ngoài phạm vi</strong> sự cố HCP Terraform. Theo <code>status.hashicorp.com</code> ngày 09/12, các dịch vụ SaaS khác như <strong>HCP Vault Dedicated, HCP Packer, HCP Consul Dedicated, HCP Boundary</strong> vẫn hoạt động bình thường.</li>
+  <li><strong>Đóng băng nâng cấp &amp; ghim image digest:</strong> Tạm giữ bản ổn định trước 05/12 (như <code>Vault v2.2.2</code>, <code>Consul v2.1.1</code>), tránh kéo tag <code>:latest</code> trên Docker/Kubernetes mà ghim theo digest bất biến (<code>@sha256:...</code>).</li>
+  <li><strong>Cẩn trọng với lệnh cài đặt trên <code>developer.hashicorp.com</code>:</strong> Do <code>VERCEL_API_TOKEN</code> của <code>hashicorp/dev-portal</code> bị trích xuất ngày 05/12, luôn đối chiếu checksum độc lập thay vì copy/chạy thẳng script cài đặt.</li>
+  <li><strong>Xác minh chữ ký PGP &amp; SHA256 khi bắt buộc tải binary mới</strong> từ <code>releases.hashicorp.com</code> (Key ID <code>34365D9472D7468F</code>, Fingerprint <code>C874 011F 0AB4 0511 0D02 1055 3436 5D94 72D7 468F</code>):
+    <pre><code>curl -sS https://www.hashicorp.com/.well-known/pgp-key.txt | gpg --import
+gpg --fingerprint "HashiCorp Security"
+
+export PRODUCT=vault VERSION=1.15.2 OS_ARCH=linux_amd64
+curl -sSLO "https://releases.hashicorp.com/${PRODUCT}/${VERSION}/${PRODUCT}_${VERSION}_${OS_ARCH}.zip"
+curl -sSLO "https://releases.hashicorp.com/${PRODUCT}/${VERSION}/${PRODUCT}_${VERSION}_SHA256SUMS"
+curl -sSLO "https://releases.hashicorp.com/${PRODUCT}/${VERSION}/${PRODUCT}_${VERSION}_SHA256SUMS.sig"
+
+gpg --verify "${PRODUCT}_${VERSION}_SHA256SUMS.sig" "${PRODUCT}_${VERSION}_SHA256SUMS"
+grep "${PRODUCT}_${VERSION}_${OS_ARCH}.zip" "${PRODUCT}_${VERSION}_SHA256SUMS" | sha256sum -c</code></pre>
+  </li>
+</ul>
+
+<h3>5.4. Doanh nghiệp dùng HashiCorp GitHub Actions &amp; bảo vệ CI/CD nội bộ</h3>
+<ul>
+  <li><strong>Ghim toàn bộ HashiCorp GitHub Actions theo full 40-char commit SHA:</strong> StepSecurity xác nhận 30 repo GitHub Actions của HashiCorp chưa có tag mới hay di chuyển tag sau 04/12, nhưng việc ghim SHA (thay vì <code>@v4</code>/<code>@v3</code>) loại bỏ rủi ro chiếm tag nếu còn token GitHub chưa thu hồi hết:
+    <pre><code>- uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+- uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc    # v4.0.0
+- uses: hashicorp/setup-packer@ce93c3c08a6c2ff2275bf4b54ff0d9a75f6c9789    # v3.4.0
+- uses: hashicorp/tfc-workflows-github@8e08d1ba957673f5fbf971a22b3219639dc45661 # v1.3.2</code></pre>
+  </li>
+  <li><strong>Củng cố CI/CD nội bộ từ bài học HashiCorp:</strong> Đưa release/signing secrets vào protected GitHub Environments (chỉ cho phép nhánh <code>main</code>/<code>release/*</code>), siết điều kiện <code>ref</code>/<code>job_workflow_ref</code> trong OIDC trust policy, thay PAT dài hạn của bot bằng GitHub App ngắn hạn, chặn sửa <code>.github/workflows/**</code> &amp; <code>.github/actions/**</code> trên nhánh phụ, và bật lọc egress mức kernel/host (như <code>Harden-Runner</code> block mode hoặc <code>safedep/pmg@v2</code>).</li>
+</ul>
+
+<h3>5.5. Rà soát &amp; Săn tìm mối đe dọa (Threat Hunting từ 05/12/2026 đến nay)</h3>
+<p>Áp dụng khung thời gian kiểm tra từ <strong><code>2026-12-05T00:00:00Z</code></strong> đến hiện tại trên toàn bộ hệ thống mạng, cloud audit và Git:</p>
+<ol class="featured-steps">
+  <li><strong>DNS / Proxy / Firewall / VPC Flow Logs:</strong> Tìm mọi truy vấn hoặc kết nối ra ngoài từ CI runner, máy developer hoặc host <code>tfc-agent</code> tới <code>154.192.25.245</code>, <code>32.197.127.15</code>, <code>84.75.40.249</code>, <code>82.47.0.124</code>, <code>euploading.com</code>, <code>*.lhr.life</code>, hoặc <code>webhook.site</code>.</li>
+  <li><strong>Kiểm tra biến động lockfile trên Git:</strong> Xác minh không có thay đổi bất thường về phiên bản/hash provider kể từ 05/12:
+    <pre><code>git log -p --since="2026-12-05" -- "**/.terraform.lock.hcl"</code></pre>
+  </li>
+  <li><strong>Truy vấn Cloud Audit Logs (AWS CloudTrail / GCP Cloud Logging / Azure Entra ID):</strong> Kiểm tra các phiên <code>AssumeRoleWithWebIdentity</code> (AWS), <code>ExchangeToken</code>/<code>GenerateAccessToken</code> (GCP) hoặc <code>AADServicePrincipalSignInLogs</code> (Azure) liên quan tới <code>app.terraform.io</code> và các IP IoC, đặc biệt trong ngày 09/12 trước khi HCP Terraform tạm ngưng:
+    <pre><code># AWS CloudTrail (CloudWatch Logs Insights)
+fields @timestamp, eventName, sourceIPAddress, userIdentity.arn, userAgent
+| filter @timestamp &gt;= "2026-12-05T00:00:00Z"
+| filter sourceIPAddress in ["154.192.25.245", "32.197.127.15", "84.75.40.249", "82.47.0.124"]
+   or eventName in ["AssumeRoleWithWebIdentity", "CreateAccessKey", "UpdateAssumeRolePolicy"]
+| sort @timestamp desc
+
+# GCP Cloud Logging filter
+timestamp &gt;= "2026-12-05T00:00:00Z" AND (
+  protoPayload.serviceName="sts.googleapis.com" OR
+  protoPayload.serviceName="iamcredentials.googleapis.com" OR
+  protoPayload.requestMetadata.callerIp=("154.192.25.245" OR "32.197.127.15" OR "84.75.40.249" OR "82.47.0.124")
+)</code></pre>
+  </li>
+  <li><strong>Hậu kiểm khi HCP Terraform mở lại:</strong> Ngay khi truy cập được khôi phục, rà soát Organization Audit Logs, Workspace Run History, State Version History (tải state bất thường) và thay đổi Variable/Token trong giai đoạn từ 05/12 đến khi mở lại.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844" target="_blank" rel="noopener noreferrer">HashiCorp Official Security Bulletin - HCSEC-2026-64 (07/12, cập nhật 08 &amp; 09/12/2026)</a></li>
+  <li><a href="https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W" target="_blank" rel="noopener noreferrer">HashiCorp Services Status - HCP Terraform Service Suspension (09/12/2026)</a></li>
+  <li><a href="https://developer.hashicorp.com/well-architected-framework/verify-hashicorp-binary" target="_blank" rel="noopener noreferrer">HashiCorp Docs - Verify HashiCorp Binaries (PGP &amp; SHA256SUMS)</a> &amp; <a href="https://developer.hashicorp.com/terraform/language/files/dependency-lock" target="_blank" rel="noopener noreferrer">Dependency Lock File (.terraform.lock.hcl)</a></li>
+  <li><a href="https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk" target="_blank" rel="noopener noreferrer">Aikido Security - Stolen HashiCorp Release Keys Put Users at Risk (07/12, cập nhật 09/12/2026)</a></li>
+  <li><a href="https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline" target="_blank" rel="noopener noreferrer">StepSecurity - HashiCorp CI Bot Compromise Timeline &amp; Forensics (07/12, cập nhật 09/12/2026)</a></li>
+  <li><a href="https://safedep.io/blog/hashicorp-ci-bot-secret-theft" target="_blank" rel="noopener noreferrer">SafeDep - HashiCorp CI Bot Secret Theft Analysis (07/12/2026)</a></li>
+  <li><a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html" target="_blank" rel="noopener noreferrer">The Hacker News - HashiCorp Urges Users to Pause Automated Upgrades (08/12/2026)</a></li>
+</ul>
+</section>
