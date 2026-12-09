@@ -3,6 +3,29 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-12-08
+- id: chrome-cve-2026-141683
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/chrome-cve-2026-141683/analysis/"
+  icon: "🌐"
+  accent: true
+  badge: {sev: high, text: "HIGH · 8.8 · UAF"}
+  nav: {vi: "Chrome CVE-2026-141683", ja: "Chrome CVE-2026-141683"}
+  title: {vi: "Google Chrome CVE-2026-141683 - Use-after-free trong Canvas cho phép thực thi mã trong sandbox (CVSS 8.8)", ja: "Google Chrome CVE-2026-141683 - Canvas の Use-after-free によりサンドボックス内でコード実行の恐れ（CVSS 8.8）"}
+  date: {vi: "Công bố 2026-12-08 · CISA-ADP CVSS 8.8 · Ảnh hưởng Chrome < 158.0.8127.107", ja: "2026年12月8日公開 · CISA-ADP CVSS 8.8 · Chrome 158.0.8127.107 未満が対象"}
+  link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
+  items:
+    - sev: high
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "Lỗi <em>use after free</em> trong <strong>Canvas</strong> cho phép trang HTML độc hại thực thi mã tùy ý <strong>trong sandbox</strong> (CVSS 8.8; Chromium gán nhãn Critical).", ja: "<strong>Canvas</strong> の <em>Use after free</em> により、細工された HTML ページで<strong>サンドボックス内</strong>に任意コードが実行される恐れ（CVSS 8.8、Chromium は Critical）。"}
+    - sev: med
+      label: {vi: "Phạm vi", ja: "影響範囲"}
+      text: {vi: "Chrome Desktop <code>&lt; 158.0.8127.107</code>. Chưa có trong CISA KEV, chưa có PoC công khai; nguồn dữ liệu chưa xác minh trực tiếp với Chrome Releases.", ja: "Chrome デスクトップ <code>&lt; 158.0.8127.107</code>。CISA KEV 未登録、公開 PoC なし。Chrome Releases とは直接照合できていません。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Cập nhật Chrome lên <strong><code>158.0.8127.107+</code></strong> và nhấn <strong>Relaunch</strong>, rồi xác minh build tại <code>chrome://settings/help</code>.", ja: "Chrome を <strong><code>158.0.8127.107+</code></strong> へ更新し <strong>Relaunch</strong>、<code>chrome://settings/help</code> でビルドを確認。"}
+
 # disclosed: 2026-12-07
 - id: linux-cve-2026-143532
   category: vulnerability
