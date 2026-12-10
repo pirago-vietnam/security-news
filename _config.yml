@@ -15,6 +15,11 @@ exclude:
   - .git
   - .playwright-mcp
   - "*.md"
+  # jekyll-watch requires explicit paths to ignore changes to these files.
+  - AGENTS.md
+  - CLAUDE.md
+  - featured/RULES.md
+  - monthly/RULES.md
   - _templates
   - Gemfile
   - Gemfile.lock
