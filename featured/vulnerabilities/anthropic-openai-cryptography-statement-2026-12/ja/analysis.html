@@ -9,10 +9,10 @@ permalink: /ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-
 ---
 <div class="report-header">
   <h1>{{ page.title | escape }}</h1>
-  <p class="sub">公開日：<strong>2026-12-05</strong> · <strong>2026-12-07</strong> 時点 · 出典：Anthropic &amp; OpenAI 共同声明（NSA/CISA <strong>2026-12-02</strong> 発表を参照） · <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a> · <span class="badge high">戦略的勧告</span></p>
+  <p class="sub">公開日：<strong>2026-12-05</strong> · <strong>2026-12-10</strong> 時点 · 出典：Anthropic &amp; OpenAI 共同声明、Anthropic Changelog/AUP（<strong>2026-12-08</strong>）、NSA/CISA（<strong>2026-12-02</strong>）、NIST（<strong>2026-12-03</strong>） · <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a> · <span class="badge high">戦略的勧告</span></p>
 </div>
 
-<blockquote class="callout"><strong>最初に：</strong> 一般公開されているシステムへの<strong>差し迫った脅威はなく、NIST の耐量子暗号（PQC）標準にも影響はありません</strong>。ただし戦略的な転換点として、Anthropic と OpenAI の両社は自社システムの PQC 移行計画を数年先から <strong>2027年上半期（H1 2027）</strong>へ前倒ししました。PiraGo のエンジニアチームは従来型暗号（RSA/ECC/TLS/SSH/JWT/KMS）の棚卸しと暗号アジリティ（<em>crypto-agility</em>）への備えを開始してください。Chrome 側の <strong>2027年3月15日</strong>期限については別記事「<a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">Google Chrome ECDSA P-256 CA 信頼停止の分析</a>」も参照してください。本ページには攻撃コードは含まれません。</blockquote>
+<blockquote class="callout"><strong>最初に：</strong> 一般公開されているシステムへの<strong>差し迫った脅威はなく、NIST の耐量子暗号（PQC）標準にも影響はありません</strong>。ただし戦略的な転換点として、Anthropic と OpenAI の両社は自社システムの PQC 移行計画を数年先から <strong>2027年上半期（H1 2027）</strong>へ前倒しし、<strong>2026年12月8日</strong>には Anthropic が利用規約（<em>Usage Policy</em>）を改定して Claude による暗号解析攻撃の開発を禁止・リアルタイム保護を導入しました（<strong>Cyber Verification Program</strong> も例外なし）。PiraGo のエンジニアチームは従来型暗号（RSA/ECC/TLS/SSH/JWT/KMS）の棚卸しと暗号アジリティ（<em>crypto-agility</em>）への備えを開始してください。Chrome 側の <strong>2027年3月15日</strong>期限については別記事「<a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">Google Chrome ECDSA P-256 CA 信頼停止の分析</a>」も参照してください。本ページには攻撃コードは含まれません。</blockquote>
 
 <dl class="kpi-grid kpi-grid--terms">
   <div class="kpi-card"><dt class="kpi-label">一般への差し迫った脅威</dt><dd class="kpi-num low">なし</dd></div>
@@ -21,7 +21,7 @@ permalink: /ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-
   <div class="kpi-card"><dt class="kpi-label">PQC 移行目標（両社）</dt><dd class="kpi-num high">2027年上半期</dd></div>
 </dl>
 
-<nav class="an-nav" aria-label="目次"><a href="#tldr">かんたん解説</a><a href="#summary">声明の要旨</a><a href="#scope">影響範囲と対比</a><a href="#check">棚卸し点検</a><a href="#remediation">PQC 移行計画</a><a href="#confidence">確度・非公開情報</a><a href="#sources">参考情報</a></nav>
+<nav class="an-nav" aria-label="目次"><a href="#tldr">かんたん解説</a><a href="#summary">声明の要旨</a><a href="#safeguards">12/8 規約改定</a><a href="#scope">影響範囲と対比</a><a href="#check">棚卸し点検</a><a href="#remediation">PQC 移行計画</a><a href="#confidence">確度・非公開情報</a><a href="#sources">参考情報</a></nav>
 
 <section class="an-sec">
   <h2 id="tldr">TL;DR（かんたん解説）</h2>
@@ -66,6 +66,18 @@ permalink: /ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-
     <li><strong>情報管理とモデルの安全対策：</strong> 両社は速やかに米政府へ報告し（12月2日の NSA/CISA 発表で言及）、発見内容へのアクセス制限、最先端モデル周辺のセキュリティ強化、手法および正確な発見時期の非公開化を実施しました。また商用・社内双方のモデルに対し、新たな暗号攻撃の開発支援を防ぐセーフガードを強化しています。</li>
     <li><strong>PQC 移行の前倒し：</strong> 両社は NSA が示した手順に沿った耐量子暗号（PQC）への迅速な移行要請を強く支持し、自社システムの移行計画を数年先から <strong>2027年上半期</strong>へ前倒し（重要システムはさらに早期完了）すると表明しました。</li>
     <li><strong>研究継続の正当性：</strong> チューリング賞受賞の暗号学者 <strong>Shafi Goldwasser</strong> 氏の論考（正当な研究を遅らせても敵対者が同様の発見をするのを防げない）を引用し、リリース前の事前テストが防御側の時間稼ぎに不可欠であると強調しています。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="safeguards">2026年12月8日〜9日更新：Anthropic の利用規約改定と暗号解析（Cryptanalysis）セーフガード</h2>
+  <blockquote class="callout"><strong>Claude / Claude Code 利用チームへの影響：</strong> 通常のアプリ開発・セキュリティ業務（TLS/暗号の組み込み、暗号実装バグの検出、古い暗号スイートや脆弱な乱数の修正）は<strong>引き続き許可</strong>されています。新セーフガードは広く普及した暗号の数学的基盤を破る攻撃手法の開発のみを対象とし、影響は <strong>Opus セッションの 0.006% 未満</strong>と見込まれています。</blockquote>
+  <ul>
+    <li><strong>利用規約（Usage Policy）改定（2026年12月8日発効）：</strong> Universal Usage Standards に <strong>「Do Not Develop Cryptographic Attacks」</strong>条項を新設し、(1) 実環境で広く利用されている暗号（旧式・非推奨方式を含む）を破る新規または改良手法の開発、(2) それら暗号の安全性の根拠となる数学的問題を解く新規・改良技術の開発を明示的に禁止しました。</li>
+    <li><strong>リアルタイム保護と適用対象：</strong> 暗号解析向けサイバーセーフガードは <strong>Claude Opus 5.5</strong>、<strong>Fable 5.2</strong>、<strong>Mythos 5.2</strong> で稼働中（ブロック時は近く専用カテゴリ <code>"cryptanalysis"</code> として表示予定）。規約は <strong>Claude.ai、Claude Code、Claude Platform（API）</strong>、クラウド基盤（<strong>AWS Bedrock、Google Cloud、Microsoft Foundry</strong>）、認定リセラーおよび統合製品すべてに適用されます。</li>
+    <li><strong>Cyber Verification Program（CVP）も例外なし：</strong> Changelog（12/8）および CVP ヘルプ記事（12/9 更新）の双方で、暗号解析セーフガードは <strong>全顧客に一律適用</strong>され、CVP 認定組織（<em>Defense Access / Red Team Access / Specialized Access</em>）にも免除されないことが明記されています。</li>
+    <li><strong>許可される用途と誤検知（False Positive）対応：</strong> アプリへの暗号実装、実装不備の監査・修正、公開済み暗号知識の学習・教育、非暗号分野の量子アルゴリズム研究、攻撃開発を伴わない新規暗号方式の設計は許可されます。数論・計算量理論など正当な作業が <strong>Claude Code</strong> で誤ブロックされた場合は <code>/feedback</code> コマンド（または UI の報告ボタン / <code>usersafety@anthropic.com</code>）から報告してください。</li>
+    <li><strong>業界の並行動向：</strong> 同時期に <strong>NIST</strong>（12/3）が PQC 移行加速を改めて呼びかけ、<strong>Windows Trusted Root Program</strong> は <strong>2027年2月23日</strong>（Chrome / Microsoft Edge の <strong>2027年3月15日</strong>に先行）に <strong>ECDSA P-256</strong> CA 鍵の信頼を削除する予定を発表。また <strong>MiniMax</strong> も M4 モデルの暗号解析能力を制限し重みの公開を延期しました。</li>
   </ul>
 </section>
 
@@ -227,16 +239,21 @@ openssl s_client -connect "$STAGING_HOST:443" -groups X25519MLKEM768 &lt;/dev/nu
 <section class="an-sec">
   <h2 id="confidence">5. 情報の確度と非公開情報</h2>
   <ul>
-    <li><strong>一次情報で確認済み：</strong> 未公開モデルでの独立発見、既存数学に起因する点、NIST PQC 標準への無影響、Anthropic の格子暗号論文との無関係性、2027年上半期の移行目標、および Shafi Goldwasser 氏の引用は、<code>anthropic.com</code> 上の共同声明（2026-12-05）から直接確認しています。</li>
-    <li><strong>意図的な非公開事項：</strong> インフラ側の移行完了前に攻撃者へ優位性を与えないため、具体的な影響アルゴリズム名、発見手法、正確な発見タイムラインは非公開とされています。</li>
-    <li><strong>政府機関リンクの参照について：</strong> 2026年12月2日付の NSA および CISA の発表リンクは Anthropic 声明本文から直接リンクされています（一部の政府系 CDN ファイアウォールは自動化された CLI アクセスを制限しています）。</li>
+    <li><strong>一次情報で確認済み：</strong> <code>anthropic.com</code> 上の共同声明（2026-12-05）、<strong>Usage Policy</strong> 改定および <strong>Claude Changelog</strong> の暗号解析セーフガード発表（2026-12-08）、<strong>Cyber Verification Program</strong> ヘルプ記事（2026-12-09 更新）、<strong>NIST</strong> 声明（2026-12-03）、および <strong>The Hacker News</strong> 記事（2026-12-09）を直接確認しています。</li>
+    <li><strong>意図的な非公開事項と報道情報：</strong> 具体的な影響アルゴリズム名、発見手法、正確な発見タイムラインは非公開とされています。報道機関（The Hacker News が引用する NYT/Axios/Reuters の 10〜11月発見時期や弱めの ECC 系統に関する記述）は両社による公式確認はありません。</li>
+    <li><strong>政府機関リンクの参照について：</strong> 2026年12月2日付の NSA および CISA の発表リンクは Anthropic 声明本文から直接リンクされています（CISA ページは自動アクセスに対し HTTP 403 を返却します）。</li>
   </ul>
 </section>
 
 <section class="an-sec">
   <h2 id="sources">6. 参考情報</h2>
   <ul>
+    <li><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic / Claude Changelog - Updates to our Usage Policy and cyber safeguards for cryptanalysis（2026-12-08）</a></li>
+    <li><a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic - Usage Policy / Acceptable Use Policy（2026-12-08 発効）</a></li>
+    <li><a href="https://support.claude.com/en/articles/14604842-cyber-verification-program" target="_blank" rel="noopener noreferrer">Claude Help Center - Cyber Verification Program（2026-12-09 更新）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html" target="_blank" rel="noopener noreferrer">The Hacker News - Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography（2026-12-09）</a></li>
     <li><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">Anthropic - Joint statement from Anthropic and OpenAI on recent advances in cryptography（2026-12-05）</a></li>
+    <li><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener noreferrer">NIST - Statement on Implications of Recent Research for Cryptographic Security（2026-12-03）</a></li>
     <li><a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">PiraGo Security News - Google Chrome ECDSA P-256 CA 信頼停止と Web PQC 移行の分析（2026-12-03）</a></li>
     <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA - NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation（2026-12-02）</a></li>
     <li><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener noreferrer">CISA - Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities（2026-12-02）</a></li>

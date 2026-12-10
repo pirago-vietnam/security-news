@@ -197,18 +197,18 @@
   badge: {sev: high, text: "ADVISORY · PQC"}
   nav: {vi: "Anthropic & OpenAI PQC", ja: "Anthropic・OpenAI 暗号声明"}
   title: {vi: "Tuyên bố chung Anthropic & OpenAI (12/2026) - AI phát hiện điểm yếu toán học trong mật mã truyền thống & đẩy nhanh lộ trình Post-Quantum", ja: "Anthropic・OpenAI 共同声明（2026年12月）- AI が従来型暗号の数学的弱点を発見、PQC 移行を 2027年上半期へ前倒し"}
-  date: {vi: "Công bố 2026-12-05 · Tham chiếu NSA/CISA 2026-12-02 · Anthropic & OpenAI", ja: "2026年12月5日公開 · NSA/CISA 12月2日発表参照 · Anthropic & OpenAI"}
+  date: {vi: "Công bố 2026-12-05 · Cập nhật 2026-12-09 (AUP & rào chắn phân tích mã 08/12) · Anthropic & OpenAI", ja: "2026年12月5日公開 · 12月9日更新（12/8 利用規約・暗号解析対策） · Anthropic & OpenAI"}
   link: {vi: "Xem phân tích & lộ trình PQC →", ja: "分析・PQC移行指針を見る →"}
   items:
     - sev: high
       label: {vi: "Phát hiện", ja: "発見内容"}
       text: {vi: "Mô hình AI chưa phát hành của hai hãng độc lập tìm ra điểm yếu toán học có sẵn trong một số mật mã bảo vệ Internet; không phải mối đe dọa tức thời.", ja: "両社の未公開 AI モデルがインターネット保護暗号の既存の数学的弱点を独自に発見。差し迫った脅威ではない。"}
+    - sev: high
+      label: {vi: "Rào chắn (08/12)", ja: "規制強化（12/8）"}
+      text: {vi: "Anthropic cập nhật <strong>Usage Policy</strong> cấm dùng Claude phát triển tấn công mật mã và bật rào chắn thời gian thực trên <strong>Opus 5.5 / Fable 5.2 / Mythos 5.2</strong> (không miễn trừ <strong>CVP</strong>; lập trình/kiểm thử lỗi triển khai mật mã bình thường vẫn được phép).", ja: "Anthropic が<strong>利用規約</strong>を改定し新規暗号攻撃の開発を禁止、<strong>Opus 5.5 / Fable 5.2 / Mythos 5.2</strong> にリアルタイム保護を導入（<strong>CVP</strong> も例外なし。通常の暗号実装・監査は継続可能）。"}
     - sev: low
-      label: {vi: "NIST PQC", ja: "NIST PQC"}
-      text: {vi: "Chuẩn hậu lượng tử của NIST <strong>không bị ảnh hưởng</strong> (nguyên lý toán học khác) và tách biệt hoàn toàn với loạt bài lattice <code>formal-math</code>.", ja: "NIST の耐量子暗号標準は<strong>影響を受けず</strong>（異なる数学的原理）、<code>formal-math</code> の格子論文とも無関係。"}
-    - sev: med
-      label: {vi: "Lộ trình", ja: "移行計画"}
-      text: {vi: "Anthropic &amp; OpenAI đẩy lịch chuyển đổi sang PQC lên <strong>nửa đầu năm 2027</strong>; doanh nghiệp nên kiểm kê RSA/ECC và chuẩn bị crypto-agility.", ja: "両社は PQC 移行を <strong>2027年上半期</strong>へ前倒し。企業も RSA/ECC の棚卸しと暗号アジリティ準備を推奨。"}
+      label: {vi: "NIST PQC &amp; Lộ trình", ja: "NIST PQC・移行計画"}
+      text: {vi: "Chuẩn hậu lượng tử NIST <strong>không bị ảnh hưởng</strong>. Hai hãng đẩy lịch chuyển đổi sang PQC lên <strong>H1 2027</strong>; doanh nghiệp nên kiểm kê RSA/ECC và chuẩn bị crypto-agility.", ja: "NIST 耐量子暗号標準は<strong>影響なし</strong>。両社は PQC 移行を <strong>2027年上半期</strong>へ前倒し。企業も RSA/ECC 棚卸しと暗号アジリティ準備を推奨。"}
 
 # disclosed: 2026-12-03
 - id: chrome-p256-ca-distrust-pqc-2026-12

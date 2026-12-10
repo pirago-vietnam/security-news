@@ -7,10 +7,10 @@ category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
   <h1>{{ page.title | escape }}</h1>
-  <p class="sub">Công bố: <strong>2026-12-05</strong> · Cập nhật đến <strong>2026-12-07</strong> · Nguồn: Anthropic &amp; OpenAI Joint Statement (tham chiếu thông báo NSA/CISA <strong>2026-12-02</strong>) · <a href="{{ '/monthly/2026-12/' | relative_url }}">Bản tin 12/2026</a> · <span class="badge high">KHUYẾN CÁO CHIẾN LƯỢC</span></p>
+  <p class="sub">Công bố: <strong>2026-12-05</strong> · Cập nhật đến <strong>2026-12-10</strong> · Nguồn: Anthropic &amp; OpenAI Joint Statement, Anthropic Changelog/AUP (<strong>2026-12-08</strong>), NSA/CISA (<strong>2026-12-02</strong>), NIST (<strong>2026-12-03</strong>) · <a href="{{ '/monthly/2026-12/' | relative_url }}">Bản tin 12/2026</a> · <span class="badge high">KHUYẾN CÁO CHIẾN LƯỢC</span></p>
 </div>
 
-<blockquote class="callout"><strong>Đọc trước:</strong> Chưa có lỗ hổng khai thác tức thời nào nhắm vào công chúng, và <strong>chuẩn mật mã hậu lượng tử của NIST (PQC) không bị ảnh hưởng</strong>. Tuy nhiên, đây là tín hiệu cảnh báo chiến lược: cả Anthropic và OpenAI đều kéo lịch chuyển đổi nội bộ sang PQC từ vài năm tới về <strong>nửa đầu năm 2027 (H1 2027)</strong>. Đội ngũ kỹ sư PiraGo cần bắt đầu kiểm kê thuật toán mật mã truyền thống (RSA/ECC/TLS/SSH/JWT/KMS) và chuẩn bị kiến trúc linh hoạt mật mã (<em>crypto-agility</em>). Xem thêm phân tích riêng về <a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">mốc Chrome ngừng tin cậy CA ECDSA P-256 từ 15/03/2027</a>. Trang này chỉ phân tích tuyên bố công khai và không chứa chi tiết kỹ thuật hay mã khai thác.</blockquote>
+<blockquote class="callout"><strong>Đọc trước:</strong> Chưa có lỗ hổng khai thác tức thời nào nhắm vào công chúng, và <strong>chuẩn mật mã hậu lượng tử của NIST (PQC) không bị ảnh hưởng</strong>. Tuy nhiên, đây là tín hiệu cảnh báo chiến lược: cả Anthropic và OpenAI đều kéo lịch chuyển đổi nội bộ sang PQC từ vài năm tới về <strong>nửa đầu năm 2027 (H1 2027)</strong>, và ngày <strong>08/12/2026</strong> Anthropic đã chính thức cập nhật <em>Usage Policy</em> cấm dùng Claude phát triển tấn công phân tích mã (<em>cryptanalysis</em>) kèm rào chắn thời gian thực (không miễn trừ <strong>Cyber Verification Program</strong>). Đội ngũ kỹ sư PiraGo cần bắt đầu kiểm kê thuật toán mật mã truyền thống (RSA/ECC/TLS/SSH/JWT/KMS) và chuẩn bị kiến trúc linh hoạt mật mã (<em>crypto-agility</em>). Xem thêm phân tích riêng về <a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">mốc Chrome ngừng tin cậy CA ECDSA P-256 từ 15/03/2027</a>. Trang này chỉ phân tích tuyên bố công khai và không chứa chi tiết kỹ thuật hay mã khai thác.</blockquote>
 
 <dl class="kpi-grid kpi-grid--terms">
   <div class="kpi-card"><dt class="kpi-label">Rủi ro công cộng tức thời</dt><dd class="kpi-num low">Chưa có</dd></div>
@@ -19,7 +19,7 @@ category: "Phân tích lỗ hổng"
   <div class="kpi-card"><dt class="kpi-label">Mốc chuyển đổi PQC (Labs)</dt><dd class="kpi-num high">H1 2027</dd></div>
 </dl>
 
-<nav class="an-nav" aria-label="Mục lục"><a href="#tldr">Đọc nhanh</a><a href="#summary">Tóm tắt tuyên bố</a><a href="#scope">Phạm vi &amp; đối chiếu</a><a href="#check">Kiểm kê hệ thống</a><a href="#remediation">Lộ trình PQC</a><a href="#confidence">Độ tin cậy</a><a href="#sources">Nguồn</a></nav>
+<nav class="an-nav" aria-label="Mục lục"><a href="#tldr">Đọc nhanh</a><a href="#summary">Tóm tắt tuyên bố</a><a href="#safeguards">Cập nhật 08/12 (AUP)</a><a href="#scope">Phạm vi &amp; đối chiếu</a><a href="#check">Kiểm kê hệ thống</a><a href="#remediation">Lộ trình PQC</a><a href="#confidence">Độ tin cậy</a><a href="#sources">Nguồn</a></nav>
 
 <section class="an-sec">
   <h2 id="tldr">TL;DR (dễ hiểu)</h2>
@@ -64,6 +64,18 @@ category: "Phân tích lỗ hổng"
     <li><strong>Kiểm soát thông tin &amp; an toàn mô hình:</strong> Hai công ty đã báo cáo sớm cho Chính phủ Mỹ (được nhắc tới trong thông báo ngày 02/12/2026 của NSA/CISA), giới hạn quyền tiếp cận kết quả nghiên cứu, siết chặt bảo mật quanh các mô hình mạnh nhất, không công bố phương pháp hay mốc thời gian chi tiết, đồng thời tăng cường rào chắn (<em>safeguards</em>) trên cả mô hình thương mại lẫn nội bộ.</li>
     <li><strong>Đẩy nhanh lộ trình Post-Quantum:</strong> Cả hai phòng lab ủng hộ lời kêu gọi của chính phủ Mỹ về việc đẩy nhanh chuyển đổi sang PQC theo các bước do NSA đề ra, và tự kéo kế hoạch chuyển đổi hệ thống của chính mình từ vài năm tới về <strong>nửa đầu năm 2027</strong> (các hệ thống trọng yếu hoàn thành sớm hơn).</li>
     <li><strong>Quan điểm nghiên cứu mở có kiểm soát:</strong> Tuyên bố nhấn mạnh việc kiểm thử năng lực mật mã trước khi phát hành mô hình giúp bên phòng thủ đi trước một bước, dẫn lại nhận định của nhà mật mã học đạt giải Turing <strong>Shafi Goldwasser</strong> rằng việc làm chậm nghiên cứu hợp pháp sẽ không ngăn được đối thủ tìm ra kết quả tương tự.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="safeguards">Cập nhật 08-09/12/2026: Anthropic cấm dùng Claude phát triển tấn công mật mã &amp; bật rào chắn</h2>
+  <blockquote class="callout"><strong>Tác động tới team kỹ thuật sử dụng Claude / Claude Code:</strong> Các tác vụ lập trình và bảo mật ứng dụng thông thường (tích hợp TLS/mã hóa, tìm lỗi triển khai mật mã, thay thế cipher cũ hoặc PRNG yếu) <strong>vẫn được phép bình thường</strong>. Rào chắn mới chỉ nhắm vào nghiên cứu phát triển phương pháp phá vỡ nền tảng toán học của mật mã phổ biến, ước tính ảnh hưởng <strong>dưới 0,006% phiên trên Opus</strong>.</blockquote>
+  <ul>
+    <li><strong>Cập nhật Usage Policy (hiệu lực 08/12/2026):</strong> Anthropic bổ sung mục <strong>"Do Not Develop Cryptographic Attacks"</strong> vào <em>Universal Usage Standards</em>, nghiêm cấm sử dụng Claude để: (1) phát triển phương pháp mới hoặc cải tiến nhằm phá vỡ các cơ chế mật mã đang triển khai rộng rãi trong thực tế (bao gồm cả cơ chế cũ/đã lỗi thời); và (2) phát triển kỹ thuật mới hoặc cải tiến nhằm giải các bài toán nền tảng mà các hệ mật mã phổ biến dựa vào.</li>
+    <li><strong>Rào chắn thời gian thực &amp; phạm vi sản phẩm:</strong> Hệ thống rào chắn phân tích mã (<em>cyber safeguards for cryptanalysis</em>) đã kích hoạt trên <strong>Claude Opus 5.5</strong>, <strong>Fable 5.2</strong> và <strong>Mythos 5.2</strong> (các yêu cầu bị chặn sẽ sớm gắn nhãn danh mục <code>"cryptanalysis"</code>). Chính sách áp dụng đồng nhất trên <strong>Claude.ai, Claude Code, Claude Platform (API)</strong>, các nền tảng đám mây (<strong>AWS Bedrock, Google Cloud, Microsoft Foundry</strong>), đối tác phân phối và sản phẩm tích hợp.</li>
+    <li><strong>Không miễn trừ cho Cyber Verification Program (CVP):</strong> Cả Changelog (08/12) và trang trợ giúp CVP (cập nhật 09/12) đều khẳng định rào chắn phân tích mã áp dụng cho <strong>mọi khách hàng</strong>, kể cả tổ chức đã được duyệt tham gia CVP (<em>Defense Access, Red Team Access, Specialized Access</em>).</li>
+    <li><strong>Hoạt động được phép &amp; xử lý chặn nhầm (false positive):</strong> Được phép tích hợp mã hóa vào ứng dụng, kiểm thử/sửa lỗi triển khai mật mã (cipher lỗi thời, seed yếu), học tập/giảng dạy tài liệu đã công bố, thuật toán lượng tử phi mật mã hoặc thiết kế lược đồ mật mã mới không phục vụ tấn công. Nếu công việc hợp pháp (như lý thuyết số, độ phức tạp tính toán) bị chặn nhầm trên <strong>Claude Code</strong>, gửi báo cáo bằng lệnh <code>/feedback</code> (hoặc nút báo lỗi trên giao diện / <code>usersafety@anthropic.com</code>).</li>
+    <li><strong>Động thái song song trong ngành:</strong> Cùng thời điểm, <strong>NIST</strong> (03/12) tái khẳng định cần tăng tốc lộ trình PQC; <strong>Windows Trusted Root Program</strong> lên lịch gỡ tin cậy CA dùng khóa <strong>ECDSA P-256</strong> từ <strong>23/02/2027</strong> (trước mốc <strong>15/03/2027</strong> của Chrome và Microsoft Edge); và <strong>MiniMax</strong> hạn chế năng lực phân tích mã trên mô hình M4 kèm trì hoãn phát hành trọng số.</li>
   </ul>
 </section>
 
@@ -225,16 +237,21 @@ openssl s_client -connect "$STAGING_HOST:443" -groups X25519MLKEM768 &lt;/dev/nu
 <section class="an-sec">
   <h2 id="confidence">5. Độ tin cậy &amp; các điểm chưa công bố</h2>
   <ul>
-    <li><strong>Đã xác minh trực tiếp:</strong> Toàn bộ nội dung về việc phát hiện độc lập trên mô hình chưa phát hành, tính chất toán học có sẵn, việc không ảnh hưởng NIST PQC, việc tách biệt với loạt bài lattice của Anthropic, mốc chuyển đổi H1 2027 và trích dẫn Shafi Goldwasser được lấy trực tiếp từ tuyên bố chung trên <code>anthropic.com</code> (05/12/2026).</li>
-    <li><strong>Điểm cố ý giữ kín:</strong> Anthropic và OpenAI không công bố thuật toán mật mã truyền thống cụ thể nào bị ảnh hưởng, phương pháp phát hiện hay mốc thời gian chi tiết, nhằm tránh tạo lợi thế cho kẻ tấn công trước khi hạ tầng kịp chuyển đổi.</li>
-    <li><strong>Lưu ý đọc nguồn chính phủ:</strong> Các link dẫn tới thông báo ngày 02/12/2026 của NSA và CISA được gắn trực tiếp trong bài gốc của Anthropic (một số hệ thống tường lửa CDN của cơ quan chính phủ Mỹ chặn bot/CLI tự động).</li>
+    <li><strong>Đã xác minh trực tiếp:</strong> Toàn bộ nội dung tuyên bố chung (<code>anthropic.com</code>, 05/12/2026), bản cập nhật <strong>Usage Policy</strong> &amp; <strong>Claude Changelog</strong> về rào chắn phân tích mã (08/12/2026), tài liệu <strong>Cyber Verification Program</strong> (cập nhật 09/12/2026), tuyên bố của <strong>NIST</strong> (03/12/2026) và bài tổng hợp của <strong>The Hacker News</strong> (09/12/2026) đã được kiểm chứng trực tiếp.</li>
+    <li><strong>Điểm cố ý giữ kín &amp; thông tin báo chí:</strong> Anthropic và OpenAI không công bố thuật toán mật mã cụ thể, phương pháp phát hiện hay mốc thời gian chi tiết. Các chi tiết bổ sung từ báo chí (NYT/Axios/Reuters được The Hacker News dẫn lại về mốc phát hiện 10-11/2026 và nhánh ECC yếu hơn) chưa được hai phòng lab xác nhận chính thức.</li>
+    <li><strong>Lưu ý đọc nguồn chính phủ:</strong> Các link dẫn tới thông báo ngày 02/12/2026 của NSA và CISA được gắn trực tiếp trong bài gốc của Anthropic (trang CISA trả về HTTP 403 với truy vấn tự động).</li>
   </ul>
 </section>
 
 <section class="an-sec">
   <h2 id="sources">6. Nguồn tham khảo</h2>
   <ul>
+    <li><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic / Claude Changelog - Updates to our Usage Policy and cyber safeguards for cryptanalysis (2026-12-08)</a></li>
+    <li><a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic - Usage Policy / Acceptable Use Policy (hiệu lực 2026-12-08)</a></li>
+    <li><a href="https://support.claude.com/en/articles/14604842-cyber-verification-program" target="_blank" rel="noopener noreferrer">Claude Help Center - Cyber Verification Program (cập nhật 2026-12-09)</a></li>
+    <li><a href="https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html" target="_blank" rel="noopener noreferrer">The Hacker News - Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography (2026-12-09)</a></li>
     <li><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">Anthropic - Joint statement from Anthropic and OpenAI on recent advances in cryptography (2026-12-05)</a></li>
+    <li><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener noreferrer">NIST - Statement on Implications of Recent Research for Cryptographic Security (2026-12-03)</a></li>
     <li><a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">PiraGo Security News - Phân tích kế hoạch Chrome ngừng tin cậy CA ECDSA P-256 &amp; Web PQC (2026-12-03)</a></li>
     <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA - NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation (2026-12-02)</a></li>
     <li><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener noreferrer">CISA - Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (2026-12-02)</a></li>
