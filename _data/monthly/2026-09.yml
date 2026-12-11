@@ -112,15 +112,15 @@ sections:
   rows:
   - name: PHP
     summary:
-      vi: 'Bản 8.5.11 và 8.4.26 (09-24) vá 11 advisory. Đáng chú ý: tràn bộ nhớ heap ở OpenSSL khi gặp chứng chỉ wildcard đặc biệt (CVE-2026-91767), kiểm tra tên miền chứng chỉ sai (CVE-2026-91769), lộ thông tin đăng nhập khi chuyển hướng HTTP (CVE-2026-91766), bỏ qua ACL IPv6 của PHP-FPM (CVE-2026-91768), lỗi Phar, SOAP, MySQLnd. Không thấy báo cáo khai thác.'
-      ja: 8.5.11 および 8.4.26（09-24）で 11 件のアドバイザリが修正されました。主なものは、特殊なワイルドカード証明書に遭遇した際の OpenSSL でのヒープオーバーフロー（CVE-2026-91767）、証明書のドメイン名検証の誤り（CVE-2026-91769）、HTTP リダイレクト時の認証情報漏えい（CVE-2026-91766）、PHP-FPM の IPv6 ACL バイパス（CVE-2026-91768）、Phar・SOAP・MySQLnd の不具合です。悪用の報告は確認されていません。
+      vi: '8.5.11 / 8.4.26 (09-24) vá 11 lỗi: OpenSSL wildcard heap overflow (CVE-2026-91767), sai check domain (CVE-2026-91769), lộ credential HTTP redirect (CVE-2026-91766), lách IPv6 ACL PHP-FPM (CVE-2026-91768), Phar/SOAP/MySQLnd. Chưa thấy khai thác.'
+      ja: '8.5.11 / 8.4.26（09-24）で 11 件修正: OpenSSL ワイルドカード証明書のヒープオーバーフロー（CVE-2026-91767）、ドメイン検証誤り（CVE-2026-91769）、HTTP リダイレクト時の認証情報漏えい（CVE-2026-91766）、PHP-FPM IPv6 ACL 回避（CVE-2026-91768）、Phar/SOAP/MySQLnd。悪用未確認。'
     sev: high
     impact:
       vi: Ứng dụng PHP dùng OpenSSL/HTTP stream/SOAP/Phar, PHP-FPM giới hạn client bằng <code>listen.allowed_clients</code>.
-      ja: OpenSSL/HTTP ストリーム/SOAP/Phar を使用する PHP アプリケーション、<code>listen.allowed_clients</code> でクライアントを制限している PHP-FPM。
+      ja: OpenSSL/HTTP stream/SOAP/Phar 使用の PHP アプリ、<code>listen.allowed_clients</code> 使用の PHP-FPM。
     fix:
-      vi: Nâng lên 8.5.11 / 8.4.26 trở lên (nay nên lên bản tháng 10, xem <a href="@home@monthly/2026-10/">báo cáo 10/2026</a>). Chưa xác nhận lỗi nào đã vá cho nhánh 8.3, 8.2.
-      ja: 8.5.11 / 8.4.26 以上に更新してください（現在は 10 月版への更新を推奨、<a href="@home@monthly/2026-10/">10月レポート</a>を参照）。8.3 および 8.2 系で修正済みの脆弱性は確認できていません。
+      vi: Nâng 8.5.11 / 8.4.26+ (nên lên bản 10/2026, xem <a href="@home@monthly/2026-10/">báo cáo 10/2026</a>); 8.3/8.2 chưa rõ.
+      ja: 8.5.11 / 8.4.26+ へ更新（<a href="@home@monthly/2026-10/">10月レポート</a>の最新版推奨）。8.3/8.2 系の修正状況は未確認。
   - name: Node.js
     summary:
       vi: Không có bản vá bảo mật trong tháng 9 (đợt trước 07-29, đợt sau 10-21).
@@ -134,70 +134,98 @@ sections:
       ja: 9 月分として特別な対応は不要です。
   - name: Java
     summary:
-      vi: Không có CPU quý trong tháng 9. Oracle ra bản vá nhỏ ngày 09-15, có 3 bản vá cho Java SE (khai thác từ xa, không cần đăng nhập), chưa rõ CVE và điểm. Các lỗi điểm 10.0 trong đợt này thuộc sản phẩm khác (WebLogic, Access Manager, Forms...), không phải Java SE.
-      ja: 9 月に四半期 CPU はありませんでした。Oracle は 09-15 に小規模な修正を公開し、Java SE 向けに 3 件の修正（リモートから認証なしで悪用可能）が含まれますが、CVE とスコアは不明です。このリリースのスコア 10.0 の脆弱性は他製品（WebLogic、Access Manager、Forms など）のもので、Java SE ではありません。
+      vi: Không có CPU quý; Oracle ra bản vá nhỏ 09-15 gồm 3 lỗi Java SE (khai thác từ xa không cần auth, chưa rõ CVE/CVSS). Các lỗi 10.0 thuộc sản phẩm khác (WebLogic, Access Manager, Forms...), không phải Java SE.
+      ja: 9 月は四半期 CPU なし。09-15 の小規模更新に Java SE 向け修正 3 件（認証不要でリモート悪用可、CVE/スコア不明）。スコア 10.0 の脆弱性は他製品（WebLogic、Access Manager、Forms 等）が対象。
     sev: med
     impact:
-      vi: Oracle JDK/JRE. WebLogic và các sản phẩm Oracle Fusion Middleware nếu có dùng.
-      ja: Oracle JDK/JRE。WebLogic および Oracle Fusion Middleware 製品（使用している場合）。
+      vi: Oracle JDK/JRE; WebLogic và Oracle Fusion Middleware (nếu có dùng).
+      ja: Oracle JDK/JRE、WebLogic や Oracle Fusion Middleware 製品（使用時）。
     fix:
       vi: Theo dõi Oracle CPU tháng 10 (xem <a href="@home@monthly/2026-10/">báo cáo 10/2026</a>).
-      ja: 10 月の Oracle CPU を確認してください（<a href="@home@monthly/2026-10/">10月レポート</a>を参照）。
+      ja: 10 月の Oracle CPU を確認（<a href="@home@monthly/2026-10/">10月レポート</a>参照）。
   - name:
       vi: .NET (gồm ASP.NET Core)
       ja: .NET（ASP.NET Core を含む）
     summary:
-      vi: Patch Tuesday 09-08. <strong>.NET:</strong> vá ở 8.0.31 / 9.0.20 / 10.0.12; có 3 lỗi 8.8 liên quan xử lý file PDB (CVE-2026-69439, -71328, -69522) và lỗi từ chối dịch vụ ASP.NET Core (CVE-2026-69304). Chưa thấy khai thác. <strong>Windows (ngoài phạm vi, chỉ để biết):</strong> 2 lỗi leo thang đặc quyền đang bị khai thác (CVE-2026-81963, -85880) và nhiều lỗi chạy mã từ xa.
-      ja: 09-08 の Patch Tuesday。<strong>.NET:</strong> 8.0.31 / 9.0.20 / 10.0.12 で修正。PDB ファイル処理に関する CVSS 8.8 の 3 件（CVE-2026-69439、-71328、-69522）と、ASP.NET Core のサービス拒否（CVE-2026-69304）があります。悪用は未確認です。<strong>Windows（対象外、参考情報）:</strong> 悪用が確認されている権限昇格 2 件（CVE-2026-81963、-85880）と、多数のリモートコード実行の脆弱性があります。
+      vi: 'Patch Tuesday 09-08: <strong>.NET</strong> vá tại 8.0.31 / 9.0.20 / 10.0.12 gồm 3 lỗi PDB CVSS 8.8 (CVE-2026-69439, -71328, -69522) và DoS ASP.NET Core (CVE-2026-69304). <strong>Windows (tham khảo):</strong> 2 EoP đang bị khai thác (CVE-2026-81963, -85880).'
+      ja: '09-08 Patch Tuesday: <strong>.NET</strong>（8.0.31 / 9.0.20 / 10.0.12）で PDB 処理 CVSS 8.8 の 3 件（CVE-2026-69439、-71328、-69522）と ASP.NET Core DoS（CVE-2026-69304）を修正。<strong>Windows（参考）:</strong> 悪用中 EoP 2 件（CVE-2026-81963、-85880）。'
     sev: high
     impact:
       vi: Ứng dụng .NET 8/9/10 và công cụ build dùng DiaSymReader; máy chủ Windows.
-      ja: .NET 8/9/10 アプリケーション、および DiaSymReader を使用するビルドツール、Windows サーバー。
+      ja: .NET 8/9/10 アプリ、DiaSymReader 使用のビルドツール、Windows サーバー。
     fix:
-      vi: Cập nhật runtime/SDK lên 8.0.31 / 9.0.20 / 10.0.12 trở lên, build lại image container.
-      ja: ランタイム/SDK を 8.0.31 / 9.0.20 / 10.0.12 以上に更新し、コンテナイメージを再ビルドしてください。
+      vi: Cập nhật runtime/SDK lên 8.0.31 / 9.0.20 / 10.0.12+, build lại image container.
+      ja: ランタイム/SDK を 8.0.31 / 9.0.20 / 10.0.12 以上へ更新し、コンテナイメージを再ビルド。
   - name:
-      vi: JavaScript (trình duyệt + npm)
-      ja: JavaScript（ブラウザ + npm）
+      vi: Chrome / Trình duyệt (V8)
+      ja: Chrome / ブラウザ（V8）
     summary:
-      vi: <strong>Chrome:</strong> CVE-2026-87491, lỗi ghi ngoài vùng nhớ ở V8, <strong>đang bị khai thác</strong> (zero-day thứ 7 của 2026), vá ở Chrome 153.0.8010.36 (09-09). Cùng bản có 230 bản vá bảo mật. Các nguồn không thống nhất mức độ (High hay Medium). <strong>npm:</strong> chiến dịch MALFEX, 8 gói độc hại phát tán RAT và mã đánh cắp dữ liệu trên Windows (một nguồn duy nhất).
-      ja: <strong>Chrome:</strong> CVE-2026-87491、V8 の境界外書き込みの脆弱性で、<strong>悪用が確認されています</strong>（2026 年 7 件目のゼロデイ）。Chrome 153.0.8010.36（09-09）で修正されました。同バージョンには 230 件のセキュリティ修正が含まれます。情報源によって重大度の評価が一致していません（High または Medium）。<strong>npm:</strong> MALFEX キャンペーン。Windows 上で RAT と情報窃取コードを配布する 8 件の悪意あるパッケージ（情報源は 1 件のみ）。
+      vi: 'CVE-2026-87491: lỗi ghi ngoài vùng nhớ ở V8, <strong>đang bị khai thác</strong> (zero-day thứ 7 năm 2026), vá ở Chrome 153.0.8010.36 (09-09) cùng 230 bản vá (nguồn đánh giá High/Medium).'
+      ja: 'CVE-2026-87491: V8 の境界外書き込み、<strong>悪用確認済み</strong>（2026 年 7 件目のゼロデイ）。Chrome 153.0.8010.36（09-09）で他 230 件と共に修正（重大度は High/Medium 両説）。'
     sev: high
     impact:
-      vi: Người dùng Chrome, Edge, Brave; ứng dụng Electron/WebView; máy dev và CI cài gói npm.
-      ja: Chrome、Edge、Brave のユーザー、Electron/WebView アプリケーション、npm パッケージをインストールする開発マシンと CI。
+      vi: Người dùng Chrome, Edge, Brave; ứng dụng Electron/WebView.
+      ja: Chrome、Edge、Brave ユーザー、Electron/WebView アプリ。
     fix:
-      vi: Cập nhật trình duyệt và Electron. Dùng lockfile, <code>npm ci</code>, kiểm tra gói mới thêm.
-      ja: ブラウザと Electron を更新してください。lockfile と <code>npm ci</code> を使用し、新規追加されたパッケージを確認してください。
+      vi: Cập nhật trình duyệt (153.x) và Electron lên bản mới nhất.
+      ja: ブラウザ（153.x）および Electron を最新版へ更新。
+  - name:
+      vi: npm (chuỗi cung ứng)
+      ja: npm（サプライチェーン）
+    summary:
+      vi: 'Chiến dịch <code>MALFEX</code> (một nguồn báo cáo): 8 gói npm độc hại phát tán RAT và mã đánh cắp dữ liệu nhắm vào môi trường Windows.'
+      ja: '<code>MALFEX</code> キャンペーン（単一情報源）: Windows 環境を標的とし RAT と情報窃取コードを配布する悪意ある npm パッケージ 8 件。'
+    sev: high
+    impact:
+      vi: Máy dev Windows và pipeline CI/CD cài gói npm.
+      ja: npm パッケージを導入する Windows 開発端末および CI/CD。
+    fix:
+      vi: Dùng lockfile, <code>npm ci</code>, rà soát các gói mới thêm vào dự án.
+      ja: lockfile と <code>npm ci</code> を使用し、新規追加パッケージを確認。
 - title:
     vi: 3. Framework
     ja: 3. フレームワーク
   type: component
   rows:
-  - name: Next.js
+  - name:
+      vi: Next.js (RCE next/og)
+      ja: Next.js（next/og RCE）
     summary:
-      vi: '<strong>CVE-2026-94545</strong> (09-22, CVSS 9.5): chiếm quyền server từ xa qua <code>ImageResponse</code> của <code>next/og</code> khi dữ liệu người dùng đi vào nội dung SVG. Ngày 09-30 có thêm 7 advisory: SSRF qua Image Optimization (CVE-2026-94483, 8.3), lẫn cache <code>use cache</code> (CVE-2026-103004, -94544), ghi đè/nhiễm cache ISR/SSG (CVE-2026-94543, -94484), lộ dữ liệu qua MCP endpoint của <code>next dev</code> (CVE-2026-94486).'
-      ja: '<strong>CVE-2026-94545</strong>（09-22、CVSS 9.5）: ユーザーデータが SVG コンテンツに入る場合、<code>next/og</code> の <code>ImageResponse</code> 経由でサーバーをリモートから乗っ取れます。09-30 にさらに 7 件のアドバイザリが公開されました: Image Optimization 経由の SSRF（CVE-2026-94483、8.3）、<code>use cache</code> のキャッシュ混同（CVE-2026-103004、-94544）、ISR/SSG キャッシュの上書き/汚染（CVE-2026-94543、-94484）、<code>next dev</code> の MCP エンドポイント経由のデータ漏えい（CVE-2026-94486）。'
+      vi: '<strong>CVE-2026-94545</strong> (09-22, CVSS 9.5): RCE qua <code>ImageResponse</code> của <code>next/og</code> khi dữ liệu người dùng đi vào nội dung SVG.'
+      ja: '<strong>CVE-2026-94545</strong>（09-22、CVSS 9.5）: ユーザー入力が SVG に渡る場合、<code>next/og</code> の <code>ImageResponse</code> 経由で RCE が可能。'
     sev: crit
     impact:
-      vi: Next.js 16.2.0 đến trước 16.3.6 dùng <code>next/og</code> trên Node.js (không phải Edge). Các lỗi cache/SSRF ảnh hưởng 15.x và 16.x, chủ yếu tự host.
-      ja: Node.js（Edge ではない）上で <code>next/og</code> を使用する Next.js 16.2.0 以上 16.3.6 未満。キャッシュ/SSRF の脆弱性は 15.x および 16.x に影響し、主にセルフホスト環境が対象です。
+      vi: Next.js 16.2.0 đến trước 16.3.6 dùng <code>next/og</code> trên Node.js (không phải Edge).
+      ja: Node.js（非 Edge）で <code>next/og</code> を使用する Next.js 16.2.0 以上 16.3.6 未満。
     fix:
-      vi: Nâng lên 16.3.6 trở lên cho lỗi RCE. Các lỗi 09-30 cần 16.3.8 / 15.5.27 (một số số hiệu chưa xác nhận); nên lên thẳng bản tháng 10 (16.4.1 / 15.5.28).
-      ja: RCE については 16.3.6 以上にアップグレードしてください。09-30 の脆弱性には 16.3.8 / 15.5.27 が必要です（一部のバージョン番号は未確認）。10 月版（16.4.1 / 15.5.28）への直接更新を推奨します。
+      vi: Nâng lên 16.3.6+ (khuyến nghị lên thẳng 16.4.1 theo bản 10/2026).
+      ja: 16.3.6+ へ更新（10 月版の 16.4.1 への直接更新を推奨）。
+  - name:
+      vi: Next.js (SSRF & Cache 09-30)
+      ja: Next.js（SSRF・キャッシュ 09-30）
+    summary:
+      vi: 'Đợt 09-30 (7 advisory): Image Optimization SSRF (CVE-2026-94483, 8.3), lẫn <code>use cache</code> (CVE-2026-103004, -94544), nhiễm cache ISR/SSG (CVE-2026-94543, -94484), lộ dữ liệu <code>next dev</code> MCP (CVE-2026-94486).'
+      ja: '09-30 の 7 件: Image Optimization SSRF（CVE-2026-94483、8.3）、<code>use cache</code> 混同（CVE-2026-103004、-94544）、ISR/SSG キャッシュ汚染（CVE-2026-94543、-94484）、<code>next dev</code> MCP 漏えい（CVE-2026-94486）。'
+    sev: high
+    impact:
+      vi: Next.js 15.x và 16.x (chủ yếu triển khai tự host).
+      ja: Next.js 15.x / 16.x（主にセルフホスト環境）。
+    fix:
+      vi: Nâng 16.3.8 / 15.5.27 (một số chưa xác nhận); nên lên thẳng 16.4.1 / 15.5.28.
+      ja: 16.3.8 / 15.5.27 へ更新（一部未確認）。16.4.1 / 15.5.28 推奨。
   - name:
       vi: Spring Boot (Tomcat, Netty, Jackson đi kèm)
       ja: Spring Boot（同梱の Tomcat、Netty、Jackson）
     summary:
-      vi: 'Không có CVE mới của Spring Boot/Framework trong tháng 9. Phụ thuộc đi kèm: <strong>Tomcat</strong> CVE-2026-76183 (bỏ qua ràng buộc bảo mật WebSocket, CVSS 9.8) và CVE-2026-86350 (lộ header HTTP/2 giữa các request, 9.1); <strong>Netty</strong> 23 advisory vá ở 4.1.138.Final (HTTP/2, request smuggling); <strong>Jackson</strong> 4 lỗi từ chối dịch vụ (vá ở 2.18.11 / 2.21.7).'
-      ja: '9 月に Spring Boot/Framework の新しい CVE はありません。同梱される依存関係: <strong>Tomcat</strong> CVE-2026-76183（WebSocket のセキュリティ制約バイパス、CVSS 9.8）および CVE-2026-86350（リクエスト間での HTTP/2 ヘッダー漏えい、9.1）、<strong>Netty</strong> 23 件のアドバイザリが 4.1.138.Final で修正（HTTP/2、リクエストスマグリング）、<strong>Jackson</strong> サービス拒否 4 件（2.18.11 / 2.21.7 で修正）。'
+      vi: 'Không có CVE Spring Boot mới; lỗi từ thư viện đi kèm: <strong>Tomcat</strong> CVE-2026-76183 (lách WebSocket, 9.8), CVE-2026-86350 (lộ header HTTP/2, 9.1); <strong>Netty</strong> 23 lỗi HTTP/2 &amp; smuggling (4.1.138.Final); <strong>Jackson</strong> 4 lỗi DoS (2.18.11 / 2.21.7).'
+      ja: 'Spring Boot 本体の新規 CVE なし。同梱依存関係: <strong>Tomcat</strong> CVE-2026-76183（WebSocket 制約回避、9.8）と CVE-2026-86350（HTTP/2 ヘッダー漏えい、9.1）、<strong>Netty</strong> 23 件（4.1.138.Final）、<strong>Jackson</strong> DoS 4 件（2.18.11 / 2.21.7）。'
     sev: high
     impact:
-      vi: Ứng dụng Spring Boot (kể cả bản hết hỗ trợ) dùng Tomcat nhúng, WebSocket, HTTP/2 hoặc Netty (WebFlux).
-      ja: 組み込み Tomcat、WebSocket、HTTP/2、または Netty（WebFlux）を使用する Spring Boot アプリケーション（サポート終了版を含む）。
+      vi: App Spring Boot (cả bản EOL) dùng Tomcat nhúng, WebSocket, HTTP/2 hoặc Netty (WebFlux).
+      ja: 組込 Tomcat、WebSocket、HTTP/2、Netty（WebFlux）利用の Spring Boot（EOL 版含む）。
     fix:
-      vi: Nâng Tomcat lên 10.1.60 / 9.0.122, Netty lên 4.1.138.Final, Jackson lên 2.18.11 / 2.21.7. Scanner (OSV/GHSA) có thể thiếu phạm vi phiên bản của Netty.
-      ja: Tomcat を 10.1.60 / 9.0.122、Netty を 4.1.138.Final、Jackson を 2.18.11 / 2.21.7 にアップグレードしてください。スキャナー（OSV/GHSA）では Netty のバージョン範囲が不足している場合があります。
+      vi: Nâng Tomcat 10.1.60 / 9.0.122, Netty 4.1.138.Final, Jackson 2.18.11 / 2.21.7 (OSV/GHSA có thể sót Netty).
+      ja: Tomcat 10.1.60 / 9.0.122、Netty 4.1.138.Final、Jackson 2.18.11 / 2.21.7 へ更新（OSV/GHSA は Netty 漏れ注意）。
   - name: Laravel
     summary:
       vi: 'CVE-2026-102279 (09-10, CVSS 3.1): XSS ở trang debug khi bật <code>APP_DEBUG</code>, kích hoạt khi rê chuột vào tooltip.'
@@ -260,15 +288,15 @@ sections:
       ja: 対応は不要です。Google が修正済みです（SOAR は 6.3.85 以上に自動アップグレード、Application Integration は 6 月に修正）。
   - name: GCP
     summary:
-      vi: 'GCP-2026-060 và -062 (09-04, 09-11): nhiều lỗi Slurm (CVE-2026-65107...). GCP-2026-066 (09-28, CVE-2026-81375): đọc file nội bộ qua Email Task (đã vá 06-30). GCP-2026-059 (09-04): thiếu kiểm tra quyền ở HTTP Connector (đã vá từ 12/2025).'
-      ja: 'GCP-2026-060 および -062（09-04、09-11）: Slurm の複数の脆弱性（CVE-2026-65107 ほか）。GCP-2026-066（09-28、CVE-2026-81375）: Email Task 経由の内部ファイル読み取り（06-30 に修正済み）。GCP-2026-059（09-04）: HTTP Connector の権限確認不足（2025 年 12 月に修正済み）。'
+      vi: 'GCP-2026-060/-062 (09-04, 09-11): nhiều lỗi Slurm (CVE-2026-65107...). GCP-2026-066 (09-28, CVE-2026-81375): đọc file nội bộ Email Task (vá 06-30). GCP-2026-059 (09-04): lỗi quyền HTTP Connector (vá 12/2025).'
+      ja: 'GCP-2026-060/-062（09-04、09-11）: Slurm の複数脆弱性（CVE-2026-65107 等）。GCP-2026-066（09-28、CVE-2026-81375）: Email Task 内部ファイル読取（06-30 修正済）。GCP-2026-059（09-04）: HTTP Connector 権限不備（12/2025 修正済）。'
     sev: high
     impact:
       vi: Cluster Toolkit, Cluster Director; Application Integration; Integration Connectors
       ja: Cluster Toolkit、Cluster Director、Application Integration、Integration Connectors
     fix:
       vi: 'Cluster Toolkit: xem bản tin sản phẩm. Còn lại không cần làm gì.'
-      ja: 'Cluster Toolkit: 製品のセキュリティ情報を確認してください。それ以外は対応不要です。'
+      ja: 'Cluster Toolkit: 製品のセキュリティ情報を確認。それ以外は対応不要。'
   - name: GCP
     summary:
       vi: 'GCP-2026-061 (09-09): lỗi containerd khi khôi phục container từ checkpoint không tin cậy.'
@@ -282,15 +310,15 @@ sections:
       ja: デフォルトのクラスターは対応不要です。
   - name: AWS
     summary:
-      vi: '2026-107-AWS (09-10, CVE-2026-89049): SSM Agent cho phép port forwarding tới endpoint metadata và lấy credentials IAM của instance. 2026-112 (09-14, CVE-2026-86830): TEAM for IAM Identity Center cấp quyền cao ngoài ý muốn.'
-      ja: '2026-107-AWS（09-10、CVE-2026-89049）: SSM Agent でメタデータエンドポイントへのポートフォワーディングが可能となり、インスタンスの IAM 認証情報を取得できます。2026-112（09-14、CVE-2026-86830）: TEAM for IAM Identity Center が意図しない高い権限を付与します。'
+      vi: '2026-107-AWS (09-10, CVE-2026-89049): SSM Agent cho port forwarding tới metadata để lấy IAM credentials. 2026-112 (09-14, CVE-2026-86830): TEAM for IAM Identity Center cấp dư quyền ngoài ý muốn.'
+      ja: '2026-107-AWS（09-10、CVE-2026-89049）: SSM Agent でメタデータへポート転送し IAM 認証情報を取得可能。2026-112（09-14、CVE-2026-86830）: TEAM for IAM Identity Center が意図せず高権限を付与。'
     sev: high
     impact:
       vi: EC2/máy dùng SSM Agent dưới 3.3.4851.0; TEAM dưới 1.5.1
-      ja: SSM Agent 3.3.4851.0 未満を使用する EC2/マシン、TEAM 1.5.1 未満
+      ja: SSM Agent 3.3.4851.0 未満の EC2/マシン、TEAM 1.5.1 未満
     fix:
       vi: Nâng SSM Agent / TEAM; giới hạn <code>ssm:StartSession</code> trong lúc chờ.
-      ja: SSM Agent / TEAM をアップグレードし、それまでの間は <code>ssm:StartSession</code> を制限してください。
+      ja: SSM Agent / TEAM を更新、それまで <code>ssm:StartSession</code> を制限。
   - name: AWS
     summary:
       vi: '2026-113-AWS (09-16, CVE-2026-86831): EKS Network Policy Agent trộn lẫn pod trùng tên giữa namespace, có thể lách NetworkPolicy.'
@@ -304,15 +332,15 @@ sections:
       ja: agent を 1.4.0、VPC CNI アドオンを 1.22.4 にアップグレードしてください。
   - name: AWS
     summary:
-      vi: 'Lỗi ở SDK/thư viện: 2026-114 (IoT SDK for Python, không kiểm tra hostname chứng chỉ); 2026-115 (Amazon Connect Salesforce Lambda, thiếu kiểm tra quyền); 2026-106 (Deep Java Library); 2026-119 (GluonTS chạy lệnh từ model); 2026-117 (Kiro IDE); 2026-104 và -101 (postgres-mcp-server); 2026-118 (pgcollection, tự build).'
-      ja: 'SDK/ライブラリの脆弱性: 2026-114（IoT SDK for Python、証明書のホスト名を検証しない）、2026-115（Amazon Connect Salesforce Lambda、権限確認の不足）、2026-106（Deep Java Library）、2026-119（GluonTS がモデルからコマンドを実行）、2026-117（Kiro IDE）、2026-104 および -101（postgres-mcp-server）、2026-118（pgcollection、自前ビルド）。'
+      vi: 'SDK/thư viện: 2026-114 (IoT SDK Python, bỏ qua hostname TLS); 2026-115 (Connect Salesforce Lambda, thiếu quyền); 2026-106 (Deep Java Library); 2026-119 (GluonTS chạy lệnh); 2026-117 (Kiro IDE); 2026-104/-101 (postgres-mcp-server); 2026-118 (pgcollection).'
+      ja: 'SDK/ライブラリ: 2026-114（IoT SDK Python、TLS ホスト名未検証）、2026-115（Connect Salesforce Lambda、権限不備）、2026-106（Deep Java Library）、2026-119（GluonTS コマンド実行）、2026-117（Kiro IDE）、2026-104/-101（postgres-mcp-server）、2026-118（pgcollection）。'
     sev: high
     impact:
-      vi: Dự án dùng các SDK/công cụ tương ứng. RDS/Aurora không bị ảnh hưởng bởi 2026-118.
-      ja: 該当する SDK/ツールを使用するプロジェクト。RDS/Aurora は 2026-118 の影響を受けません。
+      vi: Dự án dùng các SDK/công cụ tương ứng. RDS/Aurora không bị 2026-118.
+      ja: 該当 SDK/ツール使用プロジェクト。RDS/Aurora は 2026-118 対象外。
     fix:
       vi: Cập nhật từng thư viện theo bản tin.
-      ja: 各セキュリティ情報に従って、ライブラリごとに更新してください。
+      ja: 各セキュリティ情報に従って更新。
   - name: AWS
     summary:
       vi: Các bản tin còn lại (2026-099 đến 2026-119, gồm EFS CSI driver, ion-java, OpenSearch Dashboards, Go SDK v2, projen, JDBC Wrapper, s2n-quic...). AWS không nêu mức độ nên cột này là đánh giá tạm.

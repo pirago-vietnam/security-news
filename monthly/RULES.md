@@ -18,7 +18,7 @@ redirect_from:
 - Header, Footer, thẻ tóm tắt ở `index.html` / `ja/index.html` tự lặp theo `_data/monthly/*`: **không cần sửa tay** khi thêm tháng mới. Tháng mới nhất tự nhận badge "Mới".
 
 ## 2. Tiêu chuẩn nội dung
-- Nội dung trình bày dạng bảng rõ ràng, tóm tắt dễ hiểu cho kỹ sư và quản lý dự án.
+- Nội dung trình bày dạng bảng rõ ràng, tóm tắt dễ hiểu cho kỹ sư và quản lý dự án. **Mỗi dòng bảng (`task`, `summary`, `impact`, `fix`) phải viết ngắn gọn, súc tích, tối đa khoảng 3 dòng hiển thị** (khoảng 180-260 ký tự cho `summary`/`task`, 80-130 ký tự cho `impact`/`fix`); nếu một nhóm có quá nhiều mục lớn, tách thành 2 dòng riêng thay vì dồn vào một ô dài, vẫn giữ đủ mã CVE/KEV, phiên bản vá, hạn xử lý và link phân tích.
 - Section `type: actions | component | provider` tạo bảng với các cột **Mức độ** (`sev`: `crit`, `high`, `med`, `low`), **Ảnh hưởng tới hệ thống nào** (`impact`), **Cách xử lý / Cần làm gì** (`fix`). Section `type: list` tạo danh sách (ghi chú độ tin cậy, nguồn tham khảo).
 - Cột **Hạn đề xuất** (`due`) trong bảng `type: actions` phải ghi cụ thể thời điểm cần làm (ví dụ: `Ngay lập tức`, `Trước DD-MM-YYYY`, `Trước khi deploy...`, `Sau khi có bản vá...`); tránh ghi chung chung như `Trong tuần` hay `Trong tháng`.
 - Mọi trường văn bản phải có đủ cả `vi` và `ja` (riêng `name` có thể là chuỗi dùng chung). Cho phép HTML trong nội dung; link nội bộ dùng tiền tố `@home@`, ví dụ `<a href="@home@monthly/2026-10/">`.

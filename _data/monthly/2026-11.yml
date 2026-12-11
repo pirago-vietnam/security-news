@@ -156,15 +156,15 @@ sections:
   type: actions
   rows:
   - task:
-      vi: 'Vá <strong>RabbitMQ</strong> lên <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> (lỗi <strong>GHSA-cfvg-5q96-8mhm</strong>, CVSS 4.0: 9.1, OAuth2 quản trị), hoặc tạm gỡ <code>management.oauth_client_secret</code> / đặt xác thực trước cổng quản trị. Xem <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">phân tích</a>'
-      ja: '<strong>RabbitMQ</strong> を <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> へ更新（<strong>GHSA-cfvg-5q96-8mhm</strong>、CVSS 4.0: 9.1、管理 OAuth2）、困難時は <code>management.oauth_client_secret</code> 削除または管理ポート前で認証強制（<a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">分析</a>）'
+      vi: 'Vá <strong>RabbitMQ</strong> lên <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> (<strong>GHSA-cfvg-5q96-8mhm</strong>, CVSS 4.0: 9.1), hoặc gỡ <code>management.oauth_client_secret</code> / bật auth trước cổng quản trị. <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">Phân tích</a>'
+      ja: '<strong>RabbitMQ</strong> を <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> へ更新（<strong>GHSA-cfvg-5q96-8mhm</strong>、9.1）、または <code>management.oauth_client_secret</code> 削除・管理ポート認証強制。（<a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">分析</a>）'
     sev: crit
     due:
       vi: Ngay lập tức (nếu bật OAuth2 quản trị với client secret)
       ja: 即時（管理UIで OAuth2＋クライアントシークレット利用時）
   - task:
-      vi: 'Vá <strong>Ruby</strong> lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong> (<strong>CVE-2026-132825</strong> / ruby2ßhell; nâng nhánh &le; 3.2 EOL) và cập nhật GitLab/Mastodon/Discourse/Chatwoot; tạm thời chặn charset <code>iso-8859-</code>/<code>windows-125</code> ở WAF/nginx. Xem <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">phân tích</a>'
-      ja: '<strong>Ruby</strong> を <strong>3.3.14 / 3.4.13 / 4.0.10</strong> へ更新（<strong>CVE-2026-132825</strong> / ruby2ßhell、3.2以前は EOL）および GitLab/Mastodon/Discourse/Chatwoot 更新；暫定で WAF/nginx により <code>iso-8859-</code>/<code>windows-125</code> を遮断（<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>）'
+      vi: 'Vá <strong>Ruby</strong> lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong> (<strong>CVE-2026-132825</strong> / ruby2ßhell; nâng &le; 3.2 EOL) &amp; GitLab/Mastodon/Discourse; tạm chặn <code>iso-8859-/windows-125</code>. <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">Phân tích</a>'
+      ja: '<strong>Ruby</strong> を <strong>3.3.14 / 3.4.13 / 4.0.10</strong> へ更新（<strong>CVE-2026-132825</strong>、3.2以前は EOL）＋ GitLab 等更新；暫定で <code>iso-8859-/windows-125</code> 遮断。（<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>）'
     sev: crit
     due:
       vi: Ngay lập tức (ưu tiên Rails/Sinatra mở internet)
@@ -191,8 +191,8 @@ sections:
       vi: Ngay lập tức
       ja: 即時対応
   - task:
-      vi: 'Nâng cấp <strong>Spring Security</strong> lên <strong>7.1.3 / 7.0.9 / 7.2.0</strong> (vá <strong>CVE-2026-59273</strong>) và <strong>Spring Boot</strong> lên <strong>4.1.3 / 4.0.10 / 4.2.0</strong> (vá thêm <strong>CVE-2026-59414</strong> bypass phân quyền <code>EndpointRequest</code>/<code>PathRequest</code>). Xem <a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">59273</a> · <a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">59414</a>'
-      ja: '<strong>Spring Security</strong> を <strong>7.1.3 / 7.0.9 / 7.2.0</strong>（<strong>CVE-2026-59273</strong>）、<strong>Spring Boot</strong> を <strong>4.1.3 / 4.0.10 / 4.2.0</strong>（<strong>CVE-2026-59414</strong> 認可バイパスも修正）へ更新（<a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">59273</a> · <a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">59414</a>）'
+      vi: 'Nâng <strong>Spring Security</strong> lên <strong>7.1.3 / 7.0.9 / 7.2.0</strong> (<strong>CVE-2026-59273</strong>) và <strong>Spring Boot</strong> lên <strong>4.1.3 / 4.0.10 / 4.2.0</strong> (<strong>CVE-2026-59414</strong>). Xem <a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">59273</a> · <a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">59414</a>'
+      ja: '<strong>Spring Security</strong> <strong>7.1.3 / 7.0.9 / 7.2.0</strong>（<strong>CVE-2026-59273</strong>）、<strong>Spring Boot</strong> <strong>4.1.3 / 4.0.10 / 4.2.0</strong>（<strong>CVE-2026-59414</strong>）へ更新。（<a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">59273</a> · <a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">59414</a>）'
     sev: crit
     due:
       vi: Ngay khi có thể (ưu tiên dự án bind <code>ELRequestMatcher</code>)
@@ -205,12 +205,19 @@ sections:
       vi: Ngay lập tức (đã có bản vá từ 19-11-2026)
       ja: 即時（2026-11-19 修正版公開済み）
   - task:
-      vi: 'Vá <strong>DB engines</strong> ("Narrow Grants, Wide Engines"): <strong>Oracle DB</strong> (CSPU 11/2026) + <strong>ORDS</strong> (&gt;26.2.1, chặn lộ internet); <strong>MySQL 26.7.x</strong> (&gt;26.7.1); <strong>PostgreSQL</strong> (18.7/17.12/16.16/15.20/14.25); <strong>ClickHouse</strong> (khóa tạo bảng tạm &amp; <code>format_binary_max_string_size</code>). Xem <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">phân tích</a>'
-      ja: '<strong>DBエンジン</strong>更新：<strong>Oracle DB</strong>（11月 CSPU）＋ <strong>ORDS</strong>（26.2.1超、外部非公開）、<strong>MySQL 26.7.x</strong>（26.7.1超）、<strong>PostgreSQL</strong>（18.7〜14.25）、<strong>ClickHouse</strong>（一時テーブル・設定制限）。<a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">分析</a>参照'
+      vi: 'Vá <strong>Oracle DB</strong> (CSPU 11/2026) &amp; <strong>ORDS</strong> (&gt;26.2.1, chặn lộ internet) cho chuỗi RCE "Narrow Grants". <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">Phân tích</a>'
+      ja: '<strong>Oracle DB</strong>（11月 CSPU）＋ <strong>ORDS</strong>（26.2.1超、外部非公開化）を更新（Narrow Grants RCE）。<a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">分析</a>'
     sev: crit
     due:
-      vi: Ngay lập tức với ORDS/Oracle DB; MySQL/ClickHouse trước 26-11-2026
-      ja: 公開 ORDS・Oracle DB は即時、MySQL・ClickHouse は 2026-11-26 まで
+      vi: Ngay lập tức (ưu tiên ORDS mở internet)
+      ja: 即時（外部公開 ORDS を最優先）
+  - task:
+      vi: 'Vá <strong>MySQL 26.7.x</strong> (&gt;26.7.1) &amp; <strong>ClickHouse</strong> (thu hồi tạo bảng tạm, khóa <code>format_binary_max_string_size</code>). <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">Phân tích</a>'
+      ja: '<strong>MySQL 26.7.x</strong>（26.7.1超）更新、<strong>ClickHouse</strong> 一時テーブル剥奪・<code>format_binary_max_string_size</code> 固定。<a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">分析</a>'
+    sev: crit
+    due:
+      vi: Trước 26-11-2026
+      ja: 2026-11-26 まで
   - task:
       vi: 'Nâng cấp <strong>Apache HTTP Server</strong> lên <strong>2.4.71+</strong> (vá RCE <strong>CVE-2026-119618</strong> trong <code>mod_http2</code>) hoặc tạm tắt <code>mod_http2</code>. Xem <a href="@home@featured/vulnerabilities/apache-cve-2026-119618/analysis/">phân tích</a>'
       ja: '<strong>Apache HTTP Server</strong> を <strong>2.4.71+</strong> へ更新（<code>mod_http2</code> RCE <strong>CVE-2026-119618</strong>）、困難時は <code>mod_http2</code> を無効化（<a href="@home@featured/vulnerabilities/apache-cve-2026-119618/analysis/">分析</a>）'
@@ -310,36 +317,36 @@ sections:
       vi: Trước 30-11-2026
       ja: 2026-11-30 まで
   - task:
-      vi: 'Rà soát chuỗi cung ứng <strong>Maven/Gradle</strong> (tìm <code>io.github.leetcrunch:scribejava-core</code>, <code>org.mvnpm:posthog-node</code> 4.18.1 trong tree &amp; cache, chạy <code>osv-scanner scan source -r .</code>, bật checksum/PGP/dependency verification &amp; <code>mirrorOf *</code>)'
-      ja: '<strong>Maven/Gradle</strong> サプライチェーン点検（依存木・キャッシュ内の <code>io.github.leetcrunch:scribejava-core</code>・<code>org.mvnpm:posthog-node</code> 4.18.1 確認、<code>osv-scanner scan source -r .</code> 実行、チェックサム/PGP/依存検証と <code>mirrorOf *</code> 有効化）'
+      vi: 'Rà soát <strong>Maven/Gradle</strong> (<code>io.github.leetcrunch:scribejava-core</code>, <code>org.mvnpm:posthog-node</code> 4.18.1), chạy <code>osv-scanner</code>, bật checksum/PGP &amp; <code>mirrorOf *</code>'
+      ja: '<strong>Maven/Gradle</strong>（<code>io.github.leetcrunch:scribejava-core</code>・<code>org.mvnpm:posthog-node</code> 4.18.1）点検、<code>osv-scanner</code>、checksum/PGP・<code>mirrorOf *</code> 有効化'
     sev: med
     due:
       vi: Trước 30-11-2026 (kiểm tra ngay trên các repo Java)
       ja: 2026-11-30 まで（Java リポジトリは即時確認）
   - task:
-      vi: 'Nếu dùng <strong>1Password</strong>: kiểm tra thông báo chính thức từ 1Password và cảnh giác phishing nhắm vào email đăng nhập / link mời / khôi phục (không cần đổi Master Password); đồng thời siết bảo mật GitHub &amp; CI/CD nội bộ (passkey/2FA cứng, branch protection, giới hạn quyền push)'
-      ja: '<strong>1Password</strong> 利用中の場合：公式通知の有無を確認し、ログインメールや招待/復旧リンクを悪用したフィッシングを警戒（マスターパスワード変更は不要）。併せて自社の GitHub・CI/CD 防御（ハードウェア 2FA/パスキー・ブランチ保護・push 権限制限）を強化'
+      vi: 'Dùng <strong>1Password</strong>: kiểm tra thông báo chính thức &amp; cảnh giác phishing (không cần đổi Master Password); siết 2FA/passkey &amp; branch protection GitHub/CI'
+      ja: '<strong>1Password</strong> 利用時は公式通知確認とフィッシング警戒（マスターPW変更不要）；自社 GitHub/CI のハードウェア 2FA・ブランチ保護を強化'
     sev: high
     due:
       vi: Ngay lập tức (cảnh giác phishing; rà soát GitHub/CI trước 30-11-2026)
       ja: 即時（フィッシング警戒；GitHub/CI 監査は 2026-11-30 まで）
   - task:
-      vi: 'Theo dõi advisory chính thức của <strong>SAP</strong> ("Project Granite", <a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">báo cáo</a>) trước khi tự động nâng cấp SAP SDK/gói; loại bỏ PAT GitHub dài hạn, tách khóa ký mã nguồn và bật FIDO2/branch protection'
-      ja: '<strong>SAP</strong> 公式アドバイザリ（"Project Granite"、<a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">報告</a>）を確認してから SAP SDK 等を更新；長期 GitHub PAT 廃止・署名鍵分離・FIDO2/ブランチ保護を徹底'
+      vi: 'Kiểm tra advisory <strong>SAP</strong> ("Project Granite", <a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">báo cáo</a>) trước khi nâng cấp SAP SDK; bỏ PAT dài hạn, tách khóa ký &amp; bật FIDO2'
+      ja: '<strong>SAP</strong> 公式通知（"Project Granite"、<a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">報告</a>）確認後に SAP SDK 更新；長期 PAT 廃止・署名鍵分離・FIDO2 徹底'
     sev: high
     due:
       vi: Ngay lập tức (trước khi nâng cấp gói SAP; rà soát GitHub trước 05-12-2026)
       ja: 即時（SAP パッケージ更新前；GitHub 監査は 2026-12-05 まで）
   - task:
-      vi: 'Kiểm tra dự án khách hàng Nhật dùng <strong>PLAID KARTE</strong> (nghĩa vụ APPI) và rà soát toàn bộ SaaS đã kết thúc hợp đồng để yêu cầu xóa sạch + cấp xác nhận hủy dữ liệu (bài học Peach Aviation, <a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">báo cáo</a>)'
-      ja: '日本案件での <strong>PLAID KARTE</strong> 利用有無（APPI 対応）を確認し、契約終了済み SaaS のデータ完全消去と削除証明取得を点検（ピーチ事例教訓、<a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">報告</a>）'
+      vi: 'Kiểm tra dự án dùng <strong>PLAID KARTE</strong> (APPI); rà soát SaaS đã hủy hợp đồng để lấy chứng nhận xóa dữ liệu (<a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">báo cáo</a>)'
+      ja: '<strong>PLAID KARTE</strong> 利用有無（APPI）を確認し、解約済み SaaS のデータ完全消去・削除証明取得を点検（<a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">報告</a>）'
     sev: high
     due:
       vi: Trước 05-12-2026 (ngay lập tức với dự án dùng KARTE)
       ja: 2026-12-05 まで（KARTE 利用案件は即時）
   - task:
-      vi: 'Với sự cố <strong>Microsoft 365</strong> (<code>EX1550543</code>/<code>MO1550821</code>): rà soát tenant bị ảnh hưởng 12–13/11 để nộp yêu cầu SLA credit và cảnh giác phishing mạo danh <code>EX1550543</code>. Xem <a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">báo cáo</a>'
-      ja: '<strong>Microsoft 365</strong> 障害（<code>EX1550543</code>/<code>MO1550821</code>）：11/12〜13の影響テナントで SLA クレジットを申請し、<code>EX1550543</code> 悪用フィッシングに警戒（<a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">報告</a>）'
+      vi: 'Sự cố <strong>M365</strong> (<code>EX1550543</code>/<code>MO1550821</code>): rà soát tenant bị ảnh hưởng 12-13/11 để nộp SLA credit &amp; cảnh giác phishing. <a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">Báo cáo</a>'
+      ja: '<strong>M365</strong>（<code>EX1550543</code>/<code>MO1550821</code>）：11/12-13 影響テナントの SLA クレジット申請とフィッシング警戒。（<a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">報告</a>）'
     sev: med
     due:
       vi: Trước 31-12-2026 (hạn nộp yêu cầu SLA credit)
@@ -392,22 +399,22 @@ sections:
   - name: Google Chrome &amp; Chromium
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-134401</strong> (Critical, CVSS 9.6 CISA-ADP, CWE-20 ở <em>Variations</em>): thực thi mã ngoài sandbox qua HTML độc hại; nối tiếp Chrome 158 (204 lỗi) và zero-day <strong>CVE-2026-125350</strong> (XML).'
-      ja: '<strong>CVE-2026-134401</strong>（Critical、CVSS 9.6 CISA-ADP、<em>Variations</em> の CWE-20）：不正 HTML でサンドボックス外コード実行の恐れ。Chrome 158（204件）およびゼロデイ <strong>CVE-2026-125350</strong> に続く修正。'
+      vi: '<strong>CVE-2026-134401</strong> (CVSS 9.6 CISA-ADP, <em>Variations</em> CWE-20): thoát sandbox qua HTML độc hại; nối tiếp Chrome 158 (204 lỗi) &amp; <strong>CVE-2026-125350</strong>.'
+      ja: '<strong>CVE-2026-134401</strong>（CVSS 9.6 CISA-ADP、<em>Variations</em>）：不正 HTML でサンドボックス脱出。Chrome 158（204件）と <strong>CVE-2026-125350</strong> に続く修正。'
     impact:
-      vi: 'Chrome &lt; <code>158.0.8127.88</code> (Ext &lt; <code>156.0.8078.114</code>), nhân Chromium (Brave đã vá <code>v1.100.59</code>; Edge chờ vá) và headless Chromium.'
-      ja: 'Chrome <code>158.0.8127.88</code> 未満（Ext <code>156.0.8078.114</code> 未満）、Chromium 系（Brave <code>v1.100.59</code> 修正済み、Edge 待ち）、ヘッドレス環境。'
+      vi: 'Chrome &lt; <code>158.0.8127.88</code> (Ext &lt; <code>156.0.8078.114</code>), Chromium (Brave <code>v1.100.59</code> đã vá), headless.'
+      ja: 'Chrome <code>158.0.8127.88</code> 未満（Ext <code>156.0.8078.114</code> 未満）、Chromium 系・ヘッドレス。'
     fix:
-      vi: 'Cập nhật lên <strong>158.0.8127.88/.89</strong> (Ext <strong>156.0.8078.114</strong>, Android <strong>158.0.8127.92</strong>) và <strong>Relaunch</strong>. Xem <a href="@home@featured/vulnerabilities/chrome-cve-2026-134401/analysis/">phân tích</a>.'
-      ja: '<strong>158.0.8127.88/.89</strong>（Ext <strong>156.0.8078.114</strong>、Android <strong>158.0.8127.92</strong>）へ更新し <strong>Relaunch</strong>。<a href="@home@featured/vulnerabilities/chrome-cve-2026-134401/analysis/">分析</a>参照。'
+      vi: 'Cập nhật <strong>158.0.8127.88/.89</strong> (Ext <strong>156.0.8078.114</strong>, Android <strong>158.0.8127.92</strong>) &amp; <strong>Relaunch</strong>. <a href="@home@featured/vulnerabilities/chrome-cve-2026-134401/analysis/">Phân tích</a>'
+      ja: '<strong>158.0.8127.88/.89</strong>（Ext <strong>156.0.8078.114</strong>、Android <strong>.92</strong>）へ更新・<strong>Relaunch</strong>。<a href="@home@featured/vulnerabilities/chrome-cve-2026-134401/analysis/">分析</a>'
   - name: npm (cross-spawn trên Windows)
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-137199</strong> (Critical, CVSS 4.0: 9.2), <strong>CVE-2026-137198</strong> (High) &amp; <strong>CVE-2026-137197</strong> (High, CVSS 8.1), công bố 28–30/11: command/argument injection khi gọi batch file/lệnh qua <code>cmd.exe</code> trên Windows (Linux/macOS không bị).'
-      ja: '<strong>CVE-2026-137199</strong>（Critical、CVSS 4.0: 9.2）、<strong>CVE-2026-137198</strong>（High）、<strong>CVE-2026-137197</strong>（High、CVSS 8.1）、11/28〜30公開：Windows 上で <code>cmd.exe</code> 経由のバッチ/コマンド実行時にコマンド・引数インジェクション（Linux/macOS は対象外）。'
+      vi: '<strong>CVE-2026-137199</strong> (9.2), <strong>CVE-2026-137198</strong> (High) &amp; <strong>CVE-2026-137197</strong> (8.1, 28-30/11): command/argument injection qua <code>cmd.exe</code> trên Windows.'
+      ja: '<strong>CVE-2026-137199</strong>（9.2）、<strong>CVE-2026-137198</strong>（High）、<strong>CVE-2026-137197</strong>（8.1）：Windows <code>cmd.exe</code> 経由のコマンド/引数インジェクション。'
     impact:
-      vi: 'Dự án Node.js/npm chạy trên máy dev hoặc CI/CD runner <strong>Windows</strong> dùng <code>cross-spawn</code> &lt; <code>6.0.8</code> hoặc <code>7.0.0–7.1.0</code>.'
-      ja: '<code>cross-spawn</code> <code>6.0.8</code> 未満または <code>7.0.0〜7.1.0</code> を利用する <strong>Windows</strong> 上の Node.js 開発端末・CI/CD ランナー。'
+      vi: 'Node.js/npm chạy trên dev &amp; CI/CD <strong>Windows</strong> dùng <code>cross-spawn</code> &lt; <code>6.0.8</code> hoặc <code>7.0.0-7.1.0</code>.'
+      ja: '<code>cross-spawn</code> <code>6.0.8</code> 未満・<code>7.0.0-7.1.0</code> の <strong>Windows</strong> 端末・CI/CD。'
     fix:
       vi: 'Nâng cấp <code>cross-spawn</code> lên <strong>6.0.8+</strong> hoặc <strong>7.1.1+</strong> (chạy <code>npm audit fix</code> / cập nhật lockfile).'
       ja: '<code>cross-spawn</code> を <strong>6.0.8+</strong> または <strong>7.1.1+</strong> へ更新（<code>npm audit fix</code> / ロックファイル更新）。'
@@ -422,17 +429,28 @@ sections:
     fix:
       vi: 'Khóa dependency bằng lockfile (<code>npm ci</code>); rà soát nguồn MCP/package trước khi cài; dùng Socket.dev / Dependency Review.'
       ja: 'ロックファイル固定（<code>npm ci</code>）を徹底し、MCP・パッケージ導入前に出所監査や Socket.dev 等で検証。'
-  - name: Ruby (ruby2ßhell)
+  - name: Ruby (ruby2ßhell - Core)
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong> (CVSS 9.8 Red Hat / 8.1 AL / 7.4 NVD): tràn heap 1 byte khi viết hoa/case-fold ký tự <code>ß</code> trong 14 bảng mã 1-byte cũ (<code>ISO-8859-*</code>, <code>Windows-125*</code>; UTF-8 không bị), kèm 6 lỗi String/Regexp khác.'
-      ja: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong>（CVSS 9.8 Red Hat / 8.1 AL / 7.4 NVD）：14種類の旧1バイト文字セット（<code>ISO-8859-*</code>、<code>Windows-125*</code>、UTF-8 は対象外）で <code>ß</code> の大文字化時に1バイトヒープオーバーフロー。他6件の String/Regexp 不具合も修正。'
+      vi: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong> (CVSS 9.8 RH / 8.1 AL): tràn heap 1 byte khi viết hoa <code>ß</code> trong 14 bảng mã 1-byte (<code>ISO-8859-*</code>, <code>Windows-125*</code>) + 6 lỗi khác.'
+      ja: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong>（CVSS 9.8 RH / 8.1 AL）：旧14文字セット（<code>ISO-8859-*</code>、<code>Windows-125*</code>）で <code>ß</code> 大文字化時にヒープ溢れ＋他6件。'
     impact:
-      vi: 'Ruby <code>2.4.0–3.3.13</code>, <code>3.4.0–3.4.12</code>, <code>4.0.0–4.0.9</code> (&le; 3.2 đã EOL); Rails &amp; Sinatra mặc định bị ảnh hưởng qua <code>Rack::MethodOverride</code>; GitLab, Mastodon, Discourse, Chatwoot, OpenProject.'
-      ja: 'Ruby <code>2.4.0〜3.3.13</code>、<code>3.4.0〜3.4.12</code>、<code>4.0.0〜4.0.9</code>（3.2以前は EOL）。Rails・Sinatra は <code>Rack::MethodOverride</code> により既定で影響；GitLab・Mastodon・Discourse・Chatwoot・OpenProject 等。'
+      vi: 'Ruby <code>2.4.0-3.3.13</code>, <code>3.4.0-3.4.12</code>, <code>4.0.0-4.0.9</code> (&le; 3.2 EOL); UTF-8 không bị.'
+      ja: 'Ruby <code>2.4.0-3.3.13</code>、<code>3.4.0-3.4.12</code>、<code>4.0.0-4.0.9</code>（3.2以前は EOL、UTF-8 対象外）。'
     fix:
-      vi: 'Nâng Ruby lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong> (GitLab <code>19.6.1/19.5.8/19.4.10</code>, Discourse <code>2.0.20261119-0203</code>, Mastodon <code>4.7.6+</code>, Chatwoot <code>4.20.1</code>); tạm chặn header <code>Content-Type</code> chứa <code>charset=(iso-8859-|windows-125)</code>. Xem <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">phân tích</a>.'
-      ja: 'Ruby を <strong>3.3.14 / 3.4.13 / 4.0.10</strong>（GitLab <code>19.6.1/19.5.8/19.4.10</code>、Discourse <code>2.0.20261119-0203</code>、Mastodon <code>4.7.6+</code>、Chatwoot <code>4.20.1</code>）へ更新。暫定で <code>charset=(iso-8859-|windows-125)</code> を遮断。<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>参照。'
+      vi: 'Nâng Ruby lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong>; chặn <code>charset=(iso-8859-|windows-125)</code>. <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">Phân tích</a>'
+      ja: '<strong>3.3.14 / 3.4.13 / 4.0.10</strong> へ更新、暫定で <code>charset=(iso-8859-|windows-125)</code> 遮断。<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>'
+  - name: RubyGems &amp; Web Apps (Rails, GitLab)
+    sev: crit
+    summary:
+      vi: '<code>Rack::MethodOverride</code> trong Rails/Sinatra khiến app web Ruby dễ bị kích hoạt <strong>CVE-2026-132825</strong> từ request HTTP mang charset 1-byte.'
+      ja: 'Rails/Sinatra の <code>Rack::MethodOverride</code> により 1バイト文字セット HTTP リクエスト経由で <strong>CVE-2026-132825</strong> が誘発可能。'
+    impact:
+      vi: 'Rails, Sinatra, GitLab, Mastodon, Discourse, Chatwoot, OpenProject dùng Ruby bị lỗi.'
+      ja: '影響 Ruby 上の Rails・Sinatra・GitLab・Mastodon・Discourse・Chatwoot 等。'
+    fix:
+      vi: 'Cập nhật GitLab <code>19.6.1/19.5.8/19.4.10</code>, Discourse <code>2.0.20261119-0203</code>, Mastodon <code>4.7.6+</code>, Chatwoot <code>4.20.1</code>.'
+      ja: 'GitLab <code>19.6.1/19.5.8/19.4.10</code>、Discourse <code>2.0.20261119-0203</code>、Mastodon <code>4.7.6+</code>、Chatwoot <code>4.20.1</code>。'
   - name: PHP Composer
     sev: high
     summary:
@@ -444,17 +462,28 @@ sections:
     fix:
       vi: 'Chạy <code>composer audit</code> để rà soát và nâng cấp các package bị cảnh báo lên bản mới nhất.'
       ja: '<code>composer audit</code> で監査し、警告対象パッケージを最新版へ更新。'
-  - name: Maven &amp; Gradle (Java Supply Chain)
+  - name: Maven &amp; Gradle (Malicious Packages)
     sev: med
     summary:
-      vi: 'Theo thống kê ngày 25-11-2026 (18:10 UTC) từ GitHub Advisories, OSV và OpenSSF <code>malicious-packages</code>, hiện có 2 gói Maven độc hại công khai (đều từ 2025, import vào GitHub 07-2026): <code>io.github.leetcrunch:scribejava-core</code> (<code>MAL-2025-2552</code> / <code>GHSA-9c6j-xrpw-g32x</code>, typosquat <code>com.github.scribejava:scribejava-core</code>, đặt version 8.3.5 cao hơn bản thật 8.3.3, gửi trộm OAuth token vào ngày 15 hằng tháng) và <code>org.mvnpm:posthog-node</code> 4.18.1 (<code>MAL-2025-191470</code> / <code>GHSA-5f38-2pgv-jhg6</code>, sâu npm Sha1-Hulud phát hành lại qua <code>mvnpm</code>, đánh cắp token lên GitHub &amp; cài persistence GitHub Actions). Số lượng feed thấp không đồng nghĩa an toàn: mã độc Java thường chạy lúc build qua Maven/Gradle plugin (<code>./gradlew help</code> đã chạy plugin ở pha cấu hình), annotation processor (trước JDK 23 hoặc khi bật <code>-proc:full</code>), test, dependency confusion theo thứ tự repository và namespace giả dạng <code>io.github.&lt;user&gt;</code>.'
-      ja: '2026年11月25日（18:10 UTC）時点の GitHub Advisories・OSV・OpenSSF <code>malicious-packages</code> 集計では公開済みの悪性 Maven パッケージは2件（いずれも2025年発生、2026年7月 GitHub 取込）：<code>io.github.leetcrunch:scribejava-core</code>（<code>MAL-2025-2552</code> / <code>GHSA-9c6j-xrpw-g32x</code>、<code>com.github.scribejava:scribejava-core</code> のタイポスクワット、正規版 8.3.3 より大きい 8.3.5 を名乗り毎月15日に OAuth 認証情報を窃取）と <code>org.mvnpm:posthog-node</code> 4.18.1（<code>MAL-2025-191470</code> / <code>GHSA-5f38-2pgv-jhg6</code>、<code>mvnpm</code> 経由で再公開された npm ワーム Sha1-Hulud、GitHub へトークン流出・GitHub Actions 永続化）。公開件数が少ない＝安全ではなく、Maven/Gradle プラグイン（<code>./gradlew help</code> でも設定フェーズで実行）、アノテーションプロセッサ（JDK 23 未満や <code>-proc:full</code>）、テスト、リポジトリ順による依存関係混乱、<code>io.github.&lt;user&gt;</code> 類似名前空間が主な攻撃面となります。'
+      vi: '2 gói độc hại (OSV/GitHub): <code>io.github.leetcrunch:scribejava-core</code> (<code>MAL-2025-2552</code>/<code>GHSA-9c6j-xrpw-g32x</code>) &amp; <code>org.mvnpm:posthog-node</code> 4.18.1 (<code>MAL-2025-191470</code>/<code>GHSA-5f38-2pgv-jhg6</code>).'
+      ja: '悪性 Maven 2件：<code>io.github.leetcrunch:scribejava-core</code>（<code>MAL-2025-2552</code>/<code>GHSA-9c6j-xrpw-g32x</code>）、<code>org.mvnpm:posthog-node</code> 4.18.1（<code>MAL-2025-191470</code>/<code>GHSA-5f38-2pgv-jhg6</code>）。'
     impact:
-      vi: 'Các dự án Java / Spring Boot dùng Maven hoặc Gradle, máy trạm dev và CI/CD runner (bao gồm cache <code>~/.m2/repository</code> và <code>~/.gradle/caches</code>).'
-      ja: 'Maven・Gradle を用いる Java / Spring Boot プロジェクト、開発端末、CI/CD ランナー（<code>~/.m2/repository</code> や <code>~/.gradle/caches</code> を含む）。'
+      vi: 'Dự án Java/Spring Boot dùng Maven/Gradle, máy dev &amp; CI cache (<code>~/.m2</code>, <code>~/.gradle</code>).'
+      ja: 'Maven/Gradle を用いる Java 案件・開発端末・CI キャッシュ（<code>~/.m2</code>・<code>~/.gradle</code>）。'
     fix:
-      vi: 'Kiểm tra cây phụ thuộc &amp; cache (<code>mvn -q dependency:tree -Dincludes=io.github.leetcrunch</code>, <code>mvn -q dependency:tree -Dincludes=org.mvnpm:posthog-node</code>, <code>./gradlew buildEnvironment</code>); quét bằng <code>osv-scanner scan source -r .</code> (quét được bản ghi <code>MAL-</code> mà máy quét CVE bỏ sót); bật kiểm tra checksum/PGP (<code>mvn -C verify</code>, <code>pgpverify-maven-plugin:check</code>, <code>./gradlew --write-verification-metadata pgp,sha256 --export-keys help</code>); gom về một repo manager (<code>mirrorOf *</code>), dùng <code>exclusiveContent</code> cho groupId nội bộ và khóa version (<code>gradle.lockfile</code>). Xem <a href="@home@featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis/">phân tích chi tiết</a>.'
-      ja: '依存木とローカル/CI キャッシュを点検（<code>mvn -q dependency:tree -Dincludes=io.github.leetcrunch</code>、<code>mvn -q dependency:tree -Dincludes=org.mvnpm:posthog-node</code>、<code>./gradlew buildEnvironment</code>）。CVE スキャナが見逃す <code>MAL-</code> 記録を含めて <code>osv-scanner scan source -r .</code> で走査。厳格なチェックサム・PGP・依存検証（<code>mvn -C verify</code>、<code>pgpverify-maven-plugin:check</code>、<code>./gradlew --write-verification-metadata pgp,sha256 --export-keys help</code>）を有効化し、<code>mirrorOf *</code> と <code>exclusiveContent</code> で内部 groupId を固定、<code>gradle.lockfile</code> でバージョンをロック。<a href="@home@featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis/">詳細分析</a>を参照。'
+      vi: 'Kiểm tra tree bằng <code>mvn dependency:tree</code> / <code>gradlew buildEnvironment</code> &amp; chạy <code>osv-scanner</code>. <a href="@home@featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis/">Phân tích</a>'
+      ja: '<code>mvn dependency:tree</code>・<code>gradlew buildEnvironment</code>・<code>osv-scanner</code> で依存木とキャッシュを監査。<a href="@home@featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis/">分析</a>'
+  - name: Maven &amp; Gradle (Build Verification)
+    sev: med
+    summary:
+      vi: 'Mã độc Java thường chạy lúc build qua plugin (kể cả <code>./gradlew help</code>), annotation processor (&lt; JDK 23 / <code>-proc:full</code>), test và dependency confusion.'
+      ja: 'Java 悪性コードはビルドプラグイン（<code>./gradlew help</code> 含む）、注釈処理（JDK 23未満）、テスト、依存関係混乱で実行され得る。'
+    impact:
+      vi: 'Mọi repo Java tải plugin/dependency từ Maven Central hoặc nhiều repo không cách ly.'
+      ja: 'Maven Central や複数リポジトリを参照する全 Java/Gradle ビルド環境。'
+    fix:
+      vi: 'Bật <code>mvn -C verify</code>, PGP/checksum, <code>mirrorOf *</code>, <code>exclusiveContent</code> &amp; <code>gradle.lockfile</code>. <a href="@home@featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis/">Phân tích</a>'
+      ja: '<code>mvn -C verify</code>・PGP検証・<code>mirrorOf *</code>・<code>exclusiveContent</code>・<code>gradle.lockfile</code> を有効化。<a href="@home@featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis/">分析</a>'
 
 - title:
     vi: 4. Hệ điều hành &amp; Ngôn ngữ lập trình (OS &amp; Languages)
@@ -470,8 +499,8 @@ sections:
       vi: 'Linux <strong>ARM64/Graviton &amp; POWER</strong> (kernel &ge; <code>5.5</code> / <code>5.4.208+</code>) mở TCP/UDP. x86-64 không bị ảnh hưởng.'
       ja: 'TCP/UDP を公開する <strong>ARM64/Graviton・POWER</strong>（<code>5.5+</code> / <code>5.4.208+</code>）。x86-64 は対象外。'
     fix:
-      vi: 'Cập nhật kernel lên <strong>6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2</strong> (Debian <code>DSA-6652-1</code>) và reboot; tạm thời siết firewall cổng TCP/UDP. Xem <a href="@home@featured/vulnerabilities/linux-cve-2026-99676/analysis/">phân tích</a>.'
-      ja: '<strong>6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2</strong>（Debian <code>DSA-6652-1</code>）へ更新・再起動、暫定で公開ポートを制限。<a href="@home@featured/vulnerabilities/linux-cve-2026-99676/analysis/">分析</a>参照。'
+      vi: 'Vá kernel <strong>6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2</strong> (Debian <code>DSA-6652-1</code>) + reboot; siết firewall TCP/UDP. <a href="@home@featured/vulnerabilities/linux-cve-2026-99676/analysis/">Phân tích</a>'
+      ja: '<strong>6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2</strong>（<code>DSA-6652-1</code>）更新・再起動、暫定でポート制限。<a href="@home@featured/vulnerabilities/linux-cve-2026-99676/analysis/">分析</a>'
   - name: Linux kernel NFSD (NFSv4.1+)
     sev: crit
     summary:
@@ -481,8 +510,8 @@ sections:
       vi: 'Linux kernel &ge; <code>3.16</code> bật <code>nfsd</code> NFSv4.1+ (cổng TCP/UDP 2049).'
       ja: 'NFSv4.1+ 有効で <code>nfsd</code> 稼働の Linux <code>3.16+</code>（TCP/UDP 2049番）。'
     fix:
-      vi: 'Vá kernel <strong>6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1</strong> (Debian <code>DLA-4927-1</code>, RHEL 8 / Rocky / Alma <code>RHSA-2026:103817</code> ngày 26-11) và reboot; tạm thời siết cổng 2049 hoặc tắt NFSv4.1+. Xem <a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">phân tích</a>.'
-      ja: '<strong>6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1</strong>（Debian <code>DLA-4927-1</code>、RHEL 8 / Rocky / Alma <code>RHSA-2026:103817</code> 11/26公開）へ更新・再起動、暫定で2049番制限または NFSv4.1+ 無効化。<a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">分析</a>参照。'
+      vi: 'Vá <strong>6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1</strong> (<code>DLA-4927-1</code>, <code>RHSA-2026:103817</code>) + reboot; chặn cổng 2049. <a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">Phân tích</a>'
+      ja: '<strong>6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1</strong>（<code>DLA-4927-1</code>・<code>RHSA-2026:103817</code>）適用・再起動、2049番制限。<a href="@home@featured/vulnerabilities/linux-cve-2026-99362/analysis/">分析</a>'
   - name: Linux kernel KVM (AMD)
     sev: high
     summary:
@@ -493,7 +522,7 @@ sections:
       ja: '<code>kvm_amd.nested=1</code> の <strong>AMD</strong> KVM ホスト（<code>5.15.81+</code>、Intel・5.10/5.4 除外）。'
     fix:
       vi: 'Vá kernel host lên <strong>6.12.118 / 6.18.64 / 7.3.5+</strong> và reboot, hoặc tắt nested: <code>modprobe kvm_amd nested=0</code>. Xem <a href="@home@featured/vulnerabilities/linux-cve-2026-99312/analysis/">phân tích</a>.'
-      ja: '<strong>6.12.118 / 6.18.64 / 7.3.5+</strong> へ更新・再起動、または <code>modprobe kvm_amd nested=0</code> で無効化。<a href="@home@featured/vulnerabilities/linux-cve-2026-99312/analysis/">分析</a>参照。'
+      ja: '<strong>6.12.118 / 6.18.64 / 7.3.5+</strong> へ更新・再起動、または <code>kvm_amd nested=0</code>。<a href="@home@featured/vulnerabilities/linux-cve-2026-99312/analysis/">分析</a>'
   - name: Linux kernel
     sev: high
     summary:
@@ -503,7 +532,7 @@ sections:
       vi: 'Máy chủ Linux mở TCP ra internet, bật MPTCP (Go 1.24+ bật mặc định) hoặc đứng sau NLB TCP pass-through.'
       ja: 'TCP 公開 Linux、MPTCP 有効環境（Go 1.24+ 既定有効）、NLB TCP パススルー配下。'
     fix:
-      vi: 'Cập nhật kernel mới nhất và reboot; tạm thời chặn IP options qua nftables/u32 hoặc tắt MPTCP (<code>net.mptcp.enabled=0</code>). Xem <a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">phân tích</a>.'
+      vi: 'Cập nhật kernel + reboot; tạm chặn IP options (nftables/u32) hoặc <code>net.mptcp.enabled=0</code>. <a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">Phân tích</a>'
       ja: '最新カーネルへ更新・再起動。暫定で nftables/u32 遮断または <code>net.mptcp.enabled=0</code>。<a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">分析</a>参照。'
   - name: .NET (gồm ASP.NET Core)
     sev: high
@@ -530,14 +559,14 @@ sections:
   - name: Ruby (ruby2ßhell)
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong> (CVSS 9.8 Red Hat / 8.1 AL / 7.4 NVD): tràn heap 1 byte khi viết hoa/case-fold ký tự <code>ß</code> trong 14 bảng mã 1-byte cũ (<code>ISO-8859-*</code>, <code>Windows-125*</code>; UTF-8 không bị), kèm 6 lỗi String/Regexp khác.'
-      ja: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong>（CVSS 9.8 Red Hat / 8.1 AL / 7.4 NVD）：14種類の旧1バイト文字セット（<code>ISO-8859-*</code>、<code>Windows-125*</code>、UTF-8 は対象外）で <code>ß</code> の大文字化時に1バイトヒープオーバーフロー。他6件の String/Regexp 不具合も修正。'
+      vi: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong> (CVSS 9.8 RH / 8.1 AL): tràn heap 1 byte khi viết hoa <code>ß</code> trong 14 bảng mã 1-byte (<code>ISO-8859-*</code>, <code>Windows-125*</code>) + 6 lỗi khác.'
+      ja: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong>（CVSS 9.8 RH / 8.1 AL）：旧14文字セット（<code>ISO-8859-*</code>、<code>Windows-125*</code>）で <code>ß</code> 大文字化時にヒープ溢れ＋他6件。'
     impact:
-      vi: 'Ruby <code>2.4.0–3.3.13</code>, <code>3.4.0–3.4.12</code>, <code>4.0.0–4.0.9</code> (&le; 3.2 đã EOL); Rails &amp; Sinatra mặc định bị ảnh hưởng qua <code>Rack::MethodOverride</code>; GitLab, Mastodon, Discourse, Chatwoot, OpenProject.'
-      ja: 'Ruby <code>2.4.0〜3.3.13</code>、<code>3.4.0〜3.4.12</code>、<code>4.0.0〜4.0.9</code>（3.2以前は EOL）。Rails・Sinatra は <code>Rack::MethodOverride</code> により既定で影響；GitLab・Mastodon・Discourse・Chatwoot・OpenProject 等。'
+      vi: 'Ruby <code>2.4.0-3.3.13</code>, <code>3.4.0-3.4.12</code>, <code>4.0.0-4.0.9</code> (&le; 3.2 EOL); Rails/Sinatra, GitLab, Mastodon.'
+      ja: 'Ruby <code>2.4.0-3.3.13</code>・<code>3.4.0-3.4.12</code>・<code>4.0.0-4.0.9</code>（3.2以前 EOL）、Rails/Sinatra 等。'
     fix:
-      vi: 'Nâng Ruby lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong> (GitLab <code>19.6.1/19.5.8/19.4.10</code>, Discourse <code>2.0.20261119-0203</code>, Mastodon <code>4.7.6+</code>, Chatwoot <code>4.20.1</code>); tạm chặn header <code>Content-Type</code> chứa <code>charset=(iso-8859-|windows-125)</code>. Xem <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">phân tích</a>.'
-      ja: 'Ruby を <strong>3.3.14 / 3.4.13 / 4.0.10</strong>（GitLab <code>19.6.1/19.5.8/19.4.10</code>、Discourse <code>2.0.20261119-0203</code>、Mastodon <code>4.7.6+</code>、Chatwoot <code>4.20.1</code>）へ更新。暫定で <code>charset=(iso-8859-|windows-125)</code> を遮断。<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>参照。'
+      vi: 'Nâng Ruby <strong>3.3.14 / 3.4.13 / 4.0.10</strong>; chặn <code>charset=(iso-8859-|windows-125)</code>. <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">Phân tích</a>'
+      ja: '<strong>3.3.14 / 3.4.13 / 4.0.10</strong> へ更新；暫定で <code>charset=(iso-8859-|windows-125)</code> 遮断。<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>'
   - name: PHP
     sev: high
     summary:
@@ -545,10 +574,10 @@ sections:
       ja: '11/19 リリースで17件（CVSS 9.2 が7件、<strong>CVE-2026-115560</strong> 等）を修正。PHP2Shell（<strong>CVE-2026-109618/19</strong>）に続く更新。'
     impact:
       vi: 'Mọi ứng dụng PHP (PHP-FPM, FrankenPHP, Laravel, WordPress); nhánh &le; 8.1 đã EOL không có bản vá.'
-      ja: '全 PHP アプリ（PHP-FPM、FrankenPHP、Laravel、WordPress）。8.1 以前は EOL で修正なし。'
+      ja: '全 PHP アプリ（PHP-FPM、Laravel、WordPress）；8.1 以前は EOL。'
     fix:
-      vi: 'Nâng lên <strong>8.5.13 / 8.4.28 / 8.3.37 / 8.2.36</strong> (hoặc 8.6.0), restart và đặt <code>session.upload_progress.enabled = 0</code>. Xem <a href="@home@featured/vulnerabilities/php-security-release-2026-11-19/advisory/">phân tích</a>.'
-      ja: '<strong>8.5.13 / 8.4.28 / 8.3.37 / 8.2.36</strong>（または 8.6.0）へ更新・再起動し <code>session.upload_progress.enabled = 0</code> を設定。<a href="@home@featured/vulnerabilities/php-security-release-2026-11-19/advisory/">分析</a>参照。'
+      vi: 'Nâng <strong>8.5.13 / 8.4.28 / 8.3.37 / 8.2.36</strong> (hoặc 8.6.0), restart &amp; tắt <code>session.upload_progress</code>. <a href="@home@featured/vulnerabilities/php-security-release-2026-11-19/advisory/">Phân tích</a>'
+      ja: '<strong>8.5.13 / 8.4.28 / 8.3.37 / 8.2.36</strong>（8.6.0）へ更新・再起動し upload_progress 無効化。<a href="@home@featured/vulnerabilities/php-security-release-2026-11-19/advisory/">分析</a>'
 
 - title:
     vi: 5. Frameworks Web &amp; Hệ sinh thái Java (Frameworks &amp; Java Ecosystem)
@@ -577,17 +606,28 @@ sections:
     fix:
       vi: 'Nâng cấp lên <strong>4.6.3+</strong> (Nuxt 3 đã EOL, không có bản vá).'
       ja: '<strong>4.6.3+</strong> へ更新（Nuxt 3 は EOL で修正なし）。'
-  - name: Laravel
+  - name: Laravel (TokenGuard - CVE-2026-114509)
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-114509</strong> (CVSS 9.2): lỗi <code>TokenGuard</code> cho phép giả danh người dùng không cần token hợp lệ khi nhận input không phải chuỗi trên MySQL/MariaDB. <strong>GHSA-8h64-cpq2-9h2g</strong> (CVSS 7.5): <code>TransformsRequest</code> gây cạn CPU/RAM (DoS) qua JSON key dài chứa mảng lớn.'
-      ja: '<strong>CVE-2026-114509</strong>（CVSS 9.2）：MySQL/MariaDB 環境で非文字列入力により <code>TokenGuard</code> でなりすましの恐れ。<strong>GHSA-8h64-cpq2-9h2g</strong>（CVSS 7.5）：<code>TransformsRequest</code> の JSON 処理による CPU/メモリ枯渇 DoS。'
+      vi: '<strong>CVE-2026-114509</strong> (CVSS 9.2): lỗi <code>TokenGuard</code> cho phép giả danh user không cần token hợp lệ khi nhận input không phải chuỗi trên MySQL/MariaDB.'
+      ja: '<strong>CVE-2026-114509</strong>（CVSS 9.2）：MySQL/MariaDB 環境で非文字列入力により <code>TokenGuard</code> でなりすましの恐れ。'
     impact:
-      vi: 'Ứng dụng Laravel dùng <code>TokenGuard</code> với MySQL/MariaDB (CVE-2026-114509) và mọi ứng dụng dùng middleware mặc định <code>TrimStrings</code> (GHSA-8h64-cpq2-9h2g).'
-      ja: 'MySQL/MariaDB で <code>TokenGuard</code> を使用する Laravel（CVE-2026-114509）、および標準の <code>TrimStrings</code> を用いる全 Laravel アプリ（GHSA-8h64-cpq2-9h2g）。'
+      vi: 'Ứng dụng Laravel dùng <code>TokenGuard</code> kết hợp MySQL/MariaDB.'
+      ja: 'MySQL/MariaDB で <code>TokenGuard</code> を用いる Laravel アプリ。'
     fix:
-      vi: 'Nâng cấp Laravel lên <strong>13.39.0+</strong> (tối thiểu <strong>13.38.0</strong>) hoặc <strong>12.74.0+</strong> (11.x đã EOL, chưa vá GHSA-8h64). Phân tích: <a href="@home@featured/vulnerabilities/laravel-cve-2026-114509/analysis/">CVE-2026-114509</a> · <a href="@home@featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/">GHSA-8h64-cpq2-9h2g</a>'
-      ja: 'Laravel を <strong>13.39.0+</strong>（最低 <strong>13.38.0</strong>）または <strong>12.74.0+</strong> へ更新（11.x は EOL のため GHSA-8h64 未修正）。詳細：<a href="@home@featured/vulnerabilities/laravel-cve-2026-114509/analysis/">CVE-2026-114509</a>・<a href="@home@featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/">GHSA-8h64-cpq2-9h2g</a>'
+      vi: 'Nâng Laravel lên <strong>13.38.0+</strong> hoặc <strong>12.74.0+</strong> (11.x EOL). <a href="@home@featured/vulnerabilities/laravel-cve-2026-114509/analysis/">Phân tích</a>'
+      ja: 'Laravel <strong>13.38.0+</strong> または <strong>12.74.0+</strong> へ更新（11.x EOL）。<a href="@home@featured/vulnerabilities/laravel-cve-2026-114509/analysis/">分析</a>'
+  - name: Laravel (TransformsRequest - GHSA-8h64)
+    sev: high
+    summary:
+      vi: '<strong>GHSA-8h64-cpq2-9h2g</strong> (CVSS 7.5): <code>TransformsRequest</code> gây cạn CPU/RAM (DoS) qua JSON key dài chứa mảng lớn.'
+      ja: '<strong>GHSA-8h64-cpq2-9h2g</strong>（CVSS 7.5）：<code>TransformsRequest</code> の JSON 処理による CPU/メモリ枯渇 DoS。'
+    impact:
+      vi: 'Mọi ứng dụng Laravel dùng middleware mặc định <code>TrimStrings</code>.'
+      ja: '標準の <code>TrimStrings</code> を有効にする全 Laravel アプリ。'
+    fix:
+      vi: 'Nâng Laravel lên <strong>13.39.0+</strong> hoặc <strong>12.74.0+</strong> (11.x chưa vá). <a href="@home@featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/">Phân tích</a>'
+      ja: 'Laravel <strong>13.39.0+</strong> または <strong>12.74.0+</strong> へ更新（11.x 未修正）。<a href="@home@featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/">分析</a>'
   - name: Spring Security (ELRequestMatcher)
     sev: crit
     summary:
@@ -598,18 +638,18 @@ sections:
       ja: 'Spring Security <strong>7.1.0〜7.1.2</strong>、<strong>7.0.0〜7.0.8</strong>、<strong>6.5/6.4/5.8/5.7系</strong>。'
     fix:
       vi: 'Nâng lên <strong>7.1.3 / 7.0.9 / 7.2.0</strong> (Spring Boot <strong>4.1.3 / 4.0.10 / 4.2.0</strong>). Xem <a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">phân tích</a>.'
-      ja: '<strong>7.1.3 / 7.0.9 / 7.2.0</strong>（Spring Boot <strong>4.1.3 / 4.0.10 / 4.2.0</strong>）へ更新。<a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">分析</a>参照。'
+      ja: '<strong>7.1.3 / 7.0.9 / 7.2.0</strong>（Boot <strong>4.1.3 / 4.0.10 / 4.2.0</strong>）へ更新。<a href="@home@featured/vulnerabilities/spring-security-cve-2026-59273/analysis/">分析</a>'
   - name: Spring Boot &amp; Spring Framework
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-59414 (CVSS 9.1)</strong>: <code>EndpointRequest</code> / <code>PathRequest.toH2Console()</code> lệch dấu <code>/</code> cuối gây bypass phân quyền; <strong>CVE-2026-40976 (CVSS 9.1)</strong>: bypass Actuator mặc định; <strong>CVE-2026-41843</strong> &amp; <strong>CVE-2026-59283</strong>.'
-      ja: '<strong>CVE-2026-59414（CVSS 9.1）</strong>：<code>EndpointRequest</code> / <code>PathRequest.toH2Console()</code> の末尾 <code>/</code> 不一致による認可バイパス；<strong>CVE-2026-40976（CVSS 9.1）</strong>・<strong>CVE-2026-41843</strong>・<strong>CVE-2026-59283</strong>。'
+      vi: '<strong>CVE-2026-59414</strong> (9.1): lệch dấu <code>/</code> trong <code>EndpointRequest</code>/<code>PathRequest.toH2Console()</code> gây bypass; <strong>CVE-2026-40976</strong> (9.1), <strong>41843</strong>, <strong>59283</strong>.'
+      ja: '<strong>CVE-2026-59414</strong>（9.1）：<code>EndpointRequest</code>/<code>toH2Console()</code> 末尾 <code>/</code> 不一致による認可回避；<strong>CVE-2026-40976</strong>（9.1）・<strong>41843</strong>・<strong>59283</strong>。'
     impact:
       vi: 'Spring Boot <strong>4.1.0–4.1.2</strong>, <strong>4.0.0–4.0.9</strong>, <strong>3.5.0–3.5.17</strong>, <strong>3.0.0–3.4.18</strong>, &le; <strong>2.7.35</strong> (Servlet &amp; WebFlux).'
-      ja: 'Spring Boot <strong>4.1.0〜4.1.2</strong>、<strong>4.0.0〜4.0.9</strong>、<strong>3.5/3.4/2.7系</strong>（Servlet・WebFlux）。'
+      ja: 'Spring Boot <strong>4.1.0-4.1.2</strong>、<strong>4.0.0-4.0.9</strong>、<strong>3.5/3.4/2.7系</strong>。'
     fix:
-      vi: 'Nâng cấp Spring Boot lên <strong>4.1.3 / 4.0.10 / 4.2.0</strong> (3.x/2.7.x EOL chỉ có bản vá Enterprise). Xem <a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">phân tích CVE-2026-59414</a>.'
-      ja: 'Spring Boot を <strong>4.1.3 / 4.0.10 / 4.2.0</strong> へ更新（3.x/2.7.x EOL は Enterprise のみ）。<a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">CVE-2026-59414 分析</a>参照。'
+      vi: 'Nâng Spring Boot lên <strong>4.1.3 / 4.0.10 / 4.2.0</strong> (3.x/2.7.x EOL). <a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">Phân tích</a>'
+      ja: '<strong>4.1.3 / 4.0.10 / 4.2.0</strong> へ更新（3.x/2.7.x は Enterprise）。<a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">分析</a>'
   - name: Apache HTTP Server (mod_http2)
     sev: crit
     summary:
@@ -628,10 +668,10 @@ sections:
       ja: '<strong>CVE-2026-123007「nginx2root」（Critical）</strong>：HTTP/2 フロー制御のメモリ破壊で未認証 RCE の恐れ。<strong>CVE-2026-123633</strong>（UAF）も修正。'
     impact:
       vi: 'nginx OSS <strong>1.9.5–1.31.8</strong> bật HTTP/2; NGINX Plus R34–R36, 37.0.0–37.2.0.1.'
-      ja: 'HTTP/2 有効な nginx OSS <strong>1.9.5〜1.31.8</strong>、NGINX Plus R34〜R36・37.0.0〜37.2.0.1。'
+      ja: 'HTTP/2 有効な OSS <strong>1.9.5-1.31.8</strong>、Plus R34-R36・37.0-37.2。'
     fix:
       vi: 'Nâng lên <strong>1.30.7 / 1.31.9</strong> (Plus 37.3.0.1 / 37.0.8.1) và restart; tạm thời đặt <code>http2 off;</code>. Xem <a href="@home@featured/vulnerabilities/nginx-cve-2026-123007/analysis/">phân tích</a>.'
-      ja: '<strong>1.30.7 / 1.31.9</strong>（Plus 37.3.0.1 / 37.0.8.1）へ更新・再起動、暫定で <code>http2 off;</code>。<a href="@home@featured/vulnerabilities/nginx-cve-2026-123007/analysis/">分析</a>参照。'
+      ja: '<strong>1.30.7 / 1.31.9</strong>（Plus 37.3.0.1 / 37.0.8.1）へ更新・再起動、暫定 <code>http2 off;</code>。<a href="@home@featured/vulnerabilities/nginx-cve-2026-123007/analysis/">分析</a>'
   - name: Apache Tomcat
     sev: high
     summary:
@@ -674,25 +714,25 @@ sections:
   - name: RabbitMQ (OAuth2 Management UI)
     sev: crit
     summary:
-      vi: '<strong>GHSA-cfvg-5q96-8mhm</strong> (CVSS 4.0: <strong>9.1</strong>, CWE-306, công bố 27-11): thiếu xác thực trong luồng đăng nhập OAuth2 giao diện quản trị, cho phép người chưa xác thực nhận token đặc quyền (quyền thực tế phụ thuộc cấu hình IdP).'
-      ja: '<strong>GHSA-cfvg-5q96-8mhm</strong>（CVSS 4.0: <strong>9.1</strong>、CWE-306、11/27公表）：管理UIの OAuth2 ログインにおける認証欠如により、未認証ユーザーに特権トークンが発行される恐れ（実際の権限は IdP 設定に依存）。'
+      vi: '<strong>GHSA-cfvg-5q96-8mhm</strong> (CVSS 4.0: <strong>9.1</strong>, CWE-306, 27-11): thiếu xác thực luồng OAuth2 giao diện quản trị, có thể cấp token đặc quyền.'
+      ja: '<strong>GHSA-cfvg-5q96-8mhm</strong>（CVSS 4.0: <strong>9.1</strong>、CWE-306、11/27）：管理UIの OAuth2 ログインにおける認証欠如で特権トークン発行の恐れ。'
     impact:
-      vi: 'RabbitMQ <code>4.4.0</code>, <code>4.3.3–4.3.7</code>, <code>4.2.9–4.2.12</code> bật management plugin + OAuth2 + <code>management.oauth_client_secret</code> và mở cổng quản trị.'
-      ja: 'management プラグイン＋OAuth2＋<code>management.oauth_client_secret</code> 有効かつ管理ポート到達可能な RabbitMQ <code>4.4.0</code>、<code>4.3.3〜4.3.7</code>、<code>4.2.9〜4.2.12</code>。'
+      vi: 'RabbitMQ <code>4.4.0</code>, <code>4.3.3-4.3.7</code>, <code>4.2.9-4.2.12</code> bật OAuth2 + <code>oauth_client_secret</code> &amp; mở cổng quản trị.'
+      ja: 'OAuth2＋<code>oauth_client_secret</code> 有効かつ管理ポート公開の <code>4.4.0 / 4.3.3-4.3.7 / 4.2.9-4.2.12</code>。'
     fix:
-      vi: 'Nâng lên <strong>4.4.1 / 4.3.8 / 4.2.13+</strong> và kiểm tra từng node; tạm thời gỡ <code>management.oauth_client_secret</code> hoặc đặt xác thực trước cổng quản trị. Xem <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">phân tích</a>.'
-      ja: '<strong>4.4.1 / 4.3.8 / 4.2.13+</strong> へ更新し全ノードを確認；暫定で <code>management.oauth_client_secret</code> 削除または管理ポート前で認証強制。<a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">分析</a>参照。'
+      vi: 'Nâng lên <strong>4.4.1 / 4.3.8 / 4.2.13+</strong>; tạm gỡ <code>oauth_client_secret</code> hoặc buộc auth trước cổng quản trị. <a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">Phân tích</a>'
+      ja: '<strong>4.4.1 / 4.3.8 / 4.2.13+</strong> 更新；暫定で <code>oauth_client_secret</code> 削除・ポート認証強制。<a href="@home@featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/">分析</a>'
   - name: PostgreSQL (RDBMS)
     sev: high
     summary:
-      vi: 'Đợt vá 12-11 sửa <strong>52 CVEs</strong> (32 lỗi CVSS 8.8), nổi bật <strong>CVE-2026-6460</strong> (RCE qua DDL Type Confusion), <strong>CVE-2026-116331</strong> ("Narrow Grants", RCE với quyền tạo object), cùng lỗi <code>pg_dump</code>, <code>reindexdb</code>, PL/Perl, logical replication. Xem <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">phân tích DB RCE</a>.'
-      ja: '11/12 に <strong>52件のCVE</strong>（32件が CVSS 8.8）を修正：<strong>CVE-2026-6460</strong>（DDL 型混乱 RCE）、<strong>CVE-2026-116331</strong>（Narrow Grants RCE）、<code>pg_dump</code>・<code>reindexdb</code>・PL/Perl 等。<a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">DB RCE 分析</a>参照。'
+      vi: 'Đợt vá 12-11 sửa <strong>52 CVEs</strong> (32 lỗi 8.8): <strong>CVE-2026-6460</strong> (DDL RCE), <strong>CVE-2026-116331</strong> (Narrow Grants RCE), <code>pg_dump</code>, <code>reindexdb</code>. <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">Phân tích DB RCE</a>'
+      ja: '11/12 に <strong>52件</strong>修正（32件が 8.8）：<strong>CVE-2026-6460</strong>（RCE）、<strong>CVE-2026-116331</strong>（Narrow Grants RCE）、<code>pg_dump</code> 等。<a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">分析</a>'
     impact:
-      vi: 'PostgreSQL tự host, K8s (CloudNativePG), RDS/Aurora, Cloud SQL. <strong>PostgreSQL 14 chính thức EOL</strong> từ 12-11-2026 (14.25 là bản cuối).'
-      ja: 'セルフホスト、K8s、RDS/Aurora、Cloud SQL。<strong>PostgreSQL 14 は 2026-11-12 で公式 EOL</strong>（14.25 が最終）。'
+      vi: 'PostgreSQL tự host, K8s, RDS/Aurora, Cloud SQL. <strong>PG 14 chính thức EOL</strong> (14.25 là bản cuối).'
+      ja: 'セルフホスト・K8s・RDS/Aurora・Cloud SQL。<strong>PG 14 は 11/12 EOL</strong>（14.25 最終）。'
     fix:
-      vi: 'Nâng lên <strong>18.7 / 17.12 / 16.16 / 15.20 / 14.25</strong> + client tools; chạy <code>REINDEX</code>, chụp Full Backup mới và di chuyển khỏi PG 14. Xem <a href="@home@featured/vulnerabilities/postgresql-cve-2026-6460/analysis/">hướng dẫn</a>.'
-      ja: '<strong>18.7 / 17.12 / 16.16 / 15.20 / 14.25</strong> へ更新、<code>REINDEX</code>・フルバックアップ取得、PG 14 から移行。<a href="@home@featured/vulnerabilities/postgresql-cve-2026-6460/analysis/">ガイド</a>参照。'
+      vi: 'Nâng <strong>18.7 / 17.12 / 16.16 / 15.20 / 14.25</strong>, <code>REINDEX</code>, Full Backup &amp; rời PG 14. <a href="@home@featured/vulnerabilities/postgresql-cve-2026-6460/analysis/">Hướng dẫn</a>'
+      ja: '<strong>18.7 / 17.12 / 16.16 / 15.20 / 14.25</strong> 更新・<code>REINDEX</code>・バックアップ・PG 14 移行。<a href="@home@featured/vulnerabilities/postgresql-cve-2026-6460/analysis/">ガイド</a>'
   - name: MySQL Server / Cluster
     sev: high
     summary:
@@ -700,7 +740,7 @@ sections:
       ja: '<strong>CVE-2026-101786</strong>（CVSS 7.2、10/20 CPU）：Depthfirst が <code>CREATE TEMPORARY TABLES ON *.*</code> のみで 26.7.0 の RCE を実証。'
     impact:
       vi: 'MySQL Server / Cluster <strong>26.7.0–26.7.1</strong> (Innovation theo lịch <code>YY.M.P</code>; 8.4 LTS &amp; 9.7 không bị).'
-      ja: 'MySQL Server / Cluster <strong>26.7.0〜26.7.1</strong>（<code>YY.M.P</code> 方式の Innovation 版。8.4 LTS・9.7 は対象外）。'
+      ja: 'MySQL <strong>26.7.0-26.7.1</strong>（Innovation 版；8.4 LTS・9.7 対象外）。'
     fix:
       vi: 'Nâng lên bản sau 26.7.1 (CPU 10/2026) và thu hồi <code>CREATE TEMPORARY TABLES</code> không cần. Xem <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">phân tích</a>.'
       ja: '26.7.1 超へ更新（10月 CPU）し不要な <code>CREATE TEMPORARY TABLES</code> を剥奪。<a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">分析</a>参照。'
@@ -711,10 +751,10 @@ sections:
       ja: '<strong>CVE-2026-114819</strong>（CVSS 9.9、Oracle Text）＋ <strong>CVE-2026-91609</strong>（ORDS GraphQL）：Depthfirst は公開 ORDS 経由で認証前実行が可能と主張（Oracle 評価と相違）。'
     impact:
       vi: 'Oracle DB 19.3–19.32, 21.3–21.24, 23.4.0–23.26.3; ORDS 24.2.0–26.2.1 (ưu tiên cao nhất nếu ORDS lộ internet).'
-      ja: 'Oracle DB 19.3〜19.32 / 21.3〜21.24 / 23.4.0〜23.26.3、ORDS 24.2.0〜26.2.1（外部公開 ORDS を最優先）。'
+      ja: 'Oracle 19.3-19.32 / 21.3-21.24 / 23.4-23.26.3、ORDS 24.2-26.2.1。'
     fix:
-      vi: 'Áp CSPU 11/2026 cho Oracle DB, nâng ORDS sau 26.2.1 và chặn ORDS lộ internet (<code>REVOKE TEMPORARY</code> không có tác dụng). Xem <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">phân tích</a>.'
-      ja: 'Oracle DB に 11月 CSPU、ORDS を 26.2.1 超へ更新しインターネット非公開化（<code>REVOKE TEMPORARY</code> 無効）。<a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">分析</a>参照。'
+      vi: 'Áp CSPU 11/2026 cho Oracle DB, nâng ORDS &gt;26.2.1 &amp; chặn lộ internet. <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">Phân tích</a>'
+      ja: 'Oracle DB に 11月 CSPU、ORDS を 26.2.1超へ更新し非公開化。<a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">分析</a>'
   - name: ClickHouse
     sev: high
     summary:
@@ -722,9 +762,9 @@ sections:
       ja: '<strong>CVE 未割当</strong>：<code>format_binary_max_string_size = 0</code> と <code>CREATE TEMPORARY TABLE</code> により RowBinary で範囲外書込（26.7.5.10 で再現）。'
     impact:
       vi: 'ClickHouse cho phép user tạo bảng tạm và tự đổi <code>format_binary_max_string_size</code> (chưa có bản sửa xác nhận).'
-      ja: '一時テーブル作成と <code>format_binary_max_string_size</code> 変更を許可する ClickHouse（修正版未確認）。'
+      ja: '一時テーブル作成と <code>format_binary_max_string_size</code> 変更を許可する環境。'
     fix:
-      vi: 'Thu hồi <code>CREATE TEMPORARY TABLE</code>, khóa <code>format_binary_max_string_size</code> qua settings constraints và theo dõi advisory. Xem <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">phân tích</a>.'
+      vi: 'Thu hồi <code>CREATE TEMPORARY TABLE</code> &amp; khóa <code>format_binary_max_string_size</code>. <a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">Phân tích</a>'
       ja: '<code>CREATE TEMPORARY TABLE</code> を制限し settings constraints で設定値を固定。<a href="@home@featured/vulnerabilities/database-rce-narrow-grants/analysis/">分析</a>参照。'
 
 - title:
@@ -732,25 +772,36 @@ sections:
     ja: '7. クラウドインフラ（Infrastructure: AWS &amp; GCP）'
   type: provider
   rows:
-  - name: AWS
+  - name: AWS (EC2 Nitro &amp; NLB)
     sev: high
     summary:
-      vi: '<strong>CVE-2026-98433</strong> (side-channel Nitro thế hệ cũ; AWS đã vá tự động hypervisor &amp; host RDS/Aurora); ngoài ra <strong>2026-204-AWS / CVE-2026-137930</strong> (30-11, Medium): rò rỉ header <code>X-API-Key</code> khi redirect chéo host trong <em>Strands Agents Tools</em> (&lt; 0.8.8).'
-      ja: '<strong>CVE-2026-98433</strong>（旧世代 Nitro サイドチャネル；AWS が自動パッチ完了）；また <strong>2026-204-AWS / CVE-2026-137930</strong>（11/30、Medium）：<em>Strands Agents Tools</em>（0.8.8未満）のクロスホストリダイレクト時における <code>X-API-Key</code> 漏えい。'
+      vi: '<strong>CVE-2026-98433</strong>: lỗi side-channel Nitro thế hệ cũ; AWS đã tự động vá hypervisor &amp; host RDS/Aurora.'
+      ja: '<strong>CVE-2026-98433</strong>：旧世代 Nitro サイドチャネル（AWS がハイパーバイザー等を自動パッチ完了）。'
     impact:
-      vi: 'EC2 instance chạy lâu chưa reboot có thông báo bảo trì; NLB TCP pass-through; dự án AI agent dùng <code>strands-agents-tools</code> &lt; 0.8.8.'
-      ja: 'メンテナンス通知対象の未再起動 EC2、NLB TCP パススルー環境、<code>strands-agents-tools</code> 0.8.8 未満を利用する AI エージェント。'
+      vi: 'EC2 chạy lâu chưa reboot có thông báo bảo trì; cụm sau NLB TCP pass-through.'
+      ja: 'メンテナンス通知対象の未再起動 EC2、NLB TCP パススルー環境。'
     fix:
-      vi: 'Kiểm tra AWS Health Dashboard để reboot instance có thông báo; dùng CloudFront / ALB kết thúc TCP; nâng cấp hoặc chuyển sang Strands Agents SDK.'
-      ja: 'AWS Health Dashboard を確認し対象インスタンスを再起動。エッジ層に CloudFront / ALB を配置し、Strands Agents SDK へ移行。'
+      vi: 'Kiểm tra AWS Health Dashboard để reboot EC2 có thông báo; dùng CloudFront / ALB kết thúc TCP.'
+      ja: 'AWS Health Dashboard を確認し対象 EC2 を再起動；エッジに CloudFront / ALB を配置。'
+  - name: AWS (Strands Agents Tools)
+    sev: med
+    summary:
+      vi: '<strong>2026-204-AWS / CVE-2026-137930</strong> (30-11, Medium): rò rỉ header <code>X-API-Key</code> khi redirect chéo host trong <em>Strands Agents Tools</em>.'
+      ja: '<strong>2026-204-AWS / CVE-2026-137930</strong>（11/30、Medium）：<em>Strands Agents Tools</em> のリダイレクト時 <code>X-API-Key</code> 漏えい。'
+    impact:
+      vi: 'Dự án AI agent dùng <code>strands-agents-tools</code> &lt; <strong>0.8.8</strong>.'
+      ja: '<code>strands-agents-tools</code> <strong>0.8.8</strong> 未満を利用する AI エージェント。'
+    fix:
+      vi: 'Nâng cấp lên <strong>0.8.8+</strong> hoặc chuyển sang Strands Agents SDK mới.'
+      ja: '<strong>0.8.8+</strong> へ更新、または Strands Agents SDK へ移行。'
   - name: Kubernetes (Submariner / RHACM)
     sev: high
     summary:
       vi: '<strong>CVE-2026-66784</strong> (CVSS 8.7, công bố 26-11): chế độ shared IPsec PSK mặc định trong Submariner cho phép giả mạo Endpoint CR và tấn công MITM liên cụm.'
       ja: '<strong>CVE-2026-66784</strong>（CVSS 8.7、11/26公開）：Submariner の既定共有 IPsec PSK モードで Endpoint CR なりすましおよびクラスタ間 MITM の恐れ。'
     impact:
-      vi: 'Cụm Kubernetes đa cụm dùng Submariner hoặc Red Hat Advanced Cluster Management (<code>submariner-operator</code>, <code>submariner-gateway</code>) với PSK mặc định.'
-      ja: '既定 PSK を用いる Submariner または Red Hat Advanced Cluster Management（RHACM）のマルチクラスタ Kubernetes。'
+      vi: 'Cụm K8s dùng Submariner hoặc RHACM (<code>submariner-operator/-gateway</code>) với PSK mặc định.'
+      ja: '既定 PSK を用いる Submariner / RHACM のマルチクラスタ K8s。'
     fix:
       vi: 'Áp dụng bản vá từ Red Hat/upstream và thay đổi cấu hình khỏi shared IPsec PSK mặc định.'
       ja: 'Red Hat・upstream の修正を適用し、既定の共有 IPsec PSK 設定から移行。'
@@ -774,66 +825,66 @@ sections:
   - name: PLAID "KARTE" (Chuỗi cung ứng SaaS 11/2026)
     sev: crit
     summary:
-      vi: 'Công bố hàng loạt 26–27/11 (PLAID phát hiện 13-11): lỗ hổng server + đánh cắp thông tin xác thực trên nền tảng CX KARTE gây rò rỉ &gt;19 triệu bản ghi tại Nhật - <strong>Peach Aviation</strong> (~9,44M dù đã chấm dứt hợp đồng từ 31-08-2025), <strong>Nikkei</strong> (5,40M), <strong>RIZAP</strong> (4,31M), <strong>New Balance Japan</strong> (~3,74M), <strong>Shueisha</strong> (~700K), <strong>MUFG eSmart</strong> (~209K) &amp; SMBC Trust Bank.'
-      ja: '11/26〜27一斉公表（プレイド検知 11/13）：CX 基盤 KARTE のサーバー脆弱性＋認証情報窃取により日本国内で1,900万件超が流出 - <strong>ピーチ</strong>（2025/8/31解約済みもデータ残存し約944万件）、<strong>日経</strong>（540万件）、<strong>RIZAP</strong>（431万件）、<strong>ニューバランス</strong>（約374万件）、<strong>集英社</strong>（約70万件）、<strong>三菱UFJ eスマート</strong>（約20.9万件）等。'
+      vi: 'Công bố 26-27/11: rò rỉ &gt;19M bản ghi từ KARTE - <strong>Peach</strong> (~9,44M dù đã hủy), <strong>Nikkei</strong> (5,40M), <strong>RIZAP</strong> (4,31M), <strong>New Balance</strong> (~3,74M), <strong>Shueisha</strong> (~700K), <strong>MUFG eSmart</strong> (~209K).'
+      ja: '11/26-27公表（11/13検知）：KARTE 経由で1,900万件超流出 - <strong>ピーチ</strong>（解約後も残存し約944万件）、<strong>日経</strong>（540万件）、<strong>RIZAP</strong>（431万件）、<strong>NB</strong>（約374万件）、<strong>集英社</strong>等。'
     impact:
       vi: 'Doanh nghiệp Nhật (~570 tổ chức) tích hợp KARTE và các dự án dùng SaaS analytics lưu PII khách hàng.'
       ja: 'KARTE を導入する日本企業（約570組織）および PII を連携する SaaS 解析基盤利用案件。'
     fix:
-      vi: 'Kiểm tra dự án dùng KARTE (nghĩa vụ APPI); yêu cầu xóa sạch &amp; cấp xác nhận hủy dữ liệu khi chấm dứt hợp đồng SaaS; chỉ đồng bộ ID ẩn danh. Xem <a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">báo cáo sự cố</a>.'
-      ja: 'KARTE 利用案件の APPI 対応を確認；SaaS 解約時の完全消去・削除証明書取得を義務化し、連携データを最小化。<a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">詳細報告</a>参照。'
+      vi: 'Kiểm tra dự án dùng KARTE (APPI); lấy xác nhận xóa dữ liệu khi hủy SaaS; chỉ đồng bộ ID ẩn danh. <a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">Báo cáo</a>'
+      ja: 'KARTE 利用案件の APPI 対応確認；SaaS 解約時の削除証明取得を義務化。<a href="@home@featured/incidents/plaid-karte-2026-11/incident_report/">詳細報告</a>'
   - name: SAP SE ("Project Granite" - GitHub 11/2026)
     sev: high
     summary:
-      vi: 'Công bố 26-11 (SAP xác nhận 27-11): kẻ tấn công dùng token GitHub bị đánh cắp của nhân viên để truy cập môi trường phát triển SAP, sao chép và có nguy cơ chỉnh sửa mã nguồn. SAP tạm dừng CI/CD, hạn chế GitHub và xoay vòng khóa ký mã nguồn (chưa có bằng chứng lộ dữ liệu khách hàng).'
-      ja: '11/26報道（11/27 SAP 確認）：盗まれた従業員の GitHub トークンで SAP 開発環境に侵入しソースコードを複製・改ざんの恐れ。SAP は CI/CD 停止・アクセス制限・コード署名鍵ローテーションを実施（顧客データアクセスの証拠は未確認）。'
+      vi: 'Công bố 26-27/11: kẻ tấn công dùng token GitHub nhân viên xâm nhập môi trường dev SAP, sao chép &amp; có nguy cơ sửa mã nguồn. SAP dừng CI/CD &amp; xoay khóa ký (chưa thấy lộ dữ liệu KH).'
+      ja: '11/26-27公表：従業員 GitHub トークン窃取により SAP 開発環境へ侵入・コード複製の恐れ。SAP は CI/CD 停止と署名鍵更新を実施（顧客影響未確認）。'
     impact:
       vi: 'Chuỗi cung ứng phát triển phần mềm/SDK SAP và bài học bảo mật GitHub tổ chức (PAT dài hạn, khóa ký release).'
       ja: 'SAP 製 SDK・パッケージのサプライチェーンおよび組織の GitHub 防御（長期 PAT・署名鍵管理）。'
     fix:
-      vi: 'Theo dõi advisory chính thức của SAP trước khi nâng cấp gói SAP; bỏ PAT dài hạn (dùng GitHub App/OIDC), bật FIDO2, branch protection và tách khóa ký release. Xem <a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">báo cáo sự cố</a>.'
-      ja: 'SAP パッケージ更新前に公式アドバイザリを確認；長期 PAT 廃止・FIDO2・ブランチ保護・署名鍵分離を実施。<a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">詳細報告</a>参照。'
+      vi: 'Kiểm tra advisory SAP trước khi nâng SDK; bỏ PAT dài hạn, bật FIDO2/branch protection &amp; tách khóa ký. <a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">Báo cáo</a>'
+      ja: 'SAP 通知確認後に SDK 更新；長期 PAT 廃止・FIDO2・署名鍵分離を実施。<a href="@home@featured/incidents/sap-github-nov-2026/incident_report/">詳細報告</a>'
   - name: Làn sóng rò rỉ dữ liệu Nhật Bản (20–21/11)
     sev: crit
     summary:
-      vi: '<strong>Tower Records Online</strong> (~11M bản ghi, gồm 10,21M login + hash mật khẩu); <strong>Ymirlink Cuenote FC</strong> (47,86M bản ghi tổng, gồm <strong>Peach Aviation</strong> 9,00M, Furusato Choice 4,40M); <strong>Infcurion Wallet Station / Payどん</strong> (251K tài khoản, tạm dừng dịch vụ để reset mật khẩu/ngân hàng).'
-      ja: '<strong>タワーレコード</strong>（約1,100万件、ログイン1,021万件＋ハッシュ化PW）；<strong>ユミルリンク Cuenote FC</strong>（総計4,786万件、<strong>ピーチ</strong> 900万件・ふるさとチョイス440万件等）；<strong>インフキュリオン / Payどん</strong>（25.1万件、PW・口座再設定のため一時停止）。'
+      vi: '<strong>Tower Records</strong> (~11M, 10,21M login + hash PW); <strong>Cuenote FC</strong> (47,86M tổng: <strong>Peach</strong> 9,00M, Furusato Choice 4,40M); <strong>Infcurion / Payどん</strong> (251K, tạm dừng reset PW/ngân hàng).'
+      ja: '<strong>タワーレコード</strong>（約1,100万件）；<strong>Cuenote FC</strong>（計4,786万件、<strong>ピーチ</strong> 900万件等）；<strong>インフキュリオン / Payどん</strong>（25.1万件、一時停止）。'
     impact:
       vi: 'Hệ thống TMĐT, nền tảng gửi email/CDP bên thứ ba và ví điện tử phục vụ thị trường Nhật Bản.'
       ja: '日本市場向け EC、第三者メール配信/CDP 基盤、決済・ウォレットサービス。'
     fix:
-      vi: 'Rà soát nhà cung cấp gửi email/CDP, tách tài khoản hỗ trợ/QA khỏi dữ liệu sản xuất và bật MFA bắt buộc. Xem <a href="@home@featured/incidents/japan-data-breaches-2026-11/incident_report/">báo cáo tổng hợp</a>.'
+      vi: 'Rà soát nhà cung cấp email/CDP, tách tài khoản QA/hỗ trợ khỏi dữ liệu thật &amp; bật MFA. <a href="@home@featured/incidents/japan-data-breaches-2026-11/incident_report/">Báo cáo</a>'
       ja: 'メール配信/CDP 委託先の監査、サポート/QA 権限と本番データの分離、MFA 必須化を実施。<a href="@home@featured/incidents/japan-data-breaches-2026-11/incident_report/">詳細報告</a>参照。'
   - name: Rakuten Securities (Rò rỉ dữ liệu 11/2026)
     sev: crit
     summary:
-      vi: 'Công bố 17-11 (báo cáo lần 2 ngày 24-11 xác nhận): dữ liệu sản xuất chưa che (unmasked) đưa vào môi trường test bị truy cập trái phép - lộ ~<strong>11,98M</strong> tài khoản, ~<strong>4,41M</strong> hồ sơ cá nhân và ~<strong>1,68M</strong> dữ liệu tài sản (lệnh báo cáo từ FSA 19-11; chuẩn bị khởi kiện tập thể &gt;70K người).'
-      ja: '11/17公表（11/24第2報で確定）：テスト環境に配置された非マスク本番データへ不正アクセス - 約<strong>1,198万</strong>口座、約<strong>441万</strong>件の個人情報、約<strong>168万</strong>件の資産情報が流出（金融庁が報告命令、集団訴訟準備7万人超）。'
+      vi: 'Công bố 17-11 (24-11 xác nhận): dữ liệu sản xuất chưa che đưa vào môi trường test bị truy cập trái phép - lộ ~<strong>11,98M</strong> tài khoản, ~<strong>4,41M</strong> PII, ~<strong>1,68M</strong> tài sản (lệnh FSA, &gt;70K khởi kiện).'
+      ja: '11/17公表（11/24確定）：テスト環境の非マスク本番データへ不正アクセス - 約<strong>1,198万</strong>口座・約<strong>441万</strong>件の個人情報・約<strong>168万</strong>件の資産情報が流出（金融庁命令）。'
     impact:
       vi: 'Mọi dự án sử dụng dữ liệu thật cho môi trường dev/staging/test (vi phạm nguyên tắc tách dữ liệu &amp; masking).'
       ja: 'dev/staging/test 環境で本番データを利用する全開発プロジェクト（データ分離・マスキング原則違反）。'
     fix:
-      vi: 'Tuyệt đối không dùng dữ liệu sản xuất chưa che/giả lập trên môi trường test; kiểm tra phân quyền &amp; cô lập mạng môi trường phi sản xuất. Xem <a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">báo cáo sự cố</a>.'
+      vi: 'Cấm tuyệt đối dùng dữ liệu sản xuất chưa che ở test; cô lập mạng/quyền môi trường phi sản xuất. <a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">Báo cáo</a>'
       ja: 'テスト環境への非マスク本番データ投入を全面禁止し、非本番環境の権限・ネットワーク分離を徹底。<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">詳細報告</a>参照。'
   - name: 1Password (Sự cố GitHub / Backend 11/2026)
     sev: high
     summary:
-      vi: 'Công bố 25-11 (phát hiện 19-11): kẻ tấn công chiếm tài khoản GitHub công ty của một nhân viên, truy cập repo riêng tư &amp; CI/CD, đẩy mã độc lên backend để tải dữ liệu hành chính của một nhóm khách hàng (tên, email, ID, timestamp, public key, SRP, token trong một số email mời/provisioning/khôi phục). <strong>Vault, Master Password, Secret Key và recovery key hoàn toàn an toàn</strong> (mã hóa phía client).'
-      ja: '11/25公表（11/19検知）：攻撃者が従業員の企業 GitHub アカウントを侵害し、非公開リポジトリ・CI/CD 経由でバックエンドへ悪性コードを投入、一部顧客の管理データ（氏名、メール、ID、タイムスタンプ、公開鍵、SRP、招待/プロビジョニング/復旧メールのトークン）を窃取。<strong>Vault・マスターパスワード・Secret Key・復旧鍵は完全に安全</strong>（クライアント側暗号化）。'
+      vi: 'Công bố 25-11 (phát hiện 19-11): chiếm GitHub nhân viên, đẩy mã độc CI/CD tải metadata khách hàng &amp; token mời/khôi phục. <strong>Vault, Master Password, Secret Key an toàn</strong> (mã hóa client).'
+      ja: '11/25公表（11/19検知）：従業員 GitHub 侵害から CI/CD 経由で一部顧客の管理情報・招待トークンを窃取。<strong>Vault・マスターPW・Secret Key は安全</strong>。'
     impact:
-      vi: 'Tài khoản doanh nghiệp &amp; cá nhân dùng 1Password trong nhóm bị ảnh hưởng (nguy cơ <strong>targeted phishing</strong> hoặc lạm dụng token mời/khôi phục nếu kèm email/SSO); bài học cho toàn bộ team về bảo mật tài khoản GitHub &amp; CI/CD.'
-      ja: '影響を受けた一部 1Password 法人・個人アカウント（メール露出による<strong>標的型フィッシング</strong>リスク）。全開発チームにとって GitHub アカウントおよび CI/CD 防御の教訓。'
+      vi: 'Tài khoản 1Password thuộc nhóm ảnh hưởng (nguy cơ targeted phishing); bài học bảo mật GitHub &amp; CI/CD.'
+      ja: '影響を受けた 1Password ユーザー（標的型フィッシング懸念）および GitHub/CI 防御全般。'
     fix:
-      vi: '<strong>Không cần đổi Master Password/Secret Key</strong>; kiểm tra email thông báo từ 1Password và cảnh giác phishing. 1Password đã khóa tài khoản GitHub, thu hồi token, khôi phục backend sạch, xoay vòng secret nội bộ và tăng mã xác minh email từ 6 số lên 10 ký tự chữ-số. Xem <a href="@home@featured/incidents/1password-nov-2026/incident_report/">báo cáo chi tiết</a>.'
-      ja: '<strong>マスターパスワードや Secret Key の変更は不要</strong>。公式通知を確認しフィッシングに警戒。1Password は GitHub アカウント停止・トークン失効・クリーン版復旧・内部認証情報ローテーション・メール確認コードの 6桁→10文字英数字化を実施。<a href="@home@featured/incidents/1password-nov-2026/incident_report/">詳細レポート</a>を参照。'
+      vi: '<strong>Không cần đổi Master Password/Secret Key</strong>; kiểm tra email từ 1Password &amp; cảnh giác phishing. <a href="@home@featured/incidents/1password-nov-2026/incident_report/">Báo cáo</a>'
+      ja: '<strong>マスターPW・Secret Key 変更不要</strong>；公式通知を確認しフィッシングに警戒。<a href="@home@featured/incidents/1password-nov-2026/incident_report/">詳細報告</a>'
   - name: OpenAI &amp; Cisco (Shirudo)
     sev: low
     summary:
-      vi: 'Công bố nền tảng mã nguồn mở <strong>Shirudo</strong> (24-11, <em>pre-release</em>): dùng <strong>eBPF</strong> và micropatch có chữ ký (<code>upatches</code>) để chặn khai thác runtime trên Linux/JVM trong thời gian chờ vá (<em>patch gap</em>) không cần reboot; demo Codex chặn Java4Shell trên Elasticsearch với <code>shirudo init</code> và <strong>TPM 2.0</strong> (<code>shirudo attest</code>).'
-      ja: 'オープンソース基盤 <strong>Shirudo</strong>（11/24、<em>pre-release</em>）を公開。署名付き <strong>eBPF</strong>／Java <code>upatches</code> で修正待ち期間（パッチギャップ）の Linux/JVM 悪用を無停止遮断。<code>shirudo init</code> と <strong>TPM 2.0</strong>（<code>shirudo attest</code>）を備え、Codex による Java4Shell 遮断を実証。'
+      vi: 'Công bố <strong>Shirudo</strong> (24-11, <em>pre-release</em>): dùng <strong>eBPF</strong> &amp; micropatch có chữ ký (<code>upatches</code>) chặn khai thác runtime Linux/JVM không cần reboot; kèm <strong>TPM 2.0</strong> (<code>shirudo attest</code>).'
+      ja: 'OSS <strong>Shirudo</strong>（11/24、<em>pre-release</em>）公開：署名付き <strong>eBPF</strong>/<code>upatches</code> で修正待ち期の Linux/JVM 悪用を無停止遮断。<strong>TPM 2.0</strong>（<code>shirudo attest</code>）対応。'
     impact:
-      vi: 'Công cụ phòng thủ tham khảo cho Linux/K8s/JVM/AI agent. Production hiện đòi hỏi kernel có signed-loader ABI + patch Shirudo và <strong>TPM 2.0</strong>.'
-      ja: 'Linux/K8s/JVM/AI エージェント向け防御ツール。本番要件は signed-loader ABI＋Shirudo パッチ済みカーネルと <strong>TPM 2.0</strong>。'
+      vi: 'Công cụ tham khảo cho Linux/K8s/JVM/AI agent; đòi hỏi kernel signed-loader ABI + <strong>TPM 2.0</strong>.'
+      ja: 'Linux/K8s/JVM/AI 向け防御ツール（signed-loader ABI＋<strong>TPM 2.0</strong> 要件）。'
     fix:
       vi: '<strong>Không thay thế việc vá định kỳ:</strong> tiếp tục vá kernel/JVM; có thể thử nghiệm trước trong VM qua <a href="https://docs.shirudo.dev/start/quickstart.html" target="_blank" rel="noopener noreferrer">Shirudo Quickstart</a>.'
       ja: '<strong>定期パッチの代替ではありません：</strong>通常の更新を継続しつつ、<a href="https://docs.shirudo.dev/start/quickstart.html" target="_blank" rel="noopener noreferrer">Shirudo Quickstart</a> の VM で評価可能。'
@@ -873,14 +924,14 @@ sections:
   - name: Microsoft 365 (EX1550543 / MO1550821), Apple, Chase, FAA, NSANet
     sev: low
     summary:
-      vi: 'Các sự cố gián đoạn diện rộng 12–17/11 đều do <strong>lỗi nội bộ / nâng cấp vận hành</strong>, <strong>không phải tấn công mạng</strong>. PIR cuối cùng (21-11) của <strong>Microsoft 365</strong> (<code>EX1550543</code>/<code>MO1550821</code>) xác nhận "triple failure" (&gt;80% gateway tại 74+ quốc gia sập ~24–30 giờ; memo "Code Red" 24-11); ghi nhận chiến dịch phishing mạo danh <code>EX1550543</code> qua SendGrid.'
-      ja: '11/12〜17の一連の大規模障害はいずれも<strong>内部変更・運用起因</strong>であり<strong>サイバー攻撃ではない</strong>。<strong>Microsoft 365</strong>（<code>EX1550543</code>/<code>MO1550821</code>）の最終 PIR（11/21）は「三重障害」（74カ国超で80%以上のゲートウェイが24〜30時間停止；11/24「Code Red」メモ）を確認。<code>EX1550543</code> を悪用した SendGrid 経由のフィッシングも観測。'
+      vi: 'Các sự cố 12-17/11 đều do <strong>lỗi nội bộ</strong>, không phải tấn công mạng. PIR <strong>M365</strong> (<code>EX1550543</code>/<code>MO1550821</code>): "triple failure" (&gt;80% gateway, 74+ nước, ~24-30h); có phishing mạo danh.'
+      ja: '11/12-17の障害はすべて<strong>内部起因</strong>で攻撃ではない。<strong>M365</strong>（<code>EX1550543</code>/<code>MO1550821</code>）最終 PIR は「三重障害」（74カ国超で24-30時間停止）を確認；便乗フィッシングに注意。'
     impact:
       vi: 'Đội ngũ vận hành cloud, tenant Microsoft 365 bị ảnh hưởng 12–13/11 và dịch vụ phụ thuộc lịch bảo trì/nâng cấp.'
       ja: 'クラウド運用チーム、11/12〜13に影響を受けた Microsoft 365 テナントおよび保守依存サービス。'
     fix:
-      vi: 'Không đánh đồng với tấn công mạng; nộp yêu cầu SLA credit Microsoft 365 trước <strong>31-12-2026</strong>, cảnh giác phishing <code>EX1550543</code> và áp dụng staging/rollback. Xem <a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">báo cáo sự cố</a>.'
-      ja: '攻撃と混同せず、Microsoft 365 の SLA クレジット申請を <strong>2026-12-31</strong> までに実施し <code>EX1550543</code> フィッシングを警戒。<a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">詳細報告</a>参照。'
+      vi: 'Nộp SLA credit M365 trước <strong>31-12-2026</strong>, cảnh giác phishing <code>EX1550543</code> &amp; siết staging/rollback. <a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">Báo cáo</a>'
+      ja: '<strong>2026-12-31</strong> までに M365 SLA 申請し <code>EX1550543</code> フィッシングに警戒。<a href="@home@featured/incidents/microsoft-365-outage-2026-11/incident_report/">詳細報告</a>'
 
 - title:
     vi: 9. Ghi chú về độ tin cậy &amp; Nguồn tham khảo
