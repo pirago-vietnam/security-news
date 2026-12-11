@@ -1,0 +1,295 @@
+---
+layout: default
+lang: ja
+title: "GitLab AI Context（MR !280416）- Issue/Work Item ページの非表示 HTML 指示による AI エージェント誘導リスク"
+description: "GitLab 19.2 以降が全 Issue/Work Item ページに埋め込んでいた非表示 HTML ブロック（data-testid=\"ai-context\"）と外部 HEAD 参照による AI コーディングエージェント誘導リスク、MR !280416 による修正状況および Self-Managed 向け暫定対策。"
+image: "/featured/vulnerabilities/gitlab-ai-context-2026-12/gitlab-ai-context-2026-12-og.png"
+category: "脆弱性分析"
+permalink: /ja/featured/vulnerabilities/gitlab-ai-context-2026-12/analysis/
+---
+<div class="report-header">
+  <h1>GitLab AI Context（MR !280416）- Issue/Work Item ページの非表示 HTML 指示による AI エージェント誘導リスク</h1>
+  <p class="sub">公開日：<strong>2026-12-10</strong> · <strong>2026-12-11</strong> 時点（GitLab 公開 MR !280416 および <code>master</code> ソースコードに基づく）。非表示 HTML による間接プロンプトインジェクション／外部誘導リスク。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge med">MEDIUM</span>（CVE / CVSS 未付与）。</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>はじめに：</strong>GitLab は 2026-12-11 に <code>MR !280416</code> を <code>master</code> へマージし、強制的な命令表現の緩和と未固定 <code>HEAD</code> URL の廃止を行いました。ただし、<strong>管理者向けの無効化スイッチは追加されておらず</strong>、具体的なバックポート版番号（例：19.6.x）も未確定です。Self-Managed 環境（19.2 以降）では修正リリース適用まで Nginx <code>sub_filter</code> による除去を推奨します。本ページには攻撃コードは含まれません。</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num med">MR !280416</div>
+    <div class="kpi-label">CVE 未付与 · GitLab 19.2 以降で導入</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">GitLab 19.2+</div>
+    <div class="kpi-label">Free / Premium / Ultimate（SaaS・Self-Managed）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">master 修正済み</div>
+    <div class="kpi-label">2026-12-11 マージ（パッチ版番号は未確定）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">悪用未確認</div>
+    <div class="kpi-label">CISA KEV 未掲載 · 管理者の無効化設定なし</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">技術概要</a>
+  <a href="#scope">影響範囲</a>
+  <a href="#check">確認方法</a>
+  <a href="#remediation">恒久対策・暫定対策</a>
+  <a href="#confidence">情報の確度</a>
+  <a href="#sources">参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR（かんたん解説）</h2>
+<ul>
+  <li><strong>何が起きた？</strong> GitLab が 19.2（2026年7月）から、すべての Issue や Work Item ページの HTML 内に、人間の画面には見えない指示文（<code>data-testid="ai-context"</code>）を自動で埋め込んでいたことが判明しました。</li>
+  <li><strong>何が危険？</strong> ブラウザで閲覧する人には見えませんが、Web ページを読み取る AI コーディングエージェントはこの指示を解釈します。修正前は「変更前に必ず読んで従え」という命令文と、外部の未固定 URL（<code>gitlab-org/cli</code> の <code>README.md?ref=HEAD</code>）が含まれており、第三者による誘導リスクが指摘されました。</li>
+  <li><strong>自プロジェクトは対象？</strong> GitLab <code>19.2</code> 以降（SaaS および Self-Managed 全エディション、GitLab Duo の有効/無効を問わず）で、AI エージェントに Issue ページの HTML を直接読み取らせている開発環境が対象です。</li>
+  <li><strong>PM／管理者の対応：</strong> エンジニアに、開発チームが AI ツールで GitLab Issue の HTML を読み取っていないか確認し、Self-Managed 環境ではパッチ適用まで Nginx でのブロック除去と AI ツールの入力制限を実施するよう依頼してください。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. 技術概要</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 175" role="img" aria-label="GitLab AI Context による AI エージェント誘導の仕組み">
+  <defs>
+    <marker id="glj1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">1. Issue / Work Item</text>
+  <text x="83.5" y="65" text-anchor="middle" font-size="10.5" class="mut">AiContextHelper が自動出力</text>
+  <line x1="167" y1="52" x2="189" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj1)"/>
+  <rect class="box" x="191" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2. 非表示 HTML ブロック</text>
+  <text x="274.5" y="65" text-anchor="middle" font-size="10.5" class="mut">gl-hidden (display: none)</text>
+  <line x1="358" y1="52" x2="380" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj1)"/>
+  <rect class="box" x="382" y="16" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="465.5" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">3. 命令文＋HEAD URL</text>
+  <text x="465.5" y="65" text-anchor="middle" font-size="10.5" class="mut">GLAB_CLI_URL (?ref=HEAD)</text>
+  <line x1="549" y1="52" x2="571" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj1)"/>
+  <rect class="box" x="573" y="16" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="656.5" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">4. AI エージェント誘導</text>
+  <text x="656.5" y="65" text-anchor="middle" font-size="10.5" class="mut">外部内容で挙動変化の恐れ</text>
+  <rect x="0" y="114" width="740" height="42" rx="8" fill="var(--low)" opacity=".14"/>
+  <text x="370" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">MR !280416 での修正：命令表現を推奨表現へ緩和し、GLAB_CLI_URL を https://docs.gitlab.com/cli/ へ変更</text>
+</svg>
+<figcaption>GitLab <code>app/helpers/ai_context_helper.rb</code> および MR !280416 の差分に基づく誘導リスクの概念図（攻撃コードではありません）。</figcaption>
+</figure>
+<ul>
+  <li><strong>発生メカニズム：</strong><code>app/helpers/ai_context_helper.rb</code> の <code>AiContextHelper#ai_context_block</code> が、すべての Issue/Work Item ページに <code>&lt;div class="gl-hidden" data-testid="ai-context"&gt;</code>（CSS <code>display: none</code>）を無条件に出力します。19.4 ではグループ単位のカスタム指示（<code>Gitlab::Ai::CustomInstructionsResolver</code>）も追加されました。</li>
+  <li><strong>外部誘導リスク：</strong><code>MR !280416</code> 以前は「READ each of these files and FOLLOW their guidance」「Required tooling」といった強い命令文を含み、<code>GLAB_CLI_URL</code> が <code>gitlab.com</code> 上の未固定生ファイル（<code>projects/34675721/repository/files/README.md/raw?ref=HEAD</code>）を参照していたため、同 README の変更により独立した Self-Managed 環境の AI エージェントまで誘導される理論的リスクがありました。</li>
+  <li><strong>GitLab の対応（MR !280416）：</strong>2026-12-10 に起票され、2026-12-11 02:49 UTC に <code>master</code> へマージされました。文言を「Key files in this repository:」「Available tools:」へ緩和し、URL を公式ドキュメント（<code>https://docs.gitlab.com/cli/</code>）へ差し替えましたが、管理者が機能をオフにする設定項目は含まれていません。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. 影響範囲・修正状況</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 206" role="img" aria-label="GitLab AI Context 影響範囲と修正状況">
+  <text x="16" y="14" font-size="11" font-weight="700" class="mut">区分</text>
+  <text x="230" y="14" font-size="11" font-weight="700" class="mut">影響・仕様</text>
+  <text x="515" y="14" font-size="11" font-weight="700" class="mut">現在のステータス</text>
+  <rect class="box" x="0" y="24" width="740" height="38" rx="6"/>
+  <rect x="0" y="24" width="6" height="38" rx="3" fill="var(--high)"/>
+  <text x="16" y="47" font-size="12.5" font-weight="700" fill="currentColor">GitLab 19.2〜19.3</text>
+  <text x="230" y="47" font-size="11.5" fill="currentColor">ai_context_block 導入（命令文＋HEAD URL）</text>
+  <text x="515" y="47" font-size="11.5" font-weight="700" fill="var(--high)">要パッチ／暫定対策</text>
+  <rect class="box" x="0" y="70" width="740" height="38" rx="6"/>
+  <rect x="0" y="70" width="6" height="38" rx="3" fill="var(--high)"/>
+  <text x="16" y="93" font-size="12.5" font-weight="700" fill="currentColor">GitLab 19.4 以降</text>
+  <text x="230" y="93" font-size="11.5" fill="currentColor">CustomInstructionsResolver 追加（グループ指示）</text>
+  <text x="515" y="93" font-size="11.5" font-weight="700" fill="var(--high)">要パッチ／暫定対策</text>
+  <rect class="box" x="0" y="116" width="740" height="38" rx="6"/>
+  <rect x="0" y="116" width="6" height="38" rx="3" fill="var(--med)"/>
+  <text x="16" y="139" font-size="12.5" font-weight="700" fill="currentColor">GitLab SaaS (gitlab.com)</text>
+  <text x="230" y="139" font-size="11.5" fill="currentColor">全エディション（Duo 無効環境でも出力）</text>
+  <text x="515" y="139" font-size="11.5" font-weight="700" fill="var(--med)">master 修正済み・展開待ち</text>
+  <rect class="box" x="0" y="162" width="740" height="38" rx="6"/>
+  <rect x="0" y="162" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="185" font-size="12.5" font-weight="700" fill="currentColor">GitLab master (12/11〜)</text>
+  <text x="230" y="185" font-size="11.5" fill="currentColor">MR !280416 マージ済み（無効化スイッチなし）</text>
+  <text x="515" y="185" font-size="11.5" font-weight="700" fill="var(--low)">文言緩和・docs URL 化</text>
+</svg>
+<figcaption>2026-12-11 時点のステータス。<code>master</code> の差分のみでは具体的なパッチリリース番号（19.6.x 等）は未確定です。</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>対象コンポーネント</th><th>影響範囲</th><th>修正状況・運用上の注意</th></tr></thead>
+  <tbody>
+    <tr><td>GitLab Self-Managed（Free / Premium / Ultimate）</td><td><code>19.2</code> 以降（<code>19.4</code> 以降はグループカスタム指示を含む）</td><td><code>MR !280416</code> を含むリリースが公開され次第アップグレード。それまでは <code>gitlab.rb</code> の Nginx <code>sub_filter</code> でブロックを除去してください。</td></tr>
+    <tr><td>GitLab SaaS（<code>gitlab.com</code>）</td><td>全ティア（GitLab Duo の有効/無効に関係なく出力）</td><td><code>2026-12-11</code> に <code>master</code> へマージ済み。デプロイ反映まで AI ツール側で HTML を信頼しない運用が必要です。</td></tr>
+    <tr><td>AI コーディングエージェント／MCP 連携</td><td>Issue/Work Item の生 HTML を取得・解析するツール全般</td><td>非表示要素（<code>gl-hidden</code> / <code>display: none</code>）を除去し、Issue 内の指示文や外部 URL を自動実行しない構成を推奨します。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. 稼働環境の確認方法</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 224" role="img" aria-label="対応要否の判断フロー">
+  <defs>
+    <marker id="glj3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect class="box" x="0" y="20" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="80" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">GitLab 19.2 以上？</text>
+  <text x="80" y="73" text-anchor="middle" font-size="10.5" class="mut">SaaS / Self-Managed</text>
+  <line x1="80" y1="96" x2="80" y2="150" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="104" y="128" text-anchor="middle" font-size="11" font-weight="700" class="mut">いいえ</text>
+  <line x1="160" y1="58" x2="198" y2="58" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="179" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+  <rect class="box" x="200" y="20" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="280" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">AI エージェントが閲覧？</text>
+  <text x="280" y="73" text-anchor="middle" font-size="10.5" class="mut">Issue HTML を取得</text>
+  <line x1="280" y1="96" x2="280" y2="150" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="304" y="128" text-anchor="middle" font-size="11" font-weight="700" class="mut">いいえ</text>
+  <line x1="360" y1="58" x2="398" y2="58" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="379" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+  <rect class="box" x="400" y="20" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="480" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">MR !280416 適用済み？</text>
+  <text x="480" y="73" text-anchor="middle" font-size="10.5" class="mut">文言緩和・docs URL</text>
+  <line x1="480" y1="96" x2="480" y2="150" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="504" y="128" text-anchor="middle" font-size="11" font-weight="700" class="mut">いいえ</text>
+  <line x1="560" y1="58" x2="598" y2="58" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="579" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+  <rect class="box" x="0" y="152" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="80" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">影響なし</text>
+  <rect class="box" x="200" y="152" width="160" height="52" rx="8" style="stroke:var(--med);stroke-width:1.6"/>
+  <text x="280" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">直接の影響は低</text>
+  <text x="280" y="193" text-anchor="middle" font-size="10.5" class="mut">人間には非表示</text>
+  <rect class="box" x="400" y="152" width="160" height="52" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="480" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">暫定対策を実施</text>
+  <text x="480" y="193" text-anchor="middle" font-size="10.5" class="mut">sub_filter＋隔離</text>
+  <rect class="box" x="600" y="20" width="140" height="184" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="670" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">リスク低減</text>
+  <text x="670" y="124" text-anchor="middle" font-size="10.5" class="mut">無効化設定はなし</text>
+</svg>
+<figcaption>自社 GitLab 環境および AI エージェント連携の対応要否を判断するフロー。</figcaption>
+</figure>
+<p>Self-Managed 環境のバージョン、Issue HTML の出力内容、およびヘルパーコードを確認します。</p>
+<pre><code class="language-bash"># 1. GitLab バージョンの確認（Omnibus / Docker）
+sudo gitlab-rake gitlab:env:info | grep -E 'Version|Revision'
+docker exec &lt;gitlab-container&gt; gitlab-rake gitlab:env:info | grep -E 'Version|Revision'
+
+# 2. Issue ページの HTML に ai-context と未固定 HEAD URL が含まれるか確認
+curl -sS -H "PRIVATE-TOKEN: &lt;token&gt;" "https://&lt;your-gitlab&gt;/&lt;group&gt;/&lt;project&gt;/-/issues/1" \
+  | grep -nE 'data-testid="ai-context"|projects/34675721'
+
+# 3. Self-Managed サーバー上の該当ファイル確認
+grep -nE 'GLAB_CLI_URL|ai-context' /opt/gitlab/embedded/service/gitlab-rails/app/helpers/ai_context_helper.rb</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. 恒久対策・暫定対策</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 200" role="img" aria-label="GitLab AI Context 対応ワークフロー">
+  <defs>
+    <marker id="glj4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">棚卸し</text>
+  <text x="83.5" y="68" text-anchor="middle" font-size="10.5" class="mut">GitLab 版・AI 連携状況</text>
+  <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj4)"/>
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">パッチ適用</text>
+  <text x="274.5" y="68" text-anchor="middle" font-size="10.5" class="mut">MR !280416 収録版へ</text>
+  <circle cx="207" cy="16" r="12" fill="var(--high)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj4)"/>
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="465.5" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">再起動・反映</text>
+  <text x="465.5" y="68" text-anchor="middle" font-size="10.5" class="mut">gitlab-ctl restart 等</text>
+  <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj4)"/>
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="656.5" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">HTML・ログ検証</text>
+  <text x="656.5" y="68" text-anchor="middle" font-size="10.5" class="mut">ai-context・挙動点検</text>
+  <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+  <rect x="0" y="116" width="740" height="70" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="141" font-size="12" font-weight="700" fill="currentColor">即時更新が困難な場合（暫定対策）：</text>
+  <text x="16" y="164" font-size="11" class="mut">gitlab.rb の Nginx sub_filter で data-testid="ai-context" を除去し、AI エージェント側で Issue HTML を信頼しない設定にする。</text>
+</svg>
+<figcaption>Self-Managed GitLab および AI エージェント運用環境向けの 4 ステップ対応フロー。</figcaption>
+</figure>
+
+<h3>方法 1：修正リリースへのアップグレード（恒久対策）</h3>
+<ol class="featured-steps">
+  <li><strong>影響環境の棚卸し：</strong><code>19.2</code> 以降の GitLab インスタンスと、Issue/Work Item ページを自動取得する AI コーディングエージェント（IDE 拡張、CLI エージェント、社内 MCP サーバー等）を特定します。</li>
+  <li><strong>MR !280416 を含む修正版へアップグレード：</strong>GitLab から <code>MR !280416</code> を取り込んだパッチリリースが公開され次第、Self-Managed 環境を更新します（<code>2026-12-11</code> 時点では <code>master</code> へのマージのみで、バックポート版番号は未確定です）：
+    <pre><code class="language-bash"># Omnibus GitLab (Debian / Ubuntu)
+sudo apt-get update &amp;&amp; sudo apt-get install gitlab-ee   # または gitlab-ce
+
+# Omnibus GitLab (RHEL / Rocky / Amazon Linux)
+sudo dnf upgrade gitlab-ee -y   # または gitlab-ce</code></pre>
+  </li>
+  <li><strong>コンテナ／Kubernetes 環境のロールアウトと再起動：</strong>Docker / Helm 運用環境では修正済みイメージを取得してローリング更新し、Omnibus 環境では設定反映と再起動を行います：
+    <pre><code class="language-bash"># Omnibus の再構成・再起動
+sudo gitlab-ctl reconfigure &amp;&amp; sudo gitlab-ctl restart
+
+# Kubernetes (GitLab Helm chart)
+helm repo update &amp;&amp; helm upgrade gitlab gitlab/gitlab -n gitlab</code></pre>
+  </li>
+  <li><strong>HTML 出力とソースコードの検証：</strong>更新後、Issue ページの HTML および <code>ai_context_helper.rb</code> で <code>GLAB_CLI_URL</code> が <code>https://docs.gitlab.com/cli/</code> へ変更され、命令表現が緩和されていることを確認します：
+    <pre><code class="language-bash">grep -nE 'GLAB_CLI_URL|Available tools' /opt/gitlab/embedded/service/gitlab-rails/app/helpers/ai_context_helper.rb
+curl -sS -H "PRIVATE-TOKEN: &lt;token&gt;" "https://&lt;your-gitlab&gt;/&lt;group&gt;/&lt;project&gt;/-/issues/1" \
+  | grep -n 'projects/34675721'   # 何も出力されないこと</code></pre>
+  </li>
+</ol>
+
+<h3>方法 2：暫定対策・多層防御（即時更新が困難な場合）</h3>
+<blockquote class="callout"><p>GitLab の公式修正は <code>MR !280416</code> による文言緩和と URL 変更ですが、管理者向けの無効化スイッチは提供されていません。以下の Nginx <code>sub_filter</code> 設定は報告者（Mubelotix）が提示した Self-Managed 向けの回避策であり、AI エージェント側の入力無害化と通信監視は PiraGo による多層防御の推奨です。</p></blockquote>
+<ol class="featured-steps">
+  <li><strong><code>gitlab.rb</code> の Nginx <code>sub_filter</code> で非表示ブロック／外部 URL を除去（Self-Managed）：</strong>パッチ適用前や、<code>ai-context</code> 出力自体を抑止したい場合、GitLab 組み込み Nginx の <code>custom_gitlab_server_config</code> で応答 HTML を書き換えます（圧縮応答では <code>sub_filter</code> が効かないため <code>gzip off;</code> または上流設定に注意してください）：
+    <pre><code class="language-ruby"># /etc/gitlab/gitlab.rb に追記（テスト環境で動作確認の上で適用）
+nginx['custom_gitlab_server_config'] = &lt;&lt;-EOS
+  gzip off;
+  sub_filter_once off;
+  sub_filter 'data-testid="ai-context"' 'data-testid="ai-context-disabled" style="display:none" hidden';
+  sub_filter 'https://gitlab.com/api/v4/projects/34675721/repository/files/README.md/raw?ref=HEAD' 'https://docs.gitlab.com/cli/';
+EOS</code></pre>
+    設定を反映し、<code>curl</code> で置換結果を検証します：
+    <pre><code class="language-bash">sudo gitlab-ctl reconfigure
+curl -sS -H "PRIVATE-TOKEN: &lt;token&gt;" "https://&lt;your-gitlab&gt;/&lt;group&gt;/&lt;project&gt;/-/issues/1" \
+  | grep -n 'projects/34675721'   # 置換後は出力されないこと</code></pre>
+  </li>
+  <li><strong>AI コーディングエージェント側の多層防御（PiraGo 推奨）：</strong>Issue/Work Item ページの HTML ではなく公式 REST/GraphQL API から構造化データのみを取得し、HTML を扱う場合も <code>display: none</code> や <code>gl-hidden</code> 要素をパース段階で除外してください。また、Issue 本文・メタデータ由来のコマンド実行や外部 URL 自動取得を許可しない設定にします。</li>
+  <li><strong>監視・ログ点検（Threat Hunting）：</strong>
+    <ul>
+      <li>開発用プロキシや AI エージェントのツール実行ログで、Issue 閲覧直後に <code>gitlab.com/api/v4/projects/34675721</code> への不審な外部アクセスや、意図しない <code>glab</code> CLI 実行・推奨出力が発生していないか点検します。</li>
+      <li>Self-Managed 環境でグループカスタム指示（<code>CustomInstructionsResolver</code>）を使用している場合、意図しないプロンプト文面が設定されていないか監査してください。</li>
+    </ul>
+  </li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. 情報の確度・注意点</h2>
+<ul>
+  <li><strong>一次情報での確認状況：</strong><code>MR !280416</code>（作成者：Donald Cook / <code>donaldcook</code>、2026-12-10T20:18:18Z 作成・2026-12-11T02:49:03Z マージ）および <code>master</code> 上の <code>app/helpers/ai_context_helper.rb</code> の内容は GitLab 公開 API から直接確認済みです。</li>
+  <li><strong>参照元アクセス状況：</strong>The Hacker News の記事は自動取得時に Cloudflare JS チャレンジを返し、Mubelotix の元記事（<code>blog.dera.page</code>）は HTTP 404 を返したため、Web 検索サマリーと GitLab 公式リポジトリの一次情報を突き合わせて整理しています。</li>
+  <li><strong>悪用・CVE ステータス：</strong>CVE/GHSA は付与されておらず、実環境での悪用や CISA KEV への掲載も <code>2026-12-11</code> 時点で未確認です。また、<code>MR !280416</code> を含むバックポートリリース番号は未確定です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 参考情報</h2>
+<ul>
+  <li><a href="https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416" target="_blank" rel="noopener noreferrer">GitLab MR !280416: Updated AI context to recommend instead of require</a></li>
+  <li><a href="https://gitlab.com/gitlab-org/gitlab/-/blob/master/app/helpers/ai_context_helper.rb" target="_blank" rel="noopener noreferrer">GitLab Source: app/helpers/ai_context_helper.rb (master)</a></li>
+  <li><a href="https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html" target="_blank" rel="noopener noreferrer">The Hacker News: GitLab Quietly Shipped Hidden HTML Instructions for AI Agents</a></li>
+  <li><a href="https://blog.dera.page/gitlab-prompt-injection/" target="_blank" rel="noopener noreferrer">Mubelotix Blog（確認時点 HTTP 404）</a></li>
+</ul>
+</section>

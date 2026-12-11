@@ -26,6 +26,29 @@
       label: {vi: "Khắc phục", ja: "対策"}
       text: {vi: "Cài ngay bản vá Windows OOB <strong><code>KB5143578..588</code></strong> (10-12) và <strong>reboot</strong> (kèm bản vá .NET 08-12 cho NemesIIS).", ja: "12/10 公開の Windows OOB <strong><code>KB5143578..588</code></strong> を適用して<strong>再起動</strong>（NemesIIS 向け 12/8 .NET 更新も併用）。"}
 
+# disclosed: 2026-12-10
+- id: gitlab-ai-context-2026-12
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/gitlab-ai-context-2026-12/analysis/"
+  icon: "🦊"
+  accent: true
+  badge: {sev: med, text: "MEDIUM"}
+  nav: {vi: "GitLab AI Context (MR !280416)", ja: "GitLab AI Context（MR !280416）"}
+  title: {vi: "GitLab AI Context (MR !280416) - Chỉ thị ẩn trong HTML điều hướng AI coding agent", ja: "GitLab AI Context（MR !280416）- HTML 内の非表示指示による AI エージェント誘導リスク"}
+  date: {vi: "Công bố 2026-12-10 · MR !280416 merge master 2026-12-11 · GitLab 19.2+", ja: "2026年12月10日公開 · MR !280416 master マージ 2026-12-11 · GitLab 19.2+"}
+  link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
+  items:
+    - sev: med
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<code>AiContextHelper#ai_context_block</code> mặc định chèn khối ẩn <code>data-testid=\"ai-context\"</code> (CSS <code>display: none</code>) với chỉ thị bắt buộc và <code>GLAB_CLI_URL</code> trỏ <code>ref=HEAD</code>, tiềm ẩn điều hướng AI agent mà không có nút tắt admin.", ja: "<code>AiContextHelper#ai_context_block</code> が非表示ブロック <code>data-testid=\"ai-context\"</code>（CSS <code>display: none</code>）に強制指示と <code>ref=HEAD</code> 参照を含め、管理者トグルなしで AI エージェントを誘導し得る。"}
+    - sev: med
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "GitLab <strong>19.2+</strong> (Free, Premium, Ultimate; cả <code>gitlab.com</code> và self-managed, không phụ thuộc cài đặt GitLab Duo); mở rộng ở 19.4.", ja: "GitLab <strong>19.2+</strong>（Free・Premium・Ultimate、<code>gitlab.com</code> ＆ Self-Managed 全般、GitLab Duo 設定不問）。19.4 で拡張。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "MR <strong><code>!280416</code></strong> (<code>master</code> 11-12) đổi sang văn phong khuyến nghị &amp; URL docs; nâng cấp khi có bản vá và tạm dùng Nginx <code>sub_filter</code> trên self-managed để lọc khối này.", ja: "MR <strong><code>!280416</code></strong>（12/11 <code>master</code>）で推奨表現・docs URL へ変更済み。修正版公開後に更新し、Self-Managed は Nginx <code>sub_filter</code> で暫定除去。"}
+
 # disclosed: 2026-12-09
 - id: nodejs-security-release-2026-12-09
   category: vulnerability

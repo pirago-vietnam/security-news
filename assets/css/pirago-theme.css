@@ -136,6 +136,12 @@ a:hover {
   text-decoration: underline;
 }
 
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
 code {
   font-family: var(--font-mono);
   font-size: 13.5px;
