@@ -4,46 +4,46 @@
  */
 
 :root {
-  /* Brand Tokens */
-  --pirago-navy: #2b2f7f;
-  --pirago-navy-dark: #1d2060;
-  --pirago-navy-light: #3d429a;
-  --pirago-red: #2a8fd9;
-  --pirago-red-hover: #1f78bb;
-  --pirago-blue: #2a8fd9;
+  /* Brand Tokens (Cloudflare Orange Palette) */
+  --pirago-navy: #d9480f;
+  --pirago-navy-dark: #9a3412;
+  --pirago-navy-light: #ea580c;
+  --pirago-red: #ff5e1f;
+  --pirago-red-hover: #e04a12;
+  --pirago-blue: #d9480f;
 
-  /* Theme Defaults (Light Mode) */
-  --bg: #f8fafc;
-  --bg-subtle: #f1f5f9;
+  /* Theme Defaults (Light Mode - Cloudflare Docs-inspired neutral) */
+  --bg: #fcfcfc;
+  --bg-subtle: #f4f4f4;
   --card: #ffffff;
-  --card-hover: #ffffff;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --text-subtle: #64748b;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
+  --card-hover: #fafafa;
+  --text: #181818;
+  --text-muted: #595959;
+  --text-subtle: #737373;
+  --line: #e4e4e4;
+  --line-strong: #d4d4d4;
 
-  /* Severity Badges */
+  /* Severity Badges (High-contrast, distinct across all levels) */
   --crit: #dc2626;
-  --crit-bg: #fef2f2;
-  --crit-border: #fecaca;
-  --high: #d97706;
-  --high-bg: #fffbeb;
-  --high-border: #fde68a;
-  --med: #854d0e;
+  --crit-bg: #fee2e2;
+  --crit-border: #fca5a5;
+  --high: #c2410c;
+  --high-bg: #ffedd5;
+  --high-border: #fdba74;
+  --med: #a16207;
   --med-bg: #fef9c3;
-  --med-border: #fef08a;
+  --med-border: #fde047;
   --low: #15803d;
-  --low-bg: #f0fdf4;
-  --low-border: #bbf7d0;
+  --low-bg: #dcfce7;
+  --low-border: #86efac;
 
   /* Header & Footer */
-  --header-bg: rgba(255, 255, 255, 0.92);
-  --header-border: #e2e8f0;
-  --footer-bg: #1d2060;
-  --footer-text: #cbd5e1;
-  --footer-heading: #ffffff;
-  --footer-line: rgba(255, 255, 255, 0.12);
+  --header-bg: rgba(252, 252, 252, 0.88);
+  --header-border: #e4e4e4;
+  --footer-bg: #181818;
+  --footer-text: #a1a1a1;
+  --footer-heading: #f0ece9;
+  --footer-line: #2a2a2a;
 
   /* Elevation */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -59,42 +59,47 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Dark Mode Overrides */
+/* Dark Mode Overrides (Cloudflare Docs-inspired neutral charcoal + orange) */
 html[data-theme="dark"] {
-  --bg: #0a0b1c;
-  --bg-subtle: #11132b;
-  --card: #161939;
-  --card-hover: #1c2048;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --text-subtle: #64748b;
-  --line: #272c5c;
-  --line-strong: #3a4081;
+  color-scheme: dark;
+  --pirago-red: #ff5e1f;
+  --pirago-red-hover: #e04a12;
+  --pirago-blue: #ff7847;
+  --bg: #141414;
+  --bg-subtle: #1c1c1c;
+  --card: #181818;
+  --card-hover: #202020;
+  --text: #f0ece9;
+  --text-muted: #a1a1a1;
+  --text-subtle: #787573;
+  --line: #2a2a2a;
+  --line-strong: #404040;
 
-  /* Badges in Dark Mode */
+  /* Badges in Dark Mode (High-contrast, distinct across all levels) */
   --crit: #f87171;
-  --crit-bg: rgba(239, 68, 68, 0.15);
-  --crit-border: rgba(239, 68, 68, 0.3);
-  --high: #fbbf24;
-  --high-bg: rgba(245, 158, 11, 0.15);
-  --high-border: rgba(245, 158, 11, 0.3);
-  --med: #fef08a;
-  --med-bg: rgba(234, 179, 8, 0.15);
-  --med-border: rgba(234, 179, 8, 0.3);
-  --low: #86efac;
-  --low-bg: rgba(16, 185, 129, 0.15);
-  --low-border: rgba(16, 185, 129, 0.3);
+  --crit-bg: rgba(239, 68, 68, 0.22);
+  --crit-border: rgba(248, 113, 113, 0.5);
+  --high: #fb923c;
+  --high-bg: rgba(249, 115, 22, 0.22);
+  --high-border: rgba(251, 146, 60, 0.5);
+  --med: #facc15;
+  --med-bg: rgba(234, 179, 8, 0.20);
+  --med-border: rgba(250, 204, 21, 0.45);
+  --low: #4ade80;
+  --low-bg: rgba(34, 197, 94, 0.20);
+  --low-border: rgba(74, 222, 128, 0.45);
 
   /* Header & Footer */
-  --header-bg: rgba(15, 23, 42, 0.9);
-  --header-border: #1e293b;
-  --footer-bg: #070816;
-  --footer-text: #94a3b8;
-  --footer-heading: #f1f5f9;
-  --footer-line: rgba(255, 255, 255, 0.08);
+  --header-bg: rgba(20, 20, 20, 0.88);
+  --header-border: #2a2a2a;
+  --footer-bg: #0d0d0d;
+  --footer-text: #a1a1a1;
+  --footer-heading: #f0ece9;
+  --footer-line: #2a2a2a;
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 12px -1px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 10px 24px -4px rgba(0, 0, 0, 0.55);
 }
 
 /* Base Reset & Typography */
@@ -261,7 +266,7 @@ html[data-theme="dark"] .pirago-brand-badge {
 }
 
 html[data-theme="dark"] .pirago-nav-link.active {
-  color: #5ab0e8;
+  color: var(--pirago-blue);
 }
 
 /* Dropdown */
@@ -542,6 +547,8 @@ p.sub, .page-desc {
 }
 
 .card:hover {
+  background: var(--card-hover);
+  border-color: var(--line-strong);
   box-shadow: var(--shadow-md);
 }
 
@@ -576,7 +583,7 @@ p.sub, .page-desc {
 }
 
 html[data-theme="dark"] .card-link-btn {
-  color: #5ab0e8;
+  color: var(--pirago-blue);
 }
 
 /* Badges */
@@ -585,7 +592,8 @@ html[data-theme="dark"] .card-link-btn {
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -655,7 +663,7 @@ tbody tr:hover {
 }
 
 html[data-theme="dark"] tbody tr:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 tr:last-child td {
@@ -747,7 +755,7 @@ td:first-child {
 
 html[data-theme="dark"] .note,
 html[data-theme="dark"] .callout {
-  border-left-color: #5ab0e8;
+  border-left-color: var(--pirago-blue);
 }
 
 .note ul, .callout ul {
@@ -789,7 +797,7 @@ html[data-theme="dark"] .callout {
 }
 
 html[data-theme="dark"] .table-filter-input:focus {
-  border-color: #5ab0e8;
+  border-color: var(--pirago-blue);
 }
 
 /* ==========================================================================
@@ -1670,7 +1678,7 @@ html[data-theme="dark"] .pirago-404-code {
 html[data-theme="dark"] .pirago-404-btn--primary {
   background: var(--pirago-blue);
   border-color: var(--pirago-blue);
-  color: #0a0b1c;
+  color: #141414;
 }
 
 html[data-theme="dark"] .pirago-404-btn--primary:hover {
