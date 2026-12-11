@@ -1,0 +1,446 @@
+---
+layout: default
+lang: ja
+title: "Node.js 2026年12月9日 セキュリティリリース（17件の CVE）：HTTP/2 UAF クラッシュ、TLS/mTLS 検証回避、Crypto TTY DoS"
+description: "2026年12月9日に公開された Node.js v22.24.0 / v24.24.0 / v26.15.0 の解説。17件の CVE（High 4件・Medium 12件・Low 1件）と 4つの同梱ライブラリ（llhttp・OpenSSL・undici・zstd）の修正内容、影響範囲、確認コマンドおよび更新手順。"
+image: "/featured/vulnerabilities/nodejs-security-release-2026-12-09/nodejs-security-release-2026-12-09-og.png"
+category: "脆弱性分析"
+permalink: /ja/featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/
+---
+<div class="report-header">
+  <h1>Node.js 2026年12月9日 セキュリティリリース：17件の CVE（High 4件）と 4つの同梱依存更新</h1>
+  <p class="sub">公開日：<strong>2026-12-09</strong>（Node.js Security Releases）· <strong>2026-12-11</strong>時点 · 月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge high">高（High）</span>（High 4件・Medium 12件・Low 1件）。</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>先にお読みください：</strong>17件の CVE と 4つの同梱依存関係（<code>llhttp</code>・<code>openssl</code>・<code>undici</code>・<code>zstd</code>）を修正するため、Node.js を <strong><code>v22.24.0</code></strong>（22.x 系）、<strong><code>v24.24.0</code></strong>（24.x 系）、または <strong><code>v26.15.0</code></strong>（26.x 系）へ更新し、プロセス再起動およびコンテナイメージの再ビルドを行ってください。EOL 系統（<code>20.x 以下</code>・<code>23.x</code>・<code>25.x</code>）にはパッチが提供されません。本ページには攻撃コードは含まれません。</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">対象脆弱性数</div>
+    <div class="kpi-value">17 CVE</div>
+    <div class="kpi-note">High 4件 · Medium 12件 · Low 1件</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">同梱ライブラリ更新</div>
+    <div class="kpi-value">4 コンポーネント</div>
+    <div class="kpi-note">llhttp・openssl・undici・zstd</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">修正済みバージョン</div>
+    <div class="kpi-value">22.24.0 / 24.24.0 / 26.15.0</div>
+    <div class="kpi-note">22.x / 24.x / 26.x 各系統</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">実環境での悪用</div>
+    <div class="kpi-value">未確認</div>
+    <div class="kpi-note">過去の修正不備の再修正を含む</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">1. 17件の CVE 概要</a>
+  <a href="#scope">2. 影響範囲と修正版</a>
+  <a href="#check">3. 簡易チェック</a>
+  <a href="#remediation">4. 恒久対策・暫定策</a>
+  <a href="#confidence">5. 情報の信頼性</a>
+  <a href="#sources">6. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR（かんたん解説）</h2>
+<ul>
+  <li><strong>何が起きた？</strong> 2026年12月9日、Node.js チームがサポート中の全3系統向けにセキュリティリリースを公開し、<strong>17件の脆弱性</strong>（High 4件・Medium 12件・Low 1件）と 4つのコア同梱ライブラリ（<code>llhttp</code>・<code>openssl</code>・<code>undici</code>・<code>zstd</code>）を修正しました。</li>
+  <li><strong>どれくらい危険？</strong> High クラスの脆弱性により、未認証の攻撃者が HTTP/2 サーバーをリモートから異常終了（UAF segfault）させたり、細工された PEM 公開鍵でイベントループを停止させたり、TLS/mTLS 証明書検証や IPv6 SAN 検証を回避したりする恐れがあります。</li>
+  <li><strong>影響を受けるプロジェクトは？</strong> Node.js <code>22.24.0 未満</code>、<code>24.24.0 未満</code>、<code>26.15.0 未満</code>、またはサポート終了（EOL）系統（<code>20.x 以下</code>・<code>23.x</code>・<code>25.x</code>）で動作するすべてのバックエンド、API、SSR（Next.js / Nuxt）、ワーカーが対象です。</li>
+  <li><strong>PM / テックリードは何をすべき？</strong> サーバー・CI/CD・Dockerfile の <code>node -v</code> を確認し、<strong><code>v22.24.0</code> / <code>v24.24.0</code> / <code>v26.15.0</code></strong> への更新、コンテナ再ビルド、および全 Node.js プロセスの再起動を手配してください。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. 17件の CVE と 4つの同梱依存の技術概要</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 222" role="img" aria-label="2026年12月9日 Node.js 17件の CVE の攻撃面別グルーピング">
+  <defs>
+    <marker id="ndj1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="236" height="108" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="12" y="34" font-size="12" font-weight="700" fill="var(--crit)">1. HTTP/2・サーバー DoS</text>
+  <text x="12" y="53" font-size="10.5" fill="currentColor">• 143941 (High): respondWithFD UAF</text>
+  <text x="12" y="70" font-size="10.5" fill="currentColor">• 143884 (Med): H2 FD/ソケットリーク</text>
+  <text x="12" y="87" font-size="10.5" fill="currentColor">• 143936 (Med): maxSessionMemory 超過</text>
+  <text x="12" y="104" font-size="10" class="mut">→ リモート Segfault / FD・メモリ枯渇</text>
+
+  <rect class="box" x="252" y="12" width="236" height="108" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="264" y="34" font-size="12" font-weight="700" fill="var(--high)">2. TLS / mTLS・ホスト検証回避</text>
+  <text x="264" y="53" font-size="10.5" fill="currentColor">• 143942 (High): TLS 1.2 再ネゴシエーション</text>
+  <text x="264" y="70" font-size="10.5" fill="currentColor">• 143943 (High): IPv6 [::1] SAN 回避</text>
+  <text x="264" y="87" font-size="10.5" fill="currentColor">• Med 6件: SNI/CA/CRL/session/Agent</text>
+  <text x="264" y="104" font-size="10" class="mut">→ 不正証明書許可・mTLS 回避</text>
+
+  <rect class="box" x="504" y="12" width="236" height="108" rx="8" style="stroke:var(--med);stroke-width:1.6"/>
+  <text x="516" y="34" font-size="12" font-weight="700" fill="var(--med)">3. Crypto・Proxy・権限モデル</text>
+  <text x="516" y="53" font-size="10.5" fill="currentColor">• 143948 (High): PEM stdin/TTY 読取</text>
+  <text x="516" y="70" font-size="10.5" fill="currentColor">• 144275 (Med): Proxy 認証情報漏洩</text>
+  <text x="516" y="87" font-size="10.5" fill="currentColor">• 143946 / 143949 / 144283 / 123873</text>
+  <text x="516" y="104" font-size="10" class="mut">→ イベントループ停止・サンドボックス回避</text>
+
+  <line x1="118" y1="120" x2="118" y2="148" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ndj1)"/>
+  <line x1="370" y1="120" x2="370" y2="148" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ndj1)"/>
+  <line x1="622" y1="120" x2="622" y2="148" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ndj1)"/>
+
+  <rect x="0" y="150" width="740" height="58" rx="8" fill="var(--low)" opacity=".14"/>
+  <rect class="box" x="0" y="150" width="740" height="58" rx="8" style="stroke:var(--low);stroke-width:1.5;fill:none"/>
+  <text x="370" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">17件の CVE と 4つの同梱依存（llhttp・openssl・undici・zstd）を一括修正</text>
+  <text x="370" y="194" text-anchor="middle" font-size="11.5" class="mut">Node.js v22.24.0 · v24.24.0 · v26.15.0</text>
+</svg>
+<figcaption>2026年12月9日公開の Node.js セキュリティリリースにおける 17件の CVE と同梱依存の分類。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>CVE</th>
+      <th>重大度</th>
+      <th>コンポーネント・発生メカニズム</th>
+      <th>対象系統</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>CVE-2026-143941</code></strong></td>
+      <td><span class="badge high">High</span></td>
+      <td><strong>HTTP/2 <code>respondWithFD()</code> UAF：</strong>非同期ファイル読取中に <code>RST_STREAM</code> でストリームがリセットされると Use-After-Free が発生し、未認証のリモート攻撃で segfault クラッシュを引き起こす。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143942</code></strong></td>
+      <td><span class="badge high">High</span></td>
+      <td><strong>TLS 1.2 再ネゴシエーション：</strong><code>requestCert: true</code> かつ <code>rejectUnauthorized: false</code> の環境で、非信頼クライアント証明書へ再ネゴシエーションしても <code>socket.authorized = true</code> が維持される。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143943</code></strong></td>
+      <td><span class="badge high">High</span></td>
+      <td><strong>IPv6 SAN 検証回避（<code>CVE-2026-106072</code> の不完全修正）：</strong>角括弧付き IPv6 リテラル（<code>[::1]</code> 等）で IP SAN 照合がスキップされ、誤って DNS SAN と照合される。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143948</code></strong></td>
+      <td><span class="badge high">High</span></td>
+      <td><strong><code>crypto</code> PEM TTY 停止 DoS：</strong><code>Proc-Type: 4,ENCRYPTED</code> / <code>DEK-Info</code> ヘッダを含む PEM 公開鍵により OpenSSL の <code>PEM_def_callback()</code> が stdin/TTY を同期読取し、イベントループが停止する。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143884</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>HTTP/2 FD リーク（<code>CVE-2026-123865</code> の不完全修正）：</strong><code>Http2Session::HasStreamsAbandonedByNghttp2()</code> が nghttp2 セッション終了を見逃し、ソケット/FD リークによる DoS を招く。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143936</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>HTTP/2 メモリ枯渇 DoS（<code>CVE-2026-123868</code> の不完全修正）：</strong><code>Http2Session</code> の <code>OnStreamAfterWrite</code> / pull-mode / <code>ReadStart</code> が <code>maxSessionMemory</code> 制限をバイパスする。</td>
+      <td>26.x, 24.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-144275</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>プロキシ認証情報の漏洩（<code>CVE-2026-123871</code> の不完全修正）：</strong><code>ERR_PROXY_INVALID_CONFIG</code>・<code>ERR_PROXY_TUNNEL</code>・<code>NODE_USE_ENV_PROXY</code> の stderr 出力に認証情報が含まれる。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143937</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>TLS-PSK セッションチケット越境：</strong><code>sessionIdContext</code> なしで <code>SecureContext</code> を共有する個別の <code>TLSSocket</code> <code>pskCallback</code> 領域間でセッションチケットが再利用される（<code>CVE-2026-123872</code> 関連）。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143938</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>SNI mTLS CA フォールバック（<code>CVE-2026-123867</code> の不完全修正）：</strong>サーバー証明書なしで <code>server.addContext(host, { ca: [] })</code> を呼ぶとデフォルトの mTLS CA を継承する。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143940</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>SNI 上の CRL スキップ：</strong><code>CertCbDone</code> が <code>crl</code> のみを持つ証明書なし SNI コンテキストをスキップし、失効済みクライアント証明書が受け入れられる（TLS 1.2/1.3）。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-144276</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong><code>checkServerIdentity</code> 回避（<code>CVE-2026-58040</code> の不完全修正）：</strong>明示的な <code>https.Agent</code> を伴う <code>http.request()</code> でリクエスト単位の例外チェックがスキップされる。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-144277</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>TLS セッション再開による検証回避（<code>CVE-2026-48934</code> の不完全修正）：</strong><code>rejectUnauthorized: false</code> で CSI 失敗した接続のセッションを <code>rejectUnauthorized: true</code> で再開でき、ホスト名検証がスキップされる。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143947</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>SNI テナント間のセッションキャッシュ混在：</strong>外部 TLS セッションキャッシュ（<code>newSession</code>/<code>resumeSession</code>）が異なる SNI テナントポリシー間で mTLS ID を再開してしまう。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143946</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>Permission Model TOCTOU 競合：</strong><code>Buffer</code>/<code>Uint8Array</code> パスを用いた <code>fs.readFile</code>/<code>writeFile</code> の競合状態により <code>--allow-fs-read</code>/<code>write</code> を回避する。</td>
+      <td>26.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143949</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong><code>net.Server</code> <code>blockList</code> 欠落：</strong><code>worker.postMessage(..., [server])</code> での転送時に <code>blockList</code> が失われ、インバウンドアクセス制御が回避される。</td>
+      <td>26.x, 24.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-144283</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong><code>secureConnection</code> パイプライン回避：</strong><code>https</code>/<code>http2</code> サーバーが <code>'secureConnection'</code> リスナー内で <code>socket.destroy()</code> を呼んでも、同一読取内のパイプライン化リクエストが処理される。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-123873</code></strong></td>
+      <td><span class="badge low">Low</span></td>
+      <td><strong>Permission Model ヒープスナップショット回避：</strong><code>v8.setHeapSnapshotNearHeapLimit()</code> が <code>process.chdir()</code> 後などに <code>--allow-fs-write</code> の許可範囲外へ <code>.heapsnapshot</code> を書き出す。</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<ul>
+  <li><strong>4つの同梱ライブラリ更新（22.x・24.x・26.x 共通）：</strong><code>llhttp</code>、<code>openssl</code>、<code>undici</code>（組み込み <code>fetch()</code> 基盤）、<code>zstd</code> のセキュリティ修正も同時に取り込まれています。</li>
+  <li><strong>過去 CVE の不完全修正のやり直しを含む：</strong>今回の 7件は 2026年既報の CVE に対する追加修正であるため、以前のバッチを適用済みの環境も更新が必須です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. 影響範囲と修正済みバージョン</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 186" role="img" aria-label="2026年12月9日 Node.js 影響範囲と修正版">
+  <text x="0" y="14" font-size="11" font-weight="700" class="mut">Node.js 系統</text>
+  <text x="195" y="14" font-size="11" font-weight="700" class="mut">影響を受けるバージョン</text>
+  <text x="440" y="14" font-size="11" font-weight="700" class="mut">修正済みバージョン・状態</text>
+
+  <rect class="box" x="0" y="24" width="740" height="34" rx="6"/>
+  <rect x="0" y="24" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="45" font-size="12.5" font-weight="700" fill="currentColor">Node.js 26.x</text>
+  <text x="195" y="45" font-size="11.5" fill="var(--crit)" font-weight="700">26.15.0 未満（17件すべて）</text>
+  <text x="440" y="45" font-size="11.5" fill="var(--low)" font-weight="700">v26.15.0+（全 CVE + 4 依存修正）</text>
+
+  <rect class="box" x="0" y="64" width="740" height="34" rx="6"/>
+  <rect x="0" y="64" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="85" font-size="12.5" font-weight="700" fill="currentColor">Node.js 24.x (LTS)</text>
+  <text x="195" y="85" font-size="11.5" fill="var(--crit)" font-weight="700">24.24.0 未満（143946 除く 16件）</text>
+  <text x="440" y="85" font-size="11.5" fill="var(--low)" font-weight="700">v24.24.0+（全 CVE + 4 依存修正）</text>
+
+  <rect class="box" x="0" y="104" width="740" height="34" rx="6"/>
+  <rect x="0" y="104" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="125" font-size="12.5" font-weight="700" fill="currentColor">Node.js 22.x (LTS)</text>
+  <text x="195" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">22.24.0 未満（14件）</text>
+  <text x="440" y="125" font-size="11.5" fill="var(--low)" font-weight="700">v22.24.0+（全 CVE + 4 依存修正）</text>
+
+  <rect class="box" x="0" y="144" width="740" height="34" rx="6"/>
+  <rect x="0" y="144" width="6" height="34" rx="3" fill="var(--crit)"/>
+  <text x="16" y="165" font-size="12.5" font-weight="700" fill="currentColor">20.x 以下 / 23.x / 25.x (EOL)</text>
+  <text x="195" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">すべて影響あり</text>
+  <text x="440" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">修正なし - LTS 系統へ移行</text>
+</svg>
+<figcaption>Node.js 各系統の影響範囲と修正済みバージョン。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Node.js 系統</th>
+      <th>影響範囲</th>
+      <th>修正版</th>
+      <th>運用上の注意</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>26.x</code> (Current)</strong></td>
+      <td><code>&lt; 26.15.0</code>（17件すべて）</td>
+      <td><strong><code>v26.15.0</code></strong></td>
+      <td><code>CVE-2026-143946</code>（Permission Model TOCTOU）を含む全件が対象。本番・CI 環境は即時更新。</td>
+    </tr>
+    <tr>
+      <td><strong><code>24.x</code> (LTS)</strong></td>
+      <td><code>&lt; 24.24.0</code>（<code>143946</code> 除く 16件）</td>
+      <td><strong><code>v24.24.0</code></strong></td>
+      <td>本番環境向け推奨 LTS。HTTP/2・TLS/mTLS・<code>blockList</code> および 4つの同梱ライブラリを一括修正。</td>
+    </tr>
+    <tr>
+      <td><strong><code>22.x</code> (LTS)</strong></td>
+      <td><code>&lt; 22.24.0</code>（14件、<code>143936</code> / <code>143946</code> / <code>143949</code> 除く）</td>
+      <td><strong><code>v22.24.0</code></strong></td>
+      <td>High 4件（HTTP/2 UAF・TLS 1.2 再ネゴシエーション・IPv6 SAN・PEM TTY DoS）および 4つの同梱依存が対象。</td>
+    </tr>
+    <tr>
+      <td><strong><code>&le; 20.x</code>, <code>23.x</code>, <code>25.x</code></strong></td>
+      <td>全 EOL バージョン</td>
+      <td><strong>パッチなし</strong></td>
+      <td>サポート終了済みのため、LTS 系統（<code>22.24.0</code> または <code>24.24.0</code>）へのアップグレードが必要。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. プロジェクト・サーバーでの簡易チェック</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 212" role="img" aria-label="Node.js バージョン確認フロー">
+  <defs>
+    <marker id="ndj2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="190" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="95" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">node -v を確認</text>
+  <text x="95" y="64" text-anchor="middle" font-size="10.5" class="mut">22.x / 24.x / 26.x 系統か？</text>
+  <line x1="95" y1="88" x2="95" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ndj2)"/>
+  <text x="122" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">いいえ</text>
+  <line x1="190" y1="52" x2="232" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ndj2)"/>
+  <text x="211" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+
+  <rect class="box" x="234" y="16" width="212" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="340" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">修正版以上か？</text>
+  <text x="340" y="64" text-anchor="middle" font-size="10.5" class="mut">&ge; 22.24.0 / 24.24.0 / 26.15.0?</text>
+  <line x1="340" y1="88" x2="340" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ndj2)"/>
+  <text x="366" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+  <line x1="446" y1="52" x2="486" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ndj2)"/>
+  <text x="466" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">未満</text>
+
+  <rect class="box" x="488" y="16" width="252" height="176" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="614" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">即時更新が必要</text>
+  <text x="614" y="98" text-anchor="middle" font-size="11" class="mut">nvm / mise / apt で更新</text>
+  <text x="614" y="116" text-anchor="middle" font-size="11" class="mut">または Docker イメージ再ビルド</text>
+  <text x="614" y="134" text-anchor="middle" font-size="11" class="mut">+ 全サービス再起動</text>
+
+  <rect class="box" x="0" y="142" width="190" height="50" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="95" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">EOL 系統 (&le;20/23/25)</text>
+  <text x="95" y="181" text-anchor="middle" font-size="10" class="mut">パッチなし - LTS 22/24 へ移行</text>
+
+  <rect class="box" x="234" y="142" width="212" height="50" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="340" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">修正適用済み</text>
+</svg>
+<figcaption>サーバーおよびコンテナ上の Node.js バージョン確認フロー。</figcaption>
+</figure>
+
+<pre><code class="language-bash"># 1. Node.js 本体および同梱ライブラリ（openssl / llhttp / undici）のバージョン確認
+node -v
+node -p "JSON.stringify({node: process.versions.node, openssl: process.versions.openssl, llhttp: process.versions.llhttp, undici: process.versions.undici}, null, 2)"
+
+# 2. 稼働中の Docker コンテナ内のバージョン確認
+docker ps --format "{&#123;.Names&#125;}" | xargs -I{} sh -c 'echo "=== {} ==="; docker exec {} node -v 2>/dev/null || true'
+
+# 3. 高リスク API の利用箇所をソースコードから検索（読み取り専用）
+rg -n "respondWithFD|requestCert|addContext|NODE_USE_ENV_PROXY|secureConnection|setHeapSnapshotNearHeapLimit|createPublicKey" src/</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. 恒久対策・暫定対策</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 202" role="img" aria-label="2026年12月 Node.js セキュリティリリースの 4ステップ対応フロー">
+  <defs>
+    <marker id="ndj3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">ランタイム棚卸し</text>
+  <text x="83.5" y="68" text-anchor="middle" font-size="11" class="mut">Host・Docker・CI/CD</text>
+  <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ndj3)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Node.js 更新</text>
+  <text x="274.5" y="68" text-anchor="middle" font-size="11" class="mut">22.24.0 / 24.24.0 / 26.15.0</text>
+  <circle cx="207" cy="16" r="12" fill="var(--high)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ndj3)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="465.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">再ビルド・再起動</text>
+  <text x="465.5" y="68" text-anchor="middle" font-size="11" class="mut">Image・PM2・systemd</text>
+  <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ndj3)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="656.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">検証・監視</text>
+  <text x="656.5" y="68" text-anchor="middle" font-size="11" class="mut">node -v · クラッシュログ</text>
+  <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+  <rect x="0" y="116" width="740" height="72" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="141" font-size="12.5" font-weight="700" fill="currentColor">即時更新が難しい場合の暫定策：</text>
+  <text x="16" y="162" font-size="11" class="mut">• Proc-Type/DEK-Info を含む PEM 公開鍵を拒否；respondWithFD() 利用時はリバースプロキシで HTTP/2 を終端；</text>
+  <text x="16" y="178" font-size="11" class="mut">• mTLS で rejectUnauthorized: true を強制、テナント別に sessionIdContext を分離、プロキシ stderr のログ出力を制限。</text>
+</svg>
+<figcaption>2026年12月 Node.js セキュリティリリースの恒久対策 4ステップと暫定緩和策。</figcaption>
+</figure>
+
+<h3>方法 1：修正済みバージョンへのアップグレード（推奨）</h3>
+<ol class="featured-steps">
+  <li><strong>稼働中のランタイムを棚卸しする：</strong>VM、PM2 / systemd ワーカー、Docker コンテナ、CI/CD ランナー（<code>.nvmrc</code>・<code>package.json</code> の engines・<code>Dockerfile</code>）のバージョンを洗い出します。</li>
+  <li><strong>該当系統の修正版へ更新する：</strong>利用中の系統に応じて <code>22.24.0</code> / <code>24.24.0</code> / <code>26.15.0</code> を適用します：
+    <pre><code class="language-bash"># nvm の場合（24.x LTS の例。必要に応じて 22.24.0 / 26.15.0 に読み替え）
+nvm install 24.24.0 &amp;&amp; nvm alias default 24.24.0
+
+# mise の場合
+mise use -g node@24.24.0
+
+# Debian / Ubuntu (NodeSource)
+sudo apt-get update &amp;&amp; sudo apt-get install -y nodejs
+
+# Docker（Dockerfile の FROM を更新して --pull 付きで再ビルド）
+# FROM node:24.24.0-alpine   （または 22.24.0-alpine / 26.15.0-alpine）
+docker build --pull --no-cache -t my-app:patched .</code></pre>
+  </li>
+  <li><strong>全サービスを再起動する：</strong>既存のプロセスは再起動するまで旧バイナリをメモリ上に保持し続けるため、必ず完全に再起動してください：
+    <pre><code class="language-bash"># PM2 / systemd / Kubernetes
+pm2 reload all --update-env
+sudo systemctl restart &lt;node-service&gt;
+kubectl rollout restart deployment/&lt;app-deployment&gt;</code></pre>
+  </li>
+  <li><strong>デプロイ後の確認：</strong>稼働プロセスが修正版で起動していることを確認し、ログを監視します：
+    <pre><code class="language-bash">node -v
+node -p "process.versions"</code></pre>
+  </li>
+</ol>
+
+<h3>方法 2：暫定緩和策（即時更新できない場合）</h3>
+<blockquote class="callout"><p><strong>推奨事項の区別：</strong>Node.js 公式アドバイザリではランタイムのアップグレードが恒久対策とされています。以下はメンテナンスウィンドウまでの攻撃面を縮小するための PiraGo 独自の多層防御（defense-in-depth）推奨策です。</p></blockquote>
+<ol class="featured-steps">
+  <li><strong><code>crypto</code> PEM によるイベントループ停止の防止（<code>CVE-2026-143948</code>）：</strong>外部入力の PEM 文字列を <code>crypto.createPublicKey()</code> や <code>verify()</code> に渡す前に、<code>Proc-Type:</code> や <code>DEK-Info:</code> ヘッダが含まれていないか検証して拒否します。</li>
+  <li><strong>HTTP/2 <code>respondWithFD()</code> UAF リスクの低減（<code>CVE-2026-143941</code>）：</strong>リバースプロキシ（Nginx / ALB / Envoy）側で HTTP/2 を終端して Node.js とは HTTP/1.1 で通信するか、一時的に <code>respondWithFD()</code> を避けて <code>respondWithFile()</code> 等へ切り替えます。</li>
+  <li><strong>TLS / mTLS 検証の厳格化（<code>CVE-2026-143942</code>・<code>143938</code>・<code>143940</code>・<code>143947</code>）：</strong>mTLS エンドポイントでは <code>rejectUnauthorized: true</code> を明示し、<code>SecureContext</code> / PSK 共有時はテナントごとに一意の <code>sessionIdContext</code> を設定し、サーバー証明書なしの <code>addContext(host, { ca: [] })</code> を避けます。</li>
+  <li><strong>プロキシ認証情報の漏洩防止（<code>CVE-2026-144275</code>）：</strong>不要であれば <code>NODE_USE_ENV_PROXY</code> を無効化し、認証情報を含む <code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code> を用いる場合は <code>stderr</code> が公開ログ基盤へ転送されないよう制御します。</li>
+  <li><strong>異常兆候の監視：</strong><code>SIGSEGV</code> によるプロセス再起動、stderr 上の <code>ERR_PROXY_*</code> 警告、オープンファイルディスクリプタ（FD）数の急増を監視します。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. 情報の信頼性と悪用状況</h2>
+<ul>
+  <li><strong>一次情報による直接確認：</strong>17件の CVE ID、4つの同梱ライブラリ（<code>llhttp</code>・<code>openssl</code>・<code>undici</code>・<code>zstd</code>）、および修正バージョン（<code>v22.24.0</code>・<code>v24.24.0</code>・<code>v26.15.0</code>）は、2026年12月9日公開の Node.js 公式セキュリティブログから直接確認しています。</li>
+  <li><strong>悪用状況：</strong>公開時点で実環境における大規模な悪用や CISA KEV への登録は確認されていませんが、未認証で実行可能なリモート DoS（<code>CVE-2026-143941</code> および <code>CVE-2026-143948</code>）が含まれるため迅速な更新が推奨されます。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 参考情報</h2>
+<ul>
+  <li><strong>Node.js 公式発表：</strong> <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener noreferrer">Wednesday, December 9, 2026 Security Releases</a></li>
+  <li><strong>リポジトリ・アドバイザリ：</strong> <a href="https://github.com/nodejs/node/security/advisories" target="_blank" rel="noopener noreferrer">nodejs/node GitHub Security Advisories</a> · <a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer">CVE.org</a></li>
+</ul>
+</section>

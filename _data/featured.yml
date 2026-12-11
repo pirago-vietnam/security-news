@@ -3,6 +3,52 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-12-10
+- id: iis-cve-2026-105519
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/iis-cve-2026-105519/analysis/"
+  icon: "🪟"
+  accent: true
+  badge: {sev: crit, text: "OOB · 8.1 · CISA KEV"}
+  nav: {vi: "Microsoft IIS CVE-2026-105519", ja: "Microsoft IIS CVE-2026-105519"}
+  title: {vi: "Microsoft IIS (CVE-2026-105519) - Lỗ hổng Path Equivalence vượt kiểm soát truy cập & RCE đang bị khai thác", ja: "Microsoft IIS（CVE-2026-105519）- 悪用確認済みのパス等価性バイパスおよび RCE 脆弱性"}
+  date: {vi: "Công bố 2026-12-10 · CISA KEV 2026-12-10 (hạn 13-12) · Microsoft OOB", ja: "2026年12月10日公開 · CISA KEV 2026-12-10（期限 12/13） · Microsoft OOB"}
+  link: {vi: "Xem phân tích & danh sách KB →", ja: "分析・KB一覧を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Trạng thái", ja: "状況"}
+      text: {vi: "<strong>Đang bị khai thác thực tế</strong> (vào <strong>CISA KEV 10-12</strong>); lỗi <code>CWE-41</code> trong IIS cho phép vượt ASP.NET Forms Auth / rule truy cập để lộ dữ liệu hoặc RCE (MSRC Critical, CVSS 8.1).", ja: "<strong>実環境で悪用中（12/10 CISA KEV 登録）</strong>。IIS の <code>CWE-41</code> により ASP.NET Forms 認証やアクセス制限を回避し情報漏えい・RCE の恐れ（MSRC 緊急、CVSS 8.1）。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "IIS 10.0 trên Windows Server 2016-2025 &amp; Windows 10/11 (Server 2012/2012 R2 đã EOL không có bản vá).", ja: "Windows Server 2016-2025 ＆ Windows 10/11 の IIS 10.0（Server 2012/2012 R2 は EOL でパッチなし）。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Cài ngay bản vá Windows OOB <strong><code>KB5143578..588</code></strong> (10-12) và <strong>reboot</strong> (kèm bản vá .NET 08-12 cho NemesIIS).", ja: "12/10 公開の Windows OOB <strong><code>KB5143578..588</code></strong> を適用して<strong>再起動</strong>（NemesIIS 向け 12/8 .NET 更新も併用）。"}
+
+# disclosed: 2026-12-09
+- id: nodejs-security-release-2026-12-09
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/"
+  icon: "⬢"
+  accent: true
+  badge: {sev: high, text: "HIGH · 17 CVE · v22.24.0 / v24.24.0 / v26.15.0"}
+  nav: {vi: "Node.js bản vá 09/12", ja: "Node.js 修正版 12/9"}
+  title: {vi: "Node.js bản vá bảo mật 09-12-2026: vá 17 CVE (4 High) + llhttp/openssl/undici/zstd", ja: "Node.js セキュリティリリース（12/9）：17件の CVE（High 4件）＋ llhttp/openssl/undici/zstd 修正"}
+  date: {vi: "Công bố 2026-12-09 · Đã phát hành · v22.24.0 / v24.24.0 / v26.15.0", ja: "2026年12月9日公開 · 公開済み · v22.24.0 / v24.24.0 / v26.15.0"}
+  link: {vi: "Xem danh sách 17 CVE & hướng dẫn vá →", ja: "17件の CVE 一覧と修正手順を見る →"}
+  items:
+    - sev: high
+      label: {vi: "Mức độ", ja: "重大度"}
+      text: {vi: "17 CVE (<strong>4 High</strong>, 12 Medium, 1 Low) + cập nhật <code>llhttp</code>, <code>openssl</code>, <code>undici</code>, <code>zstd</code>: crash HTTP/2 <code>respondWithFD()</code> UAF, bypass TLS/SAN/mTLS và DoS treo event loop.", ja: "17件の CVE（<strong>High 4件</strong>・Medium 12件・Low 1件）＋ <code>llhttp</code>・<code>openssl</code>・<code>undici</code>・<code>zstd</code> 更新：HTTP/2 <code>respondWithFD()</code> UAF クラッシュ、TLS/SAN/mTLS 回避、イベントループ停止 DoS。"}
+    - sev: med
+      label: {vi: "Phạm vi", ja: "対象版"}
+      text: {vi: "Node.js <code>22.x &lt; 22.24.0</code>, <code>24.x &lt; 24.24.0</code>, <code>26.x &lt; 26.15.0</code>; các nhánh EOL (<code>&le; 20.x, 23.x, 25.x</code>) luôn bị ảnh hưởng và không có bản vá.", ja: "Node.js <code>22.x &lt; 22.24.0</code>・<code>24.x &lt; 24.24.0</code>・<code>26.x &lt; 26.15.0</code>。EOL 系列（<code>20.x 以下・23.x・25.x</code>）は修正版なし。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng ngay lên <strong><code>v22.24.0 / v24.24.0 / v26.15.0</code></strong> (hoặc image Docker <code>node:*-alpine</code> tương ứng) và restart dịch vụ.", ja: "直ちに <strong><code>v22.24.0 / v24.24.0 / v26.15.0</code></strong>（または対応する Docker <code>node:*-alpine</code>）へ更新し再起動。"}
+
 # disclosed: 2026-12-08
 - id: chrome-cve-2026-141683
   category: vulnerability

@@ -1,0 +1,444 @@
+---
+layout: default
+title: "Node.js bản vá bảo mật 09-12-2026 (17 CVE): HTTP/2 UAF Crash, Vượt xác thực TLS/mTLS & Crypto TTY DoS"
+description: "Node.js phát hành v22.24.0, v24.24.0 và v26.15.0 ngày 2026-12-09 vá 17 CVE (4 High, 12 Medium, 1 Low) cùng 4 thư viện nhúng (llhttp, OpenSSL, undici, zstd). Phạm vi ảnh hưởng, lệnh kiểm tra và hướng dẫn nâng cấp."
+image: "/featured/vulnerabilities/nodejs-security-release-2026-12-09/nodejs-security-release-2026-12-09-og.png"
+category: "Phân tích lỗ hổng"
+---
+<div class="report-header">
+  <h1>Node.js bản vá bảo mật 09-12-2026: 17 CVE (4 High) &amp; 4 thư viện nhúng</h1>
+  <p class="sub">Công bố: <strong>2026-12-09</strong> (Node.js Security Releases) · Cập nhật đến <strong>2026-12-11</strong> · Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge high">Cao (High)</span> (4 High, 12 Medium, 1 Low).</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>Đọc trước:</strong> Nâng cấp Node.js lên <strong><code>v22.24.0</code></strong> (nhánh 22.x), <strong><code>v24.24.0</code></strong> (nhánh 24.x) hoặc <strong><code>v26.15.0</code></strong> (nhánh 26.x) để vá đồng thời 17 CVE cùng 4 dependency nhúng (<code>llhttp</code>, <code>openssl</code>, <code>undici</code>, <code>zstd</code>), sau đó restart tiến trình và rebuild container image. Các nhánh EOL (<code>&le; 20.x</code>, <code>23.x</code>, <code>25.x</code>) không có bản vá. Trang này không chứa mã khai thác.</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Tổng số lỗ hổng</div>
+    <div class="kpi-value">17 CVE</div>
+    <div class="kpi-note">4 High · 12 Medium · 1 Low</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Thư viện nhúng</div>
+    <div class="kpi-value">4 thành phần</div>
+    <div class="kpi-note">llhttp, openssl, undici, zstd</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Phiên bản đã vá</div>
+    <div class="kpi-value">22.24.0 / 24.24.0 / 26.15.0</div>
+    <div class="kpi-note">Nhánh 22.x, 24.x, 26.x</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Khai thác thực tế</div>
+    <div class="kpi-value">Chưa ghi nhận</div>
+    <div class="kpi-note">Nhiều lỗi vá tiếp từ đợt trước</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">1. Tóm tắt 17 CVE</a>
+  <a href="#scope">2. Phạm vi &amp; Bản vá</a>
+  <a href="#check">3. Kiểm tra nhanh</a>
+  <a href="#remediation">4. Khắc phục &amp; Tạm thời</a>
+  <a href="#confidence">5. Độ tin cậy</a>
+  <a href="#sources">6. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR (dễ hiểu)</h2>
+<ul>
+  <li><strong>Chuyện gì xảy ra?</strong> Ngày 09/12/2026, đội ngũ Node.js phát hành đợt vá bảo mật định kỳ cho cả 3 nhánh đang hỗ trợ, xử lý <strong>17 lỗ hổng</strong> (4 High, 12 Medium, 1 Low) và cập nhật 4 thư viện lõi đi kèm (<code>llhttp</code>, <code>openssl</code>, <code>undici</code>, <code>zstd</code>).</li>
+  <li><strong>Nguy hiểm thế nào?</strong> Nhóm lỗi mức Cao cho phép kẻ tấn công từ xa làm sập máy chủ HTTP/2 (Use-After-Free segfault), làm treo vòng lặp sự kiện (event loop) khi nạp khóa công khai PEM độc hại, hoặc vượt qua kiểm tra chứng chỉ TLS/mTLS và IPv6 SAN.</li>
+  <li><strong>Dự án có bị ảnh hưởng không?</strong> Mọi dịch vụ backend, API, SSR (Next.js/Nuxt) hoặc worker chạy trên Node.js <code>&lt; 22.24.0</code>, <code>&lt; 24.24.0</code>, <code>&lt; 26.15.0</code> hoặc các nhánh hết hỗ trợ (<code>&le; 20.x</code>, <code>23.x</code>, <code>25.x</code>) đều cần cập nhật.</li>
+  <li><strong>PM / Tech Lead cần làm gì?</strong> Yêu cầu kỹ sư kiểm tra <code>node -v</code> trên server, CI/CD và Dockerfile, lên lịch nâng cấp lên <strong><code>v22.24.0</code> / <code>v24.24.0</code> / <code>v26.15.0</code></strong>, rebuild image và khởi động lại toàn bộ tiến trình Node.js.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt kỹ thuật 17 CVE &amp; 4 thư viện nhúng</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 222" role="img" aria-label="Phân nhóm 17 CVE Node.js ngày 2026-12-09 theo bề mặt tấn công">
+  <defs>
+    <marker id="nd1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="236" height="108" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="12" y="34" font-size="12" font-weight="700" fill="var(--crit)">1. HTTP/2 &amp; Server DoS</text>
+  <text x="12" y="53" font-size="10.5" fill="currentColor">• 143941 (High): respondWithFD UAF</text>
+  <text x="12" y="70" font-size="10.5" fill="currentColor">• 143884 (Med): H2 FD/socket leak</text>
+  <text x="12" y="87" font-size="10.5" fill="currentColor">• 143936 (Med): vượt maxSessionMemory</text>
+  <text x="12" y="104" font-size="10" class="mut">→ Segfault / cạn FD &amp; RAM từ xa</text>
+
+  <rect class="box" x="252" y="12" width="236" height="108" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="264" y="34" font-size="12" font-weight="700" fill="var(--high)">2. TLS / mTLS &amp; Hostname Bypass</text>
+  <text x="264" y="53" font-size="10.5" fill="currentColor">• 143942 (High): TLS 1.2 renegotiate</text>
+  <text x="264" y="70" font-size="10.5" fill="currentColor">• 143943 (High): IPv6 [::1] SAN bypass</text>
+  <text x="264" y="87" font-size="10.5" fill="currentColor">• 6 Med: SNI/CA/CRL/session/Agent</text>
+  <text x="264" y="104" font-size="10" class="mut">→ Chấp nhận cert sai / vượt mTLS</text>
+
+  <rect class="box" x="504" y="12" width="236" height="108" rx="8" style="stroke:var(--med);stroke-width:1.6"/>
+  <text x="516" y="34" font-size="12" font-weight="700" fill="var(--med)">3. Crypto, Proxy &amp; Permission</text>
+  <text x="516" y="53" font-size="10.5" fill="currentColor">• 143948 (High): PEM đọc stdin/TTY</text>
+  <text x="516" y="70" font-size="10.5" fill="currentColor">• 144275 (Med): lộ proxy cred stderr</text>
+  <text x="516" y="87" font-size="10.5" fill="currentColor">• 143946 / 143949 / 144283 / 123873</text>
+  <text x="516" y="104" font-size="10" class="mut">→ Treo event loop / thoát sandbox</text>
+
+  <line x1="118" y1="120" x2="118" y2="148" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nd1)"/>
+  <line x1="370" y1="120" x2="370" y2="148" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nd1)"/>
+  <line x1="622" y1="120" x2="622" y2="148" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nd1)"/>
+
+  <rect x="0" y="150" width="740" height="58" rx="8" fill="var(--low)" opacity=".14"/>
+  <rect class="box" x="0" y="150" width="740" height="58" rx="8" style="stroke:var(--low);stroke-width:1.5;fill:none"/>
+  <text x="370" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Vá đồng bộ 17 CVE + 4 thư viện nhúng (llhttp, openssl, undici, zstd)</text>
+  <text x="370" y="194" text-anchor="middle" font-size="11.5" class="mut">Node.js v22.24.0 · v24.24.0 · v26.15.0</text>
+</svg>
+<figcaption>Phân nhóm 17 CVE và 4 thư viện nhúng trong bản phát hành bảo mật Node.js ngày 2026-12-09.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>CVE</th>
+      <th>Mức độ</th>
+      <th>Thành phần &amp; Cơ chế lỗi</th>
+      <th>Nhánh bị ảnh hưởng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>CVE-2026-143941</code></strong></td>
+      <td><span class="badge high">High</span></td>
+      <td><strong>HTTP/2 <code>respondWithFD()</code> UAF:</strong> Khi đang đọc file bất đồng bộ và nhận khung <code>RST_STREAM</code> đặt lại stream, bộ nhớ bị giải phóng sớm (Use-After-Free), gây crash segfault từ xa không cần xác thực.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143942</code></strong></td>
+      <td><span class="badge high">High</span></td>
+      <td><strong>TLS 1.2 renegotiation:</strong> Khi cấu hình <code>requestCert: true</code> và <code>rejectUnauthorized: false</code>, quá trình renegotiate sang chứng chỉ client không tin cậy vẫn giữ trạng thái <code>socket.authorized = true</code>.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143943</code></strong></td>
+      <td><span class="badge high">High</span></td>
+      <td><strong>IPv6 SAN bypass (vá tiếp <code>CVE-2026-106072</code>):</strong> Địa chỉ IPv6 dạng ngoặc vuông (như <code>[::1]</code>) bỏ qua bước khớp IP SAN và đối chiếu nhầm sang DNS SAN.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143948</code></strong></td>
+      <td><span class="badge high">High</span></td>
+      <td><strong><code>crypto</code> PEM TTY hang DoS:</strong> Khóa công khai PEM chứa header <code>Proc-Type: 4,ENCRYPTED</code> / <code>DEK-Info</code> kích hoạt <code>PEM_def_callback()</code> của OpenSSL đọc đồng bộ từ stdin/TTY, làm treo event loop.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143884</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>HTTP/2 FD leak (vá tiếp <code>CVE-2026-123865</code>):</strong> <code>Http2Session::HasStreamsAbandonedByNghttp2()</code> bỏ sót trường hợp nghttp2 kết thúc session, gây rò rỉ socket/FD dẫn tới DoS.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143936</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>HTTP/2 memory DoS (vá tiếp <code>CVE-2026-123868</code>):</strong> <code>OnStreamAfterWrite</code>, pull-mode và <code>ReadStart</code> trong <code>Http2Session</code> vượt qua giới hạn <code>maxSessionMemory</code>, gây cạn kiệt bộ nhớ.</td>
+      <td>26.x, 24.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-144275</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>Lộ thông tin xác thực proxy (vá tiếp <code>CVE-2026-123871</code>):</strong> Mật khẩu/credential proxy bị in ra stderr trong thông báo <code>ERR_PROXY_INVALID_CONFIG</code>, <code>ERR_PROXY_TUNNEL</code> hoặc khi bật <code>NODE_USE_ENV_PROXY</code>.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143937</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>TLS-PSK session ticket cross-realm:</strong> Ticket phiên TLS-PSK đi xuyên qua các <code>pskCallback</code> khác nhau trên từng <code>TLSSocket</code> khi dùng chung <code>SecureContext</code> không có <code>sessionIdContext</code> (sau <code>CVE-2026-123872</code>).</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143938</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>SNI mTLS CA fallback (vá tiếp <code>CVE-2026-123867</code>):</strong> Gọi <code>server.addContext(host, { ca: [] })</code> không kèm server cert khiến context kế thừa nhầm CA mTLS mặc định.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143940</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>Bỏ qua CRL trên SNI:</strong> <code>CertCbDone</code> bỏ qua context SNI không có cert nhưng có <code>crl</code>, dẫn tới chứng chỉ client đã bị thu hồi vẫn được chấp nhận (TLS 1.2/1.3).</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-144276</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong><code>checkServerIdentity</code> bị bỏ qua (vá tiếp <code>CVE-2026-58040</code>):</strong> Ngoại lệ kiểm tra danh tính server theo từng request bị bỏ sót khi gọi <code>http.request()</code> kèm <code>https.Agent</code> tường minh.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-144277</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>TLS session resumption bypass (vá tiếp <code>CVE-2026-48934</code>):</strong> Phiên TLS từ kết nối lỗi CSI với <code>rejectUnauthorized: false</code> có thể được khôi phục dưới kết nối <code>rejectUnauthorized: true</code>, bỏ qua kiểm tra hostname.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143947</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>SNI session cache cross-tenant:</strong> Cache phiên TLS ngoài (<code>newSession</code>/<code>resumeSession</code>) khôi phục nhầm danh tính mTLS giữa các chính sách SNI của các tenant khác nhau.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143946</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong>Permission Model TOCTOU:</strong> Điều kiện tranh chấp (race condition) trong <code>fs.readFile</code>/<code>writeFile</code> với đường dẫn dạng <code>Buffer</code>/<code>Uint8Array</code> vượt qua <code>--allow-fs-read</code>/<code>write</code>.</td>
+      <td>26.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-143949</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong><code>net.Server</code> mất <code>blockList</code>:</strong> Chuyển <code>net.Server</code> qua <code>worker.postMessage(..., [server])</code> làm rơi danh sách chặn IP (<code>blockList</code>), dẫn tới vượt qua kiểm soát truy cập đầu vào.</td>
+      <td>26.x, 24.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-144283</code></strong></td>
+      <td><span class="badge med">Medium</span></td>
+      <td><strong><code>secureConnection</code> pipelined bypass:</strong> Server <code>https</code>/<code>http2</code> gọi <code>socket.destroy()</code> trong listener <code>'secureConnection'</code> vẫn xử lý các request gửi nối tiếp (pipelined) trong cùng lần đọc.</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-123873</code></strong></td>
+      <td><span class="badge low">Low</span></td>
+      <td><strong>Permission Model heap snapshot bypass:</strong> <code>v8.setHeapSnapshotNearHeapLimit()</code> ghi tệp <code>.heapsnapshot</code> ra ngoài phạm vi <code>--allow-fs-write</code> (ví dụ sau khi gọi <code>process.chdir()</code>).</td>
+      <td>26.x, 24.x, 22.x</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<ul>
+  <li><strong>Cập nhật 4 thư viện nhúng (trên cả 22.x, 24.x, 26.x):</strong> Bản phát hành cũng đồng bộ bản vá cho <code>llhttp</code>, <code>openssl</code>, <code>undici</code> (HTTP client / <code>fetch()</code> tích hợp) và <code>zstd</code>.</li>
+  <li><strong>Nhiều lỗi là bản vá bổ sung:</strong> 7 CVE trong đợt này là bản sửa hoàn thiện cho các lỗ hổng đã công bố trước đó trong năm 2026, vì vậy các hệ thống đã vá đợt cũ vẫn cần nâng cấp tiếp.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. Phạm vi ảnh hưởng &amp; Trạng thái bản vá</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 186" role="img" aria-label="Phạm vi phiên bản và bản vá Node.js ngày 2026-12-09">
+  <text x="0" y="14" font-size="11" font-weight="700" class="mut">Nhánh Node.js</text>
+  <text x="195" y="14" font-size="11" font-weight="700" class="mut">Phạm vi bị ảnh hưởng</text>
+  <text x="440" y="14" font-size="11" font-weight="700" class="mut">Phiên bản đã vá / Trạng thái</text>
+
+  <rect class="box" x="0" y="24" width="740" height="34" rx="6"/>
+  <rect x="0" y="24" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="45" font-size="12.5" font-weight="700" fill="currentColor">Node.js 26.x</text>
+  <text x="195" y="45" font-size="11.5" fill="var(--crit)" font-weight="700">&lt; 26.15.0 (đủ 17 CVE)</text>
+  <text x="440" y="45" font-size="11.5" fill="var(--low)" font-weight="700">v26.15.0+ (vá toàn bộ + 4 deps)</text>
+
+  <rect class="box" x="0" y="64" width="740" height="34" rx="6"/>
+  <rect x="0" y="64" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="85" font-size="12.5" font-weight="700" fill="currentColor">Node.js 24.x (LTS)</text>
+  <text x="195" y="85" font-size="11.5" fill="var(--crit)" font-weight="700">&lt; 24.24.0 (16 CVE, trừ 143946)</text>
+  <text x="440" y="85" font-size="11.5" fill="var(--low)" font-weight="700">v24.24.0+ (vá toàn bộ + 4 deps)</text>
+
+  <rect class="box" x="0" y="104" width="740" height="34" rx="6"/>
+  <rect x="0" y="104" width="6" height="34" rx="3" fill="var(--low)"/>
+  <text x="16" y="125" font-size="12.5" font-weight="700" fill="currentColor">Node.js 22.x (LTS)</text>
+  <text x="195" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">&lt; 22.24.0 (14 CVE)</text>
+  <text x="440" y="125" font-size="11.5" fill="var(--low)" font-weight="700">v22.24.0+ (vá toàn bộ + 4 deps)</text>
+
+  <rect class="box" x="0" y="144" width="740" height="34" rx="6"/>
+  <rect x="0" y="144" width="6" height="34" rx="3" fill="var(--crit)"/>
+  <text x="16" y="165" font-size="12.5" font-weight="700" fill="currentColor">&le; 20.x, 23.x, 25.x (EOL)</text>
+  <text x="195" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">Luôn bị ảnh hưởng</text>
+  <text x="440" y="165" font-size="11.5" fill="var(--crit)" font-weight="700">Không có bản vá - nâng nhánh LTS</text>
+</svg>
+<figcaption>Phạm vi phiên bản ảnh hưởng và bản vá cho các nhánh Node.js.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Nhánh Node.js</th>
+      <th>Phạm vi bị ảnh hưởng</th>
+      <th>Phiên bản đã vá</th>
+      <th>Ghi chú triển khai</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>26.x</code> (Current)</strong></td>
+      <td><code>&lt; 26.15.0</code> (đủ 17 CVE)</td>
+      <td><strong><code>v26.15.0</code></strong></td>
+      <td>Nhánh duy nhất chịu thêm <code>CVE-2026-143946</code> (Permission Model TOCTOU). Nâng cấp ngay nếu dùng production hoặc CI.</td>
+    </tr>
+    <tr>
+      <td><strong><code>24.x</code> (LTS)</strong></td>
+      <td><code>&lt; 24.24.0</code> (16 CVE, trừ <code>143946</code>)</td>
+      <td><strong><code>v24.24.0</code></strong></td>
+      <td>Nhánh LTS khuyến nghị cho production. Vá đồng bộ HTTP/2, TLS/mTLS, <code>blockList</code> và 4 thư viện nhúng.</td>
+    </tr>
+    <tr>
+      <td><strong><code>22.x</code> (LTS)</strong></td>
+      <td><code>&lt; 22.24.0</code> (14 CVE, trừ <code>143936</code>, <code>143946</code>, <code>143949</code>)</td>
+      <td><strong><code>v22.24.0</code></strong></td>
+      <td>Vẫn chịu cả 4 lỗi High (HTTP/2 UAF, TLS 1.2 renegotiate, IPv6 SAN, PEM TTY DoS) và cập nhật 4 thư viện nhúng.</td>
+    </tr>
+    <tr>
+      <td><strong><code>&le; 20.x</code>, <code>23.x</code>, <code>25.x</code></strong></td>
+      <td>Toàn bộ phiên bản EOL</td>
+      <td><strong>Không có bản vá</strong></td>
+      <td>Đã hết vòng đời hỗ trợ (EOL); chuyển sang nhánh LTS <code>22.24.0</code> hoặc <code>24.24.0</code>.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. Kiểm tra nhanh trên dự án &amp; máy chủ</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 212" role="img" aria-label="Cây quyết định kiểm tra nhanh Node.js">
+  <defs>
+    <marker id="nd2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="190" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="95" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Kiểm tra node -v</text>
+  <text x="95" y="64" text-anchor="middle" font-size="10.5" class="mut">Nhánh 22.x / 24.x / 26.x?</text>
+  <line x1="95" y1="88" x2="95" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nd2)"/>
+  <text x="122" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">Không</text>
+  <line x1="190" y1="52" x2="232" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nd2)"/>
+  <text x="211" y="44" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+
+  <rect class="box" x="234" y="16" width="204" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="336" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Phiên bản đạt chuẩn?</text>
+  <text x="336" y="64" text-anchor="middle" font-size="10.5" class="mut">&ge; 22.24.0 / 24.24.0 / 26.15.0?</text>
+  <line x1="336" y1="88" x2="336" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nd2)"/>
+  <text x="360" y="118" text-anchor="middle" font-size="11" font-weight="700" class="mut">Đạt</text>
+  <line x1="438" y1="52" x2="498" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nd2)"/>
+  <text x="469" y="42" text-anchor="middle" font-size="11" font-weight="700" class="mut">Chưa</text>
+
+  <rect class="box" x="500" y="16" width="240" height="176" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="620" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Cần nâng cấp ngay</text>
+  <text x="620" y="98" text-anchor="middle" font-size="11" class="mut">Cập nhật nvm / mise / apt</text>
+  <text x="620" y="116" text-anchor="middle" font-size="11" class="mut">hoặc rebuild Docker base image</text>
+  <text x="620" y="134" text-anchor="middle" font-size="11" class="mut">+ restart toàn bộ service</text>
+
+  <rect class="box" x="0" y="142" width="190" height="50" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="95" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Nhánh EOL (&le;20 / 23 / 25)</text>
+  <text x="95" y="181" text-anchor="middle" font-size="10" class="mut">Không có vá - lên LTS 22/24</text>
+
+  <rect class="box" x="234" y="142" width="204" height="50" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="336" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Đã vá an toàn</text>
+</svg>
+<figcaption>Cây quyết định kiểm tra nhanh phiên bản Node.js trên máy chủ và container.</figcaption>
+</figure>
+
+<pre><code class="language-bash"># 1. Kiểm tra phiên bản Node.js và các thư viện nhúng (openssl, llhttp, undici)
+node -v
+node -p "JSON.stringify({node: process.versions.node, openssl: process.versions.openssl, llhttp: process.versions.llhttp, undici: process.versions.undici}, null, 2)"
+
+# 2. Kiểm tra trong container / image Docker đang chạy
+docker ps --format "{&#123;.Names&#125;}" | xargs -I{} sh -c 'echo "=== {} ==="; docker exec {} node -v 2>/dev/null || true'
+
+# 3. Rà nhanh mã nguồn xem có dùng các API rủi ro cao hay không (chỉ đọc)
+rg -n "respondWithFD|requestCert|addContext|NODE_USE_ENV_PROXY|secureConnection|setHeapSnapshotNearHeapLimit|createPublicKey" src/</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. Khắc phục triệt để &amp; Biện pháp tạm thời</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 202" role="img" aria-label="Quy trình xử lý 4 bước cho bản vá Node.js ngày 2026-12-09">
+  <defs>
+    <marker id="nd3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Kiểm kê runtime</text>
+  <text x="83.5" y="68" text-anchor="middle" font-size="11" class="mut">Host, Docker, CI/CD</text>
+  <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nd3)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Nâng cấp Node.js</text>
+  <text x="274.5" y="68" text-anchor="middle" font-size="11" class="mut">22.24.0 / 24.24.0 / 26.15.0</text>
+  <circle cx="207" cy="16" r="12" fill="var(--high)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nd3)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="465.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Rebuild &amp; Restart</text>
+  <text x="465.5" y="68" text-anchor="middle" font-size="11" class="mut">Image, PM2, systemd</text>
+  <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nd3)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="656.5" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Xác minh &amp; Theo dõi</text>
+  <text x="656.5" y="68" text-anchor="middle" font-size="11" class="mut">node -v · crash logs</text>
+  <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+  <rect x="0" y="116" width="740" height="72" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="141" font-size="12.5" font-weight="700" fill="currentColor">Chưa nâng cấp được ngay:</text>
+  <text x="16" y="162" font-size="11" class="mut">• Chặn PEM public key có header Proc-Type/DEK-Info trước khi gọi crypto; không mở HTTP/2 trực tiếp nếu dùng respondWithFD();</text>
+  <text x="16" y="178" font-size="11" class="mut">• Đặt rejectUnauthorized: true cho mTLS, cô lập sessionIdContext theo tenant và lọc credential khỏi log khi dùng proxy.</text>
+</svg>
+<figcaption>Quy trình 4 bước khắc phục triệt để và biện pháp tạm thời cho bản vá Node.js tháng 12/2026.</figcaption>
+</figure>
+
+<h3>Cách 1: Nâng cấp lên phiên bản đã vá (Khuyến nghị)</h3>
+<ol class="featured-steps">
+  <li><strong>Kiểm kê toàn bộ runtime đang chạy:</strong> xác định phiên bản Node.js trên máy chủ VM, worker PM2/systemd, container Docker và runner CI/CD (<code>.nvmrc</code>, <code>package.json</code> engines, <code>Dockerfile</code>).</li>
+  <li><strong>Nâng cấp lên bản vá tương ứng:</strong> chọn đúng nhánh đang dùng (<code>22.24.0</code>, <code>24.24.0</code> hoặc <code>26.15.0</code>):
+    <pre><code class="language-bash"># Dùng nvm (ví dụ nhánh 24.x LTS; thay bằng 22.24.0 hoặc 26.15.0 nếu cần)
+nvm install 24.24.0 &amp;&amp; nvm alias default 24.24.0
+
+# Dùng mise
+mise use -g node@24.24.0
+
+# Debian / Ubuntu (NodeSource)
+sudo apt-get update &amp;&amp; sudo apt-get install -y nodejs
+
+# Docker (cập nhật FROM trong Dockerfile rồi build lại với --pull)
+# FROM node:24.24.0-alpine   (hoặc 22.24.0-alpine / 26.15.0-alpine)
+docker build --pull --no-cache -t my-app:patched .</code></pre>
+  </li>
+  <li><strong>Khởi động lại toàn bộ dịch vụ &amp; xóa cache cũ:</strong> tiến trình đang chạy vẫn giữ binary Node.js cũ trong bộ nhớ cho tới khi restart hoàn toàn:
+    <pre><code class="language-bash"># PM2 / systemd / Kubernetes
+pm2 reload all --update-env
+sudo systemctl restart &lt;node-service&gt;
+kubectl rollout restart deployment/&lt;app-deployment&gt;</code></pre>
+  </li>
+  <li><strong>Xác minh sau triển khai:</strong> kiểm tra lại phiên bản thực tế của tiến trình đang phục vụ và theo dõi log hệ thống:
+    <pre><code class="language-bash">node -v
+node -p "process.versions"</code></pre>
+  </li>
+</ol>
+
+<h3>Cách 2: Biện pháp tạm thời (khi chưa kịp nâng cấp)</h3>
+<blockquote class="callout"><p><strong>Phân biệt khuyến nghị:</strong> Bản phát hành chính thức của Node.js xác định nâng cấp runtime là biện pháp khắc phục triệt để. Các biện pháp dưới đây là khuyến nghị phòng thủ theo chiều sâu (defense-in-depth) từ PiraGo nhằm giảm bề mặt tấn công trong thời gian chờ lịch bảo trì.</p></blockquote>
+<ol class="featured-steps">
+  <li><strong>Chống treo event loop qua <code>crypto</code> PEM (<code>CVE-2026-143948</code>):</strong> kiểm tra và từ chối chuỗi PEM đầu vào từ người dùng nếu chứa header <code>Proc-Type:</code> hoặc <code>DEK-Info:</code> trước khi đưa vào <code>crypto.createPublicKey()</code> / <code>verify()</code>.</li>
+  <li><strong>Giảm rủi ro HTTP/2 <code>respondWithFD()</code> UAF (<code>CVE-2026-143941</code>):</strong> chấm dứt HTTP/2 ở reverse proxy (Nginx / ALB / Envoy) và giao tiếp về Node.js qua HTTP/1.1, hoặc tạm thay <code>respondWithFD()</code> bằng <code>respondWithFile()</code> / stream có kiểm soát vòng đời.</li>
+  <li><strong>Bảo vệ TLS / mTLS (<code>CVE-2026-143942</code>, <code>143938</code>, <code>143940</code>, <code>143947</code>):</strong> bật <code>rejectUnauthorized: true</code> cho các endpoint mTLS, chỉ định <code>sessionIdContext</code> riêng biệt cho từng tenant khi dùng <code>SecureContext</code>/PSK, và không dùng <code>addContext(host, { ca: [] })</code> thiếu chứng chỉ server riêng.</li>
+  <li><strong>Tránh rò rỉ credential proxy (<code>CVE-2026-144275</code>):</strong> tắt <code>NODE_USE_ENV_PROXY</code> nếu không cần thiết hoặc đảm bảo luồng <code>stderr</code> không bị thu thập vào hệ thống log công khai khi cấu hình <code>HTTP_PROXY</code>/<code>HTTPS_PROXY</code> có chứa mật khẩu.</li>
+  <li><strong>Theo dõi dấu hiệu bất thường:</strong> giám sát log hệ thống tìm các lần khởi động lại đột ngột do <code>SIGSEGV</code> (segfault HTTP/2), cảnh báo <code>ERR_PROXY_*</code> trên stderr, hoặc tình trạng tăng đột biến số lượng file descriptor (FD) mở trên tiến trình Node.js.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. Độ tin cậy thông tin &amp; Trạng thái khai thác</h2>
+<ul>
+  <li><strong>Nguồn xác minh trực tiếp:</strong> Toàn bộ 17 mã CVE, 4 thư viện nhúng (<code>llhttp</code>, <code>openssl</code>, <code>undici</code>, <code>zstd</code>) và các mốc phiên bản vá (<code>v22.24.0</code>, <code>v24.24.0</code>, <code>v26.15.0</code>) được đối chiếu trực tiếp từ thông báo chính thức trên blog bảo mật của Node.js công bố ngày <code>2026-12-09</code>.</li>
+  <li><strong>Trạng thái khai thác:</strong> Tại thời điểm công bố, chưa ghi nhận chiến dịch khai thác đại trà ngoài thực tế. Tuy nhiên, các lỗi DoS từ xa không cần xác thực (<code>CVE-2026-143941</code> HTTP/2 UAF và <code>CVE-2026-143948</code> PEM TTY hang) có tác động trực tiếp đến tính sẵn sàng dịch vụ.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><strong>Thông báo chính thức Node.js:</strong> <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener noreferrer">Wednesday, December 9, 2026 Security Releases</a></li>
+  <li><strong>Kho lưu trữ &amp; Advisories:</strong> <a href="https://github.com/nodejs/node/security/advisories" target="_blank" rel="noopener noreferrer">nodejs/node GitHub Security Advisories</a> · <a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer">CVE.org</a></li>
+</ul>
+</section>
