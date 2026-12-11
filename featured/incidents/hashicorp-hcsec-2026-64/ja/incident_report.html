@@ -209,7 +209,7 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
     </ul>
   </li>
   <li><strong>VCS 連携トークン失効と <code>tfc-agent</code> 停止：</strong>GitHub/GitLab/Bitbucket/Azure DevOps 側で HCP Terraform に付与した OAuth/PAT/GitHub App 権限を失効させ、セルフホスト型 <code>tfc-agent</code> を停止する。サービス復旧直後に User/Team/Org API トークンおよび <code>TFC_AGENT_TOKEN</code> をローテーションする。
-    <pre><code># 復旧前の意図しない再接続を防ぐため tfc-agent を一時停止
+    <pre><code class="language-bash"># 復旧前の意図しない再接続を防ぐため tfc-agent を一時停止
 kubectl scale deployment tfc-agent --replicas=0</code></pre>
   </li>
   <li><strong>Terraform State の保全：</strong>緊急時以外のインフラ変更を凍結する。新規バックエンドを立ち上げて無計画に再適用・再インポートすると復旧後に State 不整合（split-brain）を招くため、緊急変更時は手順を記録し復旧後に <code>terraform import</code> 等で整合性を取る。</li>
@@ -220,7 +220,7 @@ kubectl scale deployment tfc-agent --replicas=0</code></pre>
 <ol class="featured-steps">
   <li><strong>自動更新ボット（Dependabot / Renovate）を停止：</strong>12月5日以前の既知正常版を維持する（<code>hashicorp/aws = 6.75.0</code>、<code>hashicorp/azurerm = 5.16.0</code>、<code>hashicorp/google</code>・<code>google-beta = 8.12.0</code>、<code>hashicorp/hcp = 0.115.0</code>）。</li>
   <li><strong>プロバイダとリモート <code>module</code> の厳密固定：</strong><code>.terraform.lock.hcl</code> はリモートモジュールを固定しないため、HCL 側で <code>version = "= X.Y.Z"</code> を明記し、CI では読み取り専用ロックを強制する。
-    <pre><code># 1. required_providers / module は "= X.Y.Z" で厳密指定（&gt;= を避ける）
+    <pre><code class="language-bash"># 1. required_providers / module は "= X.Y.Z" で厳密指定（&gt;= を避ける）
 
 # 2. CI では -lockfile=readonly を強制（-upgrade 禁止）
 terraform init -lockfile=readonly
@@ -240,7 +240,7 @@ terraform providers mirror -platform=linux_amd64 ./tf-mirror</code></pre>
   <li><strong>アップグレード凍結とイメージ Digest 固定：</strong>12/5 以前の安定版（例：<code>Vault v2.2.2</code>、<code>Consul v2.1.1</code>）を維持し、コンテナは <code>:latest</code> を避け不変の <code>@sha256:...</code> で固定する。</li>
   <li><strong><code>developer.hashicorp.com</code> のインストール手順に注意：</strong>12/5 に <code>hashicorp/dev-portal</code> の <code>VERCEL_API_TOKEN</code> が窃取されたため、コマンドやチェックサムは独立した経路で再確認する。</li>
   <li><strong>公式バイナリの PGP 署名・SHA256 検証：</strong>新規取得が必要な場合は <code>releases.hashicorp.com</code> から入手し、HashiCorp PGP 鍵（Key ID <code>34365D9472D7468F</code>、Fingerprint <code>C874 011F 0AB4 0511 0D02 1055 3436 5D94 72D7 468F</code>）で検証する。
-    <pre><code>curl -sS https://www.hashicorp.com/.well-known/pgp-key.txt | gpg --import
+    <pre><code class="language-bash">curl -sS https://www.hashicorp.com/.well-known/pgp-key.txt | gpg --import
 gpg --fingerprint "HashiCorp Security"
 
 export PRODUCT=vault VERSION=1.15.2 OS_ARCH=linux_amd64
@@ -256,7 +256,7 @@ grep "${PRODUCT}_${VERSION}_${OS_ARCH}.zip" "${PRODUCT}_${VERSION}_SHA256SUMS" |
 <h3>5.4. HashiCorp GitHub Actions 利用および社内 CI/CD 防御強化</h3>
 <ul>
   <li><strong>40 桁コミット SHA による完全ピン留め：</strong>StepSecurity の確認では 12/4 以降 HashiCorp の GitHub Actions 30リポジトリでタグ移動・新規リリースは発生していませんが、可変タグ（<code>@v4</code>/<code>@v3</code>）乗っ取り対策として 12/5 以前の検証済みコミット SHA で固定してください。
-    <pre><code>- uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+    <pre><code class="language-yaml">- uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
 - uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc    # v4.0.0
 - uses: hashicorp/setup-packer@ce93c3c08a6c2ff2275bf4b54ff0d9a75f6c9789    # v3.4.0
 - uses: hashicorp/tfc-workflows-github@8e08d1ba957673f5fbf971a22b3219639dc45661 # v1.3.2</code></pre>
@@ -269,10 +269,10 @@ grep "${PRODUCT}_${VERSION}_${OS_ARCH}.zip" "${PRODUCT}_${VERSION}_SHA256SUMS" |
 <ol class="featured-steps">
   <li><strong>DNS / プロキシ / FW / VPC フローログ：</strong>CI ランナー・開発端末・<code>tfc-agent</code> から <code>154.192.25.245</code>、<code>32.197.127.15</code>、<code>84.75.40.249</code>、<code>82.47.0.124</code>、<code>euploading.com</code>、<code>*.lhr.life</code>、<code>webhook.site</code> への通信有無を検索する。</li>
   <li><strong>Git ロックファイル改変確認：</strong>12/5 以降に未承認のプロバイダ版数・ハッシュ変更がないか確認する。
-    <pre><code>git log -p --since="2026-12-05" -- "**/.terraform.lock.hcl"</code></pre>
+    <pre><code class="language-bash">git log -p --since="2026-12-05" -- "**/.terraform.lock.hcl"</code></pre>
   </li>
   <li><strong>クラウド監査ログ（AWS CloudTrail / GCP Cloud Logging / Azure Entra ID）：</strong><code>app.terraform.io</code> 連携の OIDC 認証（<code>AssumeRoleWithWebIdentity</code>、<code>ExchangeToken</code>、<code>AADServicePrincipalSignInLogs</code>）や IoC IP からのアクセスを特に 12/9 停止前を中心に点検する。
-    <pre><code># AWS CloudTrail（CloudWatch Logs Insights）
+    <pre><code class="language-plaintext"># AWS CloudTrail（CloudWatch Logs Insights）
 fields @timestamp, eventName, sourceIPAddress, userIdentity.arn, userAgent
 | filter @timestamp &gt;= "2026-12-05T00:00:00Z"
 | filter sourceIPAddress in ["154.192.25.245", "32.197.127.15", "84.75.40.249", "82.47.0.124"]

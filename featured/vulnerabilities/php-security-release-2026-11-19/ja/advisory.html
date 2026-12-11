@@ -98,7 +98,7 @@ grep -RInE "enablereuse" /etc/apache2 /etc/httpd 2&gt;/dev/null   # on = リス�
 grep -RInE "fcgi|fastcgi" /etc/haproxy 2&gt;/dev/null
 grep -RIn "php://input" --include=*.php .</code></pre>
 <h4>暫定緩和策</h4><ul><li>nginx: <code>fastcgi_keep_conn off;</code>（デフォルト）にして reload。</li><li>Apache <code>mod_proxy_fcgi</code>: <code>enablereuse=off</code>。HAProxy: FastCGI 接続の再利用を無効化。</li><li><code>php://input</code> を使う場合はボディを最後まで読む（<code>stream_get_contents</code>）か、<code>$_POST</code>／フレームワークのリクエストを使用。</li><li>FPM を信頼できるネットワーク外に公開しない（unix ソケット／127.0.0.1 のみ）。</li></ul>
-<pre><code class="language-bash"># nginx
+<pre><code class="language-nginx"># nginx
 fastcgi_keep_conn off;
 # Apache
 ProxyPass "/" "fcgi://127.0.0.1:9000/" enablereuse=off</code></pre>
@@ -143,7 +143,7 @@ AllowOverride None</code></pre>
 grep -RIn "catch_workers_output" /etc/php* /usr/local/etc/php-fpm.d 2&gt;/dev/null
 ps -o user,pid,cmd -C php-fpm,php-fpm8.5     # master の実行ユーザー</code></pre>
 <h4>暫定緩和策</h4><ul><li>プールで <code>catch_workers_output = no</code> に設定（ワーカーの stdout／stderr は失われるため、アプリ側の <code>error_log</code> で記録）。</li><li>コンテナ：可能なら FPM マスターを非 root ユーザーで実行。</li><li>アプリごとにプール／コンテナを分離し、信頼できないコードには <code>disable_functions</code> を適用して最初のコード実行を困難にする。</li></ul>
-<pre><code class="language-bash">; /usr/local/etc/php-fpm.d/zz-hardening.conf
+<pre><code class="language-ini">; /usr/local/etc/php-fpm.d/zz-hardening.conf
 [www]
 catch_workers_output = no</code></pre>
 <h3 id="c-127960">CVE-2026-127960 (HTTP ラッパーの折り返しヘッダー DoS)</h3>
@@ -153,7 +153,7 @@ catch_workers_output = no</code></pre>
 grep -RInE "(file_get_contents|fopen|file|get_headers|copy)\(\s*['\"\$]?https?" --include=*.php . | grep -v vendor/ | head -30
 php-fpm -tt 2&gt;&amp;1 | grep -E "pm.max_children|request_terminate_timeout"</code></pre>
 <h4>暫定緩和策</h4><ul><li>不要なら <code>allow_url_fopen=0</code>。外部リクエストは cURL／Guzzle へ移行。</li><li><code>default_socket_timeout</code> を短くし、FPM プールに <code>request_terminate_timeout</code> を設定してワーカーの占有を防ぐ。</li><li>取得先をホストのホワイトリストに限定し、タイムアウト付きの egress プロキシを使用。</li></ul>
-<pre><code class="language-bash">allow_url_fopen = 0
+<pre><code class="language-ini">allow_url_fopen = 0
 default_socket_timeout = 5
 ; FPM pool
 request_terminate_timeout = 30s</code></pre>
@@ -184,7 +184,7 @@ ps aux | grep -E "[p]hp-cgi"
 php-cgi -i | grep -E "cgi.fix_pathinfo|Server API"
 grep -RInE "php-cgi|AddHandler.*cgi|SetHandler.*cgi|fastcgi_pass +unix:.*cgi" /etc/nginx /etc/apache2 /etc/httpd /etc/lighttpd 2&gt;/dev/null</code></pre>
 <h4>暫定緩和策</h4><ul><li>php-cgi から PHP-FPM（または mod_php）へ移行。</li><li>php-cgi を維持する場合：<code>cgi.fix_pathinfo=0</code>（ルーティングが PATH_INFO に依存しないか確認）とし、存在する .php のみ転送（<code>try_files $uri =404</code>）。</li><li>WAF で <code>.php/</code> の後に異常な PATH_INFO を含む URL を遮断。</li></ul>
-<pre><code class="language-bash">cgi.fix_pathinfo = 0
+<pre><code class="language-nginx">cgi.fix_pathinfo = 0
 # nginx
 location ~ \.php$ { try_files $uri =404; fastcgi_pass unix:/run/php/php-fpm.sock; include fastcgi_params; }</code></pre>
 <h3 id="c-129506">CVE-2026-129506 (ext/soap DTD エンティティ UAF)</h3>
@@ -215,7 +215,7 @@ grep -RInE "Dom\\\\(XMLDocument|HTMLDocument)|-&gt;saveXml\(" --include=*.php . 
 grep -RInE "Uri\\\\Rfc3986\\\\Uri" --include=*.php . | grep -v vendor/
 grep -RInE "large_client_header_buffers|client_max_body_size|LimitRequestLine" /etc/nginx /etc/apache2 /etc/httpd 2&gt;/dev/null</code></pre>
 <h4>暫定緩和策</h4><ul><li><code>Uri\Rfc3986\Uri</code> を作る前に URI／入力の長さを制限（例：<code>strlen($uri) &lt;= 8192</code>）。</li><li>nginx（<code>large_client_header_buffers</code>、<code>client_max_body_size</code>）または Apache（<code>LimitRequestLine</code>）でリクエストライン／ヘッダー／ボディを制限。</li><li>信頼できない入力には一時的に <code>parse_url()</code> または <code>Uri\WhatWg\Url</code> を使用。</li></ul>
-<pre><code class="language-bash"># nginx
+<pre><code class="language-nginx"># nginx
 large_client_header_buffers 4 8k;
 client_max_body_size 10m;</code></pre>
 <h3 id="c-129292">CVE-2026-129292 (PHP-FPM status ページ XSS)</h3>
@@ -225,7 +225,7 @@ client_max_body_size 10m;</code></pre>
 grep -RInE "pm_status|fastcgi_pass.*status|location.*status" /etc/nginx /etc/apache2 /etc/httpd 2&gt;/dev/null
 curl -si http://127.0.0.1/status | head -5     # 200 + HTML = 有効</code></pre>
 <h4>暫定緩和策</h4><ul><li>未使用なら status ページを無効化：プールの <code>pm.status_path</code> をコメントアウトし FPM を reload。</li><li>監視が必要なら <code>?json</code>（または <code>?openmetrics</code>）のみ使用し、ブラウザで HTML 版を開かない。Web サーバーで <code>?html</code> を遮断。</li><li>status の location に <code>Content-Security-Policy: default-src 'none'</code> と <code>X-Content-Type-Options: nosniff</code> を付与し、アプリと Cookie を共有しない専用オリジンに配置。</li></ul>
-<pre><code class="language-bash">; php-fpm pool
+<pre><code class="language-nginx">; php-fpm pool
 ;pm.status_path = /status
 # nginx
 location = /status { allow 127.0.0.1; deny all; add_header Content-Security-Policy "default-src 'none'" always; add_header X-Content-Type-Options nosniff always; include fastcgi_params; fastcgi_pass unix:/run/php/php-fpm.sock; }</code></pre>

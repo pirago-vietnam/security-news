@@ -77,7 +77,7 @@ Mọi trang trong `featured/` đều tuân theo thứ tự các khối sau:
    - Các pill link `<a href="#section-id">...</a>` trỏ tới từng `h2[id]` bên dưới.
    - **ID neo (`id` / `#`) bắt buộc dùng tiếng Anh** (ví dụ `#tldr`, `#summary`, `#scope`, `#remediation`, `#sources`) và dùng thống nhất cho cả bản `vi` và `ja`.
 5. **Các phân đoạn nội dung (`<section class="an-sec">`)**:
-   - Mỗi section bắt đầu bằng `<h2 id="...">...</h2>`, bên trong dùng danh sách `<ul>`/`<ol>`, bảng bọc trong `<div class="table-wrap"><table>...</table></div>`, khối lệnh `<pre><code class="language-bash">...</code></pre>` (tự động highlight bởi `highlight.js` trong `_layouts/default.html`), và sơ đồ `<figure class="fig">`.
+   - Mỗi section bắt đầu bằng `<h2 id="...">...</h2>`, bên trong dùng danh sách `<ul>`/`<ol>`, bảng bọc trong `<div class="table-wrap"><table>...</table></div>`, khối lệnh `<pre><code class="language-bash">...</code></pre>` (tự động highlight bởi `Shiki` trong `_layouts/default.html`), và sơ đồ `<figure class="fig">`.
 
 ---
 

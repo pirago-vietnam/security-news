@@ -18,7 +18,6 @@
     {% assign featured_case = page.path | split: '/' | slice: 2 | first %}
     <link rel="stylesheet" href="{{ '/assets/css/featured.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% endif %}
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" integrity="sha512-rO+olRTkcf304DQBxSWxln8JXCzTHlKnIdnMUwYvQa9/Jd4cQaNkItIUj6Z4nvW1dqK0SKXLbn9h4KwZTNtAyw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Script phòng ngừa chớp màu (FOUC) khi tải trang -->
   <script>
@@ -65,12 +64,32 @@
 
   {% include footer.html %}
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script>
-    // Highlight code blocks; auto-detect limited to the languages used on this site.
-    if (window.hljs) {
-      hljs.configure({ languages: ['bash', 'apache', 'nginx', 'ini', 'yaml', 'json', 'sql', 'php', 'xml', 'dockerfile', 'java', 'properties'] });
-      document.querySelectorAll('pre code').forEach(function (el) { hljs.highlightElement(el); });
+  <script type="module">
+    const codeBlocks = document.querySelectorAll('pre code');
+    if (codeBlocks.length > 0) {
+      try {
+        const { codeToHtml } = await import('https://esm.sh/shiki@3');
+        const tmp = document.createElement('div');
+        await Promise.all(Array.from(codeBlocks).map(async (el) => {
+          const match = el.className.match(/\blanguage-([a-z0-9_-]+)/i);
+          const lang = match ? match[1].toLowerCase() : 'text';
+          const code = el.textContent;
+          let html;
+          try {
+            html = await codeToHtml(code, { lang, theme: 'ayu-dark' });
+          } catch {
+            html = await codeToHtml(code, { lang: 'text', theme: 'ayu-dark' });
+          }
+          tmp.innerHTML = html;
+          const highlighted = tmp.querySelector('code');
+          if (highlighted) {
+            el.innerHTML = highlighted.innerHTML;
+            if (el.parentElement) el.parentElement.classList.add('shiki');
+          }
+        }));
+      } catch (err) {
+        console.warn('Shiki syntax highlighting failed:', err);
+      }
     }
   </script>
   <script src="{{ '/assets/js/pirago.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

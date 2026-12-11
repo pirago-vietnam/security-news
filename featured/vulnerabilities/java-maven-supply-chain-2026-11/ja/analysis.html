@@ -112,8 +112,8 @@ mvn -q dependency:tree -Dincludes=org.mvnpm:posthog-node
 ./gradlew buildEnvironment</code></pre>
 
 <h3>2. ローカルキャッシュ・CI ランナーキャッシュを確認</h3>
-<pre><code class="language-bash">ls ~/.m2/repository/io/github/leetcrunch 2>/dev/null
-ls ~/.m2/repository/org/mvnpm/posthog-node/4.18.1 2>/dev/null
+<pre><code class="language-bash">ls ~/.m2/repository/io/github/leetcrunch 2&gt;/dev/null
+ls ~/.m2/repository/org/mvnpm/posthog-node/4.18.1 2&gt;/dev/null
 ls ~/.gradle/caches/modules-2/files-2.1 | grep -E '^(io\.github\.leetcrunch|org\.mvnpm)$'</code></pre>
 
 <h3>3. OSV-Scanner 走査と信頼設定の確認</h3>

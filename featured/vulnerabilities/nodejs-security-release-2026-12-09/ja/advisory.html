@@ -344,7 +344,7 @@ node -v
 node -p "JSON.stringify({node: process.versions.node, openssl: process.versions.openssl, llhttp: process.versions.llhttp, undici: process.versions.undici}, null, 2)"
 
 # 2. 稼働中の Docker コンテナ内のバージョン確認
-docker ps --format "{&#123;.Names&#125;}" | xargs -I{} sh -c 'echo "=== {} ==="; docker exec {} node -v 2>/dev/null || true'
+docker ps --format "{&#123;.Names&#125;}" | xargs -I{} sh -c 'echo "=== {} ==="; docker exec {} node -v 2&gt;/dev/null || true'
 
 # 3. 高リスク API の利用箇所をソースコードから検索（読み取り専用）
 rg -n "respondWithFD|requestCert|addContext|NODE_USE_ENV_PROXY|secureConnection|setHeapSnapshotNearHeapLimit|createPublicKey" src/</code></pre>

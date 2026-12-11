@@ -342,7 +342,7 @@ node -v
 node -p "JSON.stringify({node: process.versions.node, openssl: process.versions.openssl, llhttp: process.versions.llhttp, undici: process.versions.undici}, null, 2)"
 
 # 2. Kiểm tra trong container / image Docker đang chạy
-docker ps --format "{&#123;.Names&#125;}" | xargs -I{} sh -c 'echo "=== {} ==="; docker exec {} node -v 2>/dev/null || true'
+docker ps --format "{&#123;.Names&#125;}" | xargs -I{} sh -c 'echo "=== {} ==="; docker exec {} node -v 2&gt;/dev/null || true'
 
 # 3. Rà nhanh mã nguồn xem có dùng các API rủi ro cao hay không (chỉ đọc)
 rg -n "respondWithFD|requestCert|addContext|NODE_USE_ENV_PROXY|secureConnection|setHeapSnapshotNearHeapLimit|createPublicKey" src/</code></pre>

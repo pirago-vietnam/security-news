@@ -207,7 +207,7 @@ category: "Sự cố an ninh"
     </ul>
   </li>
   <li><strong>Thu hồi token tích hợp VCS &amp; dừng self-hosted <code>tfc-agent</code>:</strong> Thu hồi OAuth token, PAT hoặc quyền GitHub App cấp cho HCP Terraform trên GitHub/GitLab/Bitbucket/Azure DevOps; dừng ngay các agent nội bộ và lên kế hoạch xoay User/Team/Org API token cùng <code>TFC_AGENT_TOKEN</code> ngay khi dịch vụ hoạt động lại.
-    <pre><code># Tạm dừng self-hosted tfc-agent để tránh tự kết nối lại trước khi xoay token
+    <pre><code class="language-bash"># Tạm dừng self-hosted tfc-agent để tránh tự kết nối lại trước khi xoay token
 kubectl scale deployment tfc-agent --replicas=0</code></pre>
   </li>
   <li><strong>Bảo toàn Terraform State:</strong> Đóng băng các thay đổi hạ tầng không khẩn cấp. Không khởi tạo state backend mới rồi apply/re-import mù quáng vì dễ gây xung đột state (split-brain) khi HCP Terraform mở lại; trường hợp khẩn cấp (break-glass), chỉ xử lý có kiểm soát và ghi nhật ký để đồng bộ lại bằng <code>terraform import</code> sau.</li>
@@ -218,7 +218,7 @@ kubectl scale deployment tfc-agent --replicas=0</code></pre>
 <ol class="featured-steps">
   <li><strong>Tạm dừng tự động nâng cấp (Dependabot / Renovate / CI auto-upgrade):</strong> Giữ nguyên các phiên bản ổn định phát hành trước 05/12/2026: <code>hashicorp/aws = 6.75.0</code> (03/12), <code>hashicorp/azurerm = 5.16.0</code> (03/12), <code>hashicorp/google</code> &amp; <code>google-beta = 8.12.0</code> (17/11), <code>hashicorp/hcp = 0.115.0</code> (22/10).</li>
   <li><strong>Ghim chặt phiên bản provider và cả remote <code>module</code>:</strong> Lưu ý <code>.terraform.lock.hcl</code> <em>không</em> khóa phiên bản module từ xa, nên cần ghim <code>version = "= X.Y.Z"</code> trực tiếp trong cấu hình HCL và bắt buộc chạy <code>-lockfile=readonly</code> trên mọi pipeline CI:
-    <pre><code># 1. Cố định phiên bản trong required_providers (tránh toán tử &gt;=)
+    <pre><code class="language-bash"># 1. Cố định phiên bản trong required_providers (tránh toán tử &gt;=)
 # version = "= 6.75.0"
 
 # 2. Chạy init chỉ đọc trên CI (tuyệt đối không dùng -upgrade)
@@ -239,7 +239,7 @@ terraform providers mirror -platform=linux_amd64 ./tf-mirror</code></pre>
   <li><strong>Đóng băng nâng cấp &amp; ghim image digest:</strong> Tạm giữ bản ổn định trước 05/12 (như <code>Vault v2.2.2</code>, <code>Consul v2.1.1</code>), tránh kéo tag <code>:latest</code> trên Docker/Kubernetes mà ghim theo digest bất biến (<code>@sha256:...</code>).</li>
   <li><strong>Cẩn trọng với lệnh cài đặt trên <code>developer.hashicorp.com</code>:</strong> Do <code>VERCEL_API_TOKEN</code> của <code>hashicorp/dev-portal</code> bị trích xuất ngày 05/12, luôn đối chiếu checksum độc lập thay vì copy/chạy thẳng script cài đặt.</li>
   <li><strong>Xác minh chữ ký PGP &amp; SHA256 khi bắt buộc tải binary mới</strong> từ <code>releases.hashicorp.com</code> (Key ID <code>34365D9472D7468F</code>, Fingerprint <code>C874 011F 0AB4 0511 0D02 1055 3436 5D94 72D7 468F</code>):
-    <pre><code>curl -sS https://www.hashicorp.com/.well-known/pgp-key.txt | gpg --import
+    <pre><code class="language-bash">curl -sS https://www.hashicorp.com/.well-known/pgp-key.txt | gpg --import
 gpg --fingerprint "HashiCorp Security"
 
 export PRODUCT=vault VERSION=1.15.2 OS_ARCH=linux_amd64
@@ -255,7 +255,7 @@ grep "${PRODUCT}_${VERSION}_${OS_ARCH}.zip" "${PRODUCT}_${VERSION}_SHA256SUMS" |
 <h3>5.4. Doanh nghiệp dùng HashiCorp GitHub Actions &amp; bảo vệ CI/CD nội bộ</h3>
 <ul>
   <li><strong>Ghim toàn bộ HashiCorp GitHub Actions theo full 40-char commit SHA:</strong> StepSecurity xác nhận 30 repo GitHub Actions của HashiCorp chưa có tag mới hay di chuyển tag sau 04/12, nhưng việc ghim SHA (thay vì <code>@v4</code>/<code>@v3</code>) loại bỏ rủi ro chiếm tag nếu còn token GitHub chưa thu hồi hết:
-    <pre><code>- uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+    <pre><code class="language-yaml">- uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
 - uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc    # v4.0.0
 - uses: hashicorp/setup-packer@ce93c3c08a6c2ff2275bf4b54ff0d9a75f6c9789    # v3.4.0
 - uses: hashicorp/tfc-workflows-github@8e08d1ba957673f5fbf971a22b3219639dc45661 # v1.3.2</code></pre>
@@ -268,10 +268,10 @@ grep "${PRODUCT}_${VERSION}_${OS_ARCH}.zip" "${PRODUCT}_${VERSION}_SHA256SUMS" |
 <ol class="featured-steps">
   <li><strong>DNS / Proxy / Firewall / VPC Flow Logs:</strong> Tìm mọi truy vấn hoặc kết nối ra ngoài từ CI runner, máy developer hoặc host <code>tfc-agent</code> tới <code>154.192.25.245</code>, <code>32.197.127.15</code>, <code>84.75.40.249</code>, <code>82.47.0.124</code>, <code>euploading.com</code>, <code>*.lhr.life</code>, hoặc <code>webhook.site</code>.</li>
   <li><strong>Kiểm tra biến động lockfile trên Git:</strong> Xác minh không có thay đổi bất thường về phiên bản/hash provider kể từ 05/12:
-    <pre><code>git log -p --since="2026-12-05" -- "**/.terraform.lock.hcl"</code></pre>
+    <pre><code class="language-bash">git log -p --since="2026-12-05" -- "**/.terraform.lock.hcl"</code></pre>
   </li>
   <li><strong>Truy vấn Cloud Audit Logs (AWS CloudTrail / GCP Cloud Logging / Azure Entra ID):</strong> Kiểm tra các phiên <code>AssumeRoleWithWebIdentity</code> (AWS), <code>ExchangeToken</code>/<code>GenerateAccessToken</code> (GCP) hoặc <code>AADServicePrincipalSignInLogs</code> (Azure) liên quan tới <code>app.terraform.io</code> và các IP IoC, đặc biệt trong ngày 09/12 trước khi HCP Terraform tạm ngưng:
-    <pre><code># AWS CloudTrail (CloudWatch Logs Insights)
+    <pre><code class="language-plaintext"># AWS CloudTrail (CloudWatch Logs Insights)
 fields @timestamp, eventName, sourceIPAddress, userIdentity.arn, userAgent
 | filter @timestamp &gt;= "2026-12-05T00:00:00Z"
 | filter sourceIPAddress in ["154.192.25.245", "32.197.127.15", "84.75.40.249", "82.47.0.124"]

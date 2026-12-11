@@ -1113,8 +1113,8 @@ html[lang="ja"] body {
   border-color: var(--pirago-blue);
 }
 
-/* Highlight.js */
-pre code.hljs { background: transparent; padding: 0; }
+/* Shiki */
+pre.shiki code { background: transparent; padding: 0; border: 0; }
 
 /* ==========================================================================
    RESPONSIVE DESIGN
