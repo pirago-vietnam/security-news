@@ -1,0 +1,431 @@
+---
+layout: default
+lang: ja
+title: "GitLab パッチリリース 19.6.3 / 19.5.10 / 19.4.12（5件の CVE）：MR パイプライン権限回避・Composite Identity Token 悪用・Slack コマンドなりすまし"
+description: "2026年12月9日に公開された GitLab CE/EE パッチリリース 19.6.3 / 19.5.10 / 19.4.12 の解説。5件の CVE（CVE-2026-109113 CVSS 8.5・CVE-2026-137111 CVSS 7.6 など）の影響範囲、確認コマンド、Self-Managed 環境の更新手順。"
+image: "/featured/vulnerabilities/gitlab-security-release-2026-12-09/gitlab-19-6-3-og.png"
+category: "脆弱性分析"
+permalink: /ja/featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/
+---
+<div class="report-header">
+  <h1>GitLab パッチリリース 19.6.3 / 19.5.10 / 19.4.12（5件の CVE）：MR パイプライン権限回避・Composite Identity Token</h1>
+  <p class="sub">公開日：<strong>2026-12-09</strong> · <strong>2026-12-11</strong>時点（GitLab Security Patch Release に基づく）。GitLab CE/EE における認可および認証に関する 5件の脆弱性を修正。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge high">高（High）</span>（最大 CVSS <strong>8.5</strong>）。</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>最初にお読みください：</strong>GitLab はすべての <strong>GitLab Self-Managed</strong> 環境に対し、5件の CVE（<code>CVE-2026-109113</code>・<code>CVE-2026-137111</code>・<code>CVE-2026-110942</code>・<code>CVE-2026-102494</code>・<code>CVE-2026-104903</code>）を修正した <strong><code>19.6.3</code></strong>、<strong><code>19.5.10</code></strong>、または <strong><code>19.4.12</code></strong> への即時アップグレードを強く推奨しています。<strong>GitLab.com</strong> および <strong>GitLab Dedicated</strong> は自動的に適用済みです。なお、Issue ページの <em>AI Context</em> 隠し要素の問題（<code>MR !280416</code>、12月10-11日公開）は<a href="{{ '/ja/featured/vulnerabilities/gitlab-ai-context-2026-12/analysis/' | relative_url }}">別個の分析ページ</a>をご参照ください。本ページには攻撃コードは含まれません。</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">CVE-2026-109113</div>
+    <div class="kpi-label">CVSS 8.5 High · MR パイプラインで保護ブランチのシークレット/Runner にアクセス</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">CVE-2026-137111</div>
+    <div class="kpi-label">CVSS 7.6 High · Composite Identity Token による保護ブランチ/タグ実行</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">19.6.3 / 19.5.10 / 19.4.12</div>
+    <div class="kpi-label">CE / EE 修正版公開済み · GitLab.com/Dedicated は対応不要</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">5件の CVE（12/09）</div>
+    <div class="kpi-label">High 2件 · Medium 2件（4.8 / 4.3）· Low 1件（3.7）</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">1. 5件の CVE 概要</a>
+  <a href="#scope">2. 影響範囲と修正版</a>
+  <a href="#check">3. 簡易チェック</a>
+  <a href="#remediation">4. 恒久対策・暫定策</a>
+  <a href="#confidence">5. 情報の信頼性</a>
+  <a href="#sources">6. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR（かんたん解説）</h2>
+<ul>
+  <li><strong>何が起きた？</strong> 2026年12月9日、GitLab がセキュリティパッチリリース（<code>19.6.3</code>・<code>19.5.10</code>・<code>19.4.12</code>）を公開し、アクセス制御や本人確認に関する 5件の脆弱性を修正しました。</li>
+  <li><strong>どれくらい危険？</strong> 最も深刻な 2件の脆弱性では、ログイン済みユーザーが Merge Request パイプライン上で保護ブランチ専用の機密変数（シークレット）や Runner を悪用したり、Composite Identity Token を使って権限のない保護ブランチ/タグのパイプラインを起動したりする恐れがあります。Slack 連携コマンドのなりすましやコンプライアンス設定の変更も対象です。</li>
+  <li><strong>自プロジェクトは対象？</strong> 自社やクラウド上に <strong>GitLab Self-Managed（CE または EE）</strong> を構築し、<code>19.4.12</code>・<code>19.5.10</code>・<code>19.6.3</code> 未満のバージョンを運用している場合に対象となります。<code>gitlab.com</code> や <code>GitLab Dedicated</code> を利用している場合はすでに対策済みです。</li>
+  <li><strong>PM / 管理者は何をすべき？</strong> 運用担当に社内 GitLab サーバーのバージョン確認とパッチ適用を依頼してください。特にデプロイ用シークレットを CI/CD に保持している環境や、外部コントリビューターからの Merge Request を受け付ける環境は最優先で更新してください。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. 5件の CVE の技術概要</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 176" role="img" aria-label="GitLab 19.6.3 における High クラス CI/CD 脆弱性 2件の攻撃チェーン">
+  <defs>
+    <marker id="glj1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">1. 低権限ユーザー</text>
+  <text x="83.5" y="64" text-anchor="middle" font-size="10" class="mut">MR 作成権限または</text>
+  <text x="83.5" y="79" text-anchor="middle" font-size="10" class="mut">Composite Token 保有</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj1)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">2. パイプライン起動</text>
+  <text x="274.5" y="64" text-anchor="middle" font-size="10" class="mut">MR パイプラインまたは</text>
+  <text x="274.5" y="79" text-anchor="middle" font-size="10" class="mut">保護ブランチ/タグ上で実行</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj1)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="465.5" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">3. 認可チェック不備</text>
+  <text x="465.5" y="64" text-anchor="middle" font-size="10" class="mut">CWE-863 により保護境界を</text>
+  <text x="465.5" y="79" text-anchor="middle" font-size="10" class="mut">突破（109113 / 137111）</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj1)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="656.5" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">4. シークレット/Runner 悪用</text>
+  <text x="656.5" y="64" text-anchor="middle" font-size="10" class="mut">保護ブランチ専用の変数や</text>
+  <text x="656.5" y="79" text-anchor="middle" font-size="10" class="mut">Runner 上でコード実行</text>
+
+  <rect x="0" y="114" width="740" height="42" rx="8" fill="var(--low)" opacity=".14"/>
+  <text x="370" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">恒久対策：GitLab Self-Managed を 19.6.3 / 19.5.10 / 19.4.12 へアップグレード</text>
+</svg>
+<figcaption>High クラス CI/CD 脆弱性 2件（CVE-2026-109113・CVE-2026-137111）のリスク連鎖概要（攻撃コードは含みません）。</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 740 218" role="img" aria-label="2026年12月9日 GitLab セキュリティパッチ 5件の CVE の分類">
+  <defs>
+    <marker id="glj2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="236" height="106" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="12" y="34" font-size="12" font-weight="700" fill="var(--crit)">1. CI/CD 認可回避（High）</text>
+  <text x="12" y="54" font-size="10.5" fill="currentColor">• CVE-2026-109113 (CVSS 8.5)</text>
+  <text x="12" y="70" font-size="10" class="mut">  MR パイプラインで秘密変数/Runner 取得</text>
+  <text x="12" y="88" font-size="10.5" fill="currentColor">• CVE-2026-137111 (CVSS 7.6)</text>
+  <text x="12" y="104" font-size="10" class="mut">  Composite Token で保護 ref 実行</text>
+
+  <rect class="box" x="252" y="12" width="236" height="106" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="264" y="34" font-size="12" font-weight="700" fill="var(--high)">2. 認証・コンプライアンス（Med）</text>
+  <text x="264" y="54" font-size="10.5" fill="currentColor">• CVE-2026-110942 (CVSS 4.8)</text>
+  <text x="264" y="70" font-size="10" class="mut">  GitLab for Slack コマンドなりすまし</text>
+  <text x="264" y="88" font-size="10.5" fill="currentColor">• CVE-2026-102494 (CVSS 4.3 · EE)</text>
+  <text x="264" y="104" font-size="10" class="mut">  Compliance Pipeline 設定の削除</text>
+
+  <rect class="box" x="504" y="12" width="236" height="106" rx="8" style="stroke:var(--med);stroke-width:1.6"/>
+  <text x="516" y="34" font-size="12" font-weight="700" fill="var(--med)">3. 情報漏えい（Low）</text>
+  <text x="516" y="54" font-size="10.5" fill="currentColor">• CVE-2026-104903 (CVSS 3.7)</text>
+  <text x="516" y="70" font-size="10" class="mut">  サブグループ移動後などに公開</text>
+  <text x="516" y="86" font-size="10" class="mut">  プロジェクト経由で非公開グループ</text>
+  <text x="516" y="102" font-size="10" class="mut">  マイルストーンの一部情報が閲覧可能</text>
+
+  <line x1="118" y1="118" x2="118" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj2)"/>
+  <line x1="370" y1="118" x2="370" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj2)"/>
+  <line x1="622" y1="118" x2="622" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj2)"/>
+
+  <rect x="0" y="148" width="740" height="54" rx="8" fill="var(--low)" opacity=".14"/>
+  <rect class="box" x="0" y="148" width="740" height="54" rx="8" style="stroke:var(--low);stroke-width:1.5;fill:none"/>
+  <text x="370" y="171" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">1回のパッチ適用で 5件すべての CVE を一括修正</text>
+  <text x="370" y="190" text-anchor="middle" font-size="11.5" class="mut">GitLab CE / EE 19.6.3 · 19.5.10 · 19.4.12</text>
+</svg>
+<figcaption>2026年12月9日公開の GitLab セキュリティリリースに含まれる 5件の CVE の分類。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>CVE</th>
+      <th>重大度（CVSS）</th>
+      <th>コンポーネント・脆弱性の概要</th>
+      <th>影響バージョン</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>CVE-2026-109113</code></strong></td>
+      <td><span class="badge high">High (8.5)</span></td>
+      <td><strong>Merge Request Pipelines（CWE-863）：</strong>特定条件下の認可チェック不備により、認証済みユーザーが MR パイプライン内で保護ブランチ専用の機密変数（シークレット）や Runner へアクセスしてコードを実行できる恐れ。</td>
+      <td>CE/EE <code>18.1 .. 19.4.12 未満</code>、<code>19.5.x 19.5.10 未満</code>、<code>19.6.x 19.6.3 未満</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-137111</code></strong></td>
+      <td><span class="badge high">High (7.6)</span></td>
+      <td><strong>Composite Identity Tokens（CWE-863）：</strong>Composite Identity Token を保持する認証済みユーザーが、元のサービスアカウントに権限のない保護ブランチやタグ上でパイプラインを実行できる恐れ。</td>
+      <td>CE/EE <code>18.4 .. 19.4.12 未満</code>、<code>19.5.x 19.5.10 未満</code>、<code>19.6.x 19.6.3 未満</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-110942</code></strong></td>
+      <td><span class="badge med">Medium (4.8)</span></td>
+      <td><strong>GitLab for Slack：</strong>受信リクエストの検証不備により、特定条件下で未認証のユーザーが他ユーザーになりすまして GitLab for Slack コマンドを実行できる恐れ。</td>
+      <td>CE/EE <code>15.1 .. 19.4.12 未満</code>、<code>19.5.x 19.5.10 未満</code>、<code>19.6.x 19.6.3 未満</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-102494</code></strong></td>
+      <td><span class="badge med">Medium (4.3)</span></td>
+      <td><strong>Compliance Frameworks（EE）：</strong>認可チェックの不備により、限定的な権限の認証済みユーザーがコンプライアンスフレームワークからコンプライアンスパイプライン設定を削除できる恐れ。</td>
+      <td>EE <code>19.1 .. 19.4.12 未満</code>、<code>19.5.x 19.5.10 未満</code>、<code>19.6.x 19.6.3 未満</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-104903</code></strong></td>
+      <td><span class="badge low">Low (3.7)</span></td>
+      <td><strong>Group Milestones：</strong>認可チェック欠如により、サブグループ移動後などの条件下で、未認証ユーザーが公開プロジェクトから非公開グループマイルストーンの一部情報を閲覧できる恐れ。</td>
+      <td>CE/EE <code>10.7 .. 19.4.12 未満</code>、<code>19.5.x 19.5.10 未満</code>、<code>19.6.x 19.6.3 未満</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. 影響範囲と修正版</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 224" role="img" aria-label="運用形態・系統別の GitLab 19.6.3 / 19.5.10 / 19.4.12 パッチ状態">
+  <text x="0" y="14" font-size="11" font-weight="700" class="mut">環境 / GitLab 系統</text>
+  <text x="355" y="14" font-size="11" font-weight="700" class="mut">2026-12-09 時点のパッチ状態</text>
+
+  <rect class="box" x="0" y="24" width="740" height="38" rx="6"/>
+  <rect x="0" y="24" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="47" font-size="12" font-weight="700" fill="currentColor">GitLab.com・GitLab Dedicated</text>
+  <text x="355" y="47" font-size="12" font-weight="700" fill="var(--low)">自動適用済み - ユーザー側の対応不要</text>
+
+  <rect class="box" x="0" y="70" width="740" height="38" rx="6"/>
+  <rect x="0" y="70" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="93" font-size="12" font-weight="700" fill="currentColor">Self-Managed 19.6 / 19.5 / 19.4 系</text>
+  <text x="355" y="93" font-size="12" font-weight="700" fill="var(--low)">19.6.3 / 19.5.10 / 19.4.12 へ更新</text>
+
+  <rect class="box" x="0" y="116" width="740" height="38" rx="6"/>
+  <rect x="0" y="116" width="6" height="38" rx="3" fill="var(--high)"/>
+  <text x="16" y="139" font-size="12" font-weight="700" fill="currentColor">Self-Managed 18.1 - 19.3（CE / EE）</text>
+  <text x="355" y="139" font-size="12" font-weight="700" fill="var(--high)">High 脆弱性の影響対象 - サポート系統へ更新</text>
+
+  <rect class="box" x="0" y="162" width="740" height="38" rx="6"/>
+  <rect x="0" y="162" width="6" height="38" rx="3" fill="var(--crit)"/>
+  <text x="16" y="185" font-size="12" font-weight="700" fill="currentColor">Self-Managed 10.7 - 18.0（旧系統）</text>
+  <text x="355" y="185" font-size="12" font-weight="700" fill="var(--crit)">個別修正なし - 19.4.12+ への段階更新が必要</text>
+</svg>
+<figcaption>GitLab CE/EE 系統およびクラウドサービス別のパッチ提供状況。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>対象環境・エディション</th>
+      <th>影響範囲</th>
+      <th>修正済みバージョン</th>
+      <th>導入メモ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>GitLab SaaS（<code>gitlab.com</code>）</strong></td>
+      <td>対応完了</td>
+      <td>プラットフォーム側で修正済み</td>
+      <td>公開時点でクラウド基盤へ適用済み。</td>
+    </tr>
+    <tr>
+      <td><strong>GitLab Dedicated</strong></td>
+      <td>対応完了</td>
+      <td>プラットフォーム側で修正済み</td>
+      <td>管理者による手動作業は不要。</td>
+    </tr>
+    <tr>
+      <td><strong>Self-Managed <code>19.6.x</code> 系</strong></td>
+      <td><code>19.6.0 - 19.6.2</code>（CE / EE）</td>
+      <td><strong><code>19.6.3</code></strong></td>
+      <td>最新の安定リリース系統。5件すべての CVE を修正。</td>
+    </tr>
+    <tr>
+      <td><strong>Self-Managed <code>19.5.x</code> 系</strong></td>
+      <td><code>19.5.0 - 19.5.9</code>（CE / EE）</td>
+      <td><strong><code>19.5.10</code></strong></td>
+      <td>保守リリース系統。5件すべての CVE を修正。</td>
+    </tr>
+    <tr>
+      <td><strong>Self-Managed <code>19.4.x</code> 系</strong></td>
+      <td><code>19.4.0 - 19.4.11</code>（CE / EE）</td>
+      <td><strong><code>19.4.12</code></strong></td>
+      <td>本パッチサイクルにおける最古のサポート対象系統。</td>
+    </tr>
+    <tr>
+      <td><strong>Self-Managed 旧系統（<code>19.4 未満</code>）</strong></td>
+      <td><code>10.7 - 19.3.x</code>（CVE により異なる）</td>
+      <td>バックポートなし</td>
+      <td>公式の Upgrade Path に従い <code>19.4.12</code> 以上へ更新が必要。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. サーバー上の簡易チェック</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 228" role="img" aria-label="GitLab 19.6.3 簡易トリアージ決定木">
+  <defs>
+    <marker id="glj3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="75" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Self-Managed 版を</text>
+  <text x="75" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">運用中か？</text>
+
+  <line x1="150" y1="55" x2="188" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="169" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">はい</text>
+
+  <line x1="75" y1="86" x2="75" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="100" y="120" font-size="10" font-weight="700" fill="var(--low)">いいえ</text>
+
+  <rect class="box" x="0" y="148" width="150" height="58" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="75" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">対応済み</text>
+  <text x="75" y="190" text-anchor="middle" font-size="9.5" class="mut">GitLab.com / Dedicated</text>
+
+  <rect class="box" x="190" y="24" width="170" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="275" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">19.6.3 / 19.5.10 /</text>
+  <text x="275" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">19.4.12 以上か？</text>
+
+  <line x1="360" y1="55" x2="398" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="379" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">未満</text>
+
+  <line x1="275" y1="86" x2="275" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="300" y="120" font-size="10" font-weight="700" fill="var(--low)">はい</text>
+
+  <rect class="box" x="190" y="148" width="170" height="58" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="275" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">5件の CVE 対策済み</text>
+  <text x="275" y="190" text-anchor="middle" font-size="9.5" class="mut">AI Context 件も別途確認</text>
+
+  <rect class="box" x="400" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="475" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">CI/CD シークレット・</text>
+  <text x="475" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">保護 Runner を利用？</text>
+
+  <line x1="550" y1="55" x2="588" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="569" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">はい</text>
+
+  <line x1="475" y1="86" x2="475" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj3)"/>
+  <text x="500" y="120" font-size="10" font-weight="700" fill="var(--high)">いいえ</text>
+
+  <rect class="box" x="400" y="148" width="150" height="58" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="475" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">計画的にアップグレード</text>
+  <text x="475" y="190" text-anchor="middle" font-size="9.5" class="mut">Slack/EE 認可不備対策</text>
+
+  <rect class="box" x="590" y="24" width="150" height="62" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="665" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">緊急パッチ適用</text>
+  <text x="665" y="64" text-anchor="middle" font-size="10" class="mut">19.6.3 / 19.5.10 /</text>
+  <text x="665" y="79" text-anchor="middle" font-size="10" class="mut">19.4.12 へ即時更新</text>
+</svg>
+<figcaption>GitLab Self-Managed 環境における更新優先度の判断フロー。</figcaption>
+</figure>
+
+<p>Omnibus Linux パッケージ、コンテナ、または REST API から稼働中の GitLab バージョンを確認します：</p>
+<pre><code class="language-bash"># 1. Omnibus Linux サーバーでのバージョン確認
+cat /opt/gitlab/version-manifest.txt | head -n 5
+dpkg -l | grep -E "gitlab-(ce|ee)" || rpm -qa | grep -E "gitlab-(ce|ee)"
+
+# 2. Docker / Kubernetes コンテナでの確認
+docker exec &lt;gitlab-container&gt; cat /opt/gitlab/version-manifest.txt | head -n 3
+
+# 3. REST API による確認（Personal Access Token が必要）
+curl -sS --header "PRIVATE-TOKEN: &lt;YOUR_TOKEN&gt;" "https://gitlab.example.com/api/v4/version"</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. 恒久対策・暫定対策</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 210" role="img" aria-label="GitLab 19.6.3 更新の 4 ステップ手順">
+  <defs>
+    <marker id="glj4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="24" cy="38" r="11" fill="var(--high)"/><text x="24" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+  <text x="42" y="42" font-size="12" font-weight="700" fill="currentColor">バックアップ取得</text>
+  <text x="14" y="64" font-size="10.5" class="mut">DB・gitlab.rb・</text>
+  <text x="14" y="80" font-size="10.5" class="mut">gitlab-secrets.json 保存</text>
+  <line x1="167" y1="54" x2="189" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj4)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="215" cy="38" r="11" fill="var(--high)"/><text x="215" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+  <text x="233" y="42" font-size="12" font-weight="700" fill="currentColor">パッチ版へ更新</text>
+  <text x="205" y="64" font-size="10.5" class="mut">19.6.3 / 19.5.10 /</text>
+  <text x="205" y="80" font-size="10.5" class="mut">19.4.12 へアップグレード</text>
+  <line x1="358" y1="54" x2="380" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj4)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="406" cy="38" r="11" fill="var(--high)"/><text x="406" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+  <text x="424" y="42" font-size="12" font-weight="700" fill="currentColor">稼働確認</text>
+  <text x="396" y="64" font-size="10.5" class="mut">reconfigure・check</text>
+  <text x="396" y="80" font-size="10.5" class="mut">実行と Runner 接続確認</text>
+  <line x1="549" y1="54" x2="571" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#glj4)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="76" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <circle cx="597" cy="38" r="11" fill="var(--low)"/><text x="597" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+  <text x="614" y="42" font-size="11" font-weight="700" fill="var(--low)">監査と秘密鍵更新</text>
+  <text x="587" y="64" font-size="10.5" class="mut">MR パイプラインログ監査</text>
+  <text x="587" y="80" font-size="10.5" class="mut">疑義時はシークレット再発行</text>
+
+  <rect x="0" y="114" width="740" height="78" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="138" font-size="12" font-weight="700" fill="var(--high)">メンテナンス時間までの暫定対策（多層防御）：</text>
+  <text x="16" y="158" font-size="11" fill="currentColor">• Fork や新規ユーザーからの MR パイプライン自動実行を制限し、保護 Runner と機密変数を分離。</text>
+  <text x="16" y="176" font-size="11" class="mut">• Composite Identity Token の発行先を点検し、不要なプロジェクトの GitLab for Slack 連携を一時無効化。</text>
+</svg>
+<figcaption>GitLab Self-Managed の 4 ステップ更新フローとメンテナンス待機中の暫定緩和策。</figcaption>
+</figure>
+
+<blockquote class="callout">
+  <p><strong>公式推奨事項と PiraGo の多層防御推奨：</strong><code>19.6.3</code> / <code>19.5.10</code> / <code>19.4.12</code> への即時アップグレードが GitLab 公式の恒久対策です。保護 Runner の分離、Fork 由来 MR パイプライン制限、Slack/Compliance ログの監査は、メンテナンス枠の確保までの間にリスクを抑えるための PiraGo 推奨緩和策です。</p>
+</blockquote>
+
+<ol class="featured-steps">
+  <li><strong>更新前のバックアップ取得：</strong>データベースと設定ファイル（<code>/etc/gitlab/gitlab.rb</code>・<code>/etc/gitlab/gitlab-secrets.json</code>）のバックアップを取得します。<code>19.4</code> 未満から更新する場合は GitLab 公式の段階的アップグレードパス（Upgrade Path）を確認してください。
+<pre><code class="language-bash">sudo gitlab-backup create STRATEGY=copy
+sudo cp /etc/gitlab/gitlab.rb /etc/gitlab/gitlab-secrets.json /root/gitlab-backup-cfg/</code></pre>
+  </li>
+  <li><strong>修正済みバージョン（<code>19.6.3</code> / <code>19.5.10</code> / <code>19.4.12</code>）へ更新：</strong>運用中のエディション（<code>gitlab-ee</code> または <code>gitlab-ce</code>）に合わせてパッケージを更新します。
+<pre><code class="language-bash"># Debian / Ubuntu（例：19.6.3 へ更新）
+sudo apt-get update
+sudo apt-get install gitlab-ee=19.6.3-ee.0
+# CE の場合: sudo apt-get install gitlab-ce=19.6.3-ce.0
+
+# RHEL / AlmaLinux / Rocky Linux
+sudo dnf install gitlab-ee-19.6.3-ee.0.el9
+
+# Docker Compose：image タグを gitlab/gitlab-ee:19.6.3-ee.0 に変更して再起動
+docker compose pull &amp;&amp; docker compose up -d</code></pre>
+  </li>
+  <li><strong>サービス稼働確認とヘルスチェック：</strong>アップグレード完了後、全コンポーネントの起動状態、バックグラウンドマイグレーション、バージョン番号を確認します。
+<pre><code class="language-bash">sudo gitlab-ctl status
+sudo gitlab-rake gitlab:check SANITIZE=true
+cat /opt/gitlab/version-manifest.txt | head -n 3</code></pre>
+  </li>
+  <li><strong>暫定緩和策および更新後の監査（該当環境向け）：</strong>
+    <ul>
+      <li><strong>CI/CD シークレットと Runner の分離：</strong><em>Merged results pipelines</em> や外部からの Merge Request を有効にしているプロジェクトでは、機密変数（デプロイ鍵・クラウド認証情報）に <code>Protected</code> および <code>Masked</code> を設定し、保護ブランチ用 Runner を非保護ブランチや MR 用 Runner と分離してください。</li>
+      <li><strong>Composite Identity Token と Slack 連携の点検：</strong>サービスアカウント／Composite Identity Token による保護ブランチ・タグ上のパイプライン実行履歴を確認し、不要なプロジェクトでは <strong>GitLab for Slack</strong> 連携を一時停止してください。</li>
+      <li><strong>Compliance Framework と監査ログ：</strong>EE 環境では Compliance Framework の変更履歴を確認し、2026年12月9日以前に不審な MR パイプラインが保護 Runner 上で実行されていた疑いがある場合は、関連シークレットをローテーションしてください。</li>
+    </ul>
+  </li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. 情報の信頼性と悪用状況</h2>
+<ul>
+  <li><strong>GitLab 公式情報との照合：</strong>修正バージョン（<code>19.6.3</code>・<code>19.5.10</code>・<code>19.4.12</code>）、影響範囲、および 5件の CVE の技術概要は、2026年12月9日公開の GitLab 公式パッチリリース発表および CVE.org の公開レコードに基づいています。</li>
+  <li><strong>実環境での悪用状況：</strong>2026年12月11日時点で、これら 5件の CVE に対する広範な実環境での悪用や CISA KEV 登録は確認されていません。ただし <code>CVE-2026-109113</code>（CVSS 8.5）は一般の認証済みユーザー権限から保護ブランチの機密情報へ到達し得るため、共有 CI/CD 環境では優先度の高い対応が必要です。</li>
+  <li><strong>AI Context 問題との切り分け：</strong>Issue ページの隠し要素 <code>data-testid="ai-context"</code> に関する問題（<code>MR !280416</code>）は 12月10-11日に別途表面化した事象であり、12月9日の <code>19.6.3</code> リリースには含まれていません。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 参考情報</h2>
+<ul>
+  <li><a href="https://about.gitlab.com/releases/2026/12/09/patch-release-gitlab-19-6-3-released/" target="_blank" rel="noopener noreferrer">GitLab Releases - GitLab Patch Release: 19.6.3, 19.5.10, 19.4.12（2026-12-09）</a></li>
+  <li><a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/" target="_blank" rel="noopener noreferrer">GitLab Docs - Patch Release 19.6.3 Notes</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-109113" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-109113（Merge Request Pipelines 認可不備）</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-137111" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-137111（Composite Identity Tokens 認可不備）</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-110942" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-110942（GitLab for Slack 認証不備）</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-102494" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-102494（Compliance Frameworks 認可不備）</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-104903" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-104903（Group Milestones 認可欠如）</a></li>
+</ul>
+</section>

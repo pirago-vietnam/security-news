@@ -1,0 +1,362 @@
+---
+layout: default
+title: "Google Chrome 159 Stable (08-12-2026) - Vá 273 lỗ hổng bảo mật, 6 Critical (ANGLE, Dawn, WebAudio, ShapeDetection)"
+description: "Tổng hợp bản phát hành bảo mật Google Chrome 159 Stable (159.0.8154.58/.59) ngày 2026-12-08 với 273 bản vá (6 Critical), Extended Stable 156.0.8078.149 (25 bản vá) và ChromeOS 158.0.8127.135."
+image: "/featured/vulnerabilities/chrome-159-security-release-2026-12/chrome-159-og.png"
+category: "Phân tích lỗ hổng"
+---
+<div class="report-header">
+  <h1>Google Chrome 159 Stable (08-12-2026) - 273 bản vá bảo mật &amp; 6 lỗ hổng Critical</h1>
+  <p class="sub">Công bố: <strong>2026-12-08</strong> · Cập nhật đến <strong>2026-12-11</strong> (theo Google Chrome Releases). Đợt vá lớn cho Desktop, Android, Extended Stable và ChromeOS. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span> (6 Critical, 100 High, 100 Medium, 67 Low).</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>Đọc trước:</strong> Cập nhật ngay Google Chrome Desktop/Android lên <strong><code>159.0.8154.58/.59+</code></strong> (hoặc Extended Stable lên <strong><code>156.0.8078.149+</code></strong>, ChromeOS lên <strong><code>158.0.8127.135</code></strong>) và bắt buộc nhấn <strong>Relaunch</strong>. Bản cập nhật tải ngầm chưa bảo vệ phiên trình duyệt đang mở trong RAM. Trang này không chứa mã khai thác.</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">273 bản vá</div>
+    <div class="kpi-label">6 Critical · 100 High · 100 Med · 67 Low</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">6 CVE Critical</div>
+    <div class="kpi-label">ANGLE, Dawn (WebGPU), WebAudio, ShapeDetection</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">159.0.8154.58/.59</div>
+    <div class="kpi-label">Stable Desktop/Android · Cần Relaunch</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">156.0.8078.149</div>
+    <div class="kpi-label">Extended (25 vá) · ChromeOS 158.0.8127.135</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">1. Tóm tắt 6 Critical</a>
+  <a href="#scope">2. Phạm vi &amp; Kênh vá</a>
+  <a href="#check">3. Kiểm tra nhanh</a>
+  <a href="#remediation">4. Khắc phục &amp; Tạm thời</a>
+  <a href="#confidence">5. Độ tin cậy</a>
+  <a href="#sources">6. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR (dễ hiểu)</h2>
+<ul>
+  <li><strong>Google Chrome 159 có gì mới?</strong> Ngày 08-12-2026, Google phát hành bản cập nhật lớn cho trình duyệt Chrome nhằm bịt kín <strong>273 lỗ hổng bảo mật</strong> trên Windows, macOS, Linux và Android, kèm bản vá cho kênh doanh nghiệp (Extended Stable) và Chromebook (ChromeOS).</li>
+  <li><strong>Nguy hiểm thế nào?</strong> Trong đó có <strong>6 lỗ hổng mức Nghiêm trọng (Critical)</strong> liên quan đến xử lý đồ họa, âm thanh và nhận diện hình ảnh. Nếu nhân viên vô tình mở một trang web độc hại, kẻ tấn công có thể làm sập trình duyệt hoặc thực thi mã trái phép bên trong môi trường trình duyệt.</li>
+  <li><strong>Dự án có bị ảnh hưởng không?</strong> Có đối với toàn bộ máy tính nhân viên, thiết bị di động dùng Chrome/trình duyệt nhân Chromium (Edge, Brave...) và các hệ thống tự động hóa (Playwright, Puppeteer, Selenium) chạy phiên bản cũ hơn <code>159.0.8154.58</code> (hoặc Extended <code>&lt; 156.0.8078.149</code>).</li>
+  <li><strong>PM / Quản lý cần làm gì?</strong> Nhắc nhở đội ngũ cập nhật Chrome và bấm nút <strong>Relaunch (Khởi động lại)</strong> trước ngày <strong>12-12-2026</strong>, đồng thời yêu cầu DevOps kiểm tra và dựng lại các container chạy headless browser trong CI/CD.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt kỹ thuật</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 176" role="img" aria-label="Chuỗi rủi ro lỗ hổng bộ nhớ Chrome 159">
+  <defs>
+    <marker id="c159-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">1. Truy cập trang web</text>
+  <text x="83.5" y="63" text-anchor="middle" font-size="10.5" class="mut">HTML / WebGPU / Audio</text>
+  <text x="83.5" y="78" text-anchor="middle" font-size="10" class="mut">được chế tạo đặc biệt</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-1)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2. Lỗi bộ nhớ lõi</text>
+  <text x="274.5" y="63" text-anchor="middle" font-size="10.5" class="mut">ANGLE, Dawn, WebAudio,</text>
+  <text x="274.5" y="78" text-anchor="middle" font-size="10" class="mut">ShapeDetection</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-1)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="465.5" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">3. Tràn bộ đệm / UAF</text>
+  <text x="465.5" y="63" text-anchor="middle" font-size="10.5" class="mut">Buffer overflow hoặc</text>
+  <text x="465.5" y="78" text-anchor="middle" font-size="10" class="mut">Use-After-Free / biến rác</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-1)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="656.5" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">4. Thực thi mã / Crash</text>
+  <text x="656.5" y="63" text-anchor="middle" font-size="10.5" class="mut">Chạy mã trong tiến trình</text>
+  <text x="656.5" y="78" text-anchor="middle" font-size="10" class="mut">renderer / GPU (rủi ro thoát)</text>
+
+  <rect x="0" y="114" width="740" height="42" rx="8" fill="var(--low)" opacity=".14"/>
+  <text x="370" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Chặn triệt để: Cập nhật Chrome 159.0.8154.58/.59+ (hoặc Extended 156.0.8078.149) và nhấn Relaunch</text>
+</svg>
+<figcaption>Chuỗi rủi ro chung của 6 lỗ hổng Critical trong Google Chrome 159; trang này không chứa chi tiết khai thác.</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 740 198" role="img" aria-label="Phân nhóm 6 lỗ hổng Critical và tổng số 273 bản vá Chrome 159">
+  <defs>
+    <marker id="c159-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="236" height="106" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="12" y="34" font-size="12" font-weight="700" fill="var(--crit)">1. ANGLE (Đồ họa)</text>
+  <text x="12" y="54" font-size="10.5" fill="currentColor">• CVE-2026-147933: Buffer overflow</text>
+  <text x="12" y="71" font-size="10.5" fill="currentColor">• CVE-2026-147913: Use-after-free</text>
+  <text x="12" y="90" font-size="10" class="mut">Lớp dịch OpenGL/WebGL; $10k bounty</text>
+  <text x="12" y="106" font-size="10" class="mut">(depthfirst &amp; Google phát hiện)</text>
+
+  <rect class="box" x="252" y="12" width="236" height="106" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="264" y="34" font-size="12" font-weight="700" fill="var(--crit)">2. Dawn (WebGPU)</text>
+  <text x="264" y="54" font-size="10.5" fill="currentColor">• CVE-2026-148045: Buffer overflow</text>
+  <text x="264" y="71" font-size="10.5" fill="currentColor">• CVE-2026-147989: Biến chưa khởi tạo</text>
+  <text x="264" y="90" font-size="10" class="mut">Xử lý GPU WebGPU; $10k + $4k bounty</text>
+  <text x="264" y="106" font-size="10" class="mut">(147989 vá cả ở Extended 156)</text>
+
+  <rect class="box" x="504" y="12" width="236" height="106" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="516" y="34" font-size="12" font-weight="700" fill="var(--crit)">3. WebAudio &amp; ShapeDetection</text>
+  <text x="516" y="54" font-size="10.5" fill="currentColor">• CVE-2026-147937: WebAudio UAF</text>
+  <text x="516" y="71" font-size="10.5" fill="currentColor">• CVE-2026-147970: ShapeDetection</text>
+  <text x="516" y="90" font-size="10" class="mut">Tràn bộ đệm &amp; giải phóng sớm bộ nhớ</text>
+  <text x="516" y="106" font-size="10" class="mut">(Anthropic báo cáo 147937)</text>
+
+  <line x1="118" y1="118" x2="118" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-2)"/>
+  <line x1="370" y1="118" x2="370" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-2)"/>
+  <line x1="622" y1="118" x2="622" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-2)"/>
+
+  <rect x="0" y="142" width="740" height="46" rx="8" fill="var(--low)" opacity=".14"/>
+  <rect class="box" x="0" y="142" width="740" height="46" rx="8" style="stroke:var(--low);stroke-width:1.5;fill:none"/>
+  <text x="370" y="169" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Tổng đợt vá Chrome 159 Stable: 273 lỗ hổng (6 Critical · 100 High · 100 Medium · 67 Low)</text>
+</svg>
+<figcaption>Phân nhóm 6 CVE mức Critical theo thành phần và tổng quy mô đợt vá Google Chrome 159 ngày 2026-12-08.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>CVE</th><th>Mức độ</th><th>Thành phần</th><th>Loại lỗi &amp; Ghi nhận</th><th>Phiên bản đã vá</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong><code>CVE-2026-147933</code></strong></td><td><span class="badge crit">Critical</span></td><td>ANGLE</td><td>Buffer overflow (ghi ngoài vùng nhớ; báo cáo bởi Leo - depthfirst, thưởng $10.000)</td><td><code>159.0.8154.58/.59+</code></td></tr>
+    <tr><td><strong><code>CVE-2026-148045</code></strong></td><td><span class="badge crit">Critical</span></td><td>Dawn (WebGPU)</td><td>Buffer overflow trong giao diện WebGPU (thưởng $10.000)</td><td><code>159.0.8154.58/.59+</code></td></tr>
+    <tr><td><strong><code>CVE-2026-147989</code></strong></td><td><span class="badge crit">Critical</span></td><td>Dawn (WebGPU)</td><td>Sử dụng biến chưa khởi tạo (thưởng $4.000; có trong cả Extended Stable)</td><td><code>159.0.8154.58/.59+</code> &amp; <code>156.0.8078.149</code></td></tr>
+    <tr><td><strong><code>CVE-2026-147913</code></strong></td><td><span class="badge crit">Critical</span></td><td>ANGLE</td><td>Use-after-free trong lớp dịch đồ họa ANGLE (do Google nội bộ phát hiện)</td><td><code>159.0.8154.58/.59+</code></td></tr>
+    <tr><td><strong><code>CVE-2026-147937</code></strong></td><td><span class="badge crit">Critical</span></td><td>WebAudio</td><td>Use-after-free trong thành phần xử lý âm thanh WebAudio (Xinyang Ge - Anthropic)</td><td><code>159.0.8154.58/.59+</code></td></tr>
+    <tr><td><strong><code>CVE-2026-147970</code></strong></td><td><span class="badge crit">Critical</span></td><td>ShapeDetection</td><td>Buffer overflow gây hỏng bộ nhớ trong thành phần nhận diện hình ảnh</td><td><code>159.0.8154.58/.59+</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<ul>
+  <li><strong>Quy mô bản vá lớn bất thường:</strong> Đợt phát hành <strong>Chrome 159 Stable</strong> ngày 08-12-2026 gộp tới <strong>273 bản vá bảo mật</strong> (6 Critical, 100 High, 100 Medium, 67 Low), tập trung dày đặc vào các thành phần xử lý đồ họa GPU (ANGLE, Dawn), âm thanh và media.</li>
+  <li><strong>Bản vá song song cho doanh nghiệp &amp; Chromebook:</strong> Cùng đợt, Google cập nhật kênh <strong>Extended Stable</strong> lên <code>156.0.8078.149</code> (25 bản vá, gồm <code>CVE-2026-147989</code>, <code>CVE-2026-141692</code> và <a href="{{ '/featured/vulnerabilities/chrome-cve-2026-141683/analysis/' | relative_url }}"><code>CVE-2026-141683</code></a>) và <strong>ChromeOS Stable</strong> lên <code>158.0.8127.135</code> (OS <code>16868.39.0</code>) ngày 09-12-2026.</li>
+  <li><strong>Điều kiện kích hoạt:</strong> Nạn nhân chỉ cần mở một trang HTML độc hại hoặc có chứa WebGPU/WebAudio được tạo sẵn; việc nâng cấp lên bản mới chỉ có hiệu lực sau khi <strong>Relaunch</strong> toàn bộ tiến trình trình duyệt.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. Phạm vi ảnh hưởng &amp; Trạng thái bản vá</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 264" role="img" aria-label="Trạng thái bản vá các kênh Google Chrome và Chromium tháng 12-2026">
+  <text x="0" y="14" font-size="11" font-weight="700" class="mut">Kênh phát hành / Môi trường</text>
+  <text x="355" y="14" font-size="11" font-weight="700" class="mut">Trạng thái bản vá (08-12 / 09-12-2026)</text>
+
+  <rect class="box" x="0" y="24" width="740" height="38" rx="6"/>
+  <rect x="0" y="24" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="47" font-size="12" font-weight="700" fill="currentColor">Chrome 159 Stable (Win / macOS / Linux / Android)</text>
+  <text x="355" y="47" font-size="12" font-weight="700" fill="var(--low)">Đã vá: 159.0.8154.58 / .59+ (273 lỗi)</text>
+
+  <rect class="box" x="0" y="70" width="740" height="38" rx="6"/>
+  <rect x="0" y="70" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="93" font-size="12" font-weight="700" fill="currentColor">Chrome Extended Stable (Win / macOS)</text>
+  <text x="355" y="93" font-size="12" font-weight="700" fill="var(--low)">Đã vá: 156.0.8078.149+ (25 lỗi, gồm 147989 &amp; 141683)</text>
+
+  <rect class="box" x="0" y="116" width="740" height="38" rx="6"/>
+  <rect x="0" y="116" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="139" font-size="12" font-weight="700" fill="currentColor">ChromeOS / ChromeOS Flex Stable</text>
+  <text x="355" y="139" font-size="12" font-weight="700" fill="var(--low)">Đã vá: 158.0.8127.135 (OS 16868.39.0)</text>
+
+  <rect class="box" x="0" y="162" width="740" height="38" rx="6"/>
+  <rect x="0" y="162" width="6" height="38" rx="3" fill="var(--high)"/>
+  <text x="16" y="185" font-size="12" font-weight="700" fill="currentColor">Đã tải ngầm bản mới nhưng chưa Relaunch</text>
+  <text x="355" y="185" font-size="12" font-weight="700" fill="var(--high)">Chưa bảo vệ (tiến trình cũ còn chạy trong RAM)</text>
+
+  <rect class="box" x="0" y="208" width="740" height="38" rx="6"/>
+  <rect x="0" y="208" width="6" height="38" rx="3" fill="var(--med)"/>
+  <text x="16" y="231" font-size="12" font-weight="700" fill="currentColor">Edge, Brave, Electron &amp; Headless Chromium</text>
+  <text x="355" y="231" font-size="12" font-weight="700" fill="var(--med)">Chờ hãng đồng bộ nhân Chromium 159 / rebuild</text>
+</svg>
+<figcaption>Tổng hợp trạng thái phát hành các kênh Chrome/ChromeOS ngày 08-12 và 09-12-2026.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Kênh / Sản phẩm</th><th>Phạm vi bị ảnh hưởng</th><th>Phiên bản đã vá</th><th>Ghi chú triển khai</th></tr></thead>
+  <tbody>
+    <tr><td>Chrome Desktop Stable (Win / macOS)</td><td><code>&lt; 159.0.8154.58</code></td><td><strong><code>159.0.8154.58</code> / <code>.59</code></strong></td><td>273 bản vá (6 Critical); bắt buộc nhấn Relaunch</td></tr>
+    <tr><td>Chrome Stable (Linux / Android)</td><td><code>&lt; 159.0.8154.58</code></td><td><strong><code>159.0.8154.58+</code></strong></td><td>Nâng gói apt/dnf hoặc cập nhật qua Google Play</td></tr>
+    <tr><td>Chrome Extended Stable (Win / macOS)</td><td><code>&lt; 156.0.8078.149</code></td><td><strong><code>156.0.8078.149</code></strong></td><td>25 bản vá gồm <code>CVE-2026-147989</code>, <code>141692</code>, <code>141683</code></td></tr>
+    <tr><td>ChromeOS / ChromeOS Flex Stable</td><td><code>&lt; 158.0.8127.135</code></td><td><strong><code>158.0.8127.135</code></strong> (OS <code>16868.39.0</code>)</td><td>Phát hành ngày 09-12-2026 (bao gồm <code>CVE-2026-148024</code>)</td></tr>
+    <tr><td>Headless Chromium (Playwright / Puppeteer / CI)</td><td>Image dùng nhân cũ hơn</td><td><strong>Nhân <code>159.0.8154.58+</code></strong></td><td>Cần kéo base image mới và rebuild container runner</td></tr>
+    <tr><td>Trình duyệt / runtime nhân Chromium (Edge, Brave, Electron)</td><td>Chưa đồng bộ bản vá 159</td><td><em>Theo advisory từng vendor</em></td><td>Theo dõi Microsoft Edge, Brave và Electron Security Advisories</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. Kiểm tra nhanh trên thiết bị &amp; hệ thống</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 228" role="img" aria-label="Cây quyết định kiểm tra Chrome 159">
+  <defs>
+    <marker id="c159-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="75" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Máy chạy Chrome /</text>
+  <text x="75" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Chromium?</text>
+
+  <line x1="150" y1="55" x2="188" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="169" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">Có</text>
+
+  <line x1="75" y1="86" x2="75" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="89" y="120" font-size="10" font-weight="700" fill="var(--low)">Không</text>
+
+  <rect class="box" x="0" y="148" width="150" height="58" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="75" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">Không ảnh hưởng</text>
+  <text x="75" y="191" text-anchor="middle" font-size="10" class="mut">Kiểm tra định kỳ</text>
+
+  <rect class="box" x="190" y="24" width="170" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="275" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Đã đạt build vá?</text>
+  <text x="275" y="65" text-anchor="middle" font-size="9.5" class="mut">159.0.8154.58+ /</text>
+  <text x="275" y="79" text-anchor="middle" font-size="9.5" class="mut">Ext 156.0.8078.149+</text>
+
+  <line x1="360" y1="55" x2="398" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="379" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--low)">Rồi</text>
+
+  <line x1="275" y1="86" x2="275" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="289" y="120" font-size="10" font-weight="700" fill="var(--crit)">Chưa</text>
+
+  <rect class="box" x="190" y="148" width="170" height="58" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="275" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crit)">Cập nhật ngay</text>
+  <text x="275" y="190" text-anchor="middle" font-size="9.5" class="mut">Trước 12-12-2026</text>
+
+  <rect class="box" x="400" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="475" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Đã Relaunch /</text>
+  <text x="475" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Restart tiến trình?</text>
+
+  <line x1="550" y1="55" x2="588" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="569" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">Chưa</text>
+
+  <line x1="475" y1="86" x2="475" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="489" y="120" font-size="10" font-weight="700" fill="var(--low)">Rồi</text>
+
+  <rect class="box" x="400" y="148" width="150" height="58" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="475" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">Đã được bảo vệ</text>
+  <text x="475" y="191" text-anchor="middle" font-size="10" class="mut">Kiểm kê thêm CA P-256</text>
+
+  <rect class="box" x="590" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="665" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">Nhấn Relaunch</text>
+  <text x="665" y="64" text-anchor="middle" font-size="10" class="mut">Đóng hoàn toàn</text>
+  <text x="665" y="79" text-anchor="middle" font-size="10" class="mut">tiến trình cũ trong RAM</text>
+</svg>
+<figcaption>Cây quyết định kiểm tra nhanh trạng thái bảo vệ trên máy trạm và container chạy Chromium.</figcaption>
+</figure>
+
+<p>Trên máy cá nhân, mở <code>chrome://settings/help</code> (hoặc <strong>Chrome &rarr; Help &rarr; About Google Chrome</strong>). Trên Linux, macOS, Windows và CI/Docker, chạy lệnh kiểm tra:</p>
+<pre><code class="language-bash"># Linux (Debian / Ubuntu / RHEL)
+google-chrome --version
+
+# macOS
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --version
+
+# Kiểm tra phiên bản Chromium trong Docker / Playwright runner
+docker exec &lt;container&gt; chromium --version || docker exec &lt;container&gt; google-chrome --version</code></pre>
+<pre><code class="language-powershell"># Windows (PowerShell) - kiểm tra bản Chrome đang cài
+(Get-Item "C:\Program Files\Google\Chrome\Application\chrome.exe").VersionInfo.ProductVersion</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. Khắc phục triệt để &amp; Biện pháp tạm thời</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 210" role="img" aria-label="Quy trình xử lý 4 bước Chrome 159">
+  <defs>
+    <marker id="c159-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="24" cy="38" r="11" fill="var(--high)"/><text x="24" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+  <text x="42" y="42" font-size="12" font-weight="700" fill="currentColor">Cập nhật Chrome</text>
+  <text x="14" y="64" font-size="10.5" class="mut">159.0.8154.58/.59+ hoặc</text>
+  <text x="14" y="80" font-size="10.5" class="mut">Extended 156.0.8078.149</text>
+  <line x1="167" y1="54" x2="189" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-4)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="215" cy="38" r="11" fill="var(--high)"/><text x="215" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+  <text x="233" y="42" font-size="12" font-weight="700" fill="currentColor">Relaunch ngay</text>
+  <text x="205" y="64" font-size="10.5" class="mut">Khởi động lại trình duyệt</text>
+  <text x="205" y="80" font-size="10.5" class="mut">&amp; rebuild CI container</text>
+  <line x1="358" y1="54" x2="380" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-4)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="406" cy="38" r="11" fill="var(--high)"/><text x="406" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+  <text x="424" y="42" font-size="12" font-weight="700" fill="currentColor">Xác minh build</text>
+  <text x="396" y="64" font-size="10.5" class="mut">Kiểm tra about / CLI</text>
+  <text x="396" y="80" font-size="10.5" class="mut">&amp; các trình duyệt Edge/Brave</text>
+  <line x1="549" y1="54" x2="571" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-4)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="76" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <circle cx="597" cy="38" r="11" fill="var(--low)"/><text x="597" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+  <text x="615" y="42" font-size="12" font-weight="700" fill="var(--low)">Bật Policy &amp; Audit</text>
+  <text x="587" y="64" font-size="10.5" class="mut">Ép Relaunch qua MDM</text>
+  <text x="587" y="80" font-size="10.5" class="mut">&amp; theo dõi EDR</text>
+
+  <rect x="0" y="114" width="740" height="78" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="138" font-size="12" font-weight="700" fill="var(--high)">Biện pháp giảm thiểu tạm thời (khi chờ đồng bộ Chromium / rebuild CI):</text>
+  <text x="16" y="158" font-size="11" fill="currentColor">• Không mở file HTML/link lạ; với headless Playwright/Puppeteer, chặn egress ra Internet ngoài allowlist.</text>
+  <text x="16" y="176" font-size="11" class="mut">• Chạy container ở chế độ non-root, --cap-drop=ALL và tắt WebGPU/WebAudio nếu nghiệp vụ không dùng.</text>
+</svg>
+<figcaption>Quy trình 4 bước cập nhật Google Chrome 159 và biện pháp giảm thiểu tạm thời cho môi trường chưa kịp nâng cấp.</figcaption>
+</figure>
+
+<blockquote class="callout">
+  <p><strong>Khuyến nghị chính thức vs. Phòng thủ chiều sâu:</strong> Cập nhật Chrome lên <code>159.0.8154.58/.59+</code> (hoặc Extended <code>156.0.8078.149</code>, ChromeOS <code>158.0.8127.135</code>) kèm khởi động lại trình duyệt là hướng dẫn chính thức của Google. Thiết lập MDM ép thời hạn Relaunch, cô lập egress cho headless Chromium và giám sát EDR là khuyến nghị phòng thủ chiều sâu của PiraGo.</p>
+</blockquote>
+
+<ol class="featured-steps">
+  <li><strong>Cập nhật Chrome Desktop, ChromeOS và Headless Chromium:</strong> Đẩy bản cập nhật qua MDM/GPO hoặc chạy nâng cấp trực tiếp thay vì chờ staged rollout nhiều ngày:
+<pre><code class="language-bash"># Linux (Debian / Ubuntu) &amp; RHEL / Fedora
+sudo apt-get update &amp;&amp; sudo apt-get install --only-upgrade google-chrome-stable
+sudo dnf upgrade google-chrome-stable -y
+
+# macOS (Homebrew) &amp; Docker headless runner rebuild
+brew upgrade --cask google-chrome
+docker build --pull --no-cache -t &lt;headless-runner&gt;:159 .</code></pre>
+<pre><code class="language-powershell"># Windows (winget)
+winget upgrade Google.Chrome</code></pre>
+  </li>
+  <li><strong>Bắt buộc Relaunch trình duyệt và restart toàn bộ worker:</strong> Bản vá chỉ tải ngầm trong nền sẽ không thay thế mã đang nạp trong RAM. Người dùng cần nhấn <strong>Relaunch</strong> tại <code>chrome://settings/help</code>; hệ thống CI/CD và crawler phải dừng hẳn container cũ và khởi chạy image mới.</li>
+  <li><strong>Xác minh số build và rà soát trình duyệt nhân Chromium khác:</strong> Kiểm tra lại <code>chrome://settings/help</code> hoặc lệnh CLI ở Mục 3 để chắc chắn phiên bản hiển thị là <code>159.0.8154.58</code> / <code>.59+</code> (hoặc <code>156.0.8078.149</code> trên nhánh Extended). Đồng thời cập nhật Microsoft Edge, Brave, Opera và các ứng dụng Electron ngay khi hãng phát hành bản đồng bộ nhân Chromium.</li>
+  <li><strong>Áp dụng policy MDM &amp; cô lập tạm thời (nếu chưa vá kịp):</strong> Dùng policy quản trị Chrome để bắt buộc thông báo khởi động lại sau khi có bản vá, đồng thời giảm bề mặt tấn công trên runner tự động hóa:
+<pre><code class="language-json">// /etc/opt/chrome/policies/managed/relaunch.json (MDM / GPO)
+{
+  "RelaunchNotification": 2,
+  "RelaunchNotificationPeriod": 3600000
+}</code></pre>
+  </li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. Độ tin cậy thông tin &amp; Trạng thái khai thác</h2>
+<ul>
+  <li><strong>Nguồn chính thức từ Google:</strong> Thông số 273 bản vá (6 Critical, 100 High, 100 Medium, 67 Low), danh sách 6 CVE Critical, bản Extended Stable <code>156.0.8078.149</code> (25 bản vá, phát hành 08-12-2026) và ChromeOS <code>158.0.8127.135</code> (phát hành 09-12-2026) được đối chiếu từ blog chính thức Google Chrome Releases và các bản tin tổng hợp kỹ thuật ngày 08-11/12/2026.</li>
+  <li><strong>Trạng thái khai thác &amp; CISA KEV:</strong> Tại thời điểm phát hành 08-12-2026, Google không ghi nhận trường hợp nào đang bị khai thác ngoài thực tế (in-the-wild) đối với 6 CVE Critical trên Chrome 159, và chưa có mã nào nằm trong danh mục CISA KEV tính đến 11-12-2026.</li>
+  <li><strong>Lưu ý tách biệt lộ trình chứng chỉ CA:</strong> Đợt vá Chrome 159 là bản cập nhật bảo mật trình duyệt thông thường, tách biệt với kế hoạch Chrome ngừng tin cậy chứng chỉ CA <strong>ECDSA P-256</strong> từ <strong>15-03-2027</strong> (Windows từ 23-02-2027) - xem hướng dẫn kiểm kê tại <a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">bài phân tích lộ trình CA P-256</a>.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html" target="_blank" rel="noopener noreferrer">Google Chrome Releases - Stable Channel Update for Desktop (159.0.8154.58/.59, 08-12-2026)</a></li>
+  <li><a href="https://chromereleases.googleblog.com/" target="_blank" rel="noopener noreferrer">Google Chrome Releases - Extended Stable (156.0.8078.149) &amp; ChromeOS Stable (158.0.8127.135)</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-147933" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-147933 (ANGLE Buffer Overflow)</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-148045" target="_blank" rel="noopener noreferrer">CVE-2026-148045 (Dawn Buffer Overflow)</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-147989" target="_blank" rel="noopener noreferrer">CVE-2026-147989 (Dawn Uninitialized Variable)</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-147913" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-147913 (ANGLE UAF)</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-147937" target="_blank" rel="noopener noreferrer">CVE-2026-147937 (WebAudio UAF)</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-147970" target="_blank" rel="noopener noreferrer">CVE-2026-147970 (ShapeDetection Buffer Overflow)</a></li>
+  <li><a href="{{ '/featured/vulnerabilities/chrome-cve-2026-141683/analysis/' | relative_url }}">PiraGo Security News - Phân tích CVE-2026-141683 (Canvas UAF trong Extended 156.0.8078.149)</a></li>
+  <li><a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">PiraGo Security News - Lộ trình Chrome ngừng tin cậy CA ECDSA P-256 (03-2027)</a></li>
+</ul>
+</section>

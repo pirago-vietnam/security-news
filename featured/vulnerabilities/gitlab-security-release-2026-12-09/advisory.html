@@ -1,0 +1,430 @@
+---
+layout: default
+title: "GitLab Patch Release 19.6.3 / 19.5.10 / 19.4.12 (5 CVE) - Vượt quyền MR Pipeline, Token định danh tổng hợp & Giả mạo lệnh Slack"
+description: "Tổng hợp bản vá bảo mật GitLab 19.6.3, 19.5.10 và 19.4.12 phát hành ngày 2026-12-09 xử lý 5 CVE (nổi bật CVE-2026-109113 CVSS 8.5 và CVE-2026-137111 CVSS 7.6), phạm vi ảnh hưởng, lệnh kiểm tra và hướng dẫn nâng cấp Self-Managed."
+image: "/featured/vulnerabilities/gitlab-security-release-2026-12-09/gitlab-19-6-3-og.png"
+category: "Phân tích lỗ hổng"
+---
+<div class="report-header">
+  <h1>GitLab Patch Release 19.6.3 / 19.5.10 / 19.4.12 (5 CVE) - Vượt quyền MR Pipeline &amp; Composite Identity Token</h1>
+  <p class="sub">Công bố: <strong>2026-12-09</strong> · Cập nhật đến <strong>2026-12-11</strong> (theo GitLab Security Patch Release). Xử lý 5 lỗ hổng phân quyền và xác thực trên GitLab CE/EE. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS tối đa <strong>8.5</strong>).</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>Đọc trước:</strong> GitLab khuyến nghị toàn bộ hệ thống <strong>GitLab Self-Managed</strong> nâng cấp ngay lên <strong><code>19.6.3</code></strong>, <strong><code>19.5.10</code></strong> hoặc <strong><code>19.4.12</code></strong> để vá đồng thời 5 CVE (<code>CVE-2026-109113</code>, <code>CVE-2026-137111</code>, <code>CVE-2026-110942</code>, <code>CVE-2026-102494</code>, <code>CVE-2026-104903</code>). Người dùng <strong>GitLab.com</strong> và <strong>GitLab Dedicated</strong> đã được vá tự động. Lưu ý: vấn đề <em>AI Context</em> trên issue (<code>MR !280416</code>, công bố 10-11/12) được theo dõi tại <a href="{{ '/featured/vulnerabilities/gitlab-ai-context-2026-12/analysis/' | relative_url }}">bài phân tích riêng</a>. Trang này không chứa mã khai thác.</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">CVE-2026-109113</div>
+    <div class="kpi-label">CVSS 8.5 High · Vượt quyền secret &amp; runner qua MR pipeline</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">CVE-2026-137111</div>
+    <div class="kpi-label">CVSS 7.6 High · Lạm dụng composite identity token trên protected ref</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">19.6.3 / 19.5.10 / 19.4.12</div>
+    <div class="kpi-label">Đã vá cho CE &amp; EE · GitLab.com/Dedicated đã cập nhật</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">5 CVE (09-12-2026)</div>
+    <div class="kpi-label">2 High · 2 Medium (4.8 / 4.3) · 1 Low (3.7)</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">1. Tóm tắt 5 CVE</a>
+  <a href="#scope">2. Phạm vi &amp; Bản vá</a>
+  <a href="#check">3. Kiểm tra nhanh</a>
+  <a href="#remediation">4. Khắc phục &amp; Tạm thời</a>
+  <a href="#confidence">5. Độ tin cậy</a>
+  <a href="#sources">6. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR (dễ hiểu)</h2>
+<ul>
+  <li><strong>Là gì?</strong> Ngày 09-12-2026, GitLab phát hành bản vá bảo mật định kỳ (<code>19.6.3</code>, <code>19.5.10</code>, <code>19.4.12</code>) sửa 5 lỗi phân quyền và kiểm tra danh tính trong hệ thống quản lý mã nguồn và CI/CD của GitLab.</li>
+  <li><strong>Nguy hiểm thế nào?</strong> Hai lỗi nghiêm trọng nhất cho phép người dùng đã đăng nhập chạy mã trong Merge Request pipeline để chạm tới biến bí mật (secret/token) và runner vốn chỉ dành riêng cho nhánh được bảo vệ (protected branch), hoặc kích hoạt pipeline trái phép bằng composite identity token. Ngoài ra còn có lỗi giả mạo lệnh Slack và chỉnh sửa quy trình tuân thủ.</li>
+  <li><strong>Dự án có bị ảnh hưởng không?</strong> Có nếu đội ngũ tự vận hành máy chủ <strong>GitLab Self-Managed (CE hoặc EE)</strong> ở phiên bản thấp hơn <code>19.4.12</code>, <code>19.5.10</code> hoặc <code>19.6.3</code>. Nếu dự án dùng <code>gitlab.com</code> hoặc <code>GitLab Dedicated</code> thì đã được GitLab vá sẵn.</li>
+  <li><strong>PM / Quản lý cần làm gì?</strong> Yêu cầu DevOps kiểm tra phiên bản máy chủ GitLab nội bộ và lên lịch nâng cấp lên bản vá tương ứng; ưu tiên xử lý ngay các máy chủ chạy CI/CD có lưu secret triển khai hoặc cho phép contributor ngoài tạo Merge Request.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt kỹ thuật 5 CVE</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 176" role="img" aria-label="Chuỗi tấn công hai lỗ hổng CI/CD mức High trong GitLab 19.6.3">
+  <defs>
+    <marker id="gl1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">1. Tài khoản quyền thấp</text>
+  <text x="83.5" y="64" text-anchor="middle" font-size="10" class="mut">User tạo MR hoặc giữ</text>
+  <text x="83.5" y="79" text-anchor="middle" font-size="10" class="mut">composite identity token</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl1)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">2. Kích hoạt Pipeline</text>
+  <text x="274.5" y="64" text-anchor="middle" font-size="10" class="mut">MR pipeline hoặc pipeline</text>
+  <text x="274.5" y="79" text-anchor="middle" font-size="10" class="mut">trên nhánh/tag bảo vệ</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl1)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="465.5" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">3. Vượt kiểm tra quyền</text>
+  <text x="465.5" y="64" text-anchor="middle" font-size="10" class="mut">CWE-863 trong kiểm soát</text>
+  <text x="465.5" y="79" text-anchor="middle" font-size="10" class="mut">ngữ cảnh bảo vệ (109113/137111)</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl1)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="656.5" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">4. Chạy code &amp; Lộ secret</text>
+  <text x="656.5" y="64" text-anchor="middle" font-size="10" class="mut">Chạm biến môi trường &amp;</text>
+  <text x="656.5" y="79" text-anchor="middle" font-size="10" class="mut">runner của protected branch</text>
+
+  <rect x="0" y="114" width="740" height="42" rx="8" fill="var(--low)" opacity=".14"/>
+  <text x="370" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Chặn triệt để: Nâng cấp GitLab Self-Managed lên 19.6.3 / 19.5.10 / 19.4.12</text>
+</svg>
+<figcaption>Chuỗi rủi ro của hai lỗ hổng CI/CD mức High (CVE-2026-109113 và CVE-2026-137111); không chứa chi tiết khai thác.</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 740 218" role="img" aria-label="Phân nhóm 5 CVE trong đợt vá GitLab ngày 2026-12-09">
+  <defs>
+    <marker id="gl2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="236" height="106" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="12" y="34" font-size="12" font-weight="700" fill="var(--crit)">1. Vượt quyền CI/CD (High)</text>
+  <text x="12" y="54" font-size="10.5" fill="currentColor">• CVE-2026-109113 (CVSS 8.5)</text>
+  <text x="12" y="70" font-size="10" class="mut">  MR pipeline lấy secret &amp; runner</text>
+  <text x="12" y="88" font-size="10.5" fill="currentColor">• CVE-2026-137111 (CVSS 7.6)</text>
+  <text x="12" y="104" font-size="10" class="mut">  Composite token chạy protected ref</text>
+
+  <rect class="box" x="252" y="12" width="236" height="106" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="264" y="34" font-size="12" font-weight="700" fill="var(--high)">2. Xác thực &amp; Tuân thủ (Med)</text>
+  <text x="264" y="54" font-size="10.5" fill="currentColor">• CVE-2026-110942 (CVSS 4.8)</text>
+  <text x="264" y="70" font-size="10" class="mut">  Chạy lệnh GitLab for Slack thay người khác</text>
+  <text x="264" y="88" font-size="10.5" fill="currentColor">• CVE-2026-102494 (CVSS 4.3 · EE)</text>
+  <text x="264" y="104" font-size="10" class="mut">  Gỡ cấu hình compliance pipeline</text>
+
+  <rect class="box" x="504" y="12" width="236" height="106" rx="8" style="stroke:var(--med);stroke-width:1.6"/>
+  <text x="516" y="34" font-size="12" font-weight="700" fill="var(--med)">3. Lộ thông tin (Low)</text>
+  <text x="516" y="54" font-size="10.5" fill="currentColor">• CVE-2026-104903 (CVSS 3.7)</text>
+  <text x="516" y="70" font-size="10" class="mut">  Xem thông tin hạn chế từ milestone</text>
+  <text x="516" y="86" font-size="10" class="mut">  của group riêng tư trong dự án</text>
+  <text x="516" y="102" font-size="10" class="mut">  công khai sau khi chuyển subgroup</text>
+
+  <line x1="118" y1="118" x2="118" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl2)"/>
+  <line x1="370" y1="118" x2="370" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl2)"/>
+  <line x1="622" y1="118" x2="622" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl2)"/>
+
+  <rect x="0" y="148" width="740" height="54" rx="8" fill="var(--low)" opacity=".14"/>
+  <rect class="box" x="0" y="148" width="740" height="54" rx="8" style="stroke:var(--low);stroke-width:1.5;fill:none"/>
+  <text x="370" y="171" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Vá đồng bộ cả 5 CVE trong một lần nâng cấp</text>
+  <text x="370" y="190" text-anchor="middle" font-size="11.5" class="mut">GitLab CE / EE 19.6.3 · 19.5.10 · 19.4.12</text>
+</svg>
+<figcaption>Phân nhóm 5 CVE trong bản phát hành bảo mật GitLab ngày 2026-12-09 theo bề mặt tác động.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>CVE</th>
+      <th>Mức độ (CVSS)</th>
+      <th>Thành phần &amp; Bản chất lỗ hổng</th>
+      <th>Phiên bản bị ảnh hưởng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>CVE-2026-109113</code></strong></td>
+      <td><span class="badge high">High (8.5)</span></td>
+      <td><strong>Merge Request Pipelines (CWE-863):</strong> Lỗi kiểm tra phân quyền trong điều kiện nhất định cho phép người dùng đã xác thực chạy mã trong MR pipeline với quyền truy cập các biến bí mật (environment secrets) và runner vốn chỉ dành riêng cho protected branch.</td>
+      <td>CE/EE <code>18.1 .. &lt; 19.4.12</code>, <code>19.5.x &lt; 19.5.10</code>, <code>19.6.x &lt; 19.6.3</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-137111</code></strong></td>
+      <td><span class="badge high">High (7.6)</span></td>
+      <td><strong>Composite Identity Tokens (CWE-863):</strong> Người dùng đã xác thực sở hữu composite identity token có thể kích hoạt pipeline trên các protected branch và tag mà service account gốc không có quyền truy cập.</td>
+      <td>CE/EE <code>18.4 .. &lt; 19.4.12</code>, <code>19.5.x &lt; 19.5.10</code>, <code>19.6.x &lt; 19.6.3</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-110942</code></strong></td>
+      <td><span class="badge med">Medium (4.8)</span></td>
+      <td><strong>GitLab for Slack:</strong> Xác minh yêu cầu đầu vào không chặt chẽ cho phép kẻ tấn công chưa xác thực thực thi lệnh GitLab for Slack dưới danh nghĩa người dùng khác trong một số điều kiện.</td>
+      <td>CE/EE <code>15.1 .. &lt; 19.4.12</code>, <code>19.5.x &lt; 19.5.10</code>, <code>19.6.x &lt; 19.6.3</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-102494</code></strong></td>
+      <td><span class="badge med">Medium (4.3)</span></td>
+      <td><strong>Compliance Frameworks (EE):</strong> Người dùng có quyền hạn chế có thể gỡ bỏ cấu hình compliance pipeline khỏi compliance framework do kiểm tra phân quyền sai.</td>
+      <td>EE <code>19.1 .. &lt; 19.4.12</code>, <code>19.5.x &lt; 19.5.10</code>, <code>19.6.x &lt; 19.6.3</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>CVE-2026-104903</code></strong></td>
+      <td><span class="badge low">Low (3.7)</span></td>
+      <td><strong>Group Milestones:</strong> Thiếu bước kiểm tra phân quyền khiến người dùng chưa xác thực có thể xem thông tin hạn chế từ milestone của group riêng tư trong dự án công khai (ví dụ sau khi chuyển subgroup).</td>
+      <td>CE/EE <code>10.7 .. &lt; 19.4.12</code>, <code>19.5.x &lt; 19.5.10</code>, <code>19.6.x &lt; 19.6.3</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. Phạm vi ảnh hưởng &amp; Trạng thái bản vá</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 224" role="img" aria-label="Trạng thái bản vá GitLab 19.6.3 / 19.5.10 / 19.4.12 theo loại triển khai">
+  <text x="0" y="14" font-size="11" font-weight="700" class="mut">Môi trường / Nhánh GitLab</text>
+  <text x="355" y="14" font-size="11" font-weight="700" class="mut">Trạng thái bản vá ngày 2026-12-09</text>
+
+  <rect class="box" x="0" y="24" width="740" height="38" rx="6"/>
+  <rect x="0" y="24" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="47" font-size="12" font-weight="700" fill="currentColor">GitLab.com &amp; GitLab Dedicated</text>
+  <text x="355" y="47" font-size="12" font-weight="700" fill="var(--low)">Đã vá tự động - không cần thao tác</text>
+
+  <rect class="box" x="0" y="70" width="740" height="38" rx="6"/>
+  <rect x="0" y="70" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="93" font-size="12" font-weight="700" fill="currentColor">Self-Managed nhánh 19.6 / 19.5 / 19.4</text>
+  <text x="355" y="93" font-size="12" font-weight="700" fill="var(--low)">Nâng cấp lên 19.6.3 / 19.5.10 / 19.4.12</text>
+
+  <rect class="box" x="0" y="116" width="740" height="38" rx="6"/>
+  <rect x="0" y="116" width="6" height="38" rx="3" fill="var(--high)"/>
+  <text x="16" y="139" font-size="12" font-weight="700" fill="currentColor">Self-Managed 18.1 - 19.3 (CE / EE)</text>
+  <text x="355" y="139" font-size="12" font-weight="700" fill="var(--high)">Chịu lỗi High - nâng lên nhánh được hỗ trợ</text>
+
+  <rect class="box" x="0" y="162" width="740" height="38" rx="6"/>
+  <rect x="0" y="162" width="6" height="38" rx="3" fill="var(--crit)"/>
+  <text x="16" y="185" font-size="12" font-weight="700" fill="currentColor">Self-Managed 10.7 - 18.0 (nhánh cũ)</text>
+  <text x="355" y="185" font-size="12" font-weight="700" fill="var(--crit)">Không có backport - cần upgrade path lên 19.4.12+</text>
+</svg>
+<figcaption>Tổng hợp trạng thái bản vá theo nhánh phát hành GitLab CE/EE và dịch vụ đám mây.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Thành phần / Mô hình</th>
+      <th>Phạm vi bị ảnh hưởng</th>
+      <th>Phiên bản đã vá</th>
+      <th>Ghi chú triển khai</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>GitLab SaaS (<code>gitlab.com</code>)</strong></td>
+      <td>Không còn ảnh hưởng</td>
+      <td>Đã vá phía nền tảng</td>
+      <td>GitLab đã cập nhật hạ tầng đám mây trước khi công bố.</td>
+    </tr>
+    <tr>
+      <td><strong>GitLab Dedicated</strong></td>
+      <td>Không còn ảnh hưởng</td>
+      <td>Đã vá phía nền tảng</td>
+      <td>Khách hàng không cần thao tác thủ công.</td>
+    </tr>
+    <tr>
+      <td><strong>Self-Managed nhánh <code>19.6.x</code></strong></td>
+      <td><code>19.6.0 - 19.6.2</code> (CE &amp; EE)</td>
+      <td><strong><code>19.6.3</code></strong></td>
+      <td>Nhánh hiện hành mới nhất; sửa cả 5 CVE.</td>
+    </tr>
+    <tr>
+      <td><strong>Self-Managed nhánh <code>19.5.x</code></strong></td>
+      <td><code>19.5.0 - 19.5.9</code> (CE &amp; EE)</td>
+      <td><strong><code>19.5.10</code></strong></td>
+      <td>Nhánh bảo trì trước; sửa cả 5 CVE.</td>
+    </tr>
+    <tr>
+      <td><strong>Self-Managed nhánh <code>19.4.x</code></strong></td>
+      <td><code>19.4.0 - 19.4.11</code> (CE &amp; EE)</td>
+      <td><strong><code>19.4.12</code></strong></td>
+      <td>Nhánh bảo trì cũ nhất còn nhận bản vá đợt này.</td>
+    </tr>
+    <tr>
+      <td><strong>Self-Managed nhánh cũ (<code>&lt; 19.4</code>)</strong></td>
+      <td><code>10.7 - 19.3.x</code> (tùy CVE)</td>
+      <td>Không có backport riêng</td>
+      <td>Bắt buộc nâng cấp theo upgrade path chính thức lên <code>19.4.12+</code>.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. Kiểm tra nhanh trên máy chủ</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 228" role="img" aria-label="Cây quyết định kiểm tra nhanh GitLab 19.6.3">
+  <defs>
+    <marker id="gl3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="75" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Vận hành GitLab</text>
+  <text x="75" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Self-Managed?</text>
+
+  <line x1="150" y1="55" x2="188" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl3)"/>
+  <text x="169" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">Có</text>
+
+  <line x1="75" y1="86" x2="75" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl3)"/>
+  <text x="96" y="120" font-size="10" font-weight="700" fill="var(--low)">Không</text>
+
+  <rect class="box" x="0" y="148" width="150" height="58" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="75" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">Đã được vá</text>
+  <text x="75" y="190" text-anchor="middle" font-size="9.5" class="mut">GitLab.com / Dedicated</text>
+
+  <rect class="box" x="190" y="24" width="170" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="275" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Đã lên 19.6.3,</text>
+  <text x="275" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">19.5.10 hay 19.4.12?</text>
+
+  <line x1="360" y1="55" x2="398" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl3)"/>
+  <text x="379" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">Chưa</text>
+
+  <line x1="275" y1="86" x2="275" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl3)"/>
+  <text x="296" y="120" font-size="10" font-weight="700" fill="var(--low)">Rồi</text>
+
+  <rect class="box" x="190" y="148" width="170" height="58" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="275" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">An toàn 5 CVE</text>
+  <text x="275" y="190" text-anchor="middle" font-size="9.5" class="mut">Kiểm tra thêm AI Context</text>
+
+  <rect class="box" x="400" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="475" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Có CI/CD secret,</text>
+  <text x="475" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">protected runner?</text>
+
+  <line x1="550" y1="55" x2="588" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl3)"/>
+  <text x="569" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">Có</text>
+
+  <line x1="475" y1="86" x2="475" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl3)"/>
+  <text x="496" y="120" font-size="10" font-weight="700" fill="var(--high)">Không</text>
+
+  <rect class="box" x="400" y="148" width="150" height="58" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="475" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">Vẫn cần nâng cấp</text>
+  <text x="475" y="190" text-anchor="middle" font-size="9.5" class="mut">Tránh lỗi Slack &amp; EE</text>
+
+  <rect class="box" x="590" y="24" width="150" height="62" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="665" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">Vá khẩn cấp</text>
+  <text x="665" y="64" text-anchor="middle" font-size="10" class="mut">Lên 19.6.3 / 19.5.10</text>
+  <text x="665" y="79" text-anchor="middle" font-size="10" class="mut">hoặc 19.4.12 ngay</text>
+</svg>
+<figcaption>Cây quyết định đánh giá mức độ ưu tiên nâng cấp cho hệ thống GitLab Self-Managed.</figcaption>
+</figure>
+
+<p>Kiểm tra phiên bản và gói cài đặt GitLab đang chạy trên máy chủ Omnibus, Docker hoặc qua REST API:</p>
+<pre><code class="language-bash"># 1. Kiểm tra phiên bản GitLab trên máy chủ Omnibus Linux
+cat /opt/gitlab/version-manifest.txt | head -n 5
+# Hoặc kiểm tra tên gói đang cài (Debian/Ubuntu hoặc RHEL/AlmaLinux)
+dpkg -l | grep -E "gitlab-(ce|ee)" || rpm -qa | grep -E "gitlab-(ce|ee)"
+
+# 2. Kiểm tra trong container Docker / Kubernetes
+docker exec &lt;gitlab-container&gt; cat /opt/gitlab/version-manifest.txt | head -n 3
+
+# 3. Kiểm tra nhanh qua API (cần Personal Access Token hợp lệ)
+curl -sS --header "PRIVATE-TOKEN: &lt;YOUR_TOKEN&gt;" "https://gitlab.example.com/api/v4/version"</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. Khắc phục triệt để &amp; Biện pháp tạm thời</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 210" role="img" aria-label="Quy trình 4 bước nâng cấp và khắc phục GitLab 19.6.3">
+  <defs>
+    <marker id="gl4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="24" cy="38" r="11" fill="var(--high)"/><text x="24" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+  <text x="42" y="42" font-size="12" font-weight="700" fill="currentColor">Sao lưu hệ thống</text>
+  <text x="14" y="64" font-size="10.5" class="mut">Backup DB, gitlab.rb &amp;</text>
+  <text x="14" y="80" font-size="10.5" class="mut">gitlab-secrets.json</text>
+  <line x1="167" y1="54" x2="189" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl4)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="215" cy="38" r="11" fill="var(--high)"/><text x="215" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+  <text x="233" y="42" font-size="12" font-weight="700" fill="currentColor">Nâng cấp bản vá</text>
+  <text x="205" y="64" font-size="10.5" class="mut">Lên 19.6.3 / 19.5.10</text>
+  <text x="205" y="80" font-size="10.5" class="mut">hoặc 19.4.12 (CE/EE)</text>
+  <line x1="358" y1="54" x2="380" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl4)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="406" cy="38" r="11" fill="var(--high)"/><text x="406" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+  <text x="424" y="42" font-size="12" font-weight="700" fill="currentColor">Xác minh dịch vụ</text>
+  <text x="396" y="64" font-size="10.5" class="mut">Chạy reconfigure, check</text>
+  <text x="396" y="80" font-size="10.5" class="mut">migration &amp; restart runner</text>
+  <line x1="549" y1="54" x2="571" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#gl4)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="76" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <circle cx="597" cy="38" r="11" fill="var(--low)"/><text x="597" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+  <text x="615" y="42" font-size="12" font-weight="700" fill="var(--low)">Rà soát &amp; Giám sát</text>
+  <text x="587" y="64" font-size="10.5" class="mut">Audit MR pipeline log,</text>
+  <text x="587" y="80" font-size="10.5" class="mut">xoay secret nếu nghi lộ</text>
+
+  <rect x="0" y="114" width="740" height="78" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="138" font-size="12" font-weight="700" fill="var(--high)">Biện pháp giảm thiểu tạm thời khi chờ cửa sổ bảo trì:</text>
+  <text x="16" y="158" font-size="11" fill="currentColor">• Siết quyền chạy MR pipeline từ fork/người dùng mới; tách riêng runner và secret bảo vệ khỏi pipeline MR.</text>
+  <text x="16" y="176" font-size="11" class="mut">• Kiểm soát cấp phát composite identity token và tạm tắt GitLab for Slack integration nếu không cần thiết.</text>
+</svg>
+<figcaption>Quy trình 4 bước nâng cấp GitLab Self-Managed và biện pháp giảm thiểu tạm thời.</figcaption>
+</figure>
+
+<blockquote class="callout">
+  <p><strong>Khuyến nghị chính thức vs. Phòng thủ chiều sâu:</strong> Nâng cấp ngay lên <code>19.6.3</code>, <code>19.5.10</code> hoặc <code>19.4.12</code> là khuyến nghị chính thức từ GitLab. Các biện pháp rà soát protected runner, tắt pipeline tự động từ fork và audit log Slack/Compliance là lớp phòng thủ chiều sâu của PiraGo trong thời gian chờ bảo trì.</p>
+</blockquote>
+
+<ol class="featured-steps">
+  <li><strong>Sao lưu dữ liệu và tệp bí mật trước khi nâng cấp:</strong> Đảm bảo có bản sao lưu gần nhất của cơ sở dữ liệu, tệp cấu hình <code>/etc/gitlab/gitlab.rb</code> và <code>/etc/gitlab/gitlab-secrets.json</code>. Nếu đang ở phiên bản thấp hơn <code>19.4</code>, kiểm tra lộ trình nâng cấp từng bước (upgrade path) của GitLab để tránh lỗi migration.
+<pre><code class="language-bash">sudo gitlab-backup create STRATEGY=copy
+sudo cp /etc/gitlab/gitlab.rb /etc/gitlab/gitlab-secrets.json /root/gitlab-backup-cfg/</code></pre>
+  </li>
+  <li><strong>Nâng cấp lên phiên bản đã vá (<code>19.6.3</code>, <code>19.5.10</code> hoặc <code>19.4.12</code>):</strong> Chọn gói đúng với nhánh đang vận hành (<code>gitlab-ee</code> hoặc <code>gitlab-ce</code>):
+<pre><code class="language-bash"># Debian / Ubuntu (ví dụ nâng lên nhánh 19.6.3)
+sudo apt-get update
+sudo apt-get install gitlab-ee=19.6.3-ee.0
+# Hoặc cho CE: sudo apt-get install gitlab-ce=19.6.3-ce.0
+
+# RHEL / AlmaLinux / Rocky Linux
+sudo dnf install gitlab-ee-19.6.3-ee.0.el9
+
+# Docker Compose: cập nhật tag image sang gitlab/gitlab-ee:19.6.3-ee.0 rồi kéo lại
+docker compose pull &amp;&amp; docker compose up -d</code></pre>
+  </li>
+  <li><strong>Xác minh cấu hình, migration và trạng thái hệ thống:</strong> Sau khi cài đặt gói mới, chạy kiểm tra toàn vẹn dịch vụ và xác nhận tất cả background migration đã hoàn tất:
+<pre><code class="language-bash">sudo gitlab-ctl status
+sudo gitlab-rake gitlab:check SANITIZE=true
+cat /opt/gitlab/version-manifest.txt | head -n 3</code></pre>
+  </li>
+  <li><strong>Giảm thiểu tạm thời &amp; rà soát sau khi vá:</strong> Trong khi chờ cửa sổ bảo trì hoặc ngay sau khi vá nếu có nghi ngờ:
+    <ul>
+      <li><strong>Cô lập CI/CD &amp; Runner:</strong> Kiểm tra các dự án bật <em>Merged results pipelines</em> hoặc nhận Merge Request từ nguồn bên ngoài; đảm bảo biến CI/CD nhạy cảm (deploy key, cloud token) được đánh dấu <code>Protected</code> và <code>Masked</code>, và tách riêng runner không chạy job MR công khai.</li>
+      <li><strong>Kiểm soát Composite Identity &amp; Slack:</strong> Rà soát lịch sử pipeline chạy bởi service account/composite identity token trên protected branch/tag, đồng thời kiểm tra hoặc tạm vô hiệu hóa tích hợp <strong>GitLab for Slack</strong> ở các project không sử dụng.</li>
+      <li><strong>Kiểm tra Compliance &amp; Audit Log:</strong> Với bản Enterprise Edition, kiểm tra log thay đổi Compliance Framework và xoay vòng secret triển khai nếu phát hiện MR pipeline lạ truy cập protected runner trước ngày 09-12-2026.</li>
+    </ul>
+  </li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. Độ tin cậy thông tin &amp; Trạng thái khai thác</h2>
+<ul>
+  <li><strong>Nguồn chính thức từ GitLab:</strong> Toàn bộ thông tin phiên bản vá (<code>19.6.3</code>, <code>19.5.10</code>, <code>19.4.12</code>), phạm vi phiên bản ảnh hưởng và mô tả kỹ thuật của 5 CVE đều đối chiếu trực tiếp từ thông báo phát hành bảo mật chính thức của GitLab ngày 2026-12-09 và bản ghi CVE/NVD.</li>
+  <li><strong>Trạng thái khai thác thực tế:</strong> Tính đến 2026-12-11, chưa có ghi nhận khai thác đại trà ngoài thực tế hay trên danh mục CISA KEV đối với 5 CVE trong đợt vá này. Tuy nhiên, <code>CVE-2026-109113</code> (CVSS 8.5) chỉ yêu cầu quyền người dùng thông thường để tác động tới secret và runner của protected branch, nên mức độ ưu tiên vá trên môi trường CI/CD dùng chung là <strong>Cao</strong>.</li>
+  <li><strong>Phân biệt với sự cố AI Context:</strong> Vấn đề khối ẩn <code>data-testid="ai-context"</code> trên trang issue (<code>MR !280416</code>) là sự kiện riêng phát sinh ngày 10-11/12/2026 và không nằm trong đợt vá <code>19.6.3</code> ngày 09-12-2026.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://about.gitlab.com/releases/2026/12/09/patch-release-gitlab-19-6-3-released/" target="_blank" rel="noopener noreferrer">GitLab Releases - GitLab Patch Release: 19.6.3, 19.5.10, 19.4.12 (2026-12-09)</a></li>
+  <li><a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/" target="_blank" rel="noopener noreferrer">GitLab Docs - Patch Release 19.6.3 Notes</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-109113" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-109113 (Merge Request Pipelines Incorrect Authorization)</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-137111" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-137111 (Composite Identity Tokens Incorrect Authorization)</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-110942" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-110942 (GitLab for Slack Improper Authentication)</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-102494" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-102494 (Compliance Frameworks Incorrect Authorization)</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-104903" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-104903 (Group Milestones Missing Authorization)</a></li>
+</ul>
+</section>

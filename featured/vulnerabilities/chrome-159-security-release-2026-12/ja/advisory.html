@@ -1,0 +1,364 @@
+---
+layout: default
+lang: ja
+title: "Google Chrome 159 Stable（2026-12-08）- 273件の脆弱性修正・Critical 6件（ANGLE・Dawn・WebAudio・ShapeDetection）"
+description: "2026年12月8日公開の Google Chrome 159 Stable（159.0.8154.58/.59、273件修正・Critical 6件）、Extended Stable 156.0.8078.149（25件修正）、ChromeOS 158.0.8127.135 の技術概要と更新手順。"
+image: "/featured/vulnerabilities/chrome-159-security-release-2026-12/chrome-159-og.png"
+category: "脆弱性分析"
+permalink: /ja/featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/
+---
+<div class="report-header">
+  <h1>Google Chrome 159 Stable（2026-12-08）- 273件のセキュリティ修正と Critical 6件</h1>
+  <p class="sub">公開日：<strong>2026-12-08</strong> · <strong>2026年12月11日</strong> 時点（Google Chrome Releases に基づく）。Desktop・Android・Extended Stable・ChromeOS 向け大型セキュリティ更新。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。深刻度：<span class="badge crit">緊急（Critical）</span>（Critical 6件、High 100件、Medium 100件、Low 67件）。</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>最初にお読みください：</strong> Google Chrome Desktop / Android を直ちに <strong><code>159.0.8154.58/.59+</code></strong>（Extended Stable は <strong><code>156.0.8078.149+</code></strong>、ChromeOS は <strong><code>158.0.8127.135</code></strong>）へ更新し、必ず <strong>Relaunch（再起動）</strong> を実行してください。バックグラウンドで取得された更新は、再起動が完了するまでメモリ上の旧プロセスを保護しません。本ページに攻撃コードは含みません。</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">273件修正</div>
+    <div class="kpi-label">Critical 6 · High 100 · Med 100 · Low 67</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">Critical 6件</div>
+    <div class="kpi-label">ANGLE・Dawn（WebGPU）・WebAudio・ShapeDetection</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">159.0.8154.58/.59</div>
+    <div class="kpi-label">Stable（Desktop / Android）· 要 Relaunch</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">156.0.8078.149</div>
+    <div class="kpi-label">Extended（25件修正）· ChromeOS 158.0.8127.135</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">1. Critical 6件の概要</a>
+  <a href="#scope">2. 影響範囲とチャネル</a>
+  <a href="#check">3. 簡易確認</a>
+  <a href="#remediation">4. 恒久対策・暫定対策</a>
+  <a href="#confidence">5. 情報の確度</a>
+  <a href="#sources">6. 参考情報</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR（かんたん解説）</h2>
+<ul>
+  <li><strong>Google Chrome 159 の概要は？</strong> 2026年12月8日に Google が公開した大型セキュリティリリースで、Windows・macOS・Linux・Android 向けに <strong>273件の脆弱性</strong>を修正しました。同時に法人向け Extended Stable と Chromebook（ChromeOS）の更新も提供されています。</li>
+  <li><strong>何が危険？</strong> うち <strong>6件は緊急（Critical）</strong> に分類されており、Web の描画（ANGLE / WebGPU）・音声処理（WebAudio）・画像認識（ShapeDetection）に関わります。悪意ある Web ページを開くだけでブラウザのクラッシュや不正コード実行につながる恐れがあります。</li>
+  <li><strong>自プロジェクトは対象？</strong> <code>159.0.8154.58</code> 未満（Extended は <code>156.0.8078.149</code> 未満）の Chrome、未更新の Chromium 系ブラウザ（Edge・Brave 等）、および CI/CD 上の Playwright / Puppeteer 用コンテナが対象です。</li>
+  <li><strong>PM／管理者の対応：</strong> <strong>2026年12月12日</strong> までに全端末で Chrome の更新と <strong>Relaunch（再起動）</strong> を徹底し、インフラ／DevOps 担当にヘッドレスブラウザ用 Docker イメージの再ビルドを依頼してください。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. 技術概要</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 176" role="img" aria-label="Chrome 159 メモリ破損脆弱性のリスクチェーン">
+  <defs>
+    <marker id="c159-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">1. Web ページ閲覧</text>
+  <text x="83.5" y="63" text-anchor="middle" font-size="10.5" class="mut">細工された HTML /</text>
+  <text x="83.5" y="78" text-anchor="middle" font-size="10" class="mut">WebGPU / WebAudio</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-1)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2. コア処理の欠陥</text>
+  <text x="274.5" y="63" text-anchor="middle" font-size="10.5" class="mut">ANGLE・Dawn・WebAudio</text>
+  <text x="274.5" y="78" text-anchor="middle" font-size="10" class="mut">・ShapeDetection</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-1)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="465.5" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">3. メモリ破損発生</text>
+  <text x="465.5" y="63" text-anchor="middle" font-size="10.5" class="mut">バッファオーバーフロー・</text>
+  <text x="465.5" y="78" text-anchor="middle" font-size="10" class="mut">UAF・未初期化変数</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-1)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="656.5" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">4. コード実行 / 異常終了</text>
+  <text x="656.5" y="63" text-anchor="middle" font-size="10.5" class="mut">レンダラ / GPU プロセス</text>
+  <text x="656.5" y="78" text-anchor="middle" font-size="10" class="mut">内での任意実行・連鎖リスク</text>
+
+  <rect x="0" y="114" width="740" height="42" rx="8" fill="var(--low)" opacity=".14"/>
+  <text x="370" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">根本対策：Chrome 159.0.8154.58/.59 以降（または Extended 156.0.8078.149）へ更新し Relaunch</text>
+</svg>
+<figcaption>Google Chrome 159 における Critical 6件の共通リスクチェーン（攻撃コードや詳細ペイロードは含みません）。</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 740 198" role="img" aria-label="Critical 6件の内訳と Chrome 159 全体 273件の修正規模">
+  <defs>
+    <marker id="c159-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="236" height="106" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="12" y="34" font-size="12" font-weight="700" fill="var(--crit)">1. ANGLE（グラフィックス）</text>
+  <text x="12" y="54" font-size="10.5" fill="currentColor">• CVE-2026-147933: Buffer overflow</text>
+  <text x="12" y="71" font-size="10.5" fill="currentColor">• CVE-2026-147913: Use-after-free</text>
+  <text x="12" y="90" font-size="10" class="mut">OpenGL/WebGL 変換層（報奨金 $10k）</text>
+  <text x="12" y="106" font-size="10" class="mut">（depthfirst 社・Google が報告）</text>
+
+  <rect class="box" x="252" y="12" width="236" height="106" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="264" y="34" font-size="12" font-weight="700" fill="var(--crit)">2. Dawn（WebGPU）</text>
+  <text x="264" y="54" font-size="10.5" fill="currentColor">• CVE-2026-148045: Buffer overflow</text>
+  <text x="264" y="71" font-size="10.5" fill="currentColor">• CVE-2026-147989: 未初期化変数の使用</text>
+  <text x="264" y="90" font-size="10" class="mut">WebGPU 実装（報奨金 $10k + $4k）</text>
+  <text x="264" y="106" font-size="10" class="mut">（147989 は Extended 156 でも修正）</text>
+
+  <rect class="box" x="504" y="12" width="236" height="106" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="516" y="34" font-size="12" font-weight="700" fill="var(--crit)">3. WebAudio・ShapeDetection</text>
+  <text x="516" y="54" font-size="10.5" fill="currentColor">• CVE-2026-147937: WebAudio UAF</text>
+  <text x="516" y="71" font-size="10.5" fill="currentColor">• CVE-2026-147970: ShapeDetection</text>
+  <text x="516" y="90" font-size="10" class="mut">解放済みメモリ参照・バッファ溢れ</text>
+  <text x="516" y="106" font-size="10" class="mut">（Anthropic 研究者が 147937 を報告）</text>
+
+  <line x1="118" y1="118" x2="118" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-2)"/>
+  <line x1="370" y1="118" x2="370" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-2)"/>
+  <line x1="622" y1="118" x2="622" y2="140" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-2)"/>
+
+  <rect x="0" y="142" width="740" height="46" rx="8" fill="var(--low)" opacity=".14"/>
+  <rect class="box" x="0" y="142" width="740" height="46" rx="8" style="stroke:var(--low);stroke-width:1.5;fill:none"/>
+  <text x="370" y="169" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Chrome 159 Stable 合計修正数：273件（Critical 6 · High 100 · Medium 100 · Low 67）</text>
+</svg>
+<figcaption>2026年12月8日公開 Google Chrome 159 における Critical 6件のコンポーネント別内訳と全体規模。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>CVE</th><th>深刻度</th><th>コンポーネント</th><th>脆弱性の種別・報告情報</th><th>修正済みバージョン</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong><code>CVE-2026-147933</code></strong></td><td><span class="badge crit">Critical</span></td><td>ANGLE</td><td>バッファオーバーフロー（範囲外メモリ書き込み。depthfirst 社の Leo 氏が報告、報奨金 $10,000）</td><td><code>159.0.8154.58/.59+</code></td></tr>
+    <tr><td><strong><code>CVE-2026-148045</code></strong></td><td><span class="badge crit">Critical</span></td><td>Dawn (WebGPU)</td><td>WebGPU コンポーネントにおけるバッファオーバーフロー（報奨金 $10,000）</td><td><code>159.0.8154.58/.59+</code></td></tr>
+    <tr><td><strong><code>CVE-2026-147989</code></strong></td><td><span class="badge crit">Critical</span></td><td>Dawn (WebGPU)</td><td>未初期化変数の使用（報奨金 $4,000。Extended Stable でも修正済み）</td><td><code>159.0.8154.58/.59+</code> / <code>156.0.8078.149</code></td></tr>
+    <tr><td><strong><code>CVE-2026-147913</code></strong></td><td><span class="badge crit">Critical</span></td><td>ANGLE</td><td>グラフィックス変換層 ANGLE における Use-after-free（Google 内部報告）</td><td><code>159.0.8154.58/.59+</code></td></tr>
+    <tr><td><strong><code>CVE-2026-147937</code></strong></td><td><span class="badge crit">Critical</span></td><td>WebAudio</td><td>音声処理コンポーネント WebAudio の Use-after-free（Anthropic の Xinyang Ge 氏が報告）</td><td><code>159.0.8154.58/.59+</code></td></tr>
+    <tr><td><strong><code>CVE-2026-147970</code></strong></td><td><span class="badge crit">Critical</span></td><td>ShapeDetection</td><td>画像認識処理におけるバッファオーバーフローによるメモリ破損</td><td><code>159.0.8154.58/.59+</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<ul>
+  <li><strong>異例の修正件数：</strong> 2026年12月8日の <strong>Chrome 159 Stable</strong> では計 <strong>273件</strong>（Critical 6・High 100・Medium 100・Low 67）の脆弱性を一括修正しており、GPU（ANGLE・Dawn）・音声・メディア周りに多数の修正が集中しています。</li>
+  <li><strong>法人向けチャネル・ChromeOS の同時更新：</strong> 同日、Desktop 向け <strong>Extended Stable</strong> <code>156.0.8078.149</code>（25件修正、<code>CVE-2026-147989</code>・<code>141692</code> および <a href="{{ '/ja/featured/vulnerabilities/chrome-cve-2026-141683/analysis/' | relative_url }}"><code>CVE-2026-141683</code></a> を含む）が公開され、12月9日には <strong>ChromeOS Stable</strong> <code>158.0.8127.135</code>（OS <code>16868.39.0</code>）が展開されました。</li>
+  <li><strong>悪用条件と再起動要件：</strong> 細工された HTML / WebGPU / WebAudio を含むページを開くことで発火し得るため、更新取得後は必ず <strong>Relaunch</strong> で既存プロセスを終了させる必要があります。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. 影響範囲・パッチ適用状況</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 264" role="img" aria-label="2026年12月 Chrome および Chromium チャネル別パッチ状況">
+  <text x="0" y="14" font-size="11" font-weight="700" class="mut">リリースチャネル / 環境</text>
+  <text x="355" y="14" font-size="11" font-weight="700" class="mut">パッチ状況（2026-12-08 / 12-09 時点）</text>
+
+  <rect class="box" x="0" y="24" width="740" height="38" rx="6"/>
+  <rect x="0" y="24" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="47" font-size="12" font-weight="700" fill="currentColor">Chrome 159 Stable（Win / macOS / Linux / Android）</text>
+  <text x="355" y="47" font-size="12" font-weight="700" fill="var(--low)">修正済み：159.0.8154.58 / .59+（273件）</text>
+
+  <rect class="box" x="0" y="70" width="740" height="38" rx="6"/>
+  <rect x="0" y="70" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="93" font-size="12" font-weight="700" fill="currentColor">Chrome Extended Stable（Win / macOS）</text>
+  <text x="355" y="93" font-size="12" font-weight="700" fill="var(--low)">修正済み：156.0.8078.149+（25件：147989/141683）</text>
+
+  <rect class="box" x="0" y="116" width="740" height="38" rx="6"/>
+  <rect x="0" y="116" width="6" height="38" rx="3" fill="var(--low)"/>
+  <text x="16" y="139" font-size="12" font-weight="700" fill="currentColor">ChromeOS / ChromeOS Flex Stable</text>
+  <text x="355" y="139" font-size="12" font-weight="700" fill="var(--low)">修正済み：158.0.8127.135（OS 16868.39.0）</text>
+
+  <rect class="box" x="0" y="162" width="740" height="38" rx="6"/>
+  <rect x="0" y="162" width="6" height="38" rx="3" fill="var(--high)"/>
+  <text x="16" y="185" font-size="12" font-weight="700" fill="currentColor">バックグラウンド更新済み・Relaunch 未実施</text>
+  <text x="355" y="185" font-size="12" font-weight="700" fill="var(--high)">未保護（旧版がメモリ上で動作継続）</text>
+
+  <rect class="box" x="0" y="208" width="740" height="38" rx="6"/>
+  <rect x="0" y="208" width="6" height="38" rx="3" fill="var(--med)"/>
+  <text x="16" y="231" font-size="12" font-weight="700" fill="currentColor">Edge・Brave・Electron・ヘッドレス Chromium</text>
+  <text x="355" y="231" font-size="12" font-weight="700" fill="var(--med)">各ベンダーの Chromium 159 取り込み・再ビルド待ち</text>
+</svg>
+<figcaption>2026年12月8日〜9日に公開された Chrome / ChromeOS 各チャネルの対応状況。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>チャネル / 製品</th><th>影響対象</th><th>修正済みバージョン</th><th>運用メモ</th></tr></thead>
+  <tbody>
+    <tr><td>Chrome デスクトップ Stable（Win / macOS）</td><td><code>&lt; 159.0.8154.58</code></td><td><strong><code>159.0.8154.58</code> / <code>.59</code></strong></td><td>273件修正（Critical 6件）。更新後 Relaunch 必須</td></tr>
+    <tr><td>Chrome Stable（Linux / Android）</td><td><code>&lt; 159.0.8154.58</code></td><td><strong><code>159.0.8154.58+</code></strong></td><td>apt / dnf または Google Play 経由で更新</td></tr>
+    <tr><td>Chrome Extended Stable（Win / macOS）</td><td><code>&lt; 156.0.8078.149</code></td><td><strong><code>156.0.8078.149</code></strong></td><td>25件修正（<code>CVE-2026-147989</code>・<code>141692</code>・<code>141683</code> 含む）</td></tr>
+    <tr><td>ChromeOS / ChromeOS Flex Stable</td><td><code>&lt; 158.0.8127.135</code></td><td><strong><code>158.0.8127.135</code></strong>（OS <code>16868.39.0</code>）</td><td>12月9日公開（<code>CVE-2026-148024</code> 等を修正）</td></tr>
+    <tr><td>ヘッドレス Chromium（Playwright / Puppeteer / CI）</td><td>旧ベースイメージ利用環境</td><td><strong>Chromium <code>159.0.8154.58+</code></strong></td><td>最新イメージ取得の上、コンテナを再ビルド</td></tr>
+    <tr><td>その他 Chromium 系（Edge・Brave・Electron）</td><td>Chromium 159 未統合版</td><td><em>各ベンダーの公開版に準拠</em></td><td>Edge / Brave / Electron のセキュリティ通知を確認</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. 端末・システムの簡易確認</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 228" role="img" aria-label="Chrome 159 簡易確認フローチャート">
+  <defs>
+    <marker id="c159-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="75" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Chrome / Chromium</text>
+  <text x="75" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">を利用中？</text>
+
+  <line x1="150" y1="55" x2="188" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="169" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">はい</text>
+
+  <line x1="75" y1="86" x2="75" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="89" y="120" font-size="10" font-weight="700" fill="var(--low)">いいえ</text>
+
+  <rect class="box" x="0" y="148" width="150" height="58" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="75" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">影響なし</text>
+  <text x="75" y="191" text-anchor="middle" font-size="10" class="mut">定期確認を継続</text>
+
+  <rect class="box" x="190" y="24" width="170" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="275" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">修正版ビルドか？</text>
+  <text x="275" y="65" text-anchor="middle" font-size="9.5" class="mut">159.0.8154.58+ /</text>
+  <text x="275" y="79" text-anchor="middle" font-size="9.5" class="mut">Ext 156.0.8078.149+</text>
+
+  <line x1="360" y1="55" x2="398" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="379" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--low)">はい</text>
+
+  <line x1="275" y1="86" x2="275" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="289" y="120" font-size="10" font-weight="700" fill="var(--crit)">いいえ</text>
+
+  <rect class="box" x="190" y="148" width="170" height="58" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="275" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crit)">直ちに更新</text>
+  <text x="275" y="190" text-anchor="middle" font-size="9.5" class="mut">2026-12-12 期限</text>
+
+  <rect class="box" x="400" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="475" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Relaunch / 再起動</text>
+  <text x="475" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">済みか？</text>
+
+  <line x1="550" y1="55" x2="588" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="569" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">未実施</text>
+
+  <line x1="475" y1="86" x2="475" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-3)"/>
+  <text x="489" y="120" font-size="10" font-weight="700" fill="var(--low)">済み</text>
+
+  <rect class="box" x="400" y="148" width="150" height="58" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="475" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">保護完了</text>
+  <text x="475" y="191" text-anchor="middle" font-size="10" class="mut">P-256 CA 棚卸しも確認</text>
+
+  <rect class="box" x="590" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="665" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">Relaunch 実行</text>
+  <text x="665" y="64" text-anchor="middle" font-size="10" class="mut">メモリ上の旧プロセスを</text>
+  <text x="665" y="79" text-anchor="middle" font-size="10" class="mut">完全に終了させる</text>
+</svg>
+<figcaption>端末およびヘッドレス Chromium 実行環境の保護状況を判定するフロー。</figcaption>
+</figure>
+
+<p>個人端末では <code>chrome://settings/help</code>（<strong>ヘルプ &rarr; Google Chrome について</strong>）を確認してください。Linux・macOS・Windows・Docker 環境では以下で現行ビルドを取得できます：</p>
+<pre><code class="language-bash"># Linux (Debian / Ubuntu / RHEL)
+google-chrome --version
+
+# macOS
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --version
+
+# Docker / Playwright ランナー内の Chromium バージョン確認
+docker exec &lt;container&gt; chromium --version || docker exec &lt;container&gt; google-chrome --version</code></pre>
+<pre><code class="language-powershell"># Windows (PowerShell) - インストール済み Chrome のバージョン確認
+(Get-Item "C:\Program Files\Google\Chrome\Application\chrome.exe").VersionInfo.ProductVersion</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. 恒久対策・暫定対策</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 210" role="img" aria-label="Chrome 159 対応手順 4ステップ">
+  <defs>
+    <marker id="c159-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="24" cy="38" r="11" fill="var(--high)"/><text x="24" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+  <text x="42" y="42" font-size="12" font-weight="700" fill="currentColor">Chrome 更新</text>
+  <text x="14" y="64" font-size="10.5" class="mut">159.0.8154.58/.59+ または</text>
+  <text x="14" y="80" font-size="10.5" class="mut">Extended 156.0.8078.149</text>
+  <line x1="167" y1="54" x2="189" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-4)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="215" cy="38" r="11" fill="var(--high)"/><text x="215" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+  <text x="233" y="42" font-size="12" font-weight="700" fill="currentColor">直ちに Relaunch</text>
+  <text x="205" y="64" font-size="10.5" class="mut">ブラウザ再起動と</text>
+  <text x="205" y="80" font-size="10.5" class="mut">CI コンテナ再ビルド</text>
+  <line x1="358" y1="54" x2="380" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-4)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="406" cy="38" r="11" fill="var(--high)"/><text x="406" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+  <text x="424" y="42" font-size="12" font-weight="700" fill="currentColor">ビルド検証</text>
+  <text x="396" y="64" font-size="10.5" class="mut">about / CLI で確認し</text>
+  <text x="396" y="80" font-size="10.5" class="mut">Edge・Brave も追従</text>
+  <line x1="549" y1="54" x2="571" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#c159-4)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="76" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <circle cx="597" cy="38" r="11" fill="var(--low)"/><text x="597" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+  <text x="615" y="42" font-size="12" font-weight="700" fill="var(--low)">ポリシー・監視</text>
+  <text x="587" y="64" font-size="10.5" class="mut">MDM 再起動通知強制</text>
+  <text x="587" y="80" font-size="10.5" class="mut">および EDR 監視強化</text>
+
+  <rect x="0" y="114" width="740" height="78" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="138" font-size="12" font-weight="700" fill="var(--high)">暫定緩和策（Chromium 派生版の取り込み・CI 再ビルド完了まで）：</text>
+  <text x="16" y="158" font-size="11" fill="currentColor">• 不審な HTML やリンクの閲覧を避け、Playwright/Puppeteer は外部 egress を許可リストに限定する。</text>
+  <text x="16" y="176" font-size="11" class="mut">• コンテナは non-root・--cap-drop=ALL で隔離し、不要なら WebGPU / WebAudio を無効化する。</text>
+</svg>
+<figcaption>Google Chrome 159 の恒久対策 4ステップと未更新環境向けの暫定緩和策。</figcaption>
+</figure>
+
+<blockquote class="callout">
+  <p><strong>公式ガイダンスと多層防御の区別：</strong> <code>159.0.8154.58/.59+</code>（Extended は <code>156.0.8078.149</code>、ChromeOS は <code>158.0.8127.135</code>）への更新とブラウザ再起動は Google 公式の推奨対策です。MDM による強制再起動通知、ヘッドレス環境の egress 制御、EDR 監視は PiraGo 独自の多層防御推奨事項です。</p>
+</blockquote>
+
+<ol class="featured-steps">
+  <li><strong>Chrome デスクトップ・ChromeOS・ヘッドレス Chromium を更新：</strong> 段階的ロールアウトを待たず、MDM / GPO またはコマンドで即時適用します：
+<pre><code class="language-bash"># Linux (Debian / Ubuntu) &amp; RHEL / Fedora
+sudo apt-get update &amp;&amp; sudo apt-get install --only-upgrade google-chrome-stable
+sudo dnf upgrade google-chrome-stable -y
+
+# macOS (Homebrew) &amp; Docker ヘッドレスランナー再ビルド
+brew upgrade --cask google-chrome
+docker build --pull --no-cache -t &lt;headless-runner&gt;:159 .</code></pre>
+<pre><code class="language-powershell"># Windows (winget)
+winget upgrade Google.Chrome</code></pre>
+  </li>
+  <li><strong>Relaunch（再起動）およびワーカー再起動の徹底：</strong> バックグラウンドで取得された更新はメモリ上の旧バイナリを置き換えません。利用者は <code>chrome://settings/help</code> で <strong>Relaunch</strong> を押し、CI/CD やクローラは旧コンテナを完全停止して新イメージを起動してください。</li>
+  <li><strong>バージョン検証と派生ブラウザの追従：</strong> セクション 3 の GUI / CLI 手順で <code>159.0.8154.58/.59+</code>（Extended は <code>156.0.8078.149</code>）であることを検証し、Edge・Brave・Opera・Electron アプリも各社の同期パッチ公開後に速やかに更新します。</li>
+  <li><strong>MDM ポリシー適用と暫定隔離（即時更新できない場合）：</strong> 管理端末では再起動を促すポリシーを配布し、ヘッドレス環境は通信先制限と最小権限で隔離します：
+<pre><code class="language-json">// /etc/opt/chrome/policies/managed/relaunch.json (MDM / GPO)
+{
+  "RelaunchNotification": 2,
+  "RelaunchNotificationPeriod": 3600000
+}</code></pre>
+  </li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. 情報の確度・悪用状況</h2>
+<ul>
+  <li><strong>公式リリース情報との整合：</strong> 273件の修正内訳（Critical 6・High 100・Medium 100・Low 67）、Critical 6件の CVE、Extended Stable <code>156.0.8078.149</code>（25件修正、12月8日公開）、ChromeOS <code>158.0.8127.135</code>（12月9日公開）は Google Chrome Releases 公式発表および 2026年12月8日〜11日の技術報道と照合済みです。</li>
+  <li><strong>悪用状況・CISA KEV：</strong> 12月8日のリリース時点で Google から実環境での悪用報告はなく、2026年12月11日時点でもこれら Critical 6件の CISA KEV 登録は確認されていません。</li>
+  <li><strong>CA 信頼停止スケジュールとの区別：</strong> 本更新は通常のブラウザ脆弱性修正であり、<strong>2027年3月15日</strong>（Windows は 2027年2月23日）実施予定の <strong>ECDSA P-256</strong> CA 証明書信頼停止とは別件です（詳細は <a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">P-256 CA 信頼停止解説</a> を参照）。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 参考情報</h2>
+<ul>
+  <li><a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html" target="_blank" rel="noopener noreferrer">Google Chrome Releases - Stable Channel Update for Desktop（159.0.8154.58/.59、2026-12-08）</a></li>
+  <li><a href="https://chromereleases.googleblog.com/" target="_blank" rel="noopener noreferrer">Google Chrome Releases - Extended Stable（156.0.8078.149）&amp; ChromeOS Stable（158.0.8127.135）</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-147933" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-147933（ANGLE Buffer Overflow）</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-148045" target="_blank" rel="noopener noreferrer">CVE-2026-148045（Dawn Buffer Overflow）</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-147989" target="_blank" rel="noopener noreferrer">CVE-2026-147989（Dawn Uninitialized Variable）</a></li>
+  <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-147913" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-147913（ANGLE UAF）</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-147937" target="_blank" rel="noopener noreferrer">CVE-2026-147937（WebAudio UAF）</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-147970" target="_blank" rel="noopener noreferrer">CVE-2026-147970（ShapeDetection Buffer Overflow）</a></li>
+  <li><a href="{{ '/ja/featured/vulnerabilities/chrome-cve-2026-141683/analysis/' | relative_url }}">PiraGo Security News - CVE-2026-141683 分析（Extended 156.0.8078.149 収録の Canvas UAF）</a></li>
+  <li><a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">PiraGo Security News - Chrome ECDSA P-256 CA 信頼停止スケジュール（2027年3月）</a></li>
+</ul>
+</section>

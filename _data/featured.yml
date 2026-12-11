@@ -72,6 +72,144 @@
       label: {vi: "Khắc phục", ja: "対策"}
       text: {vi: "Nâng ngay lên <strong><code>v22.24.0 / v24.24.0 / v26.15.0</code></strong> (hoặc image Docker <code>node:*-alpine</code> tương ứng) và restart dịch vụ.", ja: "直ちに <strong><code>v22.24.0 / v24.24.0 / v26.15.0</code></strong>（または対応する Docker <code>node:*-alpine</code>）へ更新し再起動。"}
 
+# disclosed: 2026-12-09
+- id: linux-bpf-cve-2026-52910
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/linux-bpf-cve-2026-52910/analysis/"
+  icon: "🐧"
+  accent: true
+  badge: {sev: crit, text: "LPE ROOT · CISA KEV"}
+  nav: {vi: "Linux BPF CVE-2026-52910", ja: "Linux BPF CVE-2026-52910"}
+  title: {vi: "Linux Kernel (CVE-2026-52910) - Lỗ hổng BPF Reuseport leo thang đặc quyền root đang bị khai thác (CISA KEV)", ja: "Linux Kernel（CVE-2026-52910）- 実悪用確認済みの BPF Reuseport root 権限昇格（CISA KEV）"}
+  date: {vi: "Công bố 2026-12-09 · CISA KEV 2026-12-09 · Đang bị khai thác thực tế", ja: "2026年12月09日公開 · CISA KEV 2026-12-09 · 実悪用確認済み"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・対策ガイドを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "Lỗi race condition trong BPF <code>SO_REUSEPORT</code> cho phép user không đặc quyền leo thang lên <strong>root</strong> (được ghi nhận trong chuỗi tấn công Apereo CAS có hỗ trợ LLM).", ja: "BPF <code>SO_REUSEPORT</code> の競合状態により非特権ユーザーが <strong>root</strong> へ権限昇格（LLM 支援 Apereo CAS 攻撃等で実悪用）。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Máy chủ Linux đa người dùng, container host và CI runner chưa cập nhật bản vá kernel mới nhất; lưu ý <code>unprivileged_bpf_disabled=1</code> không chặn được cBPF.", ja: "未修正の Linux 共有サーバー・コンテナホスト・CI ランナー（<code>unprivileged_bpf_disabled=1</code> では cBPF を防げず）。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Cập nhật ngay kernel distro (Ubuntu/Debian/RHEL/Amazon Linux) lên bản vá <code>CVE-2026-52910</code> và <strong>reboot</strong>.", ja: "各ディストリビューションの <code>CVE-2026-52910</code> 修正済みカーネルへ更新し<strong>再起動</strong>。"}
+
+# disclosed: 2026-12-09
+- id: apache-2-4-72-advisories-2026-12
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisory/"
+  icon: "🪶"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 9.8 · 14 CVE"}
+  nav: {vi: "Apache HTTP Server 2.4.72", ja: "Apache HTTP Server 2.4.72"}
+  title: {vi: "Apache HTTP Server 2.4.72 - Bản vá 14 CVE gồm mod_http2 RCE/Heap Corruption (CVSS 9.8) & mod_ssl UAF", ja: "Apache HTTP Server 2.4.72 - mod_http2 RCE/ヒープ破壊（CVSS 9.8）および mod_ssl UAF 等 14件修正"}
+  date: {vi: "Công bố 2026-12-09 · Apache httpd 2.4.72 · 14 CVE", ja: "2026年12月09日公開 · Apache httpd 2.4.72 · 14件の CVE"}
+  link: {vi: "Xem tổng hợp 14 CVE & cách vá →", ja: "14件の CVE 一覧と修正手順を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nổi bật", ja: "主要脆弱性"}
+      text: {vi: "<code>CVE-2026-137827</code> (Critical <strong>9.8</strong>): thiếu đồng bộ trong <code>mod_http2</code> khi bật reverse DNS gây hỏng heap/RCE; <code>CVE-2026-130807</code>: UAF trong <code>mod_ssl</code>.", ja: "<code>CVE-2026-137827</code>（Critical <strong>9.8</strong>）：<code>mod_http2</code> と逆引き DNS 併用時のヒープ破壊/RCE、および <code>mod_ssl</code> UAF（<code>130807</code>）。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Apache HTTP Server <code>2.4.17 - 2.4.71</code> (đặc biệt khi bật HTTP/2 <code>h2/h2c</code>, <code>HostnameLookups</code>/<code>Require host</code> hoặc <code>SSLVerifyClient</code> theo thư mục).", ja: "Apache HTTP Server <code>2.4.17 - 2.4.71</code>（HTTP/2・逆引き DNS・ディレクトリ単位のクライアント証明書検証併用時）。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng cấp lên <strong><code>2.4.72</code></strong> (hoặc bản vá distro) và reload/restart dịch vụ; tạm tắt <code>h2</code> hoặc <code>HostnameLookups</code> nếu chưa vá kịp.", ja: "<strong><code>2.4.72</code></strong>（またはディストリ修正版）へ更新し再起動。暫定策として <code>h2</code> や <code>HostnameLookups</code> を無効化。"}
+
+# disclosed: 2026-12-09
+- id: gitlab-security-release-2026-12-09
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/"
+  icon: "🦊"
+  accent: true
+  badge: {sev: high, text: "HIGH · 8.5 · 5 CVE"}
+  nav: {vi: "GitLab Patch 19.6.3 (09/12)", ja: "GitLab 修正版 19.6.3（12/9）"}
+  title: {vi: "GitLab Patch Release 19.6.3 / 19.5.10 / 19.4.12 - Vá 5 CVE gồm bypass MR pipeline lộ secret & composite identity", ja: "GitLab パッチリリース 19.6.3 / 19.5.10 / 19.4.12 - MR パイプライン権限回避・シークレット窃取等 5件修正"}
+  date: {vi: "Công bố 2026-12-09 · GitLab CE/EE 19.6.3 / 19.5.10 / 19.4.12", ja: "2026年12月09日公開 · GitLab CE/EE 19.6.3 / 19.5.10 / 19.4.12"}
+  link: {vi: "Xem chi tiết 5 CVE & hướng dẫn vá →", ja: "5件の CVE 詳細と更新手順を見る →"}
+  items:
+    - sev: high
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<code>CVE-2026-109113</code> (CVSS <strong>8.5</strong>): vượt kiểm tra quyền MR pipeline để thực thi mã/đọc secret nhánh protected; <code>CVE-2026-137111</code> (<strong>7.6</strong>): lạm dụng composite identity.", ja: "<code>CVE-2026-109113</code>（CVSS <strong>8.5</strong>）：MR パイプライン権限制御回避による保護シークレット取得、<code>CVE-2026-137111</code>（<strong>7.6</strong>）：複合 ID 悪用。"}
+    - sev: med
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "GitLab Self-Managed CE/EE <code>&lt; 19.6.3 / 19.5.10 / 19.4.12</code> (<code>gitlab.com</code> đã được GitLab vá tự động).", ja: "GitLab Self-Managed CE/EE <code>&lt; 19.6.3 / 19.5.10 / 19.4.12</code>（<code>gitlab.com</code> は適用済み）。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng cấp ngay lên <strong><code>19.6.3 / 19.5.10 / 19.4.12</code></strong> và rà soát log runner/protected branch.", ja: "直ちに <strong><code>19.6.3 / 19.5.10 / 19.4.12</code></strong> へ更新し、保護ブランチ・ランナーログを点検。"}
+
+# disclosed: 2026-12-08
+- id: iis-nemesiis-cve-2026-142748
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/"
+  icon: "🪟"
+  accent: true
+  badge: {sev: crit, text: "9.8 · CISA KEV"}
+  nav: {vi: "NemesIIS & IIS2Bleed", ja: "NemesIIS ＆ IIS2Bleed"}
+  title: {vi: "Microsoft .NET / IIS NemesIIS (CVE-2026-142748) & IIS2Bleed (CVE-2026-145705) - RCE không cần xác thực & Rò rỉ bộ nhớ HTTP.sys", ja: "Microsoft .NET / IIS NemesIIS（CVE-2026-142748）＆ IIS2Bleed（CVE-2026-145705）- 認証不要 RCE および HTTP.sys メモリ漏えい"}
+  date: {vi: "Công bố 2026-12-08 · CISA KEV 2026-12-09 (hạn 12-12) · Microsoft Patch Tuesday", ja: "2026年12月08日公開 · CISA KEV 2026-12-09（期限 12/12） · Microsoft 月例更新"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・対策ガイドを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<strong>NemesIIS</strong> (<code>CVE-2026-142748</code>, CVSS 9.8, <strong>CISA KEV 09-12</strong>): Tiêm mã <code>CWE-94</code> trong biên dịch động ASP.NET cho phép RCE không cần xác thực ngay trên IIS mặc định; <strong>IIS2Bleed</strong> (<code>CVE-2026-145705</code>, CVSS 7.5 / chuỗi 9.8) đọc tràn <code>HTTP.sys</code> qua HTTP/2-3 làm lộ <code>machineKey</code>.", ja: "<strong>NemesIIS</strong>（<code>CVE-2026-142748</code>、CVSS 9.8、<strong>12/9 CISA KEV</strong>）：ASP.NET 動的コンパイルの <code>CWE-94</code> により標準 IIS でも認証不要 RCE。<strong>IIS2Bleed</strong>（<code>CVE-2026-145705</code>、CVSS 7.5 / 連鎖 9.8）は HTTP/2・3 経由で <code>machineKey</code> を漏えい。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "IIS + .NET Framework <strong>3.5 / 4.6.2 - 4.8.1</strong> (NemesIIS) và Windows Server 2016-2025 / Win 10-11 bật HTTP/2-3 (IIS2Bleed); .NET hiện đại không bị NemesIIS.", ja: "IIS ＋ .NET Framework <strong>3.5 / 4.6.2 - 4.8.1</strong>（NemesIIS）、および HTTP/2・3 有効の Windows Server 2016-2025 / Win 10-11（IIS2Bleed）。モダン .NET は NemesIIS 非該当。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Cài cả <strong>bản vá .NET Framework (08-12)</strong> và <strong>Windows OS (08-12 hoặc OOB 10-12)</strong> + <strong>reboot</strong>; kiểm tra webshell và xoay <code>machineKey</code>.", ja: "<strong>12/8 .NET Framework 更新</strong>と <strong>Windows OS 更新（12/8 または 12/10 OOB）</strong>を双方適用して<strong>再起動</strong>。Web シェル点検と <code>machineKey</code> ローテーションを実施。"}
+
+# disclosed: 2026-12-08
+- id: k8s-gcp-cve-2026-124275-126533
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/k8s-gcp-cve-2026-124275-126533/analysis/"
+  icon: "☸️"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 8.8 · K8S/GKE"}
+  nav: {vi: "Kubernetes & GKE (094/095)", ja: "Kubernetes ＆ GKE（094/095）"}
+  title: {vi: "Kubernetes & GKE (GCP-2026-094/095) - Lỗi kube-apiserver RCE/DoS (CVE-2026-124275) & Rò rỉ Token GC (CVE-2026-126533)", ja: "Kubernetes ＆ GKE（GCP-2026-094/095）- kube-apiserver RCE/DoS（CVE-2026-124275）＆ GC トークン漏えい（CVE-2026-126533）"}
+  date: {vi: "Công bố 2026-12-08 (GCP-094) · 2026-12-10 (GCP-095) · K8s v1.37.4 / v1.36.8 / v1.35.12", ja: "2026年12月08日公開（GCP-094）· 12月10日（GCP-095）· K8s v1.37.4 / v1.36.8 / v1.35.12"}
+  link: {vi: "Xem phân tích & lệnh nâng cấp GKE →", ja: "分析・GKE アップグレード手順を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<code>CVE-2026-124275</code> (Critical 8.0): data-race CRD JSONPath trong <code>kube-apiserver</code> gây RCE/DoS; <code>CVE-2026-126533</code> (High 8.8): GC rò rỉ ServiceAccount token đọc/ghi/xóa Secrets.", ja: "<code>CVE-2026-124275</code>（Critical 8.0）：<code>kube-apiserver</code> のデータ競合で RCE/DoS；<code>CVE-2026-126533</code>（8.8）：GC の SA トークン漏えい。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Cluster Kubernetes/GKE control plane &lt; <code>v1.37.4 / v1.36.8 / v1.35.12</code> (đặc biệt cụm bị ghim phiên bản hoặc chặn bởi maintenance window).", ja: "<code>v1.37.4 / v1.36.8 / v1.35.12</code> 未満の Kubernetes / GKE コントロールプレーン（バージョン固定やメンテ枠で遅延中の環境）。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng cấp GKE control plane (và <code>k8s.io/client-go</code>) lên <strong><code>v1.37.4 / v1.36.8 / v1.35.12</code></strong>; siết RBAC CRD.", ja: "GKE コントロールプレーンおよび <code>k8s.io/client-go</code> を <strong><code>v1.37.4 / v1.36.8 / v1.35.12</code></strong> へ更新。"}
+
+# disclosed: 2026-12-08
+- id: chrome-159-security-release-2026-12
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/"
+  icon: "🌐"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 273 FIXES"}
+  nav: {vi: "Chrome 159 Stable (273 bản vá)", ja: "Chrome 159 Stable（273件修正）"}
+  title: {vi: "Google Chrome 159 Stable - Vá 273 lỗ hổng bảo mật gồm 6 lỗi Critical (ANGLE, Dawn/WebGPU, WebAudio, ShapeDetection)", ja: "Google Chrome 159 Stable - 6件の Critical（ANGLE・Dawn/WebGPU・WebAudio・ShapeDetection）を含む 273件の脆弱性を修正"}
+  date: {vi: "Công bố 2026-12-08 · Chrome 159.0.8154.58/.59 · Extended 156.0.8078.149", ja: "2026年12月08日公開 · Chrome 159.0.8154.58/.59 · Extended 156.0.8078.149"}
+  link: {vi: "Xem danh sách bản vá & hướng dẫn →", ja: "修正一覧と更新ガイドを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nổi bật", ja: "主要修正"}
+      text: {vi: "6 lỗ hổng Critical trong <strong>ANGLE, Dawn/WebGPU, WebAudio, ShapeDetection</strong> (<code>CVE-2026-147933</code>, <code>148045</code>, <code>147989</code>, <code>147913</code>, <code>147937</code>, <code>147970</code>) trên tổng 273 bản vá.", ja: "計273件のうち <strong>ANGLE・Dawn/WebGPU・WebAudio・ShapeDetection</strong> の Critical 6件（<code>CVE-2026-147933</code> 等）を修正。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Chrome Desktop/Android <code>&lt; 159.0.8154.58/.59</code> và Extended Stable <code>&lt; 156.0.8078.149</code>.", ja: "Chrome Desktop/Android <code>&lt; 159.0.8154.58/.59</code> および Extended Stable <code>&lt; 156.0.8078.149</code>。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Cập nhật Chrome lên <strong><code>159.0.8154.58/.59+</code></strong> (hoặc Extended <code>156.0.8078.149+</code>) và nhấn <strong>Relaunch</strong>.", ja: "Chrome を <strong><code>159.0.8154.58/.59+</code></strong>（Extended は <code>156.0.8078.149+</code>）へ更新し <strong>Relaunch</strong>。"}
+
 # disclosed: 2026-12-08
 - id: chrome-cve-2026-141683
   category: vulnerability
