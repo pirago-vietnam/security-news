@@ -487,6 +487,29 @@
       text: {vi: "<strong>UK DWP</strong>, <strong>Canada NEXCOL</strong> (125K tài liệu) &amp; <strong>College Board</strong> chịu tấn công tự động bằng AI vào cổng xác thực/portal.", ja: "<strong>英 DWP</strong>・<strong>加 NEXCOL</strong>（12.5万文書）・<strong>College Board</strong> が AI 活用の認証・窓口攻撃で停止。"}
 
 # disclosed: 2026-11-30
+- id: vite-cve-2026-140097
+  category: vulnerability
+  month: "2026-11"
+  path: "featured/vulnerabilities/vite-cve-2026-140097/analysis/"
+  icon: "⚡"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 9.1 · CISA KEV"}
+  nav: {vi: "Vite CVE-2026-140097", ja: "Vite CVE-2026-140097"}
+  title: {vi: "Vite (CVE-2026-140097) - Lỗ hổng RCE & đọc file tùy ý qua virtual module đang bị khai thác (CISA KEV)", ja: "Vite（CVE-2026-140097）- 悪用確認済みの仮想モジュール経由 RCE・任意ファイル読取（CISA KEV）"}
+  date: {vi: "Công bố 2026-11-30 · CISA KEV 2026-12-11 (hạn 14-12) · Vite 4.0-8.x", ja: "2026年11月30日公開 · CISA KEV 2026-12-11（期限 12/14） · Vite 4.0-8.x"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・修正手順を見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<strong>Đang bị khai thác thực tế</strong> (vào <strong>CISA KEV 11-12</strong>): lỗi escaping <code>CWE-116</code> trên virtual module cho phép đọc file tùy ý và RCE trên Vite dev server mở mạng (tải <code>cellbudget.exe</code> / Havoc Demon).", ja: "<strong>実環境で悪用中（12/11 CISA KEV 登録）</strong>。仮想モジュールの <code>CWE-116</code> 不備により公開 Vite 開発サーバーで任意ファイル読取・RCE（<code>cellbudget.exe</code> / Havoc 展開）。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "<code>vite 4.0.0..&lt;6.4.6 / &lt;7.3.8 / &lt;8.1.7 / &lt;8.2.5 / &lt;8.3.7</code> và <code>vite-plus &lt; 1.5.1</code> khi chạy dev server với <code>--host</code> / <code>0.0.0.0</code> (build tĩnh an toàn).", ja: "<code>--host</code> / <code>0.0.0.0</code> で公開中の <code>vite 4.0.0..&lt;6.4.6 / &lt;7.3.8 / &lt;8.1.7 / &lt;8.2.5 / &lt;8.3.7</code>・<code>vite-plus &lt; 1.5.1</code>（<code>vite build</code> は安全）。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng ngay lên <strong><code>6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7+</code></strong> (<code>vite-plus 1.5.1+</code>), khóa <code>server.host: '127.0.0.1'</code> và xoay secrets nếu từng mở mạng.", ja: "直ちに <strong><code>6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7+</code></strong>（<code>vite-plus 1.5.1+</code>）へ更新し <code>server.host</code> を <code>127.0.0.1</code> に固定。"}
+
+# disclosed: 2026-11-30
 - id: mysql2-cve-2026-139877
   category: vulnerability
   month: "2026-11"
