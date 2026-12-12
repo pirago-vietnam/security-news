@@ -427,15 +427,15 @@
   badge: {sev: crit, text: "CHROME · 2027-03-15"}
   nav: {vi: "Chrome CA P-256 & PQC", ja: "Chrome CA P-256 停止"}
   title: {vi: "Google Chrome (12/2026) - Ngừng tin cậy CA ECDSA P-256 từ 15/03/2027, đẩy nhanh X25519MLKEM768 & Merkle Tree Certificates", ja: "Google Chrome（2026年12月）- 2027年3月15日に ECDSA P-256 CA 鍵の信頼を停止、X25519MLKEM768・MTCs 移行を加速"}
-  date: {vi: "Công bố 2026-12-03 · Chrome Security Team (Google Security Blog)", ja: "2026年12月3日公開 · Chrome Security Team（Google Security Blog）"}
+  date: {vi: "Công bố 2026-12-03 · Cập nhật đến 2026-12-12 · Chrome Security Team &amp; Root Program", ja: "2026年12月3日公開 · 2026年12月12日時点 · Chrome Security Team &amp; Root Program"}
   link: {vi: "Xem chi tiết mốc 15/03/2027 & hướng dẫn →", ja: "2027/03/15期限と対策手順を見る →"}
   items:
     - sev: crit
       label: {vi: "Ngừng tin cậy", ja: "信頼停止"}
-      text: {vi: "Từ <strong>15/03/2027</strong>, Chrome ngừng tin cậy khóa CA dùng <strong>ECDSA P-256 (<code>secp256r1</code>)</strong> và hiện cảnh báo toàn trang nếu chưa đổi chứng chỉ.", ja: "<strong>2027年3月15日</strong>より Chrome は <strong>ECDSA P-256（<code>secp256r1</code>）</strong> CA 鍵を信頼停止し、全画面警告を表示。"}
+      text: {vi: "Từ <strong>15/03/2027 00:00 UTC</strong> (Chrome 164+), Chrome ngừng tin cậy CA <strong>ECDSA P-256</strong> nối tới <strong>Chrome Root Store</strong> (không chặn private PKI nội bộ).", ja: "<strong>2027年3月15日 00:00 UTC</strong>（Chrome 164+）より <strong>Chrome Root Store</strong> 連鎖の <strong>ECDSA P-256</strong> CA を信頼停止（プライベート PKI は対象外）。"}
     - sev: high
       label: {vi: "Khắc phục", ja: "必須対応"}
-      text: {vi: "Kiểm tra chuỗi chứng chỉ TLS; cấp lại từ CA không dùng P-256 (ưu tiên chuẩn <strong>CNSA 1.0</strong>) trước 15/03/2027 và chuyển server key khỏi P-256.", ja: "TLS 証明書チェーンを確認し、3月15日までに非 P-256 CA（<strong>CNSA 1.0</strong> 推奨）へ置換・サーバー鍵も脱 P-256。"}
+      text: {vi: "Kiểm tra chuỗi TLS; cấp lại từ CA chuẩn <strong>CNSA 1.0</strong> (P-384 / RSA &ge; 3072-bit) trước 15/03/2027 (leaf P-256 chưa bị chặn nhưng nên chuyển sớm).", ja: "TLS チェーンを確認し、3月15日までに <strong>CNSA 1.0</strong>（P-384 / RSA 3072-bit+）CA へ置換（リーフ P-256 は現時点で継続動作）。"}
     - sev: low
       label: {vi: "Web PQC", ja: "Web PQC"}
       text: {vi: "Khuyến cáo bật thỏa thuận khóa lai <code>X25519MLKEM768</code> và chuẩn bị cho <strong>Merkle Tree Certificates (MTCs)</strong> từ đầu năm 2027.", ja: "ハイブリッド鍵交換 <code>X25519MLKEM768</code> の有効化と 2027年初頭からの <strong>MTCs</strong> 対応を推奨。"}

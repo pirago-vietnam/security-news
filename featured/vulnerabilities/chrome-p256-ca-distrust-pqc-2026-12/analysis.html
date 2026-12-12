@@ -7,10 +7,10 @@ category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
   <h1>{{ page.title | escape }}</h1>
-  <p class="sub">Công bố: <strong>2026-12-03</strong> · Cập nhật đến <strong>2026-12-07</strong> · Nguồn: Chrome Security Team (Google Security Blog) · <a href="{{ '/monthly/2026-12/' | relative_url }}">Bản tin 12/2026</a> · <span class="badge crit">MỐC CHẶN 2027-03-15</span></p>
+  <p class="sub">Công bố: <strong>2026-12-03</strong> · Cập nhật đến <strong>2026-12-12</strong> · Nguồn: Chrome Security Team &amp; Chrome Root Program · <a href="{{ '/monthly/2026-12/' | relative_url }}">Bản tin 12/2026</a> · <span class="badge crit">MỐC CHẶN 2027-03-15</span></p>
 </div>
 
-<blockquote class="callout"><strong>Đọc trước:</strong> Từ ngày <strong>15/03/2027</strong>, Google Chrome sẽ <strong>ngừng tin cậy các khóa Certification Authority (CA) dùng ECDSA P-256 (<code>secp256r1</code>)</strong>. Website có chứng chỉ TLS nối chuỗi tới một CA P-256 sẽ bị Chrome hiển thị <strong>cảnh báo toàn trang (<em>full-page interstitial</em>)</strong> nếu chưa thay bằng chứng chỉ từ CA không dùng P-256 (lý tưởng là đạt chuẩn <strong>CNSA 1.0</strong>). Đồng thời, Chrome khuyến cáo chuyển khóa server khỏi ECDSA P-256, bật trao đổi khóa lai <code>X25519MLKEM768</code> và chuẩn bị cho <strong>Merkle Tree Certificates (MTCs)</strong> từ đầu năm 2027. Trang này không chứa mã khai thác.</blockquote>
+<blockquote class="callout"><strong>Đọc trước (cập nhật 11/12/2026):</strong> Từ <strong>00:00:00 UTC ngày 15/03/2027</strong> (dự kiến từ <strong>Chrome 164+</strong>), Google Chrome sẽ <strong>ngừng tin cậy các khóa CA dùng ECDSA P-256 (<code>secp256r1</code>)</strong> trong các chuỗi nối tới <strong>Chrome Root Store</strong>. Thay đổi này <strong>không chặn Private PKI nội bộ</strong> tin cậy cục bộ và hiện <strong>chưa chặn leaf key P-256</strong> nếu chuỗi CA không dùng P-256. Tuy nhiên, website nối chuỗi qua CA P-256 công cộng sẽ gặp <strong>cảnh báo toàn trang</strong> nếu chưa đổi sang CA không dùng P-256 (chuẩn <strong>CNSA 1.0</strong>: P-384 hoặc RSA &ge; 3072-bit). Trang này không chứa mã khai thác.</blockquote>
 
 <dl class="kpi-grid kpi-grid--terms">
   <div class="kpi-card"><dt class="kpi-label">Ngừng tin cậy CA P-256</dt><dd class="kpi-num crit">2027-03-15</dd></div>
@@ -24,10 +24,10 @@ category: "Phân tích lỗ hổng"
 <section class="an-sec">
   <h2 id="tldr">TL;DR (dễ hiểu)</h2>
   <ul>
-    <li><strong>Chuyện gì xảy ra?</strong> Ngày 03/12/2026, đội ngũ bảo mật Google Chrome thông báo đẩy nhanh lộ trình bảo vệ HTTPS trước các rủi ro mật mã mới nổi (sau cảnh báo 02/12/2026 của NSA/CISA và song song với <a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">tuyên bố chung Anthropic &amp; OpenAI</a>).</li>
-    <li><strong>Nguy hiểm / Tác động thực tế thế nào?</strong> Kể từ <strong>15/03/2027</strong>, Chrome sẽ không còn tin cậy mặc định bất kỳ chứng chỉ website nào nối chuỗi tới khóa CA dùng <strong>ECDSA P-256</strong>. Người dùng truy cập các site chưa đổi chứng chỉ sẽ thấy màn hình cảnh báo chặn toàn trang.</li>
-    <li><strong>Dự án có bị ảnh hưởng không?</strong> Có nguy cơ nếu chuỗi chứng chỉ TLS (Root CA hoặc Intermediate CA) của domain đang dùng thuật toán <strong>ECDSA P-256 (<code>secp256r1</code> / <code>prime256v1</code>)</strong>, hoặc nếu server/CDN đang dùng khóa P-256 và chưa bật trao đổi khóa lai PQC.</li>
-    <li><strong>PM &amp; Tech Lead cần làm gì?</strong> Cho kỹ sư chạy lệnh kiểm tra chuỗi chứng chỉ của toàn bộ domain production; nếu có CA P-256, liên hệ CA/hosting/CDN để cấp lại chứng chỉ mới trước <strong>15/03/2027</strong>, đồng thời lên kế hoạch bật <code>X25519MLKEM768</code>.</li>
+    <li><strong>Chuyện gì xảy ra?</strong> Ngày 03/12/2026, đội ngũ bảo mật Google Chrome thông báo đẩy nhanh lộ trình bảo vệ HTTPS trước rủi ro mật mã mới nổi (sau cảnh báo 02/12/2026 của NSA/CISA và song song với <a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">tuyên bố chung Anthropic &amp; OpenAI</a>), và cập nhật làm rõ phạm vi ngày 11/12/2026.</li>
+    <li><strong>Nguy hiểm / Tác động thực tế thế nào?</strong> Từ <strong>00:00 UTC ngày 15/03/2027</strong> (dự kiến <strong>Chrome 164+</strong>), mọi chứng chỉ TLS nối tới <strong>Chrome Root Store</strong> có Root hoặc Intermediate CA dùng <strong>ECDSA P-256</strong> sẽ bị chặn bằng cảnh báo toàn trang, bất kể ngày cấp hay hạn còn lại (~25% chứng chỉ Chrome đang tin cậy, thuộc 8 CA Owner).</li>
+    <li><strong>Dự án có bị ảnh hưởng không?</strong> Bị chặn nếu chuỗi công cộng có Root/Intermediate CA (hoặc cross-cert) dùng <strong>ECDSA P-256</strong>. <strong>Private PKI nội bộ</strong> tin cậy cục bộ và <strong>leaf cert P-256</strong> (nối qua CA P-384/RSA) hiện không bị chặn, nhưng vẫn được khuyến khích chuyển đổi sớm.</li>
+    <li><strong>PM &amp; Tech Lead cần làm gì?</strong> Cho kỹ sư kiểm tra chuỗi chứng chỉ các domain public; nếu có CA P-256, đổi sang CA chuẩn <strong>CNSA 1.0</strong> trước <strong>15/03/2027</strong> (lưu ý cert 90 ngày cấp từ 15/12/2026 trở đi sẽ bị chặn trước khi hết hạn) và bật <code>X25519MLKEM768</code>.</li>
   </ul>
 </section>
 
@@ -60,10 +60,10 @@ category: "Phân tích lỗ hổng"
   </figure>
 
   <ul>
-    <li><strong>Ngừng tin cậy CA ECDSA P-256 từ 15/03/2027:</strong> Google đã làm việc với các CA bị ảnh hưởng; mọi chứng chỉ TLS có bất kỳ CA nào trong chuỗi dùng khóa ECDSA P-256 (<code>secp256r1</code>) sẽ mất độ tin cậy mặc định trên Chrome sau mốc này và kích hoạt cảnh báo toàn trang.</li>
-    <li><strong>Chuẩn thay thế khuyến nghị:</strong> Chứng chỉ mới phải được cấp bởi CA không dùng khóa ECDSA P-256, lý tưởng nhất là CA tuân thủ bộ thuật toán <strong>CNSA 1.0</strong>.</li>
-    <li><strong>Khóa server &amp; trao đổi khóa lai:</strong> Chrome khuyến khích mạnh mẽ các đơn vị vận hành web di chuyển khóa riêng của chính server (leaf key) khỏi ECDSA P-256 và bật cơ chế thỏa thuận khóa lai <strong>ML-KEM (<code>X25519MLKEM768</code>)</strong> để bảo vệ lưu lượng khỏi các tấn công mới nổi.</li>
-    <li><strong>Merkle Tree Certificates (MTCs):</strong> Để hoàn tất chuyển đổi xác thực web sang hậu lượng tử, Chrome đang phối hợp với các CA đưa MTCs vào hoạt động từ <strong>đầu năm 2027</strong> (đang thử nghiệm tương thích liên thông); phần lớn trình duyệt lớn khác cũng đã công bố hỗ trợ MTCs.</li>
+    <li><strong>Ngừng tin cậy CA ECDSA P-256 từ 15/03/2027 (00:00 UTC, Chrome 164+):</strong> Chỉ áp dụng cho chuỗi nối tới <strong>Chrome Root Store</strong> (gồm Root CA, Intermediate CA và cross-cert, ảnh hưởng ~330 Intermediate CA và 3 Root thuộc 8 CA Owner, chiếm ~25% cert hợp lệ nhưng &gt;99% hết hạn trước mốc này). Chứng chỉ cấp trước 15/03/2027 vẫn ngừng hoạt động đúng hạn.</li>
+    <li><strong>Phạm vi loại trừ &amp; chuẩn thay thế:</strong> <strong>Private PKI nội bộ</strong> tin cậy cục bộ và <strong>leaf key P-256</strong> hiện không bị chặn; yêu cầu Certificate Transparency (CT) giữ nguyên. Chứng chỉ mới phải do CA không dùng P-256 cấp, khuyến nghị theo <strong>CNSA 1.0</strong> (<strong>P-384</strong> hoặc <strong>RSA &ge; 3072-bit</strong>).</li>
+    <li><strong>Khóa server &amp; trao đổi khóa lai:</strong> Chrome khuyến khích mạnh mẽ chuyển khóa server khỏi ECDSA P-256, bật <strong>ML-KEM lai (<code>X25519MLKEM768</code>)</strong> và lưu ý có thể đẩy sớm mốc chặn hoặc mở rộng hạn chế với thông báo ngắn hơn nếu có diễn biến mới.</li>
+    <li><strong>Merkle Tree Certificates (MTCs):</strong> Chrome đang vận hành <strong>Test MTC Root Store</strong> để thử nghiệm end-to-end cùng các CA hướng tới đầu năm 2027; tổ chức cần PQC ngay (như ML-DSA) có thể dùng private PKI trên Chrome.</li>
   </ul>
 </section>
 
@@ -76,29 +76,29 @@ category: "Phân tích lỗ hổng"
 
       <rect class="box" x="0" y="24" width="740" height="36" rx="6"/>
       <rect x="0" y="24" width="6" height="36" rx="3" fill="var(--crit)"/>
-      <text x="16" y="46" font-size="12.5" font-weight="700" fill="currentColor">Khóa CA dùng ECDSA P-256 (secp256r1)</text>
-      <text x="290" y="46" font-size="12" font-weight="700" fill="var(--crit)">Ngừng tin cậy từ 2027-03-15 - hiện cảnh báo toàn trang</text>
+      <text x="16" y="46" font-size="12.5" font-weight="700" fill="currentColor">CA P-256 (Chrome Root Store)</text>
+      <text x="290" y="46" font-size="12" font-weight="700" fill="var(--crit)">Chặn từ 2027-03-15 00:00 UTC (Chrome 164+)</text>
 
       <rect class="box" x="0" y="68" width="740" height="36" rx="6"/>
       <rect x="0" y="68" width="6" height="36" rx="3" fill="var(--high)"/>
-      <text x="16" y="90" font-size="12.5" font-weight="700" fill="currentColor">Khóa server dùng ECDSA P-256</text>
-      <text x="290" y="90" font-size="12" font-weight="700" fill="var(--high)">Khuyến khích chuyển đổi sớm + bật X25519MLKEM768</text>
+      <text x="16" y="90" font-size="12.5" font-weight="700" fill="currentColor">Leaf key P-256 &amp; Private PKI</text>
+      <text x="290" y="90" font-size="12" font-weight="700" fill="var(--high)">Chưa bị chặn; khuyến nghị chuyển + X25519MLKEM768</text>
 
       <rect class="box" x="0" y="112" width="740" height="36" rx="6"/>
       <rect x="0" y="112" width="6" height="36" rx="3" fill="var(--low)"/>
-      <text x="16" y="134" font-size="12.5" font-weight="700" fill="currentColor">CA chuẩn CNSA 1.0 &amp; MTCs (2027)</text>
-      <text x="290" y="134" font-size="12" font-weight="700" fill="var(--low)">Được tin cậy / đích đến xác thực hậu lượng tử</text>
+      <text x="16" y="134" font-size="12.5" font-weight="700" fill="currentColor">CA CNSA 1.0 &amp; MTCs (2027)</text>
+      <text x="290" y="134" font-size="12" font-weight="700" fill="var(--low)">P-384 / RSA &ge; 3072-bit; Test MTC Root Store sẵn sàng</text>
     </svg>
-    <figcaption>Phân loại tác động đối với chuỗi CA, khóa server và lộ trình MTCs theo bài viết của Chrome Security Team ngày 2026-12-03.</figcaption>
+    <figcaption>Phân loại tác động đối với Chrome Root Store, Private PKI, khóa server và lộ trình MTCs (cập nhật 2026-12-11).</figcaption>
   </figure>
 
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">Thành phần</th><th scope="col">Chính sách / Khuyến nghị</th><th scope="col">Mốc thời gian</th><th scope="col">Ghi chú triển khai</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Root / Intermediate CA dùng ECDSA P-256</th><td><strong>Ngừng tin cậy mặc định</strong> (chặn bằng interstitial)</td><td><strong>2027-03-15</strong></td><td>Bắt buộc cấp lại chứng chỉ từ CA khác không dùng P-256 (ưu tiên CNSA 1.0).</td></tr>
-      <tr><th scope="row">Khóa riêng server (Leaf Certificate)</th><td>Khuyến khích mạnh mẽ chuyển khỏi ECDSA P-256</td><td>Sớm nhất có thể</td><td>Kiểm tra cấu hình ACME / Certbot / ACM / Cloud Load Balancer để chọn thuật toán phù hợp.</td></tr>
-      <tr><th scope="row">TLS Key Agreement</th><td>Áp dụng Hybrid ML-KEM (<code>X25519MLKEM768</code>)</td><td>Đang triển khai</td><td>Cần reverse proxy / CDN / OpenSSL phiên bản hỗ trợ PQC hybrid.</td></tr>
-      <tr><th scope="row">Merkle Tree Certificates (MTCs)</th><td>Hỗ trợ xác thực hậu lượng tử cho web</td><td>Đầu năm 2027</td><td>Chrome đang test interop cùng các CA; các trình duyệt lớn khác cũng đã công bố hỗ trợ.</td></tr>
+      <tr><th scope="row">Root / Intermediate CA P-256 (Chrome Root Store)</th><td><strong>Ngừng tin cậy mặc định</strong> (chặn bằng interstitial)</td><td><strong>2027-03-15</strong> (Chrome 164+)</td><td>Gồm cả cross-cert; đổi sang CA dùng <strong>P-384</strong> hoặc <strong>RSA &ge; 3072-bit</strong> (CNSA 1.0).</td></tr>
+      <tr><th scope="row">Private PKI nội bộ (P-256 Root / Intermediate)</th><td><strong>Không bị chặn</strong> bởi thay đổi này</td><td>Chưa áp dụng</td><td>Áp dụng cho CA nội bộ tin cậy cục bộ; có thể thử ML-DSA trong private PKI.</td></tr>
+      <tr><th scope="row">Khóa riêng server (Leaf Certificate)</th><td>Chưa bị chặn, nhưng khuyến khích chuyển khỏi P-256</td><td>Sớm nhất có thể</td><td>Leaf P-256 vẫn chạy nếu CA không dùng P-256; kiểm tra cấu hình ACME / ACM.</td></tr>
+      <tr><th scope="row">TLS Key Agreement &amp; MTCs</th><td>Bật <code>X25519MLKEM768</code>; thử nghiệm MTCs</td><td>Đầu năm 2027</td><td>Yêu cầu CT không đổi; Test MTC Root Store đã mở để kiểm thử interop.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -232,7 +232,7 @@ ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;</code></pre>
 <section class="an-sec">
   <h2 id="confidence">5. Độ tin cậy thông tin</h2>
   <ul>
-    <li><strong>Đã xác minh trực tiếp:</strong> Toàn bộ mốc ngày <strong>2027-03-15</strong>, cơ chế cảnh báo toàn trang (<em>full-page interstitial</em>), khuyến nghị CA chuẩn CNSA 1.0, chuyển khóa server khỏi ECDSA P-256, <code>X25519MLKEM768</code> và lộ trình Merkle Tree Certificates (MTCs) được lấy trực tiếp từ bài đăng ngày <strong>2026-12-03</strong> của Chrome Security Team trên <code>blog.google</code>.</li>
+    <li><strong>Đã xác minh trực tiếp:</strong> Toàn bộ mốc <strong>2027-03-15 00:00 UTC</strong> (Chrome 164+), phạm vi chỉ áp dụng cho <strong>Chrome Root Store</strong> (bản cập nhật <strong>2026-12-11</strong> trên <code>blog.google</code> loại trừ private PKI cục bộ), thống kê ~330 Intermediate CA / 3 Root / 8 CA Owner, khuyến nghị <strong>CNSA 1.0</strong> (P-384 / RSA &ge; 3072-bit), <code>X25519MLKEM768</code> và <strong>Test MTC Root Store</strong> được xác minh trực tiếp từ Google Security Blog và thông báo của Chrome Root Program trên CCADB.</li>
     <li><strong>Bối cảnh liên quan:</strong> Thông báo này được công bố ngay sau cảnh báo ngày 02/12/2026 của NSA/CISA và song song với <a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">tuyên bố chung ngày 05/12/2026 của Anthropic &amp; OpenAI</a> về việc đẩy nhanh chuyển đổi PQC.</li>
   </ul>
 </section>
@@ -240,7 +240,8 @@ ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;</code></pre>
 <section class="an-sec">
   <h2 id="sources">6. Nguồn tham khảo</h2>
   <ul>
-    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome Security Blog - Keeping HTTPS Connections Safe in Chrome (2026-12-03)</a></li>
+    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome Security Blog - Keeping HTTPS Connections Safe in Chrome (2026-12-03, cập nhật 2026-12-11)</a></li>
+    <li><a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o" target="_blank" rel="noopener noreferrer">Chrome Root Program (CCADB Public) - Chrome will soon block certificate chains that include P-256 CA keys (2026-12-04)</a></li>
     <li><a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">PiraGo Security News - Phân tích tuyên bố chung Anthropic &amp; OpenAI về mật mã học (2026-12-05)</a></li>
     <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA - NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation (2026-12-02)</a></li>
   </ul>

@@ -9,10 +9,10 @@ permalink: /ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/anal
 ---
 <div class="report-header">
   <h1>{{ page.title | escape }}</h1>
-  <p class="sub">公開日：<strong>2026-12-03</strong> · <strong>2026-12-07</strong> 時点 · 出典：Chrome Security Team（Google Security Blog） · <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a> · <span class="badge crit">期限 2027-03-15</span></p>
+  <p class="sub">公開日：<strong>2026-12-03</strong> · <strong>2026-12-12</strong> 時点 · 出典：Chrome Security Team &amp; Chrome Root Program · <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a> · <span class="badge crit">期限 2027-03-15</span></p>
 </div>
 
-<blockquote class="callout"><strong>最初に：</strong> <strong>2027年3月15日</strong>をもって、Google Chrome は <strong>ECDSA P-256（<code>secp256r1</code>）を使用する認証局（CA）鍵の信頼を停止</strong>します。P-256 CA に連鎖する TLS 証明書を使い続けるサイトには Chrome で<strong>全画面警告（<em>full-page interstitial</em>）</strong>が表示されるため、非 P-256 CA（理想は <strong>CNSA 1.0 準拠</strong>）発行の証明書へ差し替える必要があります。あわせてサーバー鍵の脱 P-256、ハイブリッド鍵交換 <code>X25519MLKEM768</code> の採用、2027年初頭からの <strong>Merkle Tree Certificates（MTCs）</strong>対応が推奨されています。本ページには攻撃コードは含まれません。</blockquote>
+<blockquote class="callout"><strong>最初に（2026年12月11日更新）：</strong> <strong>2027年3月15日 00:00:00 UTC</strong>（<strong>Chrome 164 以降</strong>の見込み）をもって、Google Chrome は <strong>Chrome Root Store</strong> に含まれるルートへ連鎖する <strong>ECDSA P-256（<code>secp256r1</code>）CA 鍵の信頼を停止</strong>します。なお、<strong>ローカル信頼のプライベート PKI</strong> は本措置の対象外であり、非 P-256 CA 配下であれば <strong>P-256 リーフ鍵も現時点では継続動作</strong>します。公開 PKI で P-256 CA に連鎖するサイトは全画面警告が表示されるため、<strong>CNSA 1.0 準拠</strong>（P-384 または RSA 3072-bit 以上）の CA へ差し替えてください。本ページには攻撃コードは含まれません。</blockquote>
 
 <dl class="kpi-grid kpi-grid--terms">
   <div class="kpi-card"><dt class="kpi-label">P-256 CA 信頼停止</dt><dd class="kpi-num crit">2027-03-15</dd></div>
@@ -26,10 +26,10 @@ permalink: /ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/anal
 <section class="an-sec">
   <h2 id="tldr">TL;DR（かんたん解説）</h2>
   <ul>
-    <li><strong>何が起きた？</strong> 2026年12月3日、Google Chrome セキュリティチームが新たな暗号リスクへの切迫度を踏まえ、Web の PQC 移行を加速する方針を発表しました（12月2日の NSA/CISA 発表および <a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">Anthropic・OpenAI 共同声明</a>と連動）。</li>
-    <li><strong>どのような影響がある？</strong> <strong>2027年3月15日</strong>以降、Chrome は <strong>ECDSA P-256</strong> の CA 鍵に連鎖する Web サイト証明書をデフォルトで信頼しなくなり、アクセス時に全画面の警告画面を表示します。</li>
-    <li><strong>自分たちの環境は対象？</strong> 本番ドメインの TLS 証明書チェーン（ルート CA または中間 CA）に <strong>ECDSA P-256（<code>secp256r1</code> / <code>prime256v1</code>）</strong>が含まれる場合、またはサーバー鍵に P-256 を使い PQC ハイブリッド鍵交換が未設定の場合に影響します。</li>
-    <li><strong>PM・テックリードがやることは？</strong> 本番ドメインの証明書チェーンを確認させ、P-256 CA が含まれる場合は <strong>2027年3月15日</strong>までに CA・ホスティング事業者と連携して証明書を入れ替え、あわせて <code>X25519MLKEM768</code> 有効化を計画してください。</li>
+    <li><strong>何が起きた？</strong> 2026年12月3日、Google Chrome セキュリティチームが Web の PQC 移行加速方針を発表（12月2日の NSA/CISA 発表および <a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">Anthropic・OpenAI 共同声明</a>と連動）し、12月11日に適用範囲を明確化しました。</li>
+    <li><strong>どのような影響がある？</strong> <strong>2027年3月15日 00:00 UTC</strong>（<strong>Chrome 164+</strong>）以降、Chrome Root Store に連鎖するルートまたは中間 CA に <strong>ECDSA P-256</strong> を含む証明書は発行日・有効期限に関わらず全画面警告で遮断されます（有効証明書の約25%、8つの CA 事業者が対象）。</li>
+    <li><strong>自分たちの環境は対象？</strong> 公開ドメインのチェーン（ルート/中間 CA・クロス署名）に <strong>ECDSA P-256</strong> が含まれる場合に対象となります。<strong>社内等のプライベート PKI</strong> や、非 P-256 CA 配下の<strong>リーフ証明書 P-256 鍵</strong>は現時点で遮断対象外です。</li>
+    <li><strong>PM・テックリードがやることは？</strong> 公開ドメインのチェーンを確認し、P-256 CA が含まれる場合は <strong>2027年3月15日</strong>までに <strong>CNSA 1.0</strong> 準拠 CA へ切替（12月15日以降発行の90日証明書も期限前に停止する点に注意）し、<code>X25519MLKEM768</code> を計画してください。</li>
   </ul>
 </section>
 
@@ -62,10 +62,10 @@ permalink: /ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/anal
   </figure>
 
   <ul>
-    <li><strong>2027年3月15日の ECDSA P-256 CA 信頼停止：</strong> Google は影響を受けるすべての CA へ連絡済みです。期日以降、チェーン内に ECDSA P-256（<code>secp256r1</code>）の CA 鍵を含む証明書を提示するサイトには全画面警告（<em>full-page interstitial</em>）が表示されます。</li>
-    <li><strong>推奨される代替 CA：</strong> 新しい証明書は ECDSA P-256 鍵を使用しない CA（理想的には <strong>CNSA 1.0 準拠</strong>）から発行される必要があります。</li>
-    <li><strong>サーバー鍵とハイブリッド鍵交換：</strong> サイト運営者自身のサーバー鍵についても ECDSA P-256 からの移行が強く推奨されており、ハイブリッド ML-KEM 鍵交換（<code>X25519MLKEM768</code>）の導入が求められています。</li>
-    <li><strong>Merkle Tree Certificates（MTCs）：</strong> Web 全体の完全な PQC 移行には耐量子認証が不可欠であり、Chrome は <strong>2027年初頭</strong>の提供開始に向けて CA と連携・相互運用テストを進めています（他の主要ブラウザも支持を表明）。</li>
+    <li><strong>2027年3月15日 00:00 UTC（Chrome 164+）からの停止対象：</strong> <strong>Chrome Root Store</strong> へ連鎖する P-256 CA（ルート・中間・クロス署名。8社の約330中間 CA・3ルート、有効証明書の約25%だが99%以上は期日前に失効予定）に限定され、事前発行済みの証明書も期日で失効扱いになります。</li>
+    <li><strong>対象外と推奨アルゴリズム：</strong> <strong>ローカル信頼のプライベート PKI</strong> および <strong>P-256 リーフ鍵</strong>は現時点で対象外、Certificate Transparency（CT）要件も変更なし。代替 CA は <strong>CNSA 1.0</strong> に沿った <strong>P-384</strong> または <strong>RSA 3072-bit 以上</strong>が推奨されます。</li>
+    <li><strong>サーバー鍵と将来の前倒し可能性：</strong> サーバー鍵の脱 P-256 と <code>X25519MLKEM768</code> 導入が強く推奨されており、新情報次第では期日の前倒しやリーフ鍵への制限拡大を短い猶予で実施する可能性も示されています。</li>
+    <li><strong>Merkle Tree Certificates（MTCs）：</strong> 2027年初頭の提供へ向け <strong>Test MTC Root Store</strong> で相互運用テストが可能。ML-DSA 等の PQC が緊急に必要な組織は Chrome のプライベート PKI で利用できます。</li>
   </ul>
 </section>
 
@@ -78,29 +78,29 @@ permalink: /ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/anal
 
       <rect class="box" x="0" y="24" width="740" height="36" rx="6"/>
       <rect x="0" y="24" width="6" height="36" rx="3" fill="var(--crit)"/>
-      <text x="16" y="46" font-size="12.5" font-weight="700" fill="currentColor">ECDSA P-256（secp256r1）CA 鍵</text>
-      <text x="290" y="46" font-size="12" font-weight="700" fill="var(--crit)">2027-03-15 より信頼停止 - 全画面警告を表示</text>
+      <text x="16" y="46" font-size="12.5" font-weight="700" fill="currentColor">P-256 CA（Chrome Root Store）</text>
+      <text x="290" y="46" font-size="12" font-weight="700" fill="var(--crit)">2027-03-15 00:00 UTC 停止（Chrome 164+）</text>
 
       <rect class="box" x="0" y="68" width="740" height="36" rx="6"/>
       <rect x="0" y="68" width="6" height="36" rx="3" fill="var(--high)"/>
-      <text x="16" y="90" font-size="12.5" font-weight="700" fill="currentColor">ECDSA P-256 サーバー鍵</text>
-      <text x="290" y="90" font-size="12" font-weight="700" fill="var(--high)">早期移行を強く推奨 + X25519MLKEM768 有効化</text>
+      <text x="16" y="90" font-size="12.5" font-weight="700" fill="currentColor">リーフ P-256 鍵 ＆ プライベート PKI</text>
+      <text x="290" y="90" font-size="12" font-weight="700" fill="var(--high)">現時点で対象外・早期移行 + X25519MLKEM768 推奨</text>
 
       <rect class="box" x="0" y="112" width="740" height="36" rx="6"/>
       <rect x="0" y="112" width="6" height="36" rx="3" fill="var(--low)"/>
       <text x="16" y="134" font-size="12.5" font-weight="700" fill="currentColor">CNSA 1.0 準拠 CA ＆ MTCs（2027年）</text>
-      <text x="290" y="134" font-size="12" font-weight="700" fill="var(--low)">信頼継続 / 耐量子 Web 認証の移行先</text>
+      <text x="290" y="134" font-size="12" font-weight="700" fill="var(--low)">P-384 / RSA 3072-bit+・Test MTC Root Store 公開中</text>
     </svg>
-    <figcaption>2026-12-03 の Chrome 発表に基づく CA 鍵・サーバー鍵・MTCs の扱い。</figcaption>
+    <figcaption>2026-12-11 更新に基づく Chrome Root Store・プライベート PKI・サーバー鍵・MTCs の扱い。</figcaption>
   </figure>
 
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">対象要素</th><th scope="col">方針・推奨事項</th><th scope="col">期限・時期</th><th scope="col">運用上の注意</th></tr></thead>
     <tbody>
-      <tr><th scope="row">ECDSA P-256 のルート / 中間 CA</th><td><strong>デフォルト信頼を停止</strong>（全画面警告で遮断）</td><td><strong>2027-03-15</strong></td><td>非 P-256 CA（理想は CNSA 1.0 準拠）発行の証明書へ再発行が必要。</td></tr>
-      <tr><th scope="row">サーバー秘密鍵（リーフ証明書）</th><td>ECDSA P-256 からの移行を強く推奨</td><td>できるだけ早期</td><td>ACME / Certbot / ACM / Cloud LB の鍵アルゴリズム設定を確認してください。</td></tr>
-      <tr><th scope="row">TLS 鍵交換（Key Agreement）</th><td>Hybrid ML-KEM（<code>X25519MLKEM768</code>）の採用</td><td>順次導入</td><td>PQC ハイブリッド対応のリバースプロキシ / CDN / OpenSSL が必要です。</td></tr>
-      <tr><th scope="row">Merkle Tree Certificates（MTCs）</th><td>Web 向け耐量子認証の標準基盤</td><td>2027年初頭</td><td>Chrome と CA 間で相互運用テスト進行中。主要ブラウザも支持表明済み。</td></tr>
+      <tr><th scope="row">P-256 ルート / 中間 CA（Chrome Root Store）</th><td><strong>デフォルト信頼を停止</strong>（全画面警告で遮断）</td><td><strong>2027-03-15</strong>（Chrome 164+）</td><td>クロス署名含む。<strong>P-384</strong> または <strong>RSA 3072-bit+</strong>（CNSA 1.0）CA へ再発行。</td></tr>
+      <tr><th scope="row">ローカル信頼のプライベート PKI（P-256）</th><td>本措置の<strong>遮断対象外</strong></td><td>対象外</td><td>社内独自ルート等は影響なし。ML-DSA 等の早期導入も可能。</td></tr>
+      <tr><th scope="row">サーバー秘密鍵（リーフ証明書）</th><td>現時点では対象外・脱 P-256 を強く推奨</td><td>できるだけ早期</td><td>非 P-256 CA 配下なら継続動作。ACME / ACM 等の鍵設定を確認。</td></tr>
+      <tr><th scope="row">TLS 鍵交換 ＆ MTCs</th><td><code>X25519MLKEM768</code> 採用・MTCs 検証</td><td>2027年初頭</td><td>CT 要件は不変。Test MTC Root Store で相互運用テスト可能。</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -234,7 +234,7 @@ ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;</code></pre>
 <section class="an-sec">
   <h2 id="confidence">5. 情報の確度</h2>
   <ul>
-    <li><strong>一次情報で確認済み：</strong> <strong>2027年3月15日</strong>の期限、全画面警告（<em>full-page interstitial</em>）、CNSA 1.0 準拠 CA の推奨、サーバー鍵の脱 ECDSA P-256、<code>X25519MLKEM768</code> および Merkle Tree Certificates（MTCs）の計画は、<code>blog.google</code> 上の Chrome Security Team 公式記事（2026-12-03）から直接確認しています。</li>
+    <li><strong>一次情報で確認済み：</strong> <strong>2027年3月15日 00:00 UTC</strong>（Chrome 164+）の期限、<strong>Chrome Root Store</strong> 限定の適用範囲（2026-12-11 更新でプライベート PKI 対象外を明確化）、約330中間 CA・3ルート・8事業者の影響規模、<strong>CNSA 1.0</strong>（P-384 / RSA 3072-bit+）、<code>X25519MLKEM768</code>、<strong>Test MTC Root Store</strong> は Google Security Blog および CCADB の Chrome Root Program 発表から直接確認しています。</li>
     <li><strong>関連動向：</strong> 本発表は 2026年12月2日の NSA/CISA 発表の翌日、および <a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">Anthropic・OpenAI 共同声明（2026-12-05）</a>と同時期に公開されました。</li>
   </ul>
 </section>
@@ -242,7 +242,8 @@ ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;</code></pre>
 <section class="an-sec">
   <h2 id="sources">6. 参考情報</h2>
   <ul>
-    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome Security Blog - Keeping HTTPS Connections Safe in Chrome（2026-12-03）</a></li>
+    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome Security Blog - Keeping HTTPS Connections Safe in Chrome（2026-12-03、2026-12-11 更新）</a></li>
+    <li><a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o" target="_blank" rel="noopener noreferrer">Chrome Root Program（CCADB Public）- Chrome will soon block certificate chains that include P-256 CA keys（2026-12-04）</a></li>
     <li><a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">PiraGo Security News - Anthropic・OpenAI 暗号共同声明の分析（2026-12-05）</a></li>
     <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA - NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation（2026-12-02）</a></li>
   </ul>
