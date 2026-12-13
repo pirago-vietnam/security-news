@@ -81,8 +81,8 @@ card:
   - sev: crit
     label: Làn sóng sự cố Nhật Bản &amp; Toàn cầu
     text:
-      vi: 'Nhật Bản (05–11/12): <strong>Suntory</strong> (dừng xuất hàng toàn quốc 11-12), <strong>Montbell</strong> (4,65M), <strong>WADAX byGMO</strong> (lộ WP/DB), <strong>Gakken</strong> (2,62M), <strong>PAL CLOSET</strong> (9,6M), <strong>NHN Techorus/Cygames</strong> (chuyển AWS), <strong>Oro applog</strong> (261 DN), <strong>PLAID KARTE</strong> (WOWOW 5,31M, Rakuten Sec 1,56M). Toàn cầu: <strong>Australia Post</strong> (5M), <strong>Changi Airport</strong> (1,7M), <strong>Nestlé</strong> (xác nhận 10-12), <strong>Woolworths</strong> (vẫn đóng online), <strong>LG Energy</strong> (khôi phục 09-12). Xem <a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">báo cáo</a>.'
-      ja: '国内（12/5〜11）：<strong>サントリー</strong>（12/11出荷停止）、<strong>モンベル</strong>（465万件）、<strong>WADAX byGMO</strong>（WP/DB流出）、<strong>学研</strong>（262万件）、<strong>PAL CLOSET</strong>（960万件）、<strong>NHNテコラス/Cygames</strong>（AWS移行）、<strong>Oro applog</strong>（261社）、<strong>KARTE</strong>（WOWOW・楽天証券）。海外：<strong>Australia Post</strong>（500万件）、<strong>チャンギ空港</strong>（170万件）、<strong>Nestlé</strong>（12/10確認）、<strong>Woolworths</strong>（停止継続）、<strong>LG Energy</strong>（12/9復旧）。<a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">報告</a>参照。'
+      vi: 'Nhật Bản (05–11/12): <strong>Suntory</strong> (dừng xuất hàng toàn quốc 11-12), <strong>Montbell</strong> (4,65M), <strong>WADAX byGMO</strong> (lộ WP/DB), <strong>Gakken</strong> (2,62M), <strong>PAL CLOSET</strong> (9,6M), <strong>NHN Techorus/Cygames</strong> (chuyển AWS), <strong>Oro applog</strong> (261 DN), <strong>PLAID KARTE</strong> (WOWOW 5,31M, Rakuten Sec 1,56M). Toàn cầu: <strong>Australia Post</strong> (5M), <strong>Changi Airport</strong> (1,7M), <strong>Nestlé</strong> (xác nhận 10-12), <strong>Woolworths</strong> (vẫn đóng online), <strong>LG Energy</strong> (khôi phục 09-12). Xem <a href="@home@featured/incidents/japan-incidents-2026-12/incident_report/">báo cáo</a>.'
+      ja: '国内（12/5〜11）：<strong>サントリー</strong>（12/11出荷停止）、<strong>モンベル</strong>（465万件）、<strong>WADAX byGMO</strong>（WP/DB流出）、<strong>学研</strong>（262万件）、<strong>PAL CLOSET</strong>（960万件）、<strong>NHNテコラス/Cygames</strong>（AWS移行）、<strong>Oro applog</strong>（261社）、<strong>KARTE</strong>（WOWOW・楽天証券）。海外：<strong>Australia Post</strong>（500万件）、<strong>チャンギ空港</strong>（170万件）、<strong>Nestlé</strong>（12/10確認）、<strong>Woolworths</strong>（停止継続）、<strong>LG Energy</strong>（12/9復旧）。<a href="@home@featured/incidents/japan-incidents-2026-12/incident_report/">報告</a>参照。'
 
 sections:
 - title:
@@ -445,8 +445,8 @@ sections:
       vi: 'Lạm dụng API key (Oro, Josys), gián đoạn vendor, staging &amp; SDK bên thứ ba.'
       ja: '外部連携 API 鍵悪用、ベンダー停止、検証環境・SDK 連携。'
     fix:
-      vi: 'Xoay vòng key Oro/Josys; cấm dữ liệu thật ở staging (<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">Rakuten</a> &amp; <a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">tổng hợp</a>).'
-      ja: 'Oro/Josys 鍵更新・本番データ禁止（<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">楽天</a>・<a href="@home@featured/incidents/global-japan-breach-wave-2026-12/incident_report/">総括</a>）。'
+      vi: 'Xoay vòng key Oro/Josys; cấm dữ liệu thật ở staging (<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">Rakuten</a> &amp; <a href="@home@featured/incidents/japan-incidents-2026-12/incident_report/">tổng hợp</a>).'
+      ja: 'Oro/Josys 鍵更新・本番データ禁止（<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">楽天</a>・<a href="@home@featured/incidents/japan-incidents-2026-12/incident_report/">総括</a>）。'
   - name: 'Toàn cầu (05-11/12): Australia Post, Changi, Nestlé, Woolworths'
     sev: crit
     summary:

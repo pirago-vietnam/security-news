@@ -1,0 +1,239 @@
+---
+layout: default
+lang: ja
+title: "2026年12月の国内ITインシデント - 109シネマズとNTTデータのローン基盤"
+description: "2026年12月2日公表の公式発表まとめ：NTTデータ「ローンデジタルプラットフォーム」（京都銀行10,638名・本人確認書類画像26名、11月30日停止）と東急レクリエーション「109シネマズ」（最大91,364件の恐れ、12月1日Webサービス停止）。"
+image: "/featured/incidents/japan-incidents-2026-12/japan-incidents-2026-12-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/japan-incidents-2026-12/incident_report/
+redirect_from:
+  - /ja/featured/incidents/global-japan-breach-wave-2026-12/incident_report/
+---
+<div class="report-header">
+  <h1>2026年12月の国内ITインシデント - 109シネマズとNTTデータのローン基盤</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-02</strong> · 公式発表に基づく状況（<strong>2026-12-02</strong> 時点） · 出典：株式会社NTTデータ、株式会社東急レクリエーション公式発表 · 月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。<span class="badge high">INCIDENTS · JAPAN</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong><strong>2026年12月2日</strong>に、国内2社がそれぞれ<strong>独立した不正アクセス事案</strong>と個人情報流出（またはその可能性）およびサービス一時停止を公表しました。</p>
+  <ul>
+    <li><strong><a href="{{ '/ja/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTTデータ（京都銀行向けローン基盤）</a>：</strong>11月30日に不審なアクセスを検知して同日アクセス遮断・一時停止。申込情報等<strong>10,638名</strong>と本人確認書類画像<strong>26名</strong>の外部流出が確認されました。同基盤を利用する他の金融機関でも安全確認のため一時停止中ですが、12月2日時点で他行での流出は確認されていません。</li>
+    <li><strong><a href="{{ '/ja/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109シネマズ（東急レクリエーション）</a>：</strong>12月1日未明に映画情報ページへの不正アクセス・システム侵害を検知し、同日夕方にはチケット販売ページを含む全Webサービスを停止。2014年8月3日〜2024年2月22日の対象Webキャンペーン応募者<strong>最大91,364件</strong>が流出の恐れ（<strong>クレジットカード情報は含まれません</strong>）。</li>
+    <li><strong>重要な前提：</strong>2件は<strong>同日（12月2日）公表の別個の事案</strong>であり、両社の公式発表に共通の原因や関連性を示す記載はありません。</li>
+    <li><strong>現状（2026年12月2日時点）：</strong>両件とも原因や詳細の調査を継続中で、サービス一時停止が続いています（NTTデータは12月2日時点で本件起因の不正利用未確認と公表）。</li>
+    <li><strong>やること：</strong>なりすましメール・SMS・電話に警戒し、開発・運用側では古いキャンペーンデータの整理、本人確認書類の分離保管、共通基盤停止時の初動手順を確認してください。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">最大91,364件</div>
+    <div class="kpi-label">109シネマズ：Webキャンペーン応募情報（2014〜2024年）流出の恐れ（12/2時点）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">10,638名</div>
+    <div class="kpi-label">NTTデータ / 京都銀行：申込内容等の個人情報が外部流出</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">26名</div>
+    <div class="kpi-label">NTTデータ / 京都銀行：運転免許証・マイナンバーカード・資格確認書の画像が流出</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">一時停止中</div>
+    <div class="kpi-label">2026年12月2日時点：両件とも調査継続・サービス一時停止中</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#credit-center">12月10日公表</a>
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#details">2. 各事案の詳細</a>
+  <a href="#timeline">3. 発生・対応の経緯</a>
+  <a href="#secondary-risk">4. 二次被害・関連レポート</a>
+  <a href="#recommendations">5. 実務上の推奨対策</a>
+  <a href="#sources">6. 公式情報源</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="credit-center">12月10日公表：全国銀行個人信用情報センター</h2>
+<p>全国銀行協会は12月9日、基幹システムとは別に運用するインターネット本人申告・本人開示システムへの不正アクセスを検知しました。同日アクセスを遮断し、オンラインサービスを停止したと12月10日に公表しています。</p>
+<ul>
+  <li><strong>流出の可能性：</strong>2026年9月14日以降の申込者約12万4,000人（本人申告約11万2,000人、本人開示約1万2,000人）。これは流出が確定した人数ではありません。</li>
+  <li><strong>機微情報：</strong>約8,000人の借入等を含む開示報告書や、一部の本人確認書類画像が流出した可能性があり、画像の対象人数は調査中です。</li>
+  <li><strong>対応：</strong>公式案内を確認し、なりすましの電話やメッセージに注意してください。緊急の本人申告は郵送手続きが案内されています。</li>
+</ul>
+<p>出典：<a href="https://www.zenginkyo.or.jp/news/2026/n121001/" target="_blank" rel="noopener noreferrer">全国銀行協会、2026年12月10日</a>。本項の情報とサービス状況は公表時点のものです。</p>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲（2026年12月2日時点）</h2>
+<p>以下は<strong>2026年12月2日公表の2社の公式発表</strong>で確認できる事実を整理したまとめです。サービス稼働状況や件数はすべて<strong>2026年12月2日時点</strong>の記載に基づいており、以降の続報や個別詳細は<a href="#secondary-risk">セクション4</a>の個別レポートをご参照ください。</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>事案（独立）</th>
+      <th>対象システム</th>
+      <th>規模・対象情報（2026年12月2日時点）</th>
+      <th>サービス状況（2026年12月2日時点）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><a href="{{ '/ja/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTTデータ / 京都銀行</a></strong><br><span class="badge crit">12月2日公表</span></td>
+      <td>NTTデータが京都銀行へ提供する<strong>ローンデジタルプラットフォーム</strong>（個人ローン申込受付サイト）</td>
+      <td><strong>流出確認：</strong><strong>10,638名</strong>（氏名、住所、電話番号、申込に関する情報。利用者ごとに異なる）および<strong>26名</strong>（運転免許証、マイナンバーカード、健康保険資格確認書の画像データ）</td>
+      <td>11月30日に外部アクセスを遮断し<strong>一時停止中</strong>。同プラットフォーム利用の他金融機関でも安全確認のため一時停止中（他行での流出は未確認）。</td>
+    </tr>
+    <tr>
+      <td><strong><a href="{{ '/ja/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109シネマズ / 東急レクリエーション</a></strong><br><span class="badge high">12月2日公表</span></td>
+      <td>109シネマズ公式ウェブサイト関連システム（映画情報ページ・チケット販売ページ）</td>
+      <td><strong>流出の可能性 最大91,364件</strong>（2014年8月3日〜2024年2月22日の一部Webキャンペーン応募者）：氏名、メール、電話番号、住所、職業、年齢、シネマポイント会員番号。<strong>クレジットカード情報は含まれず。</strong></td>
+      <td>12月1日未明に映画情報ページを停止・封じ込め、<strong>同日夕方にチケット販売ページを含む全Webサービスを停止</strong>し調査継続中。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="details">2. 各事案の詳細（2026年12月2日公表時点）</h2>
+<p>2件はそれぞれ別個のシステム・事業者における事案であり、2026年12月2日時点の公式発表ではいずれも不正アクセスの詳細な原因を引き続き調査中としています。</p>
+
+<h3>2.1. <a href="{{ '/ja/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTTデータ - ローンデジタルプラットフォーム（京都銀行）</a></h3>
+<ul>
+  <li><strong>検知と封じ込め：</strong><strong>2026年11月30日</strong>に京都銀行向けの個人ローン申込者向けサイトで不審なアクセスを検知。調査の結果、第三者による不正アクセスで一部利用者の個人情報が外部に流出したことが判明し、11月30日に外部アクセスを遮断してサービスを一時停止しました。</li>
+  <li><strong>確認済みの流出範囲（12月2日時点）：</strong>（1）申込内容等は対象利用者<strong>10,638名</strong>（当該Webシステム利用者の一部）で、氏名・住所・電話番号・申込に関する情報（項目は利用者ごとに異なる）。（2）画像データ等は対象利用者<strong>26名</strong>で、運転免許証・マイナンバーカード・健康保険資格確認書の画像データ。</li>
+  <li><strong>他の金融機関への影響：</strong>不正アクセスへの対応および安全確認のため、本プラットフォームを利用する<strong>他の金融機関でもサービスを一時停止</strong>しています。12月2日時点で、他の金融機関における情報漏えいは確認されていません。</li>
+  <li><strong>今後の対応：</strong>原因と詳細な経緯は引き続き調査中であり、必要なセキュリティ対策の実施と有効性を確認し、安全性を十分に確認したうえでサービス再開を判断するとしています。</li>
+</ul>
+
+<h3>2.2. <a href="{{ '/ja/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">東急レクリエーション - 109シネマズ公式ウェブサイト</a></h3>
+<ul>
+  <li><strong>検知と全Webサービス停止：</strong><strong>2026年12月1日未明</strong>に、①映画情報ページに対する第三者による不正アクセスおよびシステム侵害を検知し、同ページの停止・封じ込めとログ調査・証拠保全を開始しました。当初は②チケット販売ページへの影響が確認されていなかったため販売を継続していましたが、影響調査のため<strong>同日夕方にチケット販売ページを含む全てのWebサービスを停止</strong>しました。</li>
+  <li><strong>流出の可能性がある情報（12月2日時点）：</strong>2014年8月3日〜2024年2月22日に同社の一部Webキャンペーンへ応募した顧客の<strong>最大91,364件</strong>。対象項目は氏名、メールアドレス、電話番号、住所、職業、年齢、シネマポイント会員番号です。</li>
+  <li><strong>対象外の情報：</strong>公式発表では<strong>クレジットカード情報は含まれない</strong>こと、また<strong>2024年2月23日以降</strong>の各種Webキャンペーン応募者の個人情報は12月2日時点で流出の可能性がないことを明記しています。</li>
+  <li><strong>調査継続による変動の可能性：</strong>チケット販売ページへの影響を含め調査を継続しているため、今後の調査進展により対象内容や件数が変動する可能性があります。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 発生・対応の経緯（11月30日〜12月2日）</h2>
+<p>下図は2026年12月2日公表の公式発表に基づく各事案の推移を別々のレーンで並べたものであり、<strong>両事案の共通原因や関連性を示すものではありません</strong>。</p>
+
+<figure class="fig">
+<svg viewBox="0 0 740 248" role="img" aria-label="NTTデータと109シネマズの11月30日から12月2日までの独立した経緯">
+  <defs>
+    <marker id="jp12-ja-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+
+  <text x="12" y="20" font-size="12" font-weight="700" fill="var(--crit)">事案A（独立）：NTTデータ - ローンデジタルプラットフォーム（京都銀行）</text>
+  <rect x="12" y="30" width="212" height="62" rx="8" fill="none" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="118" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crit)">2026-11-30</text>
+  <text x="118" y="67" text-anchor="middle" font-size="10.5" fill="currentColor">不審なアクセスを検知し、</text>
+  <text x="118" y="82" text-anchor="middle" font-size="10.5" class="mut">外部遮断・サービス一時停止</text>
+
+  <line x1="224" y1="61" x2="262" y2="61" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ja-ah1)"/>
+
+  <rect x="266" y="30" width="212" height="62" rx="8" class="box"/>
+  <text x="372" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">他行での予防的停止</text>
+  <text x="372" y="67" text-anchor="middle" font-size="10.5" fill="currentColor">同基盤利用の他金融機関でも</text>
+  <text x="372" y="82" text-anchor="middle" font-size="10.5" class="mut">安全確認のため一時停止（流出未確認）</text>
+
+  <line x1="478" y1="61" x2="516" y2="61" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ja-ah1)"/>
+
+  <rect x="520" y="30" width="208" height="62" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="624" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">2026-12-02（公式発表）</text>
+  <text x="624" y="67" text-anchor="middle" font-size="10.5" fill="currentColor">10,638名・画像26名を確認、</text>
+  <text x="624" y="82" text-anchor="middle" font-size="10.5" class="mut">調査継続・不正利用は未確認</text>
+
+  <line x1="12" y1="114" x2="728" y2="114" stroke="var(--line)" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <text x="12" y="138" font-size="12" font-weight="700" fill="var(--high)">事案B（独立）：東急レクリエーション - 109シネマズ公式サイト</text>
+  <rect x="12" y="148" width="212" height="62" rx="8" fill="none" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="118" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crit)">2026-12-01（未明）</text>
+  <text x="118" y="185" text-anchor="middle" font-size="10.5" fill="currentColor">映画情報ページへの侵害を検知、</text>
+  <text x="118" y="200" text-anchor="middle" font-size="10.5" class="mut">同ページ停止・ログ調査開始</text>
+
+  <line x1="224" y1="179" x2="262" y2="179" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ja-ah1)"/>
+
+  <rect x="266" y="148" width="212" height="62" rx="8" class="box"/>
+  <text x="372" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">2026-12-01（夕方）</text>
+  <text x="372" y="185" text-anchor="middle" font-size="10.5" fill="currentColor">チケット販売ページを含む</text>
+  <text x="372" y="200" text-anchor="middle" font-size="10.5" class="mut">全Webサービスを停止し影響調査</text>
+
+  <line x1="478" y1="179" x2="516" y2="179" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ja-ah1)"/>
+
+  <rect x="520" y="148" width="208" height="62" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="624" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">2026-12-02（公式発表）</text>
+  <text x="624" y="185" text-anchor="middle" font-size="10.5" fill="currentColor">最大91,364件の流出の恐れ、</text>
+  <text x="624" y="200" text-anchor="middle" font-size="10.5" class="mut">カード情報なし・調査継続中</text>
+
+  <text x="12" y="236" font-size="11" class="mut">2つの独立した事案を12月2日公式発表時点で並記しています。共通の原因や関連性を示すものではありません。</text>
+</svg>
+<figcaption>2026年12月2日時点の公式発表に基づく、2件の独立した検知・停止・公表の経緯。</figcaption>
+</figure>
+</section>
+
+<section class="an-sec">
+<h2 id="secondary-risk">4. 二次被害リスクと関連レポート</h2>
+<ul>
+  <li><strong>なりすまし連絡（フィッシング・SMS・電話）への注意：</strong>両社の12月2日発表とも、NTTデータ・京都銀行・東急レクリエーション・109シネマズを装った不審な連絡による二次被害への注意を呼びかけています。</li>
+  <li><strong>本人確認書類画像（26名）の機微性：</strong>運転免許証やマイナンバーカード等の画像データは本人確認を伴う手続きでの悪用リスクが高く、継続的な警戒が必要です。</li>
+  <li><strong>関連する個別レポート・月次まとめ：</strong>
+    <ul>
+      <li><a href="{{ '/ja/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">個別レポート：京都銀行 / NTTデータ - ローンデジタルプラットフォーム不正アクセス</a></li>
+      <li><a href="{{ '/ja/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">個別レポート：109シネマズ / 東急レクリエーション - 不正アクセスでオンライン販売停止＆最大91,364件流出の恐れ</a></li>
+      <li><a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月 セキュリティ月次レポート</a></li>
+    </ul>
+  </li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">5. 実務上の推奨対策</h2>
+<p>2件は別個の事案であり12月2日時点で詳細原因は調査中ですが、公表された影響範囲から利用者・開発運用チーム双方が直ちに見直せる実務上のポイントが明確になっています。</p>
+
+<figure class="fig">
+<svg viewBox="0 0 740 162" role="img" aria-label="利用者・Web運用・共通基盤向けの3つの実務対策">
+  <rect x="12" y="14" width="226" height="122" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="125" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. 二次被害（なりすまし）防止</text>
+  <text x="125" y="60" text-anchor="middle" font-size="10.5" fill="currentColor">不審なメール・SMS・電話の</text>
+  <text x="125" y="76" text-anchor="middle" font-size="10.5" fill="currentColor">URL押下や添付開封、個人情報</text>
+  <text x="125" y="92" text-anchor="middle" font-size="10.5" fill="currentColor">の開示を行わず削除する。</text>
+  <text x="125" y="114" text-anchor="middle" font-size="10" class="mut">確認は必ず公式窓口から行う</text>
+
+  <rect x="257" y="14" width="226" height="122" rx="8" fill="none" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="370" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">2. 旧データ削除・KYC分離</text>
+  <text x="370" y="60" text-anchor="middle" font-size="10.5" fill="currentColor">保存期限を過ぎた過去キャンペーン</text>
+  <text x="370" y="76" text-anchor="middle" font-size="10.5" fill="currentColor">データを公開Webから撤去し、</text>
+  <text x="370" y="92" text-anchor="middle" font-size="10.5" fill="currentColor">本人確認書類の保管域を分離。</text>
+  <text x="370" y="114" text-anchor="middle" font-size="10" class="mut">侵害時の影響範囲を最小化</text>
+
+  <rect x="502" y="14" width="226" height="122" rx="8" fill="none" stroke="var(--pirago-blue)" stroke-width="1.5"/>
+  <text x="615" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--pirago-blue)">3. 機能分離・迅速な停止手順</text>
+  <text x="615" y="60" text-anchor="middle" font-size="10.5" fill="currentColor">情報公開ページと販売・申込基盤</text>
+  <text x="615" y="76" text-anchor="middle" font-size="10.5" fill="currentColor">を分離し、共通SaaS停止時の</text>
+  <text x="615" y="92" text-anchor="middle" font-size="10.5" fill="currentColor">代替運用・顧客周知手順を整備。</text>
+  <text x="615" y="114" text-anchor="middle" font-size="10" class="mut">証拠保全と早期公表の体制確保</text>
+</svg>
+<figcaption>2026年12月2日公表の2事案から導かれる、利用者および開発・運用チーム向けの実務対策。</figcaption>
+</figure>
+
+<ol class="featured-steps">
+  <li><strong>影響を受けた可能性のある利用者：</strong>NTTデータ、京都銀行、東急レクリエーション、109シネマズを名乗る不審な電話・メール・SMSに警戒し、記載URLのクリック、添付ファイルの開封、個人情報の入力・開示は行わずに削除してください。問い合わせは各社の公式窓口を利用してください。</li>
+  <li><strong>Web開発・データ管理チーム：</strong>公開Webサーバ上に過去のキャンペーン応募データ（2014〜2024年のような長期データ）が残置されていないか棚卸しし、保管期限に応じた自動削除やオフライン退避を徹底するとともに、本人確認書類画像などの機微ファイルは公開Web層から分離保管してください。</li>
+  <li><strong>サービス設計・運用（PM / Ops）：</strong>情報提供系ページとチケット販売・金融申込などの取引系システムでネットワーク・権限・データベースを分離し、外部共通プラットフォームの予防的停止が発生した場合の代替導線・ログ保全・顧客周知手順をあらかじめ整備しておいてください。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 公式情報源</h2>
+<ul>
+  <li><span class="badge low">公式発表 · 2026-12-02</span> 株式会社NTTデータ - <a href="https://www.nttdata.com/global/ja/news/release/2026/120200/" target="_blank" rel="noopener noreferrer">ローンデジタルプラットフォームにおける個人情報漏えいについて</a></li>
+  <li><span class="badge low">公式発表 · 2026-12-02</span> 株式会社東急レクリエーション（109シネマズ） - <a href="https://www.tokyu-rec.co.jp/news/6065/" target="_blank" rel="noopener noreferrer">１０９シネマズ公式ウェブサイトへの不正アクセスによる個人情報漏えいの可能性に関するお詫びとお知らせ</a></li>
+</ul>
+</section>

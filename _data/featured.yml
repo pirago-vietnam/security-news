@@ -441,6 +441,26 @@
       text: {vi: "Khuyến cáo bật thỏa thuận khóa lai <code>X25519MLKEM768</code> và chuẩn bị cho <strong>Merkle Tree Certificates (MTCs)</strong> từ đầu năm 2027.", ja: "ハイブリッド鍵交換 <code>X25519MLKEM768</code> の有効化と 2027年初頭からの <strong>MTCs</strong> 対応を推奨。"}
 
 # disclosed: 2026-12-02
+- id: japan-incidents-2026-12
+  category: incident
+  month: "2026-12"
+  path: "featured/incidents/japan-incidents-2026-12/incident_report/"
+  icon: "🇯🇵"
+  accent: true
+  badge: {sev: high, text: "INCIDENTS · JAPAN"}
+  nav: {vi: "Sự cố Nhật Bản 12/2026", ja: "国内インシデント 2026年12月"}
+  title: {vi: "Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas và nền tảng vay NTT DATA", ja: "2026年12月の国内ITインシデント - 109シネマズとNTTデータのローン基盤"}
+  date: {vi: "Thông cáo ngày 02/12/2026 · Tổng hợp nguồn chính thức", ja: "2026年12月2日公表 · 公式発表まとめ"}
+  link: {vi: "Xem tổng hợp sự cố →", ja: "インシデント一覧を見る →"}
+  items:
+    - sev: high
+      label: {vi: "109 Cinemas", ja: "109シネマズ"}
+      text: {vi: "Tối đa 91.364 hồ sơ chiến dịch có nguy cơ bị lộ; dịch vụ web và bán vé trực tuyến đã tạm ngừng để điều tra.", ja: "キャンペーン応募情報最大91,364件が流出の恐れ。調査のためWebサービス・オンライン販売を一時停止。"}
+    - sev: high
+      label: {vi: "NTT DATA", ja: "NTTデータ"}
+      text: {vi: "Nền tảng vay của Kyoto Bank bị truy cập trái phép: dữ liệu của 10.638 người và ảnh giấy tờ của 26 người bị ảnh hưởng.", ja: "京都銀行のローン申込基盤へ不正アクセス。10,638人の個人情報と26人の本人確認書類画像が流出。"}
+
+# disclosed: 2026-12-02
 - id: laravel-security-advisories-2026-12
   category: vulnerability
   month: "2026-12"
@@ -462,29 +482,6 @@
     - sev: low
       label: {vi: "Triệt để", ja: "恒久対策"}
       text: {vi: "Nâng cấp <code>laravel/framework</code> lên <strong><code>12.74.0+</code></strong> hoặc <strong><code>13.44.1+</code></strong> rồi restart PHP-FPM / Octane (11.x đã EOL).", ja: "<code>laravel/framework</code> を <strong><code>12.74.0+</code></strong> または <strong><code>13.44.1+</code></strong> へ更新し、PHP-FPM / Octane を再起動（11.x は EOL）。"}
-
-# disclosed: 2026-12-01
-- id: global-japan-breach-wave-2026-12
-  category: incident
-  month: "2026-12"
-  path: "featured/incidents/global-japan-breach-wave-2026-12/incident_report/"
-  icon: "🌊"
-  accent: true
-  badge: {sev: crit, text: "CRITICAL INCIDENT"}
-  nav: {vi: "Sóng sự cố 11–12/2026", ja: "11月末〜12月初旬事案"}
-  title: {vi: "Làn sóng sự cố an ninh cuối 11 – đầu 12/2026: Nhật Bản (NHK Cultural, IIJ, Tabechoku, Medical Note) & Toàn cầu (Cloud One, easyDNS, UK DWP, HF/GitHub)", ja: "2026年11月末〜12月初旬インシデント連鎖：国内（NHK文化・IIJ・食べチョク・メディカルノート）＆海外（Cloud One・easyDNS・英DWP・HF/GitHub）"}
-  date: {vi: "Công bố 27/11–02/12/2026 · Cập nhật đến 2026-12-02 · Nhật Bản & Toàn cầu", ja: "2026年11月27日〜12月2日公表 · 12月2日時点 · 国内＆海外"}
-  link: {vi: "Xem tổng hợp sự cố →", ja: "インシデントまとめを見る →"}
-  items:
-    - sev: crit
-      label: {vi: "Nhật Bản", ja: "国内事案"}
-      text: {vi: "<strong>NHK Cultural</strong> (~1,21M hồ sơ), <strong>Medical Note</strong> (~577K ID &amp; 12.428 lịch khám), <strong>IIJ MailSaaS</strong> (13 ISP / 309.342 email+MK), <strong>Tabechoku</strong> (dump DB, đóng web), <strong>JERA</strong> &amp; <strong>Takuma</strong> (Fireworks AI).", ja: "<strong>NHKカルチャー</strong>（約121万人）、<strong>メディカルノート</strong>（約57.7万ID・予約12,428件）、<strong>IIJ MailSaaS</strong>（13 ISP・30.9万件）、<strong>食べチョク</strong>（DB流出・停止）、<strong>JERA</strong>・<strong>タクマ</strong>（Fireworks AI）。"}
-    - sev: crit
-      label: {vi: "Cloud &amp; Dev", ja: "クラウド・開発"}
-      text: {vi: "<strong>easyDNS</strong> (~100K user &amp; ~600 AWS key khách hàng bị lạm dụng), <strong>USAF Cloud One</strong> (control plane đa đám mây), <strong>3.501 HF Spaces + 1.559 GitHub repo</strong> phát tán ClickFix infostealer.", ja: "<strong>easyDNS</strong>（約10万人・顧客 AWS 鍵約600件悪用）、<strong>米空軍 Cloud One</strong>（マルチクラウド制御基盤）、<strong>HF 3,501件＋GitHub 1,559件</strong>の ClickFix マルウェア。"}
-    - sev: high
-      label: {vi: "Tấn công AI", ja: "AI 悪用攻撃"}
-      text: {vi: "<strong>UK DWP</strong>, <strong>Canada NEXCOL</strong> (125K tài liệu) &amp; <strong>College Board</strong> chịu tấn công tự động bằng AI vào cổng xác thực/portal.", ja: "<strong>英 DWP</strong>・<strong>加 NEXCOL</strong>（12.5万文書）・<strong>College Board</strong> が AI 活用の認証・窓口攻撃で停止。"}
 
 # disclosed: 2026-11-30
 - id: vite-cve-2026-140097
