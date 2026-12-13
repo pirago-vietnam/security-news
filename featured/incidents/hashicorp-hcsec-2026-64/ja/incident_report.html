@@ -9,11 +9,11 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 ---
 <div class="report-header">
   <h1>HashiCorp インシデント（HCSEC-2026-64）- GitHub 12リポジトリ CI/CD 侵害と HCP Terraform 停止</h1>
-  <p class="sub">発生・公開日：<strong>2026-12-07</strong>（CI 侵入は <strong>2026-12-05</strong>）· <strong>2026-12-09</strong> 時点 · 出典：HashiCorp（HCSEC-2026-64）、HashiCorp Status、Aikido Security、StepSecurity、SafeDep · 状況：<strong>HCP Terraform を封じ込めのため一時停止、公開バイナリおよび Self-Hosted 製品は影響なしと確認</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月 月次レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">発生・公開日：<strong>2026-12-07</strong>（CI 侵入は <strong>2026-12-05</strong>）· <strong>2026-12-11</strong> 更新（12-13 確認時点）· 出典：HashiCorp（HCSEC-2026-64）、HashiCorp Status、Aikido Security、StepSecurity、SafeDep · 状況：<strong>HCP Terraform および HCP Waypoint は復旧に向けたセキュリティ強化のため停止継続、影響を受けた一部顧客へ個別通知済み、公開バイナリと Self-Hosted 製品は影響なし</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月 月次レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月5日</strong>、攻撃者が <strong>HashiCorp</strong> の GitHub 自動化ボット2アカウントを侵害し、<strong>公開12リポジトリ</strong>（Vault、Terraform プロバイダ、Packer、Consul 等）から CI/CD シークレットを窃取しました。さらに <strong>12月9日</strong>には <strong>HCP Terraform（SaaS）環境内での不正アクセス</strong>が確認され、HashiCorp は封じ込めのため <strong>HCP Terraform サービスを一時停止</strong>しました。</p>
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月5日</strong>、攻撃者が <strong>HashiCorp</strong> の GitHub 自動化ボット2アカウントを侵害し、<strong>公開12リポジトリ</strong>（Vault、Terraform プロバイダ、Packer、Consul 等）から CI/CD シークレットを窃取しました。<strong>12月9日</strong>には <strong>HCP Terraform（SaaS）環境内での不正アクセス</strong>が確認されサービスを一時停止。さらに <strong>12月11日</strong>の更新で<strong>影響を受けた少数の顧客へ直接通知済み</strong>であることが公表され、復旧に向けたセキュリティ強化（hardening）のため <strong>HCP Terraform / HCP Waypoint</strong> の停止は12月13日時点でも継続しています。</p>
   <ul>
     <li><strong>公開バイナリ・Self-Hosted 製品は安全か？</strong> HashiCorp は <strong><code>main</code>／リリースブランチへの不正マージなし</strong>、署名鍵 <code>Signore1</code> の流出・不正署名の証拠なし、<code>releases.hashicorp.com</code> および Terraform Registry 公開物の完全性を確認済みとしています。また <strong>Vault/Terraform Self Hosted、Packer、Boundary、Consul、Nomad</strong> は HCP Terraform 事案の対象外です。</li>
     <li><strong>今すぐやること：</strong> Terraform/Vault/プロバイダの自動更新を一時停止し、ロックファイル固定（<code>-lockfile=readonly</code>）および GitHub Actions のコミット SHA 固定を実施。公式 IoC 5件を監査し、HCP Terraform 利用案件は <code>status.hashicorp.com</code> を監視してください。</li>
@@ -23,7 +23,7 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 <div class="kpi-grid">
   <div class="kpi-card">
     <div class="kpi-num crit">HCP Terraform</div>
-    <div class="kpi-label">SaaS 環境への不正アクセス判明を受けサービスを一時停止（12/9）</div>
+    <div class="kpi-label">12/9〜13 停止継続（hardening 中）；一部顧客へ影響通知済み（12/11）</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num high">12 Repo / 7波</div>
@@ -42,7 +42,7 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 <nav class="an-nav" aria-label="目次">
   <a href="#summary">1. 概要・影響範囲</a>
   <a href="#root-cause">2. 侵入手法とエスカレーション</a>
-  <a href="#timeline">3. タイムライン（12/5-9）</a>
+  <a href="#timeline">3. タイムライン（12/5-11）</a>
   <a href="#iocs">4. 侵害指標（IoC）</a>
   <a href="#recommendations">5. 利用企業向け対策</a>
   <a href="#sources">6. 参考情報</a>
@@ -52,9 +52,9 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 <h2 id="summary">1. 概要・影響範囲</h2>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>対象コンポーネント / サービス</th><th>状況（12/9時点）</th><th>影響範囲の詳細</th></tr></thead>
+  <thead><tr><th>対象コンポーネント / サービス</th><th>状況（12/11-13時点）</th><th>影響範囲の詳細</th></tr></thead>
   <tbody>
-    <tr><td><strong>HCP Terraform（SaaS）</strong></td><td><span class="badge crit">サービス一時停止</span></td><td>12月9日に HCP Terraform 環境内での不正アクセスを公表し、封じ込め措置としてサービスを一時停止（インシデント <code>01M9DS6RZCX399J3JDHHHVJ65W</code>）。</td></tr>
+    <tr><td><strong>HCP Terraform・HCP Waypoint（SaaS）</strong></td><td><span class="badge crit">停止継続中</span></td><td>12月9日に不正アクセスを公表し封じ込めのため停止（インシデント <code>01M9DS6RZCX399J3JDHHHVJ65W</code>）。12月11日更新で<strong>影響を受けた少数の顧客へ個別通知済み</strong>と発表し、復旧に向けたセキュリティ強化のため停止を継続（Status Page では <code>HCP Waypoint</code> も停止対象）。</td></tr>
     <tr><td><strong>公開 GitHub 12リポジトリ</strong></td><td><span class="badge high">CI シークレット流出</span></td><td><code>vault</code>、<code>consul</code>、<code>packer</code>、<code>enos</code>、<code>go-discover</code>、<code>hcp</code>、<code>dev-portal</code>（12/9時点で404）、および Terraform プロバイダ5種（<code>aws</code>、<code>google</code>、<code>google-beta</code>、<code>azurerm</code>、<code>hcp</code>）。</td></tr>
     <tr><td><strong>窃取された CI 認証情報</strong></td><td><span class="badge high">ログ・Artifact 経由で露出</span></td><td>AWS/Azure/GCP テスト鍵、Artifactory、Vercel/CloudIDP、GitHub App/PAT、OIDC JWT、Signore/Registry 同期関連変数（ローテーション実施中）。</td></tr>
     <tr><td><strong>公開バイナリ・プロバイダ</strong></td><td><span class="badge low">完全性を確認</span></td><td>デフォルト／リリースブランチへの不正コード混入なし。<code>Signore1</code> 署名鍵の流出や 12/4-8 の不正署名も未確認。<code>releases.hashicorp.com</code> および公式 Registry 公開物は正常。</td></tr>
@@ -115,7 +115,7 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 </section>
 
 <section class="an-sec">
-<h2 id="timeline">3. タイムライン（2026年12月5日〜9日）</h2>
+<h2 id="timeline">3. タイムライン（2026年12月5日〜11日）</h2>
 <div class="table-wrap">
 <table>
   <thead><tr><th>日時（UTC）</th><th>主な出来事</th><th>情報源</th></tr></thead>
@@ -123,8 +123,9 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
     <tr><td><strong>12/5 · 13:59-16:49</strong></td><td>第1〜6波：<code>hc-github-team-secure-vault-core</code> が <code>vault</code>、<code>consul</code>、<code>enos</code>、<code>go-discover</code>、<code>hcp</code> および Terraform プロバイダ5種へ <code>probe-*</code> ブランチ・PR を投入し、AWS/Azure/Artifactory/Signore/Registry 関連シークレットを窃取。</td><td><span class="badge med">Aikido / StepSecurity / SafeDep</span></td></tr>
     <tr><td><strong>12/5 · 18:47-19:54</strong></td><td>第7波：<code>hashibot-web</code> が <code>dev-portal</code> の Vercel プレビュー経由でシークレットを抽出し、<code>hashicorp/packer</code> の公開ログに AWS テスト鍵4件を hex 形式で出力。</td><td><span class="badge med">StepSecurity / SafeDep</span></td></tr>
     <tr><td><strong>12/7 · 18:51</strong></td><td>Aikido・StepSecurity・SafeDep が詳細を公開。HashiCorp は公式アドバイザリ <strong>HCSEC-2026-64</strong> を発行し、不正 CI 活動の確認・新規リリース制限・公式 IoC 5件を公表。</td><td><span class="badge low">HashiCorp（HCSEC-2026-64）</span></td></tr>
-    <tr><td><strong>12/8</strong></td><td>残存攻撃ブランチを削除し <strong>HCSEC-2026-64</strong> を更新：<code>Signore1</code> 署名鍵の流出・12/4-8 の不正署名証拠なし、<code>main</code>/リリースブランチおよび Vault バイナリの完全性を確認。</td><td><span class="badge low">HashiCorp</span></td></tr>
-    <tr><td><strong>12/9 · ~16:11</strong></td><td><strong>HCSEC-2026-64</strong> 更新およびステータス障害 <code>01M9DS6RZCX399J3JDHHHVJ65W</code> を公開：<strong>HCP Terraform 環境内での不正アクセス</strong>を公表し、封じ込めのため <strong>HCP Terraform サービスを一時停止</strong>。公式バイナリと Self-Hosted 製品の完全性を再確認。</td><td><span class="badge crit">HashiCorp Status / HCSEC-2026-64</span></td></tr>
+    <tr><td><strong>12/8 · 21:49</strong></td><td>残存攻撃ブランチを削除し <strong>HCSEC-2026-64</strong> を更新：<code>Signore1</code> 署名鍵の流出・12/4-8 の不正署名証拠なし、<code>main</code>/リリースブランチおよび Vault バイナリの完全性を確認。</td><td><span class="badge low">HashiCorp</span></td></tr>
+    <tr><td><strong>12/9 · 16:13</strong></td><td><strong>HCSEC-2026-64</strong> 更新およびステータス障害 <code>01M9DS6RZCX399J3JDHHHVJ65W</code> を公開：<strong>HCP Terraform 環境内での不正アクセス</strong>を公表し、封じ込めのため <strong>HCP Terraform サービスを一時停止</strong>。公式バイナリと Self-Hosted 製品の完全性を再確認。</td><td><span class="badge crit">HashiCorp Status / HCSEC-2026-64</span></td></tr>
+    <tr><td><strong>12/11 · 18:25 &amp; 20:33</strong></td><td><strong>HCSEC-2026-64</strong>（18:25 UTC）および Status Page（20:33 UTC）を更新：<strong>影響を受けた少数の顧客へ直接通知済み</strong>と公表。復旧に向けたセキュリティ強化（hardening）のため、<strong>HCP Terraform・HCP Waypoint</strong> のサービス停止を継続（12/13時点でも Full Outage）。</td><td><span class="badge crit">HashiCorp Status / HCSEC-2026-64</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -236,7 +237,7 @@ terraform providers mirror -platform=linux_amd64 ./tf-mirror</code></pre>
 
 <h3>5.3. Vault・Consul・Packer・Nomad・Boundary（Self-Hosted）および他 HCP サービス利用企業</h3>
 <ul>
-  <li><strong>影響範囲：</strong>Self-Hosted / オンプレミス製品（Vault、Terraform Self Hosted、Packer、Boundary、Consul、Nomad）は HCP Terraform 事案の<strong>対象外</strong>です。12/9 時点の <code>status.hashicorp.com</code> では <strong>HCP Vault Dedicated・HCP Packer・HCP Consul Dedicated・HCP Boundary</strong> 等も正常稼働しています。</li>
+  <li><strong>影響範囲：</strong>Self-Hosted / オンプレミス製品（Vault、Terraform Self Hosted、Packer、Boundary、Consul、Nomad）は HCP Terraform 事案の<strong>対象外</strong>です。12/11-13 時点の <code>status.hashicorp.com</code> では、インシデント <code>01M9DS6RZCX399J3JDHHHVJ65W</code> により <strong>HCP Terraform</strong> と <strong>HCP Waypoint</strong> が停止中である一方、<strong>HCP Packer・HCP Consul Dedicated・HCP Boundary</strong> 等は正常稼働しています（HCP Vault Dedicated および HCP Infragraph では 12/11 に別件の一時的な機能低下が発生）。</li>
   <li><strong>アップグレード凍結とイメージ Digest 固定：</strong>12/5 以前の安定版（例：<code>Vault v2.2.2</code>、<code>Consul v2.1.1</code>）を維持し、コンテナは <code>:latest</code> を避け不変の <code>@sha256:...</code> で固定する。</li>
   <li><strong><code>developer.hashicorp.com</code> のインストール手順に注意：</strong>12/5 に <code>hashicorp/dev-portal</code> の <code>VERCEL_API_TOKEN</code> が窃取されたため、コマンドやチェックサムは独立した経路で再確認する。</li>
   <li><strong>公式バイナリの PGP 署名・SHA256 検証：</strong>新規取得が必要な場合は <code>releases.hashicorp.com</code> から入手し、HashiCorp PGP 鍵（Key ID <code>34365D9472D7468F</code>、Fingerprint <code>C874 011F 0AB4 0511 0D02 1055 3436 5D94 72D7 468F</code>）で検証する。
@@ -293,8 +294,8 @@ timestamp &gt;= "2026-12-05T00:00:00Z" AND (
 <section class="an-sec">
 <h2 id="sources">6. 参考情報</h2>
 <ul>
-  <li><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844" target="_blank" rel="noopener noreferrer">HashiCorp 公式アドバイザリ - HCSEC-2026-64（2026年12月7日公開、12月8日・9日更新）</a></li>
-  <li><a href="https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W" target="_blank" rel="noopener noreferrer">HashiCorp Services Status - HCP Terraform サービス一時停止（2026年12月9日）</a></li>
+  <li><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844" target="_blank" rel="noopener noreferrer">HashiCorp 公式アドバイザリ - HCSEC-2026-64（2026年12月7日公開、12月8日・9日・11日更新）</a></li>
+  <li><a href="https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W" target="_blank" rel="noopener noreferrer">HashiCorp Services Status - HCP Terraform・HCP Waypoint サービス一時停止（2026年12月9日、12月11日更新）</a></li>
   <li><a href="https://developer.hashicorp.com/well-architected-framework/verify-hashicorp-binary" target="_blank" rel="noopener noreferrer">HashiCorp 公式ドキュメント - バイナリ署名検証（PGP &amp; SHA256SUMS）</a> / <a href="https://developer.hashicorp.com/terraform/language/files/dependency-lock" target="_blank" rel="noopener noreferrer">Dependency Lock File（.terraform.lock.hcl）</a></li>
   <li><a href="https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk" target="_blank" rel="noopener noreferrer">Aikido Security - Stolen HashiCorp Release Keys Put Users at Risk（12月7日、12月9日更新）</a></li>
   <li><a href="https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline" target="_blank" rel="noopener noreferrer">StepSecurity - HashiCorp CI Bot Compromise Timeline（12月7日、12月9日更新）</a></li>

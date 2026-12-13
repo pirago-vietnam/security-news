@@ -243,12 +243,12 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Sự cố HashiCorp (HCSEC-2026-64)", ja: "HashiCorp インシデント"}
   title: {vi: "HashiCorp (HCSEC-2026-64) - Xâm nhập CI/CD trên 12 repo GitHub & tạm ngưng HCP Terraform", ja: "HashiCorp（HCSEC-2026-64）- GitHub 12リポジトリ CI/CD 侵害と HCP Terraform 停止"}
-  date: {vi: "Công bố 2026-12-07 (CI 05/12) · Cập nhật 2026-12-09 · Tạm ngưng HCP Terraform SaaS", ja: "2026年12月7日公開（CI侵入12/5）· 12月9日更新 · HCP Terraform 一時停止"}
+  date: {vi: "Công bố 2026-12-07 (CI 05/12) · Cập nhật 2026-12-11 · HCP Terraform tiếp tục tạm ngưng", ja: "2026年12月7日公開（CI侵入12/5）· 12月11日更新 · HCP Terraform 停止継続"}
   link: {vi: "Xem báo cáo sự cố & IoC →", ja: "インシデント詳細・IoC を見る →"}
   items:
     - sev: crit
-      label: {vi: "Leo thang (09/12)", ja: "拡大（12/9）"}
-      text: {vi: "HashiCorp xác nhận <strong>truy cập trái phép trong môi trường HCP Terraform</strong> và <strong>tạm ngưng dịch vụ SaaS</strong> để cô lập (incident <code>01M9DS6RZCX399J3JDHHHVJ65W</code>).", ja: "<strong>HCP Terraform 環境内の不正アクセス</strong>を確認し、封じ込めのため <strong>SaaS サービスを一時停止</strong>（<code>01M9DS6RZCX399J3JDHHHVJ65W</code>）。"}
+      label: {vi: "Cập nhật (09-11/12)", ja: "更新（12/9-11）"}
+      text: {vi: "HashiCorp xác nhận <strong>truy cập trái phép trong HCP Terraform</strong>, tạm ngưng dịch vụ (kèm <strong>HCP Waypoint</strong>) từ 09/12 (<code>01M9DS6RZCX399J3JDHHHVJ65W</code>). Cập nhật 11/12: <strong>một nhóm nhỏ khách hàng bị ảnh hưởng đã được thông báo trực tiếp</strong>; dịch vụ vẫn đóng để tăng cường bảo mật chuẩn bị khôi phục.", ja: "<strong>HCP Terraform 環境内の不正アクセス</strong>を確認し 12/9 より停止（<code>HCP Waypoint</code> 含む・<code>01M9DS6RZCX399J3JDHHHVJ65W</code>）。12/11 更新で<strong>影響を受けた少数の顧客へ通知済み</strong>と公表、復旧に向け停止継続。"}
     - sev: high
       label: {vi: "Nguồn gốc CI", ja: "CI 侵害"}
       text: {vi: "2 bot GitHub (<code>hc-github-team-secure-vault-core</code>, <code>hashibot-web</code>) bị chiếm quyền ngày 05/12, đẩy 7 đợt workflow/PR lấy secret trên <strong>12 repo công khai</strong>.", ja: "12/5 に GitHub ボット2件が侵害され、<strong>公開12リポジトリ</strong>で計7波のシークレット窃取を実施。"}
