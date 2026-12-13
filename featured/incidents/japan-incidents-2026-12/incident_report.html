@@ -1,51 +1,51 @@
 ---
 layout: default
-title: "Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas và nền tảng vay NTT DATA"
-description: "Tổng hợp theo thông cáo chính thức ngày 02/12/2026: nền tảng vay số NTT DATA cho Kyoto Bank (10.638 người và 26 ảnh giấy tờ tùy thân, tạm ngừng từ 30/11) và website 109 Cinemas của Tokyu Recreation (tối đa 91.364 hồ sơ chiến dịch web, tạm ngừng web và bán vé từ 01/12)."
+title: "Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas, NTT DATA và Trung tâm Tín dụng Ngân hàng"
+description: "Tổng hợp theo thông cáo chính thức cập nhật đến 13/12/2026: 109 Cinemas (~1,7 triệu hội viên, ~15.000 người đã hủy & 91.364 hồ sơ chiến dịch, mở lại rạp và bán vé online từ 11/12), nền tảng vay NTT DATA / Kyoto Bank (10.638 người & 26 ảnh KYC) và Trung tâm thông tin tín dụng Zenginkyo (~124.000 người, công bố 10/12)."
 image: "/featured/incidents/japan-incidents-2026-12/japan-incidents-2026-12-og.png"
 category: "Sự cố an ninh"
 redirect_from:
   - /featured/incidents/global-japan-breach-wave-2026-12/incident_report/
 ---
 <div class="report-header">
-  <h1>Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas và nền tảng vay NTT DATA</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>2026-12-02</strong> · Trạng thái theo nguồn chính thức tính đến <strong>2026-12-02</strong> · Nguồn: thông cáo chính thức của NTT DATA và Tokyu Recreation · Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">INCIDENTS · JAPAN</span></p>
+  <h1>Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas, NTT DATA và Trung tâm Tín dụng Ngân hàng</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-02</strong> · Cập nhật đến <strong>2026-12-13</strong> · Nguồn: thông cáo chính thức của NTT DATA, Tokyu Recreation (109 Cinemas) và Hiệp hội Ngân hàng Nhật Bản (Zenginkyo) · Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">INCIDENTS · JAPAN</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>02/12/2026</strong>, hai tổ chức tại Nhật Bản cùng công bố hai sự cố <strong>truy cập trái phép độc lập</strong> ảnh hưởng đến dữ liệu cá nhân và buộc phải tạm ngừng dịch vụ web.</p>
+  <p><strong>TL;DR (dễ hiểu):</strong> Đầu tháng <strong>12/2026</strong>, ba tổ chức lớn tại Nhật Bản ghi nhận các sự cố <strong>truy cập trái phép độc lập</strong> ảnh hưởng đến dữ liệu cá nhân và buộc phải tạm ngừng dịch vụ trực tuyến.</p>
   <ul>
-    <li><strong><a href="{{ '/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTT DATA (nền tảng vay số cho Kyoto Bank)</a>:</strong> Phát hiện truy cập đáng ngờ ngày 30/11 và ngắt kết nối ngay trong ngày; xác nhận rò rỉ dữ liệu hồ sơ của <strong>10.638 người</strong> và ảnh giấy tờ tùy thân của <strong>26 người</strong>. Các ngân hàng khác dùng chung nền tảng cũng tạm ngừng dịch vụ để phòng ngừa và kiểm tra an toàn (chưa ghi nhận rò rỉ tại các ngân hàng này tính đến 02/12).</li>
-    <li><strong><a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109 Cinemas (Tokyu Recreation)</a>:</strong> Phát hiện xâm nhập trang thông tin phim rạng sáng 01/12, đến chiều tối cùng ngày tạm ngừng toàn bộ dịch vụ web gồm cả trang bán vé để điều tra. Có nguy cơ rò rỉ tối đa <strong>91.364 hồ sơ</strong> khách hàng tham gia một số chiến dịch web giai đoạn 03/08/2014 - 22/02/2024; <strong>không bao gồm thông tin thẻ tín dụng</strong>.</li>
-    <li><strong>Lưu ý quan trọng:</strong> Đây là <strong>hai sự cố riêng biệt</strong> công bố cùng ngày 02/12/2026; các thông cáo chính thức không nêu mối liên hệ hay nguyên nhân chung nào giữa hai vụ việc.</li>
-    <li><strong>Hiện trạng (tính đến 02/12/2026):</strong> Cả hai dịch vụ đều đang tạm ngừng và tiếp tục điều tra nguyên nhân chi tiết; chưa có xác nhận lạm dụng dữ liệu (NTT DATA xác nhận chưa thấy lạm dụng tính đến 02/12).</li>
-    <li><strong>Cần làm gì?</strong> Khách hàng cảnh giác email, SMS và cuộc gọi giả mạo; đội ngũ kỹ thuật và PM rà soát dữ liệu chiến dịch cũ, cô lập tệp KYC và chuẩn bị phương án tạm ngừng nhanh với nền tảng dùng chung.</li>
+    <li><strong><a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109 Cinemas (Tokyu Recreation)</a>:</strong> Phát hiện xâm nhập rạng sáng 01/12 và đóng toàn bộ web chiều tối cùng ngày. Theo thông cáo số 2 (05/12) và số 3 (10/12), phạm vi nguy cơ rò rỉ gồm <strong>~1,7 triệu hội viên Cinema Point</strong> (kèm lịch sử xem phim), <strong>~15.000 người đã hủy hội viên</strong> và tối đa <strong>91.364 hồ sơ chiến dịch web</strong> (2014 - 2024); <strong>không bao gồm thẻ tín dụng</strong>. Sau khi đóng cửa tạm thời toàn bộ 19 rạp (08 - 09/12), các rạp và hệ thống bán vé trực tuyến đã <strong>mở lại từ 11/12</strong>.</li>
+    <li><strong><a href="{{ '/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTT DATA (nền tảng vay số cho Kyoto Bank)</a>:</strong> Phát hiện truy cập đáng ngờ ngày 30/11 và ngắt kết nối ngay trong ngày; công bố ngày 02/12 xác nhận rò rỉ dữ liệu của <strong>10.638 người</strong> và ảnh giấy tờ tùy thân của <strong>26 người</strong>. 7 ngân hàng khác dùng chung nền tảng cũng tạm ngừng phòng ngừa (chưa ghi nhận rò rỉ tại các ngân hàng này); chưa có lịch mở lại chính thức tính đến 13/12.</li>
+    <li><strong><a href="{{ '/featured/incidents/zenginkyo-dec-2026/incident_report/' | relative_url }}">Trung tâm thông tin tín dụng ngân hàng (Zenginkyo, công bố 10/12)</a>:</strong> Phát hiện truy cập trái phép ngày 09/12 vào hệ thống web khai báo và công bố thông tin tín dụng (tách biệt với hệ thống chính và hệ thống thanh toán liên ngân hàng Zengin). Khoảng <strong>124.000 người</strong> nộp yêu cầu từ 14/09/2026 có nguy cơ bị ảnh hưởng, gồm khoảng <strong>8.000 báo cáo thông tin vay</strong> và một số ảnh giấy tờ xác minh.</li>
+    <li><strong>Lưu ý quan trọng:</strong> Đây là <strong>ba sự cố riêng biệt</strong>; các thông cáo chính thức không nêu mối liên hệ hay nguyên nhân kỹ thuật chung giữa các vụ việc.</li>
+    <li><strong>Cần làm gì?</strong> Hội viên 109 Cinemas nên đổi mật khẩu khi đăng nhập lại (và đổi ở dịch vụ khác nếu dùng chung); người liên quan các vụ việc cần cảnh giác email, SMS, cuộc gọi giả mạo.</li>
   </ul>
 </blockquote>
 
 <div class="kpi-grid">
   <div class="kpi-card">
-    <div class="kpi-num high">91.364</div>
-    <div class="kpi-label">109 Cinemas: tối đa hồ sơ chiến dịch web (2014 - 2024) có nguy cơ rò rỉ (tính đến 02/12)</div>
+    <div class="kpi-num crit">~1,7 triệu</div>
+    <div class="kpi-label">109 Cinemas: hội viên Cinema Point (+ ~15.000 đã hủy &amp; 91.364 chiến dịch) có nguy cơ lộ (10/12)</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num crit">10.638</div>
-    <div class="kpi-label">NTT DATA / Kyoto Bank: người nộp vay bị xác nhận rò rỉ thông tin cá nhân</div>
+    <div class="kpi-num high">~124.000</div>
+    <div class="kpi-label">Zenginkyo (10/12): người dùng cổng web tín dụng có nguy cơ ảnh hưởng (~8.000 báo cáo vay)</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num crit">26 người</div>
-    <div class="kpi-label">NTT DATA / Kyoto Bank: rò rỉ ảnh giấy tờ tùy thân (bằng lái, My Number, chứng nhận BHYT)</div>
+    <div class="kpi-num crit">10.638 / 26</div>
+    <div class="kpi-label">NTT DATA / Kyoto Bank: 10.638 người lộ hồ sơ vay &amp; 26 người lộ ảnh giấy tờ KYC</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num">Tạm ngừng</div>
-    <div class="kpi-label">Tính đến 02/12/2026: cả hai dịch vụ đều đang tạm ngừng để điều tra &amp; xác minh an toàn</div>
+    <div class="kpi-num">Mở lại 1 phần</div>
+    <div class="kpi-label">109 Cinemas mở lại rạp &amp; vé online (11/12); NTT DATA &amp; cổng web Zenginkyo vẫn tạm ngừng</div>
   </div>
 </div>
 
 <nav class="an-nav" aria-label="Mục lục">
-  <a href="#credit-center">Cập nhật 10/12</a>
   <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
   <a href="#details">2. Chi tiết từng sự cố</a>
+  <a href="#credit-center">2.3. Zenginkyo (10/12)</a>
   <a href="#timeline">3. Diễn biến độc lập</a>
   <a href="#secondary-risk">4. Rủi ro thứ cấp &amp; Liên kết</a>
   <a href="#recommendations">5. Khuyến nghị thực tế</a>
@@ -53,19 +53,8 @@ redirect_from:
 </nav>
 
 <section class="an-sec">
-<h2 id="credit-center">Cập nhật 10/12: Trung tâm thông tin tín dụng ngân hàng</h2>
-<p>Hiệp hội Ngân hàng Nhật Bản thông báo phát hiện truy cập trái phép ngày 09/12 vào hệ thống trực tuyến tiếp nhận khai báo và yêu cầu công bố thông tin tín dụng, vận hành riêng với hệ thống chính. Dịch vụ trực tuyến đã được ngừng và chặn truy cập trong ngày 09/12; tình trạng này được nêu trong thông cáo ngày 10/12.</p>
-<ul>
-  <li><strong>Phạm vi có nguy cơ:</strong> khoảng 124.000 người nộp yêu cầu từ 14/09/2026, gồm khoảng 112.000 khai báo và 12.000 yêu cầu công bố thông tin. Đây là số người có nguy cơ bị ảnh hưởng, không phải số đã xác nhận rò rỉ.</li>
-  <li><strong>Thông tin nhạy cảm:</strong> khoảng 8.000 người có nguy cơ lộ báo cáo thông tin vay; một số ảnh giấy tờ xác minh cũng có thể bị ảnh hưởng. Số lượng ảnh vẫn đang điều tra.</li>
-  <li><strong>Hành động:</strong> theo dõi thông báo chính thức, thận trọng với cuộc gọi và tin nhắn giả mạo; người cần khai báo khẩn có thể xem hướng dẫn gửi qua bưu điện trong thông cáo.</li>
-</ul>
-<p>Nguồn: <a href="https://www.zenginkyo.or.jp/news/2026/n121001/" target="_blank" rel="noopener noreferrer">Hiệp hội Ngân hàng Nhật Bản, 10/12/2026</a>. Thông tin và trạng thái trong mục này tính đến ngày công bố.</p>
-</section>
-
-<section class="an-sec">
-<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng (tính đến 02/12/2026)</h2>
-<p>Các mục từ đây trở xuống tổng hợp thông tin đã được xác minh từ <strong>hai thông cáo chính thức công bố ngày 02/12/2026</strong>. Mọi trạng thái dịch vụ và số liệu dưới đây phản ánh mốc thời điểm công bố <strong>02/12/2026</strong>; để theo dõi các cập nhật chi tiết hơn sau mốc này, xem các bài báo cáo riêng ở <a href="#secondary-risk">Mục 4</a>.</p>
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng (cập nhật đến 13/12/2026)</h2>
+<p>Bảng dưới đây tổng hợp số liệu và trạng thái dịch vụ mới nhất từ thông cáo chính thức của ba tổ chức tính đến ngày <strong>13/12/2026</strong>.</p>
 
 <div class="table-wrap">
 <table>
@@ -73,22 +62,28 @@ redirect_from:
     <tr>
       <th>Sự cố (độc lập)</th>
       <th>Hệ thống bị ảnh hưởng</th>
-      <th>Quy mô &amp; Dữ liệu (tính đến 02/12/2026)</th>
-      <th>Trạng thái dịch vụ (tính đến 02/12/2026)</th>
+      <th>Quy mô &amp; Dữ liệu (cập nhật đến 13/12/2026)</th>
+      <th>Trạng thái dịch vụ (tính đến 13/12/2026)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong><a href="{{ '/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTT DATA / Kyoto Bank</a></strong><br><span class="badge crit">Công bố 02/12</span></td>
-      <td>Website đăng ký vay cá nhân trên <strong>Loan Digital Platform</strong> do NTT DATA cung cấp cho Kyoto Bank</td>
-      <td><strong>Xác nhận rò rỉ:</strong> <strong>10.638 người</strong> (họ tên, địa chỉ, SĐT, thông tin đăng ký vay; trường dữ liệu khác nhau theo từng người) và <strong>26 người</strong> (ảnh bằng lái xe, thẻ My Number, giấy xác nhận tư cách bảo hiểm y tế)</td>
-      <td>Đã chặn truy cập ngoài và <strong>tạm ngừng từ 30/11</strong>. Các ngân hàng khác dùng chung nền tảng cũng tạm ngừng phòng ngừa (chưa ghi nhận rò rỉ tại các ngân hàng khác).</td>
+      <td><strong><a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109 Cinemas / Tokyu Recreation</a></strong><br><span class="badge high">02/12 - 11/12</span></td>
+      <td>Website chính thức 109 Cinemas (trang phim, trang bán vé, dữ liệu hội viên &amp; form chiến dịch cũ)</td>
+      <td><strong>Nguy cơ rò rỉ:</strong> ~<strong>1,7 triệu</strong> hội viên Cinema Point (kèm lịch sử xem phim; nhiều trường mã hóa), ~<strong>15.000</strong> người đã hủy hội viên (mã hóa) và tối đa <strong>91.364</strong> hồ sơ chiến dịch web (2014 - 2024). <strong>Không bao gồm thẻ tín dụng.</strong></td>
+      <td>Đã tạm ngừng toàn bộ web từ tối 01/12 và đóng cửa 19 rạp (08 - 09/12). <strong>Đã mở lại toàn bộ 19 rạp và bán vé online từ 11/12</strong> (lịch bán thường từ suất chiếu 14/12).</td>
     </tr>
     <tr>
-      <td><strong><a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109 Cinemas / Tokyu Recreation</a></strong><br><span class="badge high">Công bố 02/12</span></td>
-      <td>Hệ thống liên quan website chính thức 109 Cinemas (trang thông tin phim và trang bán vé)</td>
-      <td><strong>Có nguy cơ rò rỉ tối đa 91.364 hồ sơ</strong> (khách hàng tham gia một số chiến dịch web từ 03/08/2014 đến 22/02/2024): họ tên, email, SĐT, địa chỉ, nghề nghiệp, tuổi, mã hội viên Cinema Point. <strong>Không bao gồm thẻ tín dụng.</strong></td>
-      <td>Tạm ngừng trang thông tin phim rạng sáng 01/12; <strong>tạm ngừng toàn bộ dịch vụ web gồm cả trang bán vé từ chiều tối 01/12</strong> để điều tra tác động.</td>
+      <td><strong><a href="{{ '/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTT DATA / Kyoto Bank</a></strong><br><span class="badge crit">Công bố 02/12</span></td>
+      <td>Website đăng ký vay cá nhân trên <strong>Loan Digital Platform (LDPf)</strong> do NTT DATA cung cấp</td>
+      <td><strong>Xác nhận rò rỉ:</strong> <strong>10.638 người</strong> tại Kyoto Bank (họ tên, địa chỉ, SĐT, thông tin đơn vay) và <strong>26 người</strong> (ảnh bằng lái xe, thẻ My Number, giấy xác nhận tư cách BHYT).</td>
+      <td>Đã chặn truy cập ngoài và <strong>tạm ngừng từ 30/11</strong>. 7 ngân hàng khác dùng chung LDPf cũng tạm ngừng phòng ngừa (chưa ghi nhận rò rỉ). Chưa có thông báo mở lại tính đến 13/12.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="{{ '/featured/incidents/zenginkyo-dec-2026/incident_report/' | relative_url }}">Trung tâm Tín dụng Ngân hàng (Zenginkyo)</a></strong><br><span class="badge high">Công bố 10/12</span></td>
+      <td>Hệ thống web tiếp nhận khai báo &amp; yêu cầu công bố thông tin tín dụng (tách biệt hệ thống chính)</td>
+      <td><strong>Nguy cơ rò rỉ:</strong> ~<strong>124.000 người</strong> nộp từ 14/09/2026 (~112.000 khai báo, ~12.000 công bố), gồm ~<strong>8.000 báo cáo thông tin vay</strong> và một số ảnh giấy tờ xác minh (đang kiểm đếm).</td>
+      <td>Đã chặn truy cập và <strong>ngừng hệ thống online từ 09/12</strong> (hệ thống chính &amp; hệ thống thanh toán Zengin không bị ảnh hưởng). Khai báo bản thân chuyển sang qua bưu điện.</td>
     </tr>
   </tbody>
 </table>
@@ -96,32 +91,45 @@ redirect_from:
 </section>
 
 <section class="an-sec">
-<h2 id="details">2. Chi tiết từng sự cố theo thông cáo ngày 02/12/2026</h2>
-<p>Hai sự cố dưới đây được trình bày tách biệt hoàn toàn vì mỗi bên vận hành hạ tầng riêng và cả hai thông cáo chính thức ngày 02/12/2026 đều cho biết nguyên nhân chi tiết đang được tiếp tục điều tra.</p>
+<h2 id="details">2. Chi tiết từng sự cố theo thông cáo chính thức</h2>
+<p>Ba sự cố dưới đây được trình bày tách biệt hoàn toàn vì mỗi tổ chức vận hành hạ tầng riêng và các thông cáo chính thức đều cho biết nguyên nhân kỹ thuật chi tiết đang được tiếp tục điều tra.</p>
 
 <h3>2.1. <a href="{{ '/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTT DATA - Nền tảng Loan Digital Platform (Kyoto Bank)</a></h3>
 <ul>
-  <li><strong>Phát hiện và cô lập:</strong> Ngày <strong>30/11/2026</strong>, NTT DATA phát hiện truy cập đáng ngờ vào website đăng ký vay cá nhân dành cho khách hàng Kyoto Bank trên nền tảng <em>Loan Digital Platform</em>, sau đó xác nhận có truy cập trái phép từ bên thứ ba làm rò rỉ dữ liệu cá nhân ra ngoài. Quyền truy cập từ bên ngoài được chặn ngay trong ngày 30/11 và dịch vụ được tạm ngừng.</li>
-  <li><strong>Phạm vi dữ liệu đã xác nhận (02/12/2026):</strong> (1) <strong>10.638 người dùng</strong> (một phần người làm thủ tục trên hệ thống web) bị lộ họ tên, địa chỉ, số điện thoại và thông tin liên quan đơn vay (chi tiết trường bị lộ khác nhau theo từng người); (2) <strong>26 người dùng</strong> bị lộ tệp ảnh giấy tờ xác minh danh tính gồm bằng lái xe, thẻ My Number và giấy xác nhận tư cách bảo hiểm y tế.</li>
-  <li><strong>Tác động sang các tổ chức tài chính khác:</strong> Để ứng phó sự cố và kiểm tra độ an toàn, các ngân hàng khác đang sử dụng chung <em>Loan Digital Platform</em> cũng <strong>tạm ngừng dịch vụ mang tính phòng ngừa</strong>. Tính đến 02/12/2026, NTT DATA nêu rõ <strong>chưa xác nhận rò rỉ thông tin tại các ngân hàng khác</strong>.</li>
-  <li><strong>Tình trạng điều tra và mở lại:</strong> Nguyên nhân truy cập trái phép và diễn biến chi tiết vẫn đang được điều tra; NTT DATA chỉ quyết định mở lại dịch vụ sau khi triển khai biện pháp bảo mật cần thiết và xác nhận đầy đủ tính an toàn.</li>
+  <li><strong>Phát hiện và cô lập (30/11):</strong> NTT DATA phát hiện truy cập đáng ngờ vào website đăng ký vay cá nhân dành cho khách hàng Kyoto Bank trên nền tảng <em>Loan Digital Platform (LDPf)</em>, sau đó xác nhận có truy cập trái phép từ bên thứ ba làm rò rỉ dữ liệu cá nhân ra ngoài. Quyền truy cập từ bên ngoài được chặn ngay trong ngày 30/11 và dịch vụ được tạm ngừng.</li>
+  <li><strong>Phạm vi dữ liệu đã xác nhận (02/12):</strong> (1) <strong>10.638 người dùng</strong> (một phần người làm thủ tục trên hệ thống web) bị lộ họ tên, địa chỉ, số điện thoại và thông tin liên quan đơn vay (chi tiết trường bị lộ khác nhau theo từng người); (2) <strong>26 người dùng</strong> bị lộ tệp ảnh giấy tờ xác minh danh tính gồm bằng lái xe, thẻ My Number và giấy xác nhận tư cách bảo hiểm y tế.</li>
+  <li><strong>Tác động sang 7 ngân hàng khác:</strong> Để ứng phó sự cố và kiểm tra độ an toàn, các ngân hàng khác đang sử dụng chung <em>LDPf</em> gồm nhóm Resona (Resona Bank, Saitama Resona Bank, Kansai Mirai Bank, Minato Bank), Sanju San Bank, Ehime Bank và Hokuyo Bank cũng <strong>tạm ngừng dịch vụ mang tính phòng ngừa</strong>. Chưa ghi nhận rò rỉ thông tin tại 7 ngân hàng này.</li>
+  <li><strong>Tình trạng mở lại:</strong> NTT DATA cho biết chỉ quyết định mở lại dịch vụ sau khi triển khai biện pháp bảo mật cần thiết và xác nhận đầy đủ tính an toàn; tính đến 13/12/2026 chưa có thông báo mở lại chính thức.</li>
 </ul>
 
 <h3>2.2. <a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">Tokyu Recreation - Website chính thức 109 Cinemas</a></h3>
 <ul>
-  <li><strong>Phát hiện và mở rộng phạm vi tạm ngừng:</strong> Rạng sáng <strong>01/12/2026</strong>, Tokyu Recreation phát hiện truy cập trái phép và xâm nhập hệ thống vào <strong>trang thông tin phim</strong> thuộc website chính thức 109 Cinemas, lập tức dừng và cô lập trang này để điều tra log và bảo toàn chứng cứ. Do thời điểm đó chưa thấy ảnh hưởng lên trang bán vé nên việc bán vé vẫn tiếp tục; tuy nhiên đến <strong>chiều tối 01/12/2026</strong>, công ty đã <strong>tạm ngừng toàn bộ dịch vụ web bao gồm cả trang bán vé</strong> để kiểm tra khả năng bị ảnh hưởng.</li>
-  <li><strong>Phạm vi dữ liệu có nguy cơ rò rỉ (02/12/2026):</strong> Tối đa <strong>91.364 hồ sơ</strong> của khách hàng từng tham gia một số chiến dịch web trong giai đoạn <strong>03/08/2014 - 22/02/2024</strong>. Các trường có nguy cơ gồm họ tên, địa chỉ email, số điện thoại, địa chỉ, nghề nghiệp, tuổi và mã hội viên Cinema Point.</li>
-  <li><strong>Dữ liệu ngoài phạm vi ảnh hưởng:</strong> Thông cáo xác nhận <strong>không bao gồm thông tin thẻ tín dụng</strong>, và khách hàng tham gia chiến dịch web từ <strong>23/02/2024 trở đi</strong> hiện không có nguy cơ bị rò rỉ tính đến ngày 02/12/2026.</li>
-  <li><strong>Lưu ý biến động số liệu:</strong> Do quá trình điều tra (bao gồm cả đánh giá tác động đối với trang bán vé) vẫn đang tiếp diễn tính đến 02/12/2026, nội dung và số lượng hồ sơ bị ảnh hưởng có thể thay đổi khi có kết quả mới.</li>
+  <li><strong>Phát hiện và mở rộng điều tra (01/12 - 09/12):</strong> Rạng sáng <strong>01/12/2026</strong>, Tokyu Recreation phát hiện truy cập trái phép vào trang thông tin phim và đến chiều tối cùng ngày tạm ngừng toàn bộ dịch vụ web gồm cả trang bán vé. Để phục vụ điều tra và xác minh an toàn hệ thống, công ty đã đóng cửa tạm thời toàn bộ 19 cụm rạp trong các ngày 08 - 09/12.</li>
+  <li><strong>Phạm vi dữ liệu có nguy cơ rò rỉ (cập nhật qua thông cáo số 2 ngày 05/12 &amp; số 3 ngày 10/12):</strong>
+    <ul>
+      <li><strong>Hồ sơ hội viên Cinema Point (~1,7 triệu bản ghi):</strong> Mã hội viên, login ID, họ tên, ngày sinh, giới tính, địa chỉ, SĐT, email, mật khẩu (nhiều trường được mã hóa) và <strong>lịch sử xem phim</strong> (ngày giờ, rạp, phim - bổ sung ngày 10/12).</li>
+      <li><strong>Hồ sơ người đã hủy tư cách thành viên (~15.000 bản ghi - bổ sung 10/12):</strong> Mã hội viên, họ tên và họ tên kana (lưu dạng mã hóa; tách biệt với nhóm ~1,7 triệu hội viên trên).</li>
+      <li><strong>Hồ sơ chiến dịch web cũ (tối đa 91.364 bản ghi, giai đoạn 03/08/2014 - 22/02/2024):</strong> Mã hội viên Cinema Point, họ tên, tuổi, giới tính (bổ sung 10/12), địa chỉ, SĐT, email, nghề nghiệp. Dữ liệu chiến dịch từ 23/02/2024 trở đi chưa ghi nhận nguy cơ và hệ thống form cũ đã ngừng sử dụng vĩnh viễn.</li>
+    </ul>
+  </li>
+  <li><strong>Dữ liệu ngoài phạm vi &amp; trạng thái mở lại (10 - 11/12):</strong> Cả 3 thông cáo đều khẳng định <strong>không bao gồm thông tin thẻ tín dụng hoặc thông tin thanh toán khác</strong>. Toàn bộ 19 rạp đã mở cửa lại từ 10 - 11/12 và <strong>bán vé trực tuyến được khôi phục từ 11/12</strong> (trở lại lịch bán vé thường lệ từ các suất chiếu ngày 14/12). Hạn sử dụng điểm Cinema Point, vé và coupon sinh nhật bị ảnh hưởng được tự động gia hạn.</li>
+</ul>
+
+<h3 id="credit-center">2.3. <a href="{{ '/featured/incidents/zenginkyo-dec-2026/incident_report/' | relative_url }}">Hiệp hội Ngân hàng Nhật Bản (Zenginkyo) - Trung tâm thông tin tín dụng ngân hàng (10/12)</a></h3>
+<p>Ngày <strong>10/12/2026</strong>, Hiệp hội Ngân hàng Nhật Bản (Zenginkyo) thông báo phát hiện truy cập trái phép ngày <strong>09/12</strong> vào <strong>hệ thống trực tuyến tiếp nhận khai báo bản thân và yêu cầu công bố thông tin tín dụng</strong> của Trung tâm thông tin tín dụng cá nhân (vận hành tách biệt với hệ thống lõi của trung tâm và không ảnh hưởng tới hệ thống thanh toán liên ngân hàng Zengin). Dịch vụ trực tuyến đã bị ngừng và chặn truy cập ngay trong ngày 09/12; ngày 11/12 Hiệp hội đã họp báo xin lỗi.</p>
+<ul>
+  <li><strong>Phạm vi có nguy cơ:</strong> Khoảng <strong>124.000 người</strong> nộp yêu cầu qua internet từ <strong>14/09/2026</strong> trở đi, gồm khoảng <strong>112.000 người</strong> khai báo bản thân và <strong>12.000 người</strong> yêu cầu công bố thông tin (họ tên, địa chỉ, ngày sinh, SĐT, email, và tên/SĐT nơi làm việc nếu có nhập). Đây là số người có nguy cơ bị ảnh hưởng, chưa phải số đã xác nhận rò rỉ.</li>
+  <li><strong>Thông tin nhạy cảm:</strong> Khoảng <strong>8.000 người</strong> đã nhận báo cáo thông tin tín dụng có nguy cơ lộ lịch sử vay và trả nợ; một số ảnh giấy tờ xác minh danh tính (trường hợp đăng ký kèm tên/địa chỉ cũ) cũng có thể bị ảnh hưởng và đang được kiểm đếm.</li>
+  <li><strong>Phương án thay thế:</strong> Cổng tiếp nhận trực tuyến vẫn tạm ngừng; người cần khai báo bản thân có thể gửi hồ sơ qua đường bưu điện theo hướng dẫn trong thông cáo chính thức.</li>
 </ul>
 </section>
 
 <section class="an-sec">
-<h2 id="timeline">3. Diễn biến độc lập (30/11 - 02/12/2026)</h2>
-<p>Biểu đồ dưới đây đặt hai dòng thời gian trên hai làn tách biệt để tiện đối chiếu mốc xử lý theo các thông cáo ngày 02/12/2026 và <strong>không hàm ý có nguyên nhân kỹ thuật hay tác nhân chung</strong>.</p>
+<h2 id="timeline">3. Diễn biến độc lập (30/11 - 11/12/2026)</h2>
+<p>Biểu đồ dưới đây đặt ba dòng thời gian trên ba làn tách biệt để tiện đối chiếu mốc xử lý theo các thông cáo chính thức và <strong>không hàm ý có nguyên nhân kỹ thuật hay tác nhân chung</strong>.</p>
 
 <figure class="fig">
-<svg viewBox="0 0 740 248" role="img" aria-label="Hai dòng thời gian độc lập từ 30/11 đến 02/12/2026 của NTT DATA và 109 Cinemas">
+<svg viewBox="0 0 740 342" role="img" aria-label="Ba dòng thời gian độc lập từ 30/11 đến 11/12/2026 của NTT DATA, 109 Cinemas và Zenginkyo">
   <defs>
     <marker id="jp12-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/>
@@ -137,54 +145,78 @@ redirect_from:
   <line x1="224" y1="61" x2="262" y2="61" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
 
   <rect x="266" y="30" width="212" height="62" rx="8" class="box"/>
-  <text x="372" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">Phòng ngừa đa ngân hàng</text>
-  <text x="372" y="67" text-anchor="middle" font-size="10.5" fill="currentColor">Các ngân hàng khác dùng chung</text>
-  <text x="372" y="82" text-anchor="middle" font-size="10.5" class="mut">nền tảng tạm ngừng kiểm tra an toàn</text>
+  <text x="372" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">02/12/2026 (Thông cáo)</text>
+  <text x="372" y="67" text-anchor="middle" font-size="10.5" fill="currentColor">Xác nhận 10.638 người &amp; 26 ảnh;</text>
+  <text x="372" y="82" text-anchor="middle" font-size="10.5" class="mut">7 ngân hàng khác tạm ngừng phòng ngừa</text>
 
   <line x1="478" y1="61" x2="516" y2="61" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
 
   <rect x="520" y="30" width="208" height="62" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
-  <text x="624" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">02/12/2026 (Thông cáo)</text>
-  <text x="624" y="67" text-anchor="middle" font-size="10.5" fill="currentColor">Xác nhận 10.638 người &amp; 26 ảnh;</text>
-  <text x="624" y="82" text-anchor="middle" font-size="10.5" class="mut">đang điều tra, chưa thấy lạm dụng</text>
+  <text x="624" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">Đến 13/12/2026</text>
+  <text x="624" y="67" text-anchor="middle" font-size="10.5" fill="currentColor">Tiếp tục điều tra &amp; củng cố bảo mật;</text>
+  <text x="624" y="82" text-anchor="middle" font-size="10.5" class="mut">chưa có lịch mở lại chính thức</text>
 
-  <line x1="12" y1="114" x2="728" y2="114" stroke="var(--line)" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="12" y1="108" x2="728" y2="108" stroke="var(--line)" stroke-width="1" stroke-dasharray="5 4"/>
 
-  <text x="12" y="138" font-size="12" font-weight="700" fill="var(--high)">Sự cố B (độc lập): Tokyu Recreation - Website 109 Cinemas</text>
-  <rect x="12" y="148" width="212" height="62" rx="8" fill="none" stroke="var(--crit)" stroke-width="1.5"/>
-  <text x="118" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crit)">01/12/2026 (Rạng sáng)</text>
-  <text x="118" y="185" text-anchor="middle" font-size="10.5" fill="currentColor">Phát hiện xâm nhập trang phim;</text>
-  <text x="118" y="200" text-anchor="middle" font-size="10.5" class="mut">dừng trang phim &amp; giữ chứng cứ</text>
+  <text x="12" y="130" font-size="12" font-weight="700" fill="var(--high)">Sự cố B (độc lập): Tokyu Recreation - Website 109 Cinemas</text>
+  <rect x="12" y="140" width="212" height="62" rx="8" fill="none" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="118" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crit)">01/12 - 02/12/2026</text>
+  <text x="118" y="177" text-anchor="middle" font-size="10.5" fill="currentColor">Xâm nhập trang phim; đóng toàn bộ web;</text>
+  <text x="118" y="192" text-anchor="middle" font-size="10.5" class="mut">nguy cơ 91.364 hồ sơ chiến dịch</text>
 
-  <line x1="224" y1="179" x2="262" y2="179" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
+  <line x1="224" y1="171" x2="262" y2="171" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
 
-  <rect x="266" y="148" width="212" height="62" rx="8" class="box"/>
-  <text x="372" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">01/12/2026 (Chiều tối)</text>
-  <text x="372" y="185" text-anchor="middle" font-size="10.5" fill="currentColor">Tạm ngừng toàn bộ dịch vụ web</text>
-  <text x="372" y="200" text-anchor="middle" font-size="10.5" class="mut">gồm trang bán vé để kiểm tra tác động</text>
+  <rect x="266" y="140" width="212" height="62" rx="8" class="box"/>
+  <text x="372" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crit)">05/12 - 10/12 (Số 2 &amp; 3)</text>
+  <text x="372" y="177" text-anchor="middle" font-size="10.5" fill="currentColor">Thêm ~1,7M hội viên &amp; ~15K đã hủy;</text>
+  <text x="372" y="192" text-anchor="middle" font-size="10.5" class="mut">đóng 19 rạp (08-09/12); 0 thẻ tín dụng</text>
 
-  <line x1="478" y1="179" x2="516" y2="179" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
+  <line x1="478" y1="171" x2="516" y2="171" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
 
-  <rect x="520" y="148" width="208" height="62" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
-  <text x="624" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">02/12/2026 (Thông cáo)</text>
-  <text x="624" y="185" text-anchor="middle" font-size="10.5" fill="currentColor">Nguy cơ tối đa 91.364 hồ sơ;</text>
-  <text x="624" y="200" text-anchor="middle" font-size="10.5" class="mut">không lộ thẻ tín dụng, đang điều tra</text>
+  <rect x="520" y="140" width="208" height="62" rx="8" fill="none" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="624" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--low)">11/12/2026 (Khôi phục)</text>
+  <text x="624" y="177" text-anchor="middle" font-size="10.5" fill="currentColor">Mở lại toàn bộ 19 rạp &amp; bán vé online;</text>
+  <text x="624" y="192" text-anchor="middle" font-size="10.5" class="mut">khuyến cáo hội viên đổi mật khẩu</text>
 
-  <text x="12" y="236" font-size="11" class="mut">Hai làn riêng biệt phản ánh hai sự cố độc lập theo thông cáo 02/12/2026; không có dấu hiệu hay xác nhận về nguyên nhân chung.</text>
+  <line x1="12" y1="218" x2="728" y2="218" stroke="var(--line)" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <text x="12" y="240" font-size="12" font-weight="700" fill="var(--high)">Sự cố C (độc lập): Zenginkyo - Hệ thống web Trung tâm thông tin tín dụng</text>
+  <rect x="12" y="250" width="212" height="62" rx="8" fill="none" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="118" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crit)">09/12/2026</text>
+  <text x="118" y="287" text-anchor="middle" font-size="10.5" fill="currentColor">Phát hiện truy cập trái phép cổng web;</text>
+  <text x="118" y="302" text-anchor="middle" font-size="10.5" class="mut">chặn truy cập &amp; ngừng dịch vụ online</text>
+
+  <line x1="224" y1="281" x2="262" y2="281" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
+
+  <rect x="266" y="250" width="212" height="62" rx="8" class="box"/>
+  <text x="372" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">10/12/2026 (Thông cáo)</text>
+  <text x="372" y="287" text-anchor="middle" font-size="10.5" fill="currentColor">Nguy cơ ~124.000 người (~8.000 báo cáo);</text>
+  <text x="372" y="302" text-anchor="middle" font-size="10.5" class="mut">hệ thống lõi &amp; Zengin không bị ảnh hưởng</text>
+
+  <line x1="478" y1="281" x2="516" y2="281" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
+
+  <rect x="520" y="250" width="208" height="62" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="624" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">11/12 - 13/12/2026</text>
+  <text x="624" y="287" text-anchor="middle" font-size="10.5" fill="currentColor">Họp báo xin lỗi (11/12); điều tra số ảnh</text>
+  <text x="624" y="302" text-anchor="middle" font-size="10.5" class="mut">KYC; nhận khai báo qua bưu điện</text>
+
+  <text x="12" y="332" font-size="11" class="mut">Ba làn riêng biệt phản ánh ba sự cố độc lập theo thông cáo chính thức đến 13/12/2026; không có dấu hiệu về nguyên nhân chung.</text>
 </svg>
-<figcaption>Đối chiếu tiến độ phát hiện, cô lập và công bố của hai sự cố độc lập tính đến ngày 02/12/2026.</figcaption>
+<figcaption>Đối chiếu tiến độ phát hiện, cô lập, công bố và khôi phục của ba sự cố độc lập tính đến ngày 13/12/2026.</figcaption>
 </figure>
 </section>
 
 <section class="an-sec">
 <h2 id="secondary-risk">4. Rủi ro thứ cấp &amp; Báo cáo liên quan trên PiraGo Security News</h2>
 <ul>
-  <li><strong>Nguy cơ giả mạo (phishing / vishing / smishing):</strong> Cả hai thông cáo ngày 02/12/2026 đều cảnh báo khả năng kẻ xấu lợi dụng thông tin liên hệ bị lộ để gửi email, SMS hoặc gọi điện giả danh NTT DATA, Kyoto Bank, Tokyu Recreation hoặc 109 Cinemas.</li>
-  <li><strong>Rủi ro nhạy cảm với nhóm 26 ảnh giấy tờ KYC:</strong> Ảnh bằng lái xe, thẻ My Number và giấy xác nhận bảo hiểm y tế có thể bị lợi dụng cho các kịch bản mạo danh xác minh danh tính nếu không được theo dõi chặt.</li>
+  <li><strong>Nguy cơ giả mạo (phishing / vishing / smishing):</strong> Cả ba tổ chức đều cảnh báo kẻ xấu có thể lợi dụng thông tin liên hệ bị lộ để gửi email, SMS hoặc gọi điện giả danh NTT DATA, Kyoto Bank, 109 Cinemas / Tokyu Recreation hoặc Hiệp hội Ngân hàng Nhật Bản (Zenginkyo).</li>
+  <li><strong>Nguy cơ nhồi thông tin xác thực (credential stuffing) với hội viên 109 Cinemas:</strong> Dù mật khẩu Cinema Point được lưu dạng mã hóa, Tokyu Recreation khuyến cáo người dùng đổi mật khẩu sau khi đăng nhập lại và đổi ngay ở các dịch vụ khác nếu từng dùng mật khẩu giống hoặc tương tự.</li>
+  <li><strong>Rủi ro nhạy cảm với ảnh giấy tờ KYC &amp; hồ sơ tín dụng:</strong> Nhóm 26 ảnh giấy tờ (NTT DATA / Kyoto Bank) và các báo cáo vay / ảnh giấy tờ tại Zenginkyo có thể bị lợi dụng cho mạo danh xác minh danh tính hoặc lừa đảo tài chính.</li>
   <li><strong>Báo cáo chi tiết đã có trên hệ thống:</strong>
     <ul>
       <li><a href="{{ '/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">Báo cáo riêng: Kyoto Bank / NTT DATA - Xâm nhập nền tảng vay số LDPf</a></li>
-      <li><a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">Báo cáo riêng: 109 Cinemas / Tokyu Recreation - Đóng bán vé online &amp; nguy cơ lộ 91.364 hồ sơ</a></li>
+      <li><a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">Báo cáo riêng: 109 Cinemas / Tokyu Recreation - Đóng bán vé online &amp; nguy cơ lộ hồ sơ</a></li>
+      <li><a href="{{ '/featured/incidents/zenginkyo-dec-2026/incident_report/' | relative_url }}">Báo cáo riêng: Zenginkyo / KSC - Truy cập trái phép cổng web khai báo &amp; công bố tín dụng</a></li>
       <li><a href="{{ '/monthly/2026-12/' | relative_url }}">Bản tin an ninh tháng 12/2026</a></li>
     </ul>
   </li>
@@ -193,15 +225,15 @@ redirect_from:
 
 <section class="an-sec">
 <h2 id="recommendations">5. Khuyến nghị thực tế cho người dùng &amp; đội ngũ kỹ thuật</h2>
-<p>Dù hai sự cố độc lập và vẫn đang điều tra nguyên nhân gốc tính đến 02/12/2026, cả hai đều nêu rõ những bài học vận hành có thể áp dụng ngay cho dự án và người dùng cuối.</p>
+<p>Dù ba sự cố độc lập nhau, phạm vi tác động công bố đến 13/12/2026 cho thấy những bài học vận hành có thể áp dụng ngay cho dự án và người dùng cuối.</p>
 
 <figure class="fig">
 <svg viewBox="0 0 740 162" role="img" aria-label="Ba nhóm hành động thực tế cho người dùng, đội web và quản trị nền tảng dùng chung">
   <rect x="12" y="14" width="226" height="122" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
-  <text x="125" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Chống giả mạo thứ cấp</text>
+  <text x="125" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">1. Chống giả mạo &amp; Đổi mật khẩu</text>
   <text x="125" y="60" text-anchor="middle" font-size="10.5" fill="currentColor">Không bấm link, mở tệp đính kèm</text>
-  <text x="125" y="76" text-anchor="middle" font-size="10.5" fill="currentColor">hay cung cấp thông tin qua cuộc gọi,</text>
-  <text x="125" y="92" text-anchor="middle" font-size="10.5" fill="currentColor">SMS, email đáng ngờ mạo danh.</text>
+  <text x="125" y="76" text-anchor="middle" font-size="10.5" fill="currentColor">qua cuộc gọi, SMS, email đáng ngờ;</text>
+  <text x="125" y="92" text-anchor="middle" font-size="10.5" fill="currentColor">đổi mật khẩu nếu từng dùng chung.</text>
   <text x="125" y="114" text-anchor="middle" font-size="10" class="mut">Kiểm tra trực tiếp qua kênh chính thức</text>
 
   <rect x="257" y="14" width="226" height="122" rx="8" fill="none" stroke="var(--low)" stroke-width="1.5"/>
@@ -216,15 +248,15 @@ redirect_from:
   <text x="615" y="60" text-anchor="middle" font-size="10.5" fill="currentColor">Tách trang nội dung công khai khỏi</text>
   <text x="615" y="76" text-anchor="middle" font-size="10.5" fill="currentColor">luồng giao dịch / bán vé; chuẩn bị</text>
   <text x="615" y="92" text-anchor="middle" font-size="10.5" fill="currentColor">kịch bản tạm ngừng nền tảng SaaS.</text>
-  <text x="615" y="114" text-anchor="middle" font-size="10" class="mut">Sẵn sàng bảo toàn log &amp; thông báo sớm</text>
+  <text x="615" y="114" text-anchor="middle" font-size="10" class="mut">Sẵn sàng bảo toàn log &amp; kênh dự phòng</text>
 </svg>
-<figcaption>Ba nhóm hành động phòng ngừa thực tế rút ra từ phạm vi tác động của hai sự cố công bố ngày 02/12/2026.</figcaption>
+<figcaption>Ba nhóm hành động phòng ngừa thực tế rút ra từ phạm vi tác động của ba sự cố công bố đầu tháng 12/2026.</figcaption>
 </figure>
 
 <ol class="featured-steps">
-  <li><strong>Đối với cá nhân có khả năng liên quan:</strong> Cảnh giác với mọi email, SMS hoặc cuộc gọi tự xưng NTT DATA, Kyoto Bank hoặc 109 Cinemas / Tokyu Recreation. Không mở tệp đính kèm, không bấm liên kết lạ và không cung cấp thông tin cá nhân hay tài chính; khi cần xác minh, hãy liên hệ trực tiếp qua cổng thông tin chính thức của tổ chức.</li>
+  <li><strong>Đối với cá nhân có khả năng liên quan:</strong> Cảnh giác với mọi email, SMS hoặc cuộc gọi tự xưng NTT DATA, Kyoto Bank, 109 Cinemas / Tokyu Recreation hoặc Zenginkyo. Không mở tệp đính kèm, không bấm liên kết lạ và không cung cấp thông tin cá nhân hay tài chính; hội viên 109 Cinemas nên đổi mật khẩu khi đăng nhập lại và tại các dịch vụ khác nếu dùng chung mật khẩu.</li>
   <li><strong>Đối với đội phát triển web và quản trị dữ liệu:</strong> Kiểm kê các bảng dữ liệu chiến dịch marketing hoặc biểu mẫu cũ (tương tự dữ liệu kéo dài từ 2014 đến 2024) còn tồn tại trên máy chủ web công khai; áp dụng lịch xóa tự động theo thời hạn lưu giữ và tách biệt hoàn toàn kho lưu ảnh giấy tờ tùy thân (KYC) với tầng ứng dụng web công khai.</li>
-  <li><strong>Đối với kiến trúc dịch vụ và quản trị nhà cung cấp (PM / Ops):</strong> Tách vùng mạng, tài khoản và dữ liệu giữa cổng thông tin công khai (như trang tin tức/giới thiệu) với hệ thống giao dịch cốt lõi (bán vé, đăng ký tài chính); đồng thời lập sẵn quy trình cô lập nhanh và kênh truyền thông dự phòng khi nền tảng bên thứ ba phải tạm ngừng để kiểm tra an toàn.</li>
+  <li><strong>Đối với kiến trúc dịch vụ và quản trị nhà cung cấp (PM / Ops):</strong> Tách vùng mạng, tài khoản và dữ liệu giữa cổng thông tin công khai với hệ thống giao dịch cốt lõi (bán vé, đăng ký tài chính, hồ sơ tín dụng); đồng thời lập sẵn quy trình cô lập nhanh và kênh tiếp nhận thay thế (như bưu điện hoặc quầy trực tiếp) khi hệ thống trực tuyến phải tạm ngừng.</li>
 </ol>
 </section>
 
@@ -232,6 +264,10 @@ redirect_from:
 <h2 id="sources">6. Nguồn chính thức</h2>
 <ul>
   <li><span class="badge low">Nguồn chính thức · 2026-12-02</span> NTT DATA Corporation - <a href="https://www.nttdata.com/global/ja/news/release/2026/120200/" target="_blank" rel="noopener noreferrer">Thông cáo báo chí: Về sự cố rò rỉ thông tin cá nhân trên Loan Digital Platform (ローンデジタルプラットフォームにおける個人情報漏えいについて)</a></li>
-  <li><span class="badge low">Nguồn chính thức · 2026-12-02</span> Tokyu Recreation / 109 Cinemas - <a href="https://www.tokyu-rec.co.jp/news/6065/" target="_blank" rel="noopener noreferrer">Thông báo xin lỗi về khả năng rò rỉ thông tin cá nhân do truy cập trái phép vào website chính thức 109 Cinemas (１０９シネマズ公式ウェブサイトへの不正アクセスによる個人情報漏えいの可能性に関するお詫びとお知らせ)</a></li>
+  <li><span class="badge low">Nguồn chính thức · 2026-12-02</span> Tokyu Recreation / 109 Cinemas - <a href="https://www.tokyu-rec.co.jp/news/6065/" target="_blank" rel="noopener noreferrer">Thông báo số 1: Về khả năng rò rỉ thông tin cá nhân trên website chính thức 109 Cinemas</a></li>
+  <li><span class="badge low">Nguồn chính thức · 2026-12-05</span> Tokyu Recreation / 109 Cinemas - <a href="https://www.tokyu-rec.co.jp/news/6102/" target="_blank" rel="noopener noreferrer">Thông báo số 2: Cập nhật phạm vi hội viên Cinema Point (~1,7 triệu bản ghi)</a></li>
+  <li><span class="badge low">Nguồn chính thức · 2026-12-10</span> Tokyu Recreation / 109 Cinemas - <a href="https://www.tokyu-rec.co.jp/news/6135/" target="_blank" rel="noopener noreferrer">Thông báo số 3: Cập nhật lịch sử xem phim &amp; ~15.000 người đã hủy hội viên</a></li>
+  <li><span class="badge low">Nguồn chính thức · 2026-12-10</span> Tokyu Recreation / 109 Cinemas - <a href="https://www.tokyu-rec.co.jp/news/6147/" target="_blank" rel="noopener noreferrer">Thông báo lịch mở bán vé trực tuyến từ ngày 11/12/2026</a></li>
+  <li><span class="badge low">Nguồn chính thức · 2026-12-10</span> Hiệp hội Ngân hàng Nhật Bản (Zenginkyo) - <a href="https://www.zenginkyo.or.jp/news/2026/n121001/" target="_blank" rel="noopener noreferrer">Thông báo về truy cập trái phép vào hệ thống web khai báo &amp; công bố thông tin tín dụng</a></li>
 </ul>
 </section>

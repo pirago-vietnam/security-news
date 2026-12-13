@@ -1,0 +1,193 @@
+---
+layout: default
+lang: ja
+title: "全銀協・個人信用情報センター（12/2026）- ネット本人申告・開示システムへの不正アクセス、約12万4,000人に流出の恐れ"
+description: "2026年12月10日公表：全国銀行協会（全銀協）が運営する個人信用情報センターのインターネット本人申告・本人開示システムで12月9日に不正アクセスを検知・停止。約12万4,000人（開示報告書約8,000人・一部本人確認書類画像）に流出の恐れ。本体・全銀システムは影響なし。"
+image: "/featured/incidents/zenginkyo-dec-2026/zenginkyo-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/zenginkyo-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>全国銀行個人信用情報センター（全銀協）- ネット本人申告・開示システムへの不正アクセス（約12万4,000人）</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-10</strong>（検知・遮断 <strong>2026-12-09</strong>） · 更新日：<strong>2026-12-13</strong> · 出典：一般社団法人全国銀行協会（全銀協）、毎日新聞、Impress · 状況：<strong>オンライン受付停止中（本人申告は郵送手続きを案内）</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。<span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong><strong>2026年12月10日</strong>、<strong>一般社団法人全国銀行協会（全銀協）</strong>は、全国銀行個人信用情報センター（個信センター）の<strong>インターネット本人申告・本人開示システム</strong>に対して12月9日に不正アクセスが発生したことを公表しました。</p>
+  <ul>
+    <li><strong>何が起きた？：</strong>個信センター本体システムおよび「全銀システム」とは独立して設置されたネット受付システムが不正アクセスを受けました。12月9日中にアクセス遮断・サービス休止を実施し、12月11日には記者会見で謝罪しています。</li>
+    <li><strong>規模：</strong><strong>2026年9月14日以降</strong>のインターネット申込者<strong>約12万4,000人</strong>（本人申告約11万2,000人、本人開示約1万2,000人）に流出の可能性。開示報告書（借入・返済状況等）<strong>約8,000人</strong>や一部の本人確認書類画像（人数確認中）も含まれます。</li>
+    <li><strong>基幹システムへの影響：</strong>個信センター本体システムおよび銀行間決済の<strong>全銀システムへの影響はありません</strong>。</li>
+    <li><strong>やること：</strong>個信センターや関係先を装った不審なメール・SMS・電話・郵便物に注意してください。急ぎの本人申告は郵送での手続きが案内されています。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">約12万4,000人</div>
+    <div class="kpi-label">9月14日以降の申込者（本人申告11.2万人＋本人開示1.2万人）に流出の恐れ</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">約8,000人</div>
+    <div class="kpi-label">借入等の登録情報開示報告書が流出の恐れ（本人確認書類画像も確認中）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">本体・全銀無傷</div>
+    <div class="kpi-label">個信センター本体および全銀システムは独立しており影響なし</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">ネット停止中</div>
+    <div class="kpi-label">12月9日に遮断・休止；急ぎの本人申告は郵送受付を案内</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. システム分離と事案の背景</a>
+  <a href="#timeline">3. 発生・対応の経緯</a>
+  <a href="#secondary-risk">4. 二次被害リスクと代替手続き</a>
+  <a href="#recommendations">5. 実務上の推奨対策</a>
+  <a href="#sources">6. 公式情報源</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<p>2026年12月10日公表の公式発表によると、<strong>2026年9月14日以降</strong>にインターネット経由で申し込んだ利用者の情報に流出の可能性があります（調査継続中）。</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>対象区分</th>
+      <th>対象人数（見込み）</th>
+      <th>流出した可能性のある情報項目</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>インターネット本人申告</strong><br><span class="badge high">2026年9月14日以降</span></td>
+      <td><strong>約11万2,000人</strong></td>
+      <td>氏名、住所、生年月日、電話番号、メールアドレス、勤務先名・勤務先電話番号（申込時に入力された場合）。</td>
+    </tr>
+    <tr>
+      <td><strong>インターネット本人開示</strong><br><span class="badge crit">2026年9月14日以降</span></td>
+      <td><strong>約1万2,000人</strong></td>
+      <td>上記基本情報に加え、既に報告書が還元されている<strong>約8,000人</strong>は<em>登録情報開示報告書</em>（住宅ローン・カードローン等の契約内容や返済履歴など）、旧姓・旧住所での開示を併せて申し込んだ一部の方は<strong>本人確認書類画像</strong>（人数確認中）。</td>
+    </tr>
+    <tr>
+      <td><strong>個信センター本体・全銀システム</strong></td>
+      <td><strong>影響なし</strong></td>
+      <td>今回不正アクセスを受けたネット受付システムは、本体システムおよび全銀システムとは独立して運用されています。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. システム分離と事案の背景</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 164" role="img" aria-label="不正アクセスを受けたネット受付システムと個信センター本体・全銀システムの分離構成">
+  <defs>
+    <marker id="arr-zenginkyo-dec-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="12" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="95" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">1. ネット窓口侵害</text>
+  <text x="95" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">本人申告・本人開示</text>
+  <text x="95" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">Webへの不正アクセス (12/9)</text>
+
+  <line x1="178" y1="63" x2="197" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zenginkyo-dec-2026-ja)"/>
+
+  <rect x="200" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="283" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">2. 約12.4万人に恐れ</text>
+  <text x="283" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">9/14以降の申込データ、</text>
+  <text x="283" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">報告書約8,000人・KYC画像</text>
+
+  <line x1="366" y1="63" x2="385" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zenginkyo-dec-2026-ja)"/>
+
+  <rect x="388" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="471" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">3. 即日遮断・休止</text>
+  <text x="471" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">12/9中にネット受付停止、</text>
+  <text x="471" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">本人申告は郵送対応へ</text>
+
+  <line x1="554" y1="63" x2="573" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zenginkyo-dec-2026-ja)"/>
+
+  <rect x="576" y="20" width="152" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">4. 本体・全銀安全</text>
+  <text x="652" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">個信センター本体DB及び</text>
+  <text x="652" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">全銀システムに影響なし</text>
+
+  <text x="12" y="138" font-size="11" class="mut">補足：外部サービスでの個人情報流出事案が相次いだ影響で、名義冒用対策の「本人申告」申請が急増していた時期と重なりました。</text>
+</svg>
+<figcaption>全国銀行個人信用情報センターにおける不正アクセス検知・遮断およびシステム分離の状況。</figcaption>
+</figure>
+<ul>
+  <li><strong>システム分離による波及防止：</strong>インターネット本人申告・本人開示システムが個信センター本体および銀行間決済網（全銀システム）から分離されていたため、金融インフラ本体への波及は防がれています。</li>
+  <li><strong>申請急増の背景：</strong>他サービスでの情報流出に伴い、自身のなりすまし被害を防ぐ目的で「本人申告」や「本人開示」を申し込む利用者が増えていた時期であったため、9月14日以降の対象者数が約12万4,000人に上りました。</li>
+  <li><strong>原因調査：</strong>全銀協は関係当局へ報告のうえ、不正アクセスの詳細な原因究明とシステム面の対策強化を継続しています。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 発生・対応の経緯</h2>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>日時</th>
+      <th>主な経緯</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>2026-09-14 以降</strong></td>
+      <td>流出の可能性があるインターネット本人申告（約11万2,000人）・本人開示（約1万2,000人）の申込期間。</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-09</strong></td>
+      <td>不正アクセスを検知し、同日中にインターネット受付サービスの提供休止および不正アクセスの遮断措置を実施。</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-10</strong></td>
+      <td>全銀協が公式発表を公表。約12万4,000人（うち開示報告書約8,000人）への影響可能性と郵送による本人申告の案内を周知。</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-11</strong></td>
+      <td>全銀協が記者会見を開き謝罪。個信センター本体および全銀システムへの影響がないことを改めて説明。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="secondary-risk">4. 二次被害リスクと代替手続き</h2>
+<ul>
+  <li><strong>なりすまし連絡への警戒：</strong>個信センターや関係先を装った不審なメール（フィッシング）、SMS、電話、郵便物による二次被害に十分注意するよう呼びかけられています。</li>
+  <li><strong>現在オンライン申込中の利用者：</strong>安全確認が取れ次第、サービス再開後に順次対応される予定です。</li>
+  <li><strong>新規申込を希望する場合の代替手段：</strong>
+    <ul>
+      <li><em>本人申告：</em>ネット受付休止中、急ぎの場合は<strong>郵送</strong>での申し込みが可能です。</li>
+      <li><em>本人開示：</em>郵送での受け付けは現在<strong>相続に伴う本人開示のみ</strong>となっており、それ以外の目的はサービス再開まで待機となります。</li>
+    </ul>
+  </li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">5. 実務上の推奨対策</h2>
+<ol class="featured-steps">
+  <li><strong>9月14日以降に申し込んだ利用者：</strong>個信センター等を名乗る連絡のURLクリックや個人情報入力を避け、不明点がある場合は公式窓口（フリーダイヤル <code>0120-540-558</code>、携帯電話から <code>03-3214-5020</code>）へ直接確認してください。</li>
+  <li><strong>開発・アーキテクチャ担当：</strong>公開Web受付層と基幹データベースを明確に分離し、結果還元後の開示報告書や本人確認書類画像を公開Web側に長期間滞留させない自動削除（TTL）設計を徹底してください。</li>
+  <li><strong>サービス運用（PM / Ops）：</strong>オンライン窓口を緊急停止した際でも、なりすまし防止申告などの重要手続きが完全に止まらないよう、郵送や窓口等のオフライン代替導線を事前に整備してください。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 公式情報源</h2>
+<ul>
+  <li><span class="badge low">公式発表 · 2026-12-10</span> 一般社団法人全国銀行協会 - <a href="https://www.zenginkyo.or.jp/news/2026/n121001/" target="_blank" rel="noopener noreferrer">全国銀行個人信用情報センターのインターネット本人申告・本人開示システムに対する不正アクセス発生による個人情報流出の可能性について</a></li>
+  <li><span class="badge low">まとめ記事 · 2026-12-13</span> <a href="{{ '/ja/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">2026年12月の国内ITインシデントまとめ（PiraGo Security News）</a></li>
+</ul>
+</section>

@@ -1,0 +1,191 @@
+---
+layout: default
+title: "Zenginkyo / KSC (12/2026) - Truy cập trái phép cổng web khai báo & công bố tín dụng, ~124.000 người có nguy cơ ảnh hưởng"
+description: "Công bố 10-12-2026: Hiệp hội Ngân hàng Nhật Bản (Zenginkyo) tạm ngừng cổng web khai báo bản thân và công bố thông tin tín dụng của KSC sau khi phát hiện truy cập trái phép ngày 09-12; khoảng 124.000 người (gồm ~8.000 báo cáo vay và một số ảnh KYC) có nguy cơ ảnh hưởng."
+image: "/featured/incidents/zenginkyo-dec-2026/zenginkyo-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Zenginkyo / Trung tâm Thông tin Tín dụng Ngân hàng - Truy cập trái phép cổng web tín dụng (~124.000 người)</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-10</strong> (phát hiện &amp; ngắt <strong>2026-12-09</strong>) · Cập nhật đến <strong>2026-12-13</strong> · Nguồn: Hiệp hội Ngân hàng Nhật Bản (Zenginkyo), Mainichi, Impress · Trạng thái: <strong>Cổng trực tuyến tạm ngừng; chuyển tiếp nhận khai báo qua bưu điện</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>10/12/2026</strong>, <strong>Hiệp hội Ngân hàng Nhật Bản (Zenginkyo)</strong> công bố phát hiện truy cập trái phép ngày <strong>09/12</strong> vào <strong>hệ thống web tiếp nhận khai báo bản thân và yêu cầu công bố thông tin tín dụng</strong> thuộc Trung tâm Thông tin Tín dụng Cá nhân (KSC).</p>
+  <ul>
+    <li><strong>Chuyện gì xảy ra:</strong> Hệ thống cổng web trực tuyến (vận hành tách biệt với cơ sở dữ liệu lõi của KSC và hệ thống thanh toán liên ngân hàng Zengin) bị truy cập trái phép; Zenginkyo đã chặn truy cập và ngừng dịch vụ online ngay trong ngày 09/12, đồng thời họp báo xin lỗi vào ngày 11/12.</li>
+    <li><strong>Quy mô nguy cơ:</strong> Khoảng <strong>124.000 người</strong> nộp yêu cầu qua internet từ <strong>14/09/2026</strong> trở đi (khoảng 112.000 khai báo bản thân + khoảng 12.000 yêu cầu công bố), gồm khoảng <strong>8.000 báo cáo thông tin vay</strong> và một số ảnh giấy tờ xác minh danh tính (đang kiểm đếm). Đây là phạm vi có nguy cơ, chưa phải số đã xác nhận rò rỉ.</li>
+    <li><strong>Hệ thống lõi an toàn:</strong> Cơ sở dữ liệu lõi của KSC và <strong>hệ thống thanh toán liên ngân hàng Zengin</strong> không bị ảnh hưởng.</li>
+    <li><strong>Cần làm gì?</strong> Người liên quan cảnh giác email, SMS, cuộc gọi, thư bưu điện giả danh KSC/Zenginkyo; người cần khai báo bản thân khẩn cấp có thể gửi hồ sơ qua đường bưu điện theo hướng dẫn chính thức.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">~124.000</div>
+    <div class="kpi-label">Người nộp qua web từ 14/09/2026 có nguy cơ ảnh hưởng (112K khai báo + 12K công bố)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">~8.000</div>
+    <div class="kpi-label">Báo cáo thông tin vay đã trả kết quả có nguy cơ bị lộ (+ ảnh KYC đang đếm)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Lõi KSC an toàn</div>
+    <div class="kpi-label">Hệ thống lõi KSC &amp; hệ thống thanh toán Zengin không bị ảnh hưởng</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">Ngừng online</div>
+    <div class="kpi-label">Chặn truy cập từ 09/12; tiếp nhận khai báo bản thân qua bưu điện</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Kiến trúc &amp; Cơ chế sự cố</a>
+  <a href="#timeline">3. Diễn biến &amp; Xử lý</a>
+  <a href="#secondary-risk">4. Rủi ro thứ cấp &amp; Phương án thay thế</a>
+  <a href="#recommendations">5. Khuyến nghị</a>
+  <a href="#sources">6. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<p>Theo thông cáo chính thức ngày <strong>10/12/2026</strong> của Zenginkyo, phạm vi dữ liệu có nguy cơ rò rỉ tập trung vào nhóm người dùng nộp hồ sơ trực tuyến từ mốc <strong>14/09/2026</strong> trở đi:</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Nhóm người dùng</th>
+      <th>Quy mô ước tính</th>
+      <th>Các trường dữ liệu có nguy cơ bị ảnh hưởng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Đăng ký khai báo bản thân (本人申告)</strong><br><span class="badge high">Từ 14/09/2026</span></td>
+      <td><strong>~112.000 người</strong></td>
+      <td>Họ tên, địa chỉ, ngày sinh, số điện thoại, email; tên nơi làm việc và SĐT nơi làm việc (nếu người nộp có nhập).</td>
+    </tr>
+    <tr>
+      <td><strong>Đăng ký công bố thông tin (本人開示)</strong><br><span class="badge crit">Từ 14/09/2026</span></td>
+      <td><strong>~12.000 người</strong></td>
+      <td>Thông tin định danh/liên hệ như trên; <strong>~8.000 người</strong> đã nhận kết quả có nguy cơ lộ <em>Báo cáo thông tin đăng ký</em> (lịch sử vay mua nhà, vay thẻ, thẻ tín dụng, trả nợ); một số người đăng ký kèm tên/địa chỉ cũ có thể lộ <strong>ảnh giấy tờ xác minh danh tính</strong> (đang kiểm đếm).</td>
+    </tr>
+    <tr>
+      <td><strong>Hệ thống lõi KSC &amp; Zengin</strong></td>
+      <td><strong>Không ảnh hưởng</strong></td>
+      <td>Cổng web bị xâm nhập được vận hành tách biệt hoàn toàn với hệ thống lõi của KSC và mạng thanh toán liên ngân hàng Zengin.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Kiến trúc phân tách &amp; Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 164" role="img" aria-label="Sơ đồ phân tách giữa cổng web bị xâm nhập và hệ thống lõi KSC / Zengin.">
+  <defs>
+    <marker id="arr-zenginkyo-dec-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="12" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="95" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">1. Xâm nhập cổng web</text>
+  <text x="95" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Truy cập trái phép hệ thống</text>
+  <text x="95" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">khai báo &amp; công bố (09/12)</text>
+
+  <line x1="178" y1="63" x2="197" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zenginkyo-dec-2026-vi)"/>
+
+  <rect x="200" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="283" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">2. Nguy cơ ~124.000</text>
+  <text x="283" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Hồ sơ từ 14/09/2026;</text>
+  <text x="283" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">~8.000 báo cáo vay &amp; KYC</text>
+
+  <line x1="366" y1="63" x2="385" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zenginkyo-dec-2026-vi)"/>
+
+  <rect x="388" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="471" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">3. Ngắt ngay 09/12</text>
+  <text x="471" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Chặn truy cập &amp; ngừng</text>
+  <text x="471" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">cổng web; chuyển bưu điện</text>
+
+  <line x1="554" y1="63" x2="573" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-zenginkyo-dec-2026-vi)"/>
+
+  <rect x="576" y="20" width="152" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">4. Lõi KSC an toàn</text>
+  <text x="652" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Tách biệt với DB lõi &amp;</text>
+  <text x="652" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">hệ thống thanh toán Zengin</text>
+
+  <text x="12" y="138" font-size="11" class="mut">Lưu ý: Nhu cầu khai báo bản thân tăng cao cuối năm 2025-2026 sau các vụ lộ dữ liệu ngoài thị trường khiến lượng hồ sơ từ 14/09 rất lớn.</text>
+</svg>
+<figcaption>Chuỗi phát hiện, cô lập và phân tách vùng ảnh hưởng tại Trung tâm Thông tin Tín dụng Ngân hàng (KSC).</figcaption>
+</figure>
+<ul>
+  <li><strong>Phân tách hệ thống giúp chặn lan rộng:</strong> Cổng web tiếp nhận khai báo bản thân và công bố thông tin tín dụng được thiết kế tách biệt với hệ thống lõi của KSC cũng như hệ thống thanh toán liên ngân hàng Zengin, giúp tránh rủi ro đối với hạ tầng thanh toán quốc gia.</li>
+  <li><strong>Bối cảnh gia tăng lượng hồ sơ:</strong> Theo ghi nhận từ báo chí Nhật Bản, nhiều người dân chủ động nộp "khai báo bản thân" (đăng ký cảnh báo mất/lộ giấy tờ để ngân hàng thẩm định kỹ hơn khi có người mở khoản vay) sau hàng loạt vụ rò rỉ dữ liệu gần đây, khiến lượng hồ sơ tích lũy từ 14/09/2026 lên tới ~112.000 đơn.</li>
+  <li><strong>Nguyên nhân kỹ thuật:</strong> Zenginkyo hiện tiếp tục điều tra chi tiết lỗ hổng/cách thức xâm nhập và báo cáo cơ quan quản lý; chưa công bố nguyên nhân gốc.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến &amp; Xử lý</h2>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Thời điểm</th>
+      <th>Diễn biến chính</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Từ 2026-09-14</strong></td>
+      <td>Mốc thời gian các hồ sơ đăng ký khai báo bản thân (~112.000) và công bố thông tin (~12.000) nằm trong phạm vi có nguy cơ rò rỉ.</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-09</strong></td>
+      <td>Phát hiện truy cập trái phép vào hệ thống web khai báo/công bố; lập tức chặn truy cập và tạm ngừng toàn bộ dịch vụ trực tuyến ngay trong ngày.</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-10</strong></td>
+      <td>Zenginkyo công bố thông cáo chính thức đầu tiên, xác định ~124.000 người có nguy cơ ảnh hưởng (~8.000 báo cáo vay) và hướng dẫn gửi khai báo qua bưu điện.</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-11</strong></td>
+      <td>Lãnh đạo Zenginkyo tổ chức họp báo xin lỗi, khẳng định hệ thống lõi và hệ thống thanh toán Zengin không bị ảnh hưởng.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="secondary-risk">4. Rủi ro thứ cấp &amp; Phương án thay thế</h2>
+<ul>
+  <li><strong>Nguy cơ giả danh (phishing / smishing / vishing / thư giả):</strong> Zenginkyo cảnh báo kẻ xấu có thể mạo danh KSC hoặc ngân hàng để gửi email, SMS, gọi điện hoặc gửi thư bưu điện lừa đảo dựa trên dữ liệu liên hệ và báo cáo vay bị lộ.</li>
+  <li><strong>Với người đang chờ xử lý hồ sơ online:</strong> Zenginkyo sẽ xử lý tuần tự sau khi xác nhận an toàn và khôi phục hệ thống.</li>
+  <li><strong>Với người cần nộp mới trong thời gian tạm ngừng:</strong>
+    <ul>
+      <li><em>Khai báo bản thân (本人申告):</em> Có thể nộp qua đường <strong>bưu điện</strong> nếu cần gấp.</li>
+      <li><em>Công bố thông tin (本人開示):</em> Tiếp nhận qua bưu điện hiện chỉ áp dụng cho trường hợp <strong>thừa kế</strong>; các mục đích khác cần chờ hệ thống trực tuyến mở lại.</li>
+    </ul>
+  </li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">5. Khuyến nghị</h2>
+<ol class="featured-steps">
+  <li><strong>Đối với cá nhân từng nộp hồ sơ từ 14/09/2026:</strong> Không bấm liên kết lạ, không mở tệp đính kèm hoặc cung cấp mã xác thực/tài khoản cho các liên hệ tự xưng KSC/Zenginkyo; khi cần xác minh hãy gọi trực tiếp tổng đài chính thức của KSC (<code>0120-540-558</code> hoặc <code>03-3214-5020</code>).</li>
+  <li><strong>Đối với đội ngũ kỹ thuật &amp; kiến trúc hệ thống:</strong> Áp dụng mô hình tách biệt hoàn toàn giữa cổng tiếp nhận web công khai (DMZ/public portal) và hệ thống lõi (như cách Zenginkyo tách khỏi Zengin System), kết hợp giới hạn thời gian lưu trữ hồ sơ và ảnh KYC trên tầng web công khai sau khi đã trả kết quả cho người dùng.</li>
+  <li><strong>Đối với quản trị vận hành (PM / Ops):</strong> Luôn chuẩn bị sẵn kênh tiếp nhận ngoại tuyến/dự phòng (bưu điện, quầy giao dịch) cho các dịch vụ thiết yếu như đăng ký cảnh báo chống mạo danh tín dụng để không làm gián đoạn hoàn toàn nhu cầu khẩn cấp của người dân khi phải ngắt cổng web.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><span class="badge low">Nguồn chính thức · 2026-12-10</span> Hiệp hội Ngân hàng Nhật Bản (Zenginkyo) - <a href="https://www.zenginkyo.or.jp/news/2026/n121001/" target="_blank" rel="noopener noreferrer">Thông báo về khả năng rò rỉ thông tin cá nhân do truy cập trái phép vào hệ thống web khai báo bản thân &amp; công bố thông tin của KSC</a></li>
+  <li><span class="badge low">Báo chí · 2026-12-11</span> <a href="{{ '/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">Báo cáo tổng hợp sự cố CNTT tại Nhật Bản tháng 12/2026 (PiraGo Security News)</a></li>
+</ul>
+</section>
