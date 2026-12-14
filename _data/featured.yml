@@ -4,29 +4,6 @@
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
 # disclosed: 2026-12-10
-- id: zenginkyo-dec-2026
-  category: incident
-  month: "2026-12"
-  path: "featured/incidents/zenginkyo-dec-2026/incident_report/"
-  icon: "🏦"
-  accent: true
-  badge: {sev: high, text: "INCIDENT · KSC"}
-  nav: {vi: "Zenginkyo / KSC (12/2026)", ja: "全銀協・個信センター (12/2026)"}
-  title: {vi: "Zenginkyo / KSC (12/2026) - Truy cập trái phép cổng web khai báo & công bố tín dụng, ~124.000 người có nguy cơ ảnh hưởng", ja: "全銀協・個人信用情報センター（12/2026）- ネット本人申告・開示システムへの不正アクセス、約12万4,000人に流出の恐れ"}
-  date: {vi: "Công bố 2026-12-10 (phát hiện 09/12) · Cập nhật đến 2026-12-13 · Zenginkyo", ja: "2026年12月10日公表（12/9検知） · 12月13日時点 · 全銀協"}
-  link: {vi: "Xem chi tiết sự cố & hướng dẫn →", ja: "事案詳細・代替手続きを見る →"}
-  items:
-    - sev: crit
-      label: {vi: "Quy mô", ja: "規模"}
-      text: {vi: "Khoảng <strong>124.000 người</strong> nộp từ 14/09/2026 (~112.000 khai báo, ~12.000 công bố), gồm ~<strong>8.000 báo cáo vay</strong> &amp; một số ảnh KYC.", ja: "9月14日以降の申込者<strong>約12万4,000人</strong>（申告11.2万人・開示1.2万人）、開示報告書<strong>約8,000人</strong>・一部KYC画像。"}
-    - sev: low
-      label: {vi: "Hệ thống lõi", ja: "基幹システム"}
-      text: {vi: "Cổng web bị tách biệt nên <strong>hệ thống lõi KSC và hệ thống thanh toán Zengin không bị ảnh hưởng</strong>.", ja: "分離構成のため<strong>個信センター本体および全銀システムへの影響はなし</strong>。"}
-    - sev: high
-      label: {vi: "Trạng thái", ja: "状況"}
-      text: {vi: "Cổng online tạm ngừng từ 09/12; khai báo bản thân chuyển sang gửi qua bưu điện.", ja: "12月9日からオンライン受付停止中；急ぎの本人申告は郵送手続きを案内。"}
-
-# disclosed: 2026-12-10
 - id: iis-cve-2026-105519
   category: vulnerability
   month: "2026-12"
@@ -473,7 +450,7 @@
   badge: {sev: high, text: "INCIDENTS · JAPAN"}
   nav: {vi: "Sự cố Nhật Bản 12/2026", ja: "国内インシデント 2026年12月"}
   title: {vi: "Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas, NTT DATA và Trung tâm Tín dụng Ngân hàng", ja: "2026年12月の国内ITインシデント - 109シネマズ・NTTデータ・全国銀行個人信用情報センター"}
-  date: {vi: "Công bố 02/12/2026 · Cập nhật đến 13/12/2026 · Tổng hợp nguồn chính thức", ja: "2026年12月2日公表 · 12月13日時点 · 公式発表まとめ"}
+  date: {vi: "Công bố 02/12/2026 · Cập nhật đến 14/12/2026 · Tổng hợp nguồn chính thức", ja: "2026年12月2日公表 · 12月14日時点 · 公式発表まとめ"}
   link: {vi: "Xem tổng hợp sự cố →", ja: "インシデント一覧を見る →"}
   items:
     - sev: crit
@@ -485,6 +462,12 @@
     - sev: crit
       label: {vi: "NTT DATA", ja: "NTTデータ"}
       text: {vi: "Nền tảng vay của Kyoto Bank: 10.638 người và 26 ảnh giấy tờ KYC bị lộ; 7 ngân hàng khác tạm ngừng phòng ngừa.", ja: "京都銀行のローン申込基盤：10,638人の情報と26人の書類画像が流出。他7行も予防的停止継続。"}
+    - sev: high
+      label: {vi: "Hatena Blog (11/12)", ja: "はてなブログ (12/11)"}
+      text: {vi: "Lỗ hổng tính năng tải URL ngoài: tối đa 18.835 người bị đọc dữ liệu liên lạc, 128 tài khoản bị mạo danh; không gồm mật khẩu/thẻ.", ja: "外部URL取得機能の脆弱性：最大18,835人の通信情報を閲覧、128アカウントがなりすまし。パスワード・カード情報は含まず。"}
+    - sev: med
+      label: {vi: "Cục Thuế NTA (10/12)", ja: "国税庁 (12/10)"}
+      text: {vi: "Hệ thống đấu giá công khai: 232 người theo báo chí (chưa xác minh trực tiếp); e-Tax không bị ảnh hưởng.", ja: "公売システム：報道ベースで232人（一次情報未確認）。e-Taxは影響なし。"}
 
 # disclosed: 2026-12-02
 - id: laravel-security-advisories-2026-12

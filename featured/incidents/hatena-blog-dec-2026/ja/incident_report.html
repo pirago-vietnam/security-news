@@ -1,0 +1,204 @@
+---
+layout: default
+lang: ja
+title: "はてなブログ（12/2026）- 外部URL取得機能の脆弱性を悪用、最大18,835人の通信情報が閲覧"
+description: "2026年12月11日公表：はてなが、はてなブログの外部URL取得機能（ブログカード）の脆弱性を悪用した不正アクセスを報告。12月6日から最大18,835人の通信情報が閲覧され、128アカウントがなりすまし利用。パスワード・カード情報は含まれず、脆弱性は12月8日に修正済み。"
+image: "/featured/incidents/hatena-blog-dec-2026/hatena-blog-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/hatena-blog-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>はてなブログ - 外部URL取得機能の脆弱性を悪用した不正アクセス（最大18,835人）</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-11</strong>（不正アクセス開始 <strong>2026-12-06</strong>） · 更新日：<strong>2026-12-14</strong> · 出典：株式会社はてな公式発表 · 状況：<strong>12月8日に脆弱性を修正済み、管理画面の強化を継続</strong>。まとめ：<a href="{{ '/ja/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">2026年12月の国内ITインシデント</a>。<span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong><strong>2026年12月11日</strong>、<strong>株式会社はてな</strong>は、はてなブログの<strong>外部URLの内容を取得する機能</strong>（ブログカード表示）の脆弱性を悪用され、内部データを読み取られた結果、利用者のログイン維持情報が閲覧されたと報告しました。</p>
+  <ul>
+    <li><strong>何が起きたか：</strong>12月6日23:33に不正アクセスが始まり、12月7日21時頃にエラー監視で異常を検知。12月8日に機能を停止して修正し、14:55頃に再開しました。</li>
+    <li><strong>規模（最大・重複あり）：</strong>通信情報の閲覧<strong>18,835人</strong>（確認不能4,102人含む）、なりすまし利用<strong>128アカウント</strong>、下書き閲覧<strong>2,170人</strong>、社内管理画面での閲覧<strong>92人</strong>。</li>
+    <li><strong>情報の種類：</strong>ログイン維持情報、IPアドレス、アクセスURL、アカウント登録情報、下書き本文。<strong>パスワードとクレジットカード番号は含まれない</strong>と発表されています。</li>
+    <li><strong>やること：</strong>再ログイン（パスワード変更は必須ではない）、投稿・プロフィール・外部リンク・メール通知設定の確認、なりすましメールへの警戒。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">18,835</div>
+    <div class="kpi-label">通信情報を閲覧された人数（最大・確認不能4,102人含む）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">128</div>
+    <div class="kpi-label">なりすまし利用されたアカウント</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">79,574</div>
+    <div class="kpi-label">予防的にログアウトしたアカウント（12月8日まで）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0</div>
+    <div class="kpi-label">流出したパスワード・カード番号（発表による）</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. インシデントの仕組み</a>
+  <a href="#timeline">3. 経緯と対応</a>
+  <a href="#secondary-risk">4. 二次被害</a>
+  <a href="#recommendations">5. 推奨対策</a>
+  <a href="#sources">6. 情報源</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<p>数値は<strong>2026年12月11日時点の最大値</strong>で、各区分は重複することがあります（同一人物が複数区分に含まれる場合があります）。</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>区分</th>
+      <th>規模</th>
+      <th>情報・影響</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>通信情報の閲覧</strong><br><span class="badge crit">最大</span></td>
+      <td><strong>18,835人</strong>（確認不能4,102人含む）</td>
+      <td>ログイン維持情報（セッション）、IPアドレス、アクセスURL、アカウント登録情報（発表要約ではメールアドレスを含まない）。</td>
+    </tr>
+    <tr>
+      <td><strong>なりすまし利用</strong><br><span class="badge crit">確認済み</span></td>
+      <td><strong>128アカウント</strong></td>
+      <td>取得したセッション情報で本人になりすまして操作。</td>
+    </tr>
+    <tr>
+      <td><strong>下書きの閲覧</strong><br><span class="badge high">最大</span></td>
+      <td><strong>2,170人</strong></td>
+      <td>未公開の下書き本文が閲覧された可能性。</td>
+    </tr>
+    <tr>
+      <td><strong>社内管理画面での閲覧</strong><br><span class="badge high">最大</span></td>
+      <td><strong>92人</strong>（うち2人は契約・決済履歴）</td>
+      <td>社内管理ツールで利用者情報を閲覧。決済登録状況の閲覧は最大41人。</td>
+    </tr>
+    <tr>
+      <td><strong>影響なし</strong><br><span class="badge low">発表による</span></td>
+      <td>-</td>
+      <td>パスワードおよびクレジットカード番号は流出していません。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. インシデントの仕組み</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 164" role="img" aria-label="インシデントの流れ：外部URL取得機能の脆弱性、内部データの閲覧、アカウントのなりすまし、修正と予防的ログアウト。">
+  <defs>
+    <marker id="arr-hatena-blog-dec-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="12" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="95" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">1. URL取得機能の脆弱性</text>
+  <text x="95" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">ブログカードが内部ネット</text>
+  <text x="95" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">ワーク接続の制限を回避</text>
+
+  <line x1="178" y1="63" x2="197" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hatena-blog-dec-2026-ja)"/>
+
+  <rect x="200" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="283" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">2. 内部データの閲覧</text>
+  <text x="283" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">最大18,835人の</text>
+  <text x="283" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">セッション情報を取得</text>
+
+  <line x1="366" y1="63" x2="385" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hatena-blog-dec-2026-ja)"/>
+
+  <rect x="388" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="471" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">3. なりすまし利用</text>
+  <text x="471" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">128アカウントを利用、</text>
+  <text x="471" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">管理画面で92人を閲覧</text>
+
+  <line x1="554" y1="63" x2="573" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hatena-blog-dec-2026-ja)"/>
+
+  <rect x="576" y="20" width="152" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">4. 修正・ログアウト</text>
+  <text x="652" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">12/8に修正、79,574</text>
+  <text x="652" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">アカウントをログアウト</text>
+
+  <text x="12" y="138" font-size="11" class="mut">注：脆弱性の分類名は発表に明記されておらず、SSRF型という記述はPiraGoによる推測です。</text>
+</svg>
+<figcaption>はてなブログの外部URL取得機能の脆弱性悪用の流れと対応（悪用手順の詳細は含みません）。</figcaption>
+</figure>
+<ul>
+  <li><strong>弱点：</strong>ブログカード表示のための外部URL取得機能で、内部ネットワークへの接続を制限する仕組みを回避でき、外部の利用者に見せるべきでないデータを読み取れました。</li>
+  <li><strong>影響：</strong>ログイン維持情報が閲覧されたため、パスワードなしでアカウントになりすませる状態でした。これが79,574アカウントを予防的にログアウトした理由です。</li>
+  <li><strong>分類（PiraGoの推測）：</strong>SSRF（Server-Side Request Forgery）に類する説明ですが、発表は脆弱性の分類名を明記していません。</li>
+  <li><strong>根本原因：</strong>追加の詳細は未公表。管理画面の追加認証と監査ログの確認は継続中です。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 経緯と対応</h2>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>日時</th>
+      <th>主な出来事</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>2026-12-06 23:33</strong></td>
+      <td>外部URL取得機能の脆弱性を悪用した不正アクセスが始まる。</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-07 21時頃</strong></td>
+      <td>エラー監視で異常を検知。</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-08</strong></td>
+      <td>機能を停止（2時頃）、脆弱性を修正して再開（14:55頃）。セッション情報URLの露出を停止し、79,574アカウントを予防的にログアウト。</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-09</strong></td>
+      <td>警察に相談。</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-11</strong></td>
+      <td>個人情報保護法に基づき所管機関へ報告し、公表・対象者へメール通知。これ以降の公式更新は確認できていません（12月14日時点）。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="secondary-risk">4. 二次被害</h2>
+<ul>
+  <li><strong>なりすましメール・フィッシング：</strong>はてなは、本件に便乗した偽メールへの注意を呼びかけています。正規の送信元は<code>cs@hatena.ne.jp</code>のみで、パスワードやカード情報を尋ねることはありません。</li>
+  <li><strong>下書きの露出：</strong>未公開の下書き（最大2,170人）に私的な内容が含まれる可能性があるため、機微な下書きの見直しを推奨します。</li>
+  <li><strong>なりすまされたアカウントの悪用：</strong>128アカウントでは、投稿・プロフィール・外部リンク・メール通知設定が不審に変更されていないか確認してください。</li>
+  <li><strong>範囲は確定していません：</strong>18,835人のうち4,102人は具体的な閲覧情報を確認できておらず、調査の進展で数値が変わる可能性があります。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">5. 推奨対策</h2>
+<ol class="featured-steps">
+  <li><strong>はてな利用者：</strong>再ログインする（発表ではパスワード変更は必須でないが、他サービスと使い回している場合は変更を推奨）。投稿・プロフィール・外部リンク・通知設定を確認し、<code>cs@hatena.ne.jp</code>以外から届くメールのリンクは開かない。</li>
+  <li><strong>Web開発チーム：</strong>利用者が指定したURLをサーバー側で取得する機能（リンクプレビュー、Webhook、インポート）を総点検する。名前解決後とリダイレクト追跡時にも内部・ループバック・メタデータ向けIPを遮断し、プロトコルとポートをallowlistで制限し、URL取得処理をセッションデータのないネットワーク領域へ分離する。</li>
+  <li><strong>運用管理（PM / Ops）：</strong>機能単位で素早く無効化できる仕組み、セッションの一括無効化、セッション有効期限の短縮、社内管理ツールへの強い認証を用意し、はてなのようにエラー監視で異常を早期検知できる体制を整える。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 情報源</h2>
+<ul>
+  <li><span class="badge low">公式発表 · 2026-12-11</span> 株式会社はてな - <a href="https://hatena-announce.hatenastaff.com/entry/2026/12/11/163000" target="_blank" rel="noopener noreferrer">「はてなブログ」の脆弱性を悪用した不正アクセスによる、当社サービスにおける情報漏えいおよびアカウントの不正利用に関するお詫びとご報告</a></li>
+  <li><span class="badge low">まとめ · 2026-12-14</span> <a href="{{ '/ja/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">2026年12月の国内ITインシデント まとめ（PiraGo Security News）</a></li>
+</ul>
+</section>

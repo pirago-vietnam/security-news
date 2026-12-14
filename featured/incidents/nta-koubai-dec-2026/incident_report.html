@@ -1,0 +1,200 @@
+---
+layout: default
+title: "Cục Thuế Quốc gia Nhật Bản NTA (12/2026) - Giao tiếp đáng ngờ, tạm ngừng website; hệ thống đấu giá công khai lộ thông tin 232 người (theo báo chí)"
+description: "10-12-2026: Cục Thuế Quốc gia Nhật Bản (NTA) phát hiện giao tiếp đáng ngờ ngày 09-12 và tạm ngừng các website (e-Tax đăng nhập/khai thuế vẫn dùng được). Theo báo chí, hệ thống đấu giá công khai lộ thông tin 232 người; chưa xác minh trực tiếp trên thông cáo gốc."
+image: "/featured/incidents/nta-koubai-dec-2026/nta-koubai-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Cục Thuế Quốc gia Nhật Bản (NTA) - Tạm ngừng website &amp; rò rỉ thông tin người tham gia đấu giá công khai (232 người)</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-10</strong> (phát hiện <strong>2026-12-09</strong>) · Cập nhật đến <strong>2026-12-14</strong> · Nguồn: thông báo của NTA (qua trang Bộ Tài chính), NHK, ITmedia · Trạng thái: <strong>6 website mở lại 12/12 (theo báo chí); hệ thống đấu giá điện tử vẫn tạm ngừng</strong>. Bản tin tổng hợp: <a href="{{ '/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">Sự cố CNTT Nhật Bản 12/2026</a>. <span class="badge med">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>09/12/2026</strong>, <strong>Cục Thuế Quốc gia Nhật Bản (NTA)</strong> phát hiện "giao tiếp đáng ngờ" và tạm ngừng nhiều website với lý do bảo trì thiết bị. Ngày 11/12, báo chí đưa tin hệ thống <strong>đấu giá công khai (電子入札)</strong> làm lộ thông tin của <strong>232 người</strong> tham gia.</p>
+  <ul>
+    <li><strong>Đã xác minh (thông báo NTA, 10/12):</strong> Phát hiện giao tiếp đáng ngờ ngày 09/12; tạm ngừng website NTA, e-Tax, tra cứu giá đường, đấu giá công khai, Tòa án thuế và Đại học Thuế; <strong>đăng nhập, khai thuế e-Tax và công cụ lập tờ khai vẫn dùng được</strong>. Thông báo không dùng cụm "truy cập trái phép".</li>
+    <li><strong>Quy mô (chỉ có báo chí, chưa xác minh trực tiếp):</strong> <strong>232 người</strong>: 5 người bị lộ họ tên, địa chỉ, ngày sinh, SĐT; 227 người bị lộ địa chỉ email. Chưa thấy báo cáo bị lạm dụng.</li>
+    <li><strong>Trạng thái:</strong> Theo ITmedia (14/12), 6 website mở lại khoảng 19:00 ngày 12/12 sau kiểm tra khẩn cấp; hệ thống đấu giá điện tử vẫn tạm ngừng.</li>
+    <li><strong>Cần làm gì?</strong> Người từng tham gia đấu giá công khai của NTA cảnh giác email, SMS, cuộc gọi giả danh cơ quan thuế; không cung cấp thông tin tài khoản hay thanh toán qua liên kết lạ.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">232</div>
+    <div class="kpi-label">Người tham gia đấu giá lộ thông tin (theo báo chí, chưa xác minh trực tiếp)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">5 / 227</div>
+    <div class="kpi-label">5 người lộ họ tên, địa chỉ, ngày sinh, SĐT; 227 người lộ email</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">e-Tax OK</div>
+    <div class="kpi-label">Đăng nhập &amp; khai thuế e-Tax vẫn dùng được; chưa thấy lộ dữ liệu người nộp thuế</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">Mở lại 1 phần</div>
+    <div class="kpi-label">6 website mở lại 12/12; đấu giá điện tử vẫn ngừng (14/12)</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Chuỗi sự cố</a>
+  <a href="#timeline">3. Diễn biến &amp; Xử lý</a>
+  <a href="#secondary-risk">4. Rủi ro thứ cấp</a>
+  <a href="#recommendations">5. Khuyến nghị</a>
+  <a href="#sources">6. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<div class="callout">
+  <p><strong>Độ tin cậy:</strong> chỉ phần tạm ngừng website được xác minh trên trang chính thức. Số lượng người, loại dữ liệu bị lộ và việc mở lại website chỉ có từ báo chí (NHK, Kyodo, ITmedia) và <em>chưa xác minh trực tiếp</em> trên thông cáo gốc của NTA.</p>
+</div>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Hạng mục</th>
+      <th>Nội dung</th>
+      <th>Độ tin cậy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Website bị tạm ngừng</strong></td>
+      <td>NTA, e-Tax (trang thông tin), tra cứu giá đường, đấu giá công khai, Tòa án thuế, Đại học Thuế. Lý do nêu: bảo trì thiết bị sau khi phát hiện giao tiếp đáng ngờ.</td>
+      <td><span class="badge low">Chính thức</span></td>
+    </tr>
+    <tr>
+      <td><strong>Không bị ảnh hưởng</strong></td>
+      <td>Đăng nhập e-Tax, khai thuế e-Tax và công cụ lập tờ khai vẫn dùng được; báo chí cho biết dữ liệu người nộp thuế trên e-Tax không bị lộ.</td>
+      <td><span class="badge low">Chính thức</span> / <span class="badge med">Báo chí</span></td>
+    </tr>
+    <tr>
+      <td><strong>Người bị lộ thông tin</strong></td>
+      <td><strong>232 người</strong> tham gia đấu giá công khai: 5 người (họ tên, địa chỉ, ngày sinh, SĐT) và 227 người (email). Nguồn gốc là hệ thống đấu giá điện tử.</td>
+      <td><span class="badge med">Báo chí</span></td>
+    </tr>
+    <tr>
+      <td><strong>Mở lại dịch vụ</strong></td>
+      <td>6 website mở lại khoảng 19:00 ngày 12/12 sau kiểm tra khẩn cấp; hệ thống đấu giá điện tử vẫn tạm ngừng tính đến 14/12.</td>
+      <td><span class="badge med">Báo chí</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Chuỗi sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 164" role="img" aria-label="Chuỗi sự cố NTA: phát hiện giao tiếp đáng ngờ, tạm ngừng website, lộ dữ liệu đấu giá, mở lại một phần.">
+  <defs>
+    <marker id="arr-nta-koubai-dec-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="12" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="95" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">1. Phát hiện 09/12</text>
+  <text x="95" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">"Giao tiếp đáng ngờ"</text>
+  <text x="95" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">tại hạ tầng website NTA</text>
+
+  <line x1="178" y1="63" x2="197" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nta-koubai-dec-2026-vi)"/>
+
+  <rect x="200" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="283" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">2. Tạm ngừng</text>
+  <text x="283" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Ngừng 6 website với lý do</text>
+  <text x="283" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">bảo trì; e-Tax vẫn dùng được</text>
+
+  <line x1="366" y1="63" x2="385" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nta-koubai-dec-2026-vi)"/>
+
+  <rect x="388" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="471" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">3. Lộ 232 người</text>
+  <text x="471" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Hệ thống đấu giá điện tử</text>
+  <text x="471" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">(báo chí 11/12, chưa xác minh)</text>
+
+  <line x1="554" y1="63" x2="573" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nta-koubai-dec-2026-vi)"/>
+
+  <rect x="576" y="20" width="152" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">4. Mở lại 1 phần</text>
+  <text x="652" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">6 website mở lại 12/12;</text>
+  <text x="652" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">đấu giá vẫn ngừng</text>
+
+  <text x="12" y="138" font-size="11" class="mut">Lưu ý: nguyên nhân kỹ thuật chưa được công bố; thông báo gốc dùng "giao tiếp đáng ngờ", không gọi là xâm nhập.</text>
+</svg>
+<figcaption>Chuỗi phát hiện, tạm ngừng và khôi phục một phần các website của Cục Thuế Quốc gia Nhật Bản.</figcaption>
+</figure>
+<ul>
+  <li><strong>Chưa rõ vector tấn công:</strong> NTA chưa công bố nguyên nhân kỹ thuật; thông báo chỉ nêu phát hiện "giao tiếp đáng ngờ" và bảo trì thiết bị.</li>
+  <li><strong>Lệch thông tin về giờ phát hiện:</strong> Kyodo cho biết bảo trì bắt đầu khoảng 23:00 ngày 09/12, NHK ghi "buổi sáng ngày 09/12"; PiraGo chỉ ghi mốc ngày 09/12.</li>
+  <li><strong>Ranh giới với e-Tax:</strong> các chức năng đăng nhập, khai thuế e-Tax và công cụ lập tờ khai không bị ngừng; báo chí cho biết không có rò rỉ dữ liệu người nộp thuế từ e-Tax.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến &amp; Xử lý</h2>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Thời điểm</th>
+      <th>Diễn biến chính</th>
+      <th>Độ tin cậy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>2026-12-09</strong></td>
+      <td>Phát hiện giao tiếp đáng ngờ; tạm ngừng các website với lý do bảo trì thiết bị.</td>
+      <td><span class="badge low">Chính thức</span></td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-10</strong></td>
+      <td>NTA đăng thông báo tạm ngừng (có bản sao trên trang Bộ Tài chính); e-Tax đăng nhập/khai thuế vẫn dùng được; chưa nêu ngày mở lại.</td>
+      <td><span class="badge low">Chính thức</span></td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-11</strong></td>
+      <td>Báo chí (NHK, Kyodo) đưa tin lộ thông tin 232 người tham gia đấu giá công khai.</td>
+      <td><span class="badge med">Báo chí</span></td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-12</strong></td>
+      <td>6 website mở lại khoảng 19:00 sau kiểm tra khẩn cấp; hệ thống đấu giá điện tử vẫn tạm ngừng (kiểm tra đến 14/12).</td>
+      <td><span class="badge med">Báo chí</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="secondary-risk">4. Rủi ro thứ cấp</h2>
+<ul>
+  <li><strong>Giả danh cơ quan thuế:</strong> thông tin họ tên, địa chỉ, ngày sinh, SĐT (5 người) và email (227 người) có thể bị lợi dụng để gửi email/SMS/cuộc gọi giả danh NTA hoặc đơn vị đấu giá.</li>
+  <li><strong>Chưa có xác nhận lạm dụng:</strong> báo chí chưa đưa tin việc thông tin bị sử dụng trái phép.</li>
+  <li><strong>Thông tin chưa đầy đủ:</strong> NTA chưa công bố nguyên nhân, và PiraGo chưa tìm thấy xác nhận về báo cáo tới Ủy ban Bảo vệ thông tin cá nhân (PPC); số liệu có thể thay đổi.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">5. Khuyến nghị</h2>
+<ol class="featured-steps">
+  <li><strong>Đối với người từng tham gia đấu giá công khai của NTA:</strong> Không bấm liên kết, không mở tệp đính kèm và không cung cấp thông tin tài khoản, thanh toán cho liên hệ tự xưng NTA; xác minh qua kênh chính thức của NTA khi cần.</li>
+  <li><strong>Đối với đội ngũ kỹ thuật:</strong> Tách hệ thống đấu giá/đăng ký của bên thứ ba khỏi cổng thông tin công khai và dịch vụ cốt lõi (như e-Tax), giới hạn dữ liệu cá nhân lưu trên tầng web và bật giám sát lưu lượng ra ngoài bất thường để phát hiện "giao tiếp đáng ngờ" sớm.</li>
+  <li><strong>Đối với quản trị vận hành (PM / Ops):</strong> Chuẩn bị sẵn khả năng tạm ngừng có chọn lọc từng website mà vẫn giữ dịch vụ cốt lõi (như NTA giữ e-Tax hoạt động) và thông tin minh bạch về phạm vi, thời điểm mở lại; kiểm chứng thông tin báo chí với thông cáo gốc trước khi công bố số liệu.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><span class="badge low">Nguồn chính thức · 2026-12-10</span> Cục Thuế Quốc gia (qua trang Bộ Tài chính) - <a href="https://www.mof.go.jp/public_relations/20261210.html" target="_blank" rel="noopener noreferrer">Thông báo tạm ngừng website do phát hiện giao tiếp đáng ngờ</a></li>
+  <li><span class="badge med">Báo chí · chưa xác minh trực tiếp · 2026-12-11</span> NHK - <a href="https://news.web.nhk/newsweb/na/nd-20261211de90485" target="_blank" rel="noopener noreferrer">NTA: rò rỉ thông tin người tham gia đấu giá (~232 người)</a></li>
+  <li><span class="badge med">Báo chí · chưa xác minh trực tiếp · 2026-12-14</span> ITmedia - <a href="https://news.infoseek.co.jp/article/itmedia_news_202612142000003984/" target="_blank" rel="noopener noreferrer">Mở lại 6 website của NTA sau kiểm tra khẩn cấp</a></li>
+  <li><span class="badge low">Tổng hợp · 2026-12-14</span> <a href="{{ '/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">Báo cáo tổng hợp sự cố CNTT tại Nhật Bản tháng 12/2026 (PiraGo Security News)</a></li>
+</ul>
+</section>

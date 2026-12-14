@@ -1,0 +1,202 @@
+---
+layout: default
+lang: ja
+title: "国税庁（12/2026）- 不審な通信でサイト一時停止、公売システムで232人の情報流出（報道ベース）"
+description: "2026年12月10日：国税庁が12月9日に不審な通信を検知し各サイトを一時停止（e-Taxのログイン・申告は利用可能）。報道によれば公売（電子入札）システムで232人の情報が流出。流出に関する一次情報は未確認。"
+image: "/featured/incidents/nta-koubai-dec-2026/nta-koubai-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/nta-koubai-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>国税庁 - ウェブサイト一時停止とインターネット公売参加者情報の流出（232人）</h1>
+  <p class="sub">発生・公開日：<strong>2026-12-10</strong>（検知 <strong>2026-12-09</strong>） · 更新日：<strong>2026-12-14</strong> · 出典：国税庁の公表（財務省掲載）、NHK、ITmedia · 状況：<strong>6サイトは12月12日に再開（報道）、電子入札システムは停止継続</strong>。まとめ：<a href="{{ '/ja/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">2026年12月の国内ITインシデント</a>。<span class="badge med">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong><strong>2026年12月9日</strong>、<strong>国税庁</strong>は「不審な通信」を検知し、機器メンテナンスを理由に複数のウェブサイトを一時停止しました。12月11日には、<strong>インターネット公売（電子入札）システム</strong>で<strong>232人</strong>の情報が流出したと報じられています。</p>
+  <ul>
+    <li><strong>公式確認済み（国税庁の公表、12月10日）：</strong>12月9日に不審な通信を検知し、国税庁・e-Tax・路線価・公売・審判所・税大の各サイトを停止。<strong>e-Taxのログイン、申告、確定申告書等作成コーナーは利用可能</strong>。「不正アクセス」という表現は使われていません。</li>
+    <li><strong>規模（報道のみ・一次情報未確認）：</strong><strong>232人</strong>。5人は氏名・住所・生年月日・電話番号、227人はメールアドレスが流出。悪用は報じられていません。</li>
+    <li><strong>状況：</strong>ITmedia（12月14日）によれば、6サイトは緊急点検後の12月12日19時頃に再開。公売の電子入札システムは停止が続いています。</li>
+    <li><strong>やること：</strong>国税庁の公売に参加した方は、国税庁を名乗るメール・SMS・電話に警戒し、不審なリンクから口座・決済情報を入力しないでください。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num high">232</div>
+    <div class="kpi-label">流出した公売参加者数（報道ベース・一次情報未確認）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">5 / 227</div>
+    <div class="kpi-label">5人は氏名・住所・生年月日・電話番号、227人はメールアドレス</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">e-Tax 利用可</div>
+    <div class="kpi-label">e-Taxのログイン・申告は利用可能、納税者情報の流出は報じられていない</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">一部再開</div>
+    <div class="kpi-label">6サイトは12月12日に再開、電子入札は停止継続（12月14日）</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 事案の流れ</a>
+  <a href="#timeline">3. 経緯と対応</a>
+  <a href="#secondary-risk">4. 二次被害</a>
+  <a href="#recommendations">5. 推奨対策</a>
+  <a href="#sources">6. 情報源</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要・影響範囲</h2>
+<div class="callout">
+  <p><strong>信頼度：</strong>公式に確認できるのはサイト停止の事実のみです。流出人数・情報の種類・再開状況は報道（NHK、共同通信、ITmedia）に基づくもので、国税庁の一次発表では<em>直接確認できていません</em>。</p>
+</div>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>項目</th>
+      <th>内容</th>
+      <th>信頼度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>停止したサイト</strong></td>
+      <td>国税庁、e-Tax（情報サイト）、路線価、公売、国税不服審判所、税務大学校。理由は不審な通信の検知に伴う機器メンテナンス。</td>
+      <td><span class="badge low">公式</span></td>
+    </tr>
+    <tr>
+      <td><strong>影響を受けていない機能</strong></td>
+      <td>e-Taxのログイン、申告、確定申告書等作成コーナーは利用可能。報道ではe-Tax経由の納税者情報の流出はないとされています。</td>
+      <td><span class="badge low">公式</span> / <span class="badge med">報道</span></td>
+    </tr>
+    <tr>
+      <td><strong>流出した情報</strong></td>
+      <td>公売参加者<strong>232人</strong>：5人（氏名・住所・生年月日・電話番号）、227人（メールアドレス）。電子入札システム由来。</td>
+      <td><span class="badge med">報道</span></td>
+    </tr>
+    <tr>
+      <td><strong>再開状況</strong></td>
+      <td>6サイトは12月12日19時頃に緊急点検後に再開。電子入札システムは12月14日時点で停止中。</td>
+      <td><span class="badge med">報道</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 事案の流れ</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 164" role="img" aria-label="国税庁の事案の流れ：不審な通信の検知、サイト停止、公売参加者情報の流出、一部再開。">
+  <defs>
+    <marker id="arr-nta-koubai-dec-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="12" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="95" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">1. 12/9 検知</text>
+  <text x="95" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">「不審な通信」を検知</text>
+  <text x="95" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">（国税庁サイト基盤）</text>
+
+  <line x1="178" y1="63" x2="197" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nta-koubai-dec-2026-ja)"/>
+
+  <rect x="200" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="283" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">2. 一時停止</text>
+  <text x="283" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">メンテナンス名目で</text>
+  <text x="283" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">各サイト停止、e-Tax継続</text>
+
+  <line x1="366" y1="63" x2="385" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nta-koubai-dec-2026-ja)"/>
+
+  <rect x="388" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="471" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">3. 232人の情報流出</text>
+  <text x="471" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">電子入札システム</text>
+  <text x="471" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">（報道12/11・未確認）</text>
+
+  <line x1="554" y1="63" x2="573" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-nta-koubai-dec-2026-ja)"/>
+
+  <rect x="576" y="20" width="152" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">4. 一部再開</text>
+  <text x="652" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">6サイトは12/12再開、</text>
+  <text x="652" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">電子入札は停止継続</text>
+
+  <text x="12" y="138" font-size="11" class="mut">注：技術的な原因は未公表。公表文は「不審な通信」とし、不正アクセスとは表現していません。</text>
+</svg>
+<figcaption>国税庁のウェブサイトにおける検知、停止、一部再開の流れ。</figcaption>
+</figure>
+<ul>
+  <li><strong>攻撃経路は不明：</strong>国税庁は技術的原因を公表しておらず、不審な通信の検知と機器メンテナンスのみを説明しています。</li>
+  <li><strong>検知時刻の報道差：</strong>共同通信は12月9日23時頃にメンテナンス開始、NHKは「9日午前」と報じています。PiraGoは12月9日の日付のみ記載します。</li>
+  <li><strong>e-Taxとの境界：</strong>e-Taxのログイン・申告・申告書作成コーナーは停止していません。報道では、e-Tax経由の納税者情報の流出はないとされています。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 経緯と対応</h2>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>日時</th>
+      <th>主な出来事</th>
+      <th>信頼度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>2026-12-09</strong></td>
+      <td>不審な通信を検知し、機器メンテナンスを理由に各サイトを一時停止。</td>
+      <td><span class="badge low">公式</span></td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-10</strong></td>
+      <td>国税庁が一時停止を公表（財務省ページに同内容を掲載）。e-Taxのログイン・申告は利用可能、再開時期は未記載。</td>
+      <td><span class="badge low">公式</span></td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-11</strong></td>
+      <td>NHK・共同通信が、公売参加者232人の情報流出を報道。</td>
+      <td><span class="badge med">報道</span></td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-12</strong></td>
+      <td>6サイトが19時頃に緊急点検後に再開。電子入札システムは停止継続（12月14日時点）。</td>
+      <td><span class="badge med">報道</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="secondary-risk">4. 二次被害</h2>
+<ul>
+  <li><strong>国税庁を装った詐欺：</strong>氏名・住所・生年月日・電話番号（5人）やメールアドレス（227人）が悪用され、国税庁や公売関係者を名乗るメール・SMS・電話が届くおそれがあります。</li>
+  <li><strong>悪用は未確認：</strong>報道では、流出情報が不正利用されたとは伝えられていません。</li>
+  <li><strong>情報は流動的：</strong>国税庁は原因を公表しておらず、個人情報保護委員会（PPC）への報告も確認できていません。数値は今後変わる可能性があります。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">5. 推奨対策</h2>
+<ol class="featured-steps">
+  <li><strong>公売に参加した方：</strong>国税庁を名乗る連絡のリンクや添付ファイルは開かず、口座・決済情報を伝えない。確認が必要な場合は国税庁の公式窓口に直接問い合わせる。</li>
+  <li><strong>技術チーム：</strong>第三者運用の入札・申込システムを、公開情報サイトや基幹サービス（e-Taxなど）から分離し、Web層に保持する個人情報を最小化する。不審な外部向け通信を早期に検知する監視を整える。</li>
+  <li><strong>運用管理（PM / Ops）：</strong>国税庁がe-Taxを継続しつつ他サイトを停止したように、サイト単位で選択的に停止できる設計を用意し、範囲と再開時期を透明に伝える。報道情報は公表文で裏付けてから数値を公開する。</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 情報源</h2>
+<ul>
+  <li><span class="badge low">公式発表 · 2026-12-10</span> 国税庁（財務省掲載） - <a href="https://www.mof.go.jp/public_relations/20261210.html" target="_blank" rel="noopener noreferrer">不審な通信の検知に伴うウェブサイト一時停止のお知らせ</a></li>
+  <li><span class="badge med">報道 · 一次情報未確認 · 2026-12-11</span> NHK - <a href="https://news.web.nhk/newsweb/na/nd-20261211de90485" target="_blank" rel="noopener noreferrer">国税庁 公売参加者の情報流出（約232人）</a></li>
+  <li><span class="badge med">報道 · 一次情報未確認 · 2026-12-14</span> ITmedia - <a href="https://news.infoseek.co.jp/article/itmedia_news_202612142000003984/" target="_blank" rel="noopener noreferrer">国税庁の6サイトが緊急点検後に再開</a></li>
+  <li><span class="badge low">まとめ · 2026-12-14</span> <a href="{{ '/ja/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">2026年12月の国内ITインシデント まとめ（PiraGo Security News）</a></li>
+</ul>
+</section>

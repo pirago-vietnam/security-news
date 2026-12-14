@@ -1,0 +1,202 @@
+---
+layout: default
+title: "Hatena Blog (12/2026) - Khai thác lỗ hổng tính năng tải URL ngoài, tối đa 18.835 người bị đọc dữ liệu liên lạc"
+description: "Công bố 11-12-2026: Hatena xác nhận kẻ tấn công khai thác lỗ hổng tính năng tải URL ngoài (blog card) của Hatena Blog từ 06-12, đọc dữ liệu liên lạc của tối đa 18.835 người và mạo danh 128 tài khoản; không gồm mật khẩu và thẻ tín dụng; lỗ hổng đã vá ngày 08-12."
+image: "/featured/incidents/hatena-blog-dec-2026/hatena-blog-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>Hatena Blog - Khai thác lỗ hổng tính năng tải URL ngoài làm lộ dữ liệu phiên đăng nhập (tối đa 18.835 người)</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>2026-12-11</strong> (truy cập trái phép bắt đầu <strong>2026-12-06</strong>) · Cập nhật đến <strong>2026-12-14</strong> · Nguồn: thông cáo chính thức của Hatena Co., Ltd. · Trạng thái: <strong>Đã vá lỗ hổng ngày 08/12; đang củng cố trang quản trị</strong>. Bản tin tổng hợp: <a href="{{ '/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">Sự cố CNTT Nhật Bản 12/2026</a>. <span class="badge high">INCIDENT</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>11/12/2026</strong>, <strong>Hatena</strong> (nền tảng blog phổ biến tại Nhật) báo cáo kẻ tấn công đã lợi dụng một lỗ hổng trong tính năng <strong>tự tải nội dung từ URL bên ngoài</strong> (hiển thị thẻ liên kết "blog card") để đọc dữ liệu nội bộ, từ đó lấy thông tin duy trì đăng nhập của người dùng.</p>
+  <ul>
+    <li><strong>Chuyện gì xảy ra:</strong> Truy cập trái phép bắt đầu 06/12 lúc 23:33, được phát hiện nhờ giám sát lỗi vào khoảng 21:00 ngày 07/12. Tính năng bị tạm ngừng, vá lỗi và chạy lại khoảng 14:55 ngày 08/12.</li>
+    <li><strong>Quy mô (tối đa, các nhóm có thể trùng nhau):</strong> <strong>18.835 người</strong> bị đọc dữ liệu liên lạc (gồm 4.102 chưa xác định được), <strong>128 tài khoản</strong> bị mạo danh sử dụng, <strong>2.170 người</strong> bị đọc bản nháp, <strong>92 người</strong> bị xem trong trang quản trị nhân viên.</li>
+    <li><strong>Dữ liệu:</strong> Thông tin duy trì đăng nhập, IP, URL đã truy cập, thông tin đăng ký tài khoản và nội dung bản nháp. Hatena khẳng định <strong>không gồm mật khẩu và số thẻ tín dụng</strong>.</li>
+    <li><strong>Cần làm gì?</strong> Đăng nhập lại (không bắt buộc đổi mật khẩu), kiểm tra bài viết, hồ sơ, liên kết ngoài và cài đặt email thông báo; cảnh giác email giả mạo.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">18.835</div>
+    <div class="kpi-label">Người tối đa bị đọc dữ liệu liên lạc (gồm 4.102 chưa xác định)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">128</div>
+    <div class="kpi-label">Tài khoản bị mạo danh sử dụng</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">79.574</div>
+    <div class="kpi-label">Tài khoản bị đăng xuất phòng ngừa (đến 08/12)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">0</div>
+    <div class="kpi-label">Mật khẩu / thẻ tín dụng bị lộ (theo thông cáo)</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Cơ chế sự cố</a>
+  <a href="#timeline">3. Diễn biến &amp; Xử lý</a>
+  <a href="#secondary-risk">4. Rủi ro thứ cấp</a>
+  <a href="#recommendations">5. Khuyến nghị</a>
+  <a href="#sources">6. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<p>Số liệu là <strong>mức tối đa tại thời điểm 11/12/2026</strong>; các nhóm có thể trùng nhau (một người có thể thuộc nhiều nhóm).</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Nhóm</th>
+      <th>Quy mô</th>
+      <th>Dữ liệu / Tác động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Dữ liệu liên lạc bị đọc</strong><br><span class="badge crit">Tối đa</span></td>
+      <td><strong>18.835 người</strong> (gồm 4.102 chưa xác định)</td>
+      <td>Thông tin duy trì đăng nhập (session), địa chỉ IP, URL đã truy cập, thông tin đăng ký tài khoản (không gồm email theo tóm tắt thông cáo).</td>
+    </tr>
+    <tr>
+      <td><strong>Tài khoản bị mạo danh</strong><br><span class="badge crit">Xác nhận</span></td>
+      <td><strong>128 tài khoản</strong></td>
+      <td>Kẻ tấn công dùng thông tin phiên để thao tác như chủ tài khoản.</td>
+    </tr>
+    <tr>
+      <td><strong>Bản nháp bài viết bị đọc</strong><br><span class="badge high">Tối đa</span></td>
+      <td><strong>2.170 người</strong></td>
+      <td>Nội dung bản nháp (chưa công khai) có thể bị xem.</td>
+    </tr>
+    <tr>
+      <td><strong>Trang quản trị nhân viên</strong><br><span class="badge high">Tối đa</span></td>
+      <td><strong>92 người</strong> (2 người có lịch sử hợp đồng/thanh toán)</td>
+      <td>Hồ sơ người dùng bị xem qua công cụ quản trị nội bộ; trạng thái đăng ký thanh toán của tối đa 41 người bị xem.</td>
+    </tr>
+    <tr>
+      <td><strong>Không bị ảnh hưởng</strong><br><span class="badge low">Theo thông cáo</span></td>
+      <td>-</td>
+      <td>Mật khẩu và số thẻ tín dụng không bị lộ.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Cơ chế sự cố</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 164" role="img" aria-label="Chuỗi sự cố: lỗ hổng tải URL ngoài, đọc dữ liệu nội bộ, mạo danh tài khoản, vá lỗi và đăng xuất phòng ngừa.">
+  <defs>
+    <marker id="arr-hatena-blog-dec-2026-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+    </marker>
+  </defs>
+  <rect x="12" y="20" width="166" height="86" rx="8" class="box" stroke="var(--high)" stroke-width="1.5"/>
+  <text x="95" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--high)">1. Lỗ hổng tải URL</text>
+  <text x="95" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Blog card cho phép vượt</text>
+  <text x="95" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">chặn kết nối mạng nội bộ</text>
+
+  <line x1="178" y1="63" x2="197" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hatena-blog-dec-2026-vi)"/>
+
+  <rect x="200" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="283" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">2. Đọc dữ liệu nội bộ</text>
+  <text x="283" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Lấy thông tin phiên đăng nhập</text>
+  <text x="283" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">của tối đa 18.835 người</text>
+
+  <line x1="366" y1="63" x2="385" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hatena-blog-dec-2026-vi)"/>
+
+  <rect x="388" y="20" width="166" height="86" rx="8" class="box" stroke="var(--crit)" stroke-width="1.5"/>
+  <text x="471" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">3. Mạo danh tài khoản</text>
+  <text x="471" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">128 tài khoản bị dùng;</text>
+  <text x="471" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">92 hồ sơ xem ở trang quản trị</text>
+
+  <line x1="554" y1="63" x2="573" y2="63" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-hatena-blog-dec-2026-vi)"/>
+
+  <rect x="576" y="20" width="152" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
+  <text x="652" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--low)">4. Vá &amp; đăng xuất</text>
+  <text x="652" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Vá 08/12; đăng xuất</text>
+  <text x="652" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">79.574 tài khoản</text>
+
+  <text x="12" y="138" font-size="11" class="mut">Lưu ý: tên loại lỗ hổng không được nêu trong thông cáo; mô tả dạng SSRF là suy luận của PiraGo.</text>
+</svg>
+<figcaption>Chuỗi khai thác lỗ hổng tính năng tải URL ngoài của Hatena Blog và biện pháp xử lý (không gồm chi tiết khai thác).</figcaption>
+</figure>
+<ul>
+  <li><strong>Điểm yếu:</strong> tính năng tải URL bên ngoài (để hiển thị blog card) cho phép vượt cơ chế chặn kết nối tới mạng nội bộ, dẫn tới đọc được dữ liệu không dành cho người dùng bên ngoài.</li>
+  <li><strong>Hậu quả:</strong> lộ thông tin duy trì đăng nhập nên kẻ tấn công có thể mạo danh tài khoản mà không cần mật khẩu; đây là lý do Hatena đăng xuất phòng ngừa 79.574 tài khoản.</li>
+  <li><strong>Phân loại (suy luận PiraGo):</strong> mô tả tương tự lỗ hổng SSRF (Server-Side Request Forgery); thông cáo không gọi tên loại lỗ hổng.</li>
+  <li><strong>Nguyên nhân gốc:</strong> chưa có chi tiết thêm; việc xác thực bổ sung cho trang quản trị và rà soát nhật ký kiểm toán vẫn đang tiến hành.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến &amp; Xử lý</h2>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Thời điểm</th>
+      <th>Diễn biến chính</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>2026-12-06 23:33</strong></td>
+      <td>Bắt đầu truy cập trái phép khai thác lỗ hổng tính năng tải URL ngoài.</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-07 ~21:00</strong></td>
+      <td>Giám sát lỗi phát hiện hoạt động bất thường.</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-08</strong></td>
+      <td>Tạm ngừng tính năng (~02:00), vá lỗ hổng và chạy lại (~14:55); dừng lộ URL thông tin phiên; đăng xuất phòng ngừa 79.574 tài khoản.</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-09</strong></td>
+      <td>Trao đổi với cảnh sát.</td>
+    </tr>
+    <tr>
+      <td><strong>2026-12-11</strong></td>
+      <td>Báo cơ quan có thẩm quyền theo Luật Bảo vệ thông tin cá nhân; công bố thông cáo, gửi email cho người dùng bị ảnh hưởng. Chưa thấy cập nhật chính thức sau mốc này (kiểm tra 14/12).</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="secondary-risk">4. Rủi ro thứ cấp</h2>
+<ul>
+  <li><strong>Giả mạo / phishing:</strong> Hatena cảnh báo kẻ xấu có thể lợi dụng sự cố để gửi email giả. Email hợp lệ chỉ đến từ <code>cs@hatena.ne.jp</code>; Hatena không bao giờ hỏi mật khẩu hay thông tin thẻ.</li>
+  <li><strong>Lộ bản nháp:</strong> bản nháp chưa công khai (tối đa 2.170 người) có thể chứa nội dung riêng tư; nên rà soát bài nháp nhạy cảm.</li>
+  <li><strong>Lạm dụng tài khoản đã bị mạo danh:</strong> với 128 tài khoản, nên kiểm tra bài viết, hồ sơ, liên kết ngoài và cài đặt email thông báo xem có bị đổi bất thường không.</li>
+  <li><strong>Phạm vi chưa chốt:</strong> 4.102 người trong nhóm 18.835 chưa xác định được dữ liệu cụ thể; số liệu có thể thay đổi khi điều tra tiếp.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">5. Khuyến nghị</h2>
+<ol class="featured-steps">
+  <li><strong>Đối với người dùng Hatena:</strong> Đăng nhập lại (không bắt buộc đổi mật khẩu theo thông cáo, nhưng nên đổi nếu dùng chung mật khẩu ở nơi khác); kiểm tra bài viết, hồ sơ, liên kết ngoài và cài đặt thông báo; không bấm liên kết trong email tự xưng Hatena trừ khi gửi từ <code>cs@hatena.ne.jp</code>.</li>
+  <li><strong>Đối với đội phát triển web:</strong> Rà soát mọi tính năng server-side tải URL do người dùng cung cấp (link preview, webhook, import): chặn dải IP nội bộ/loopback/metadata sau khi phân giải DNS và khi theo chuyển hướng, dùng allowlist giao thức và cổng, tách tiến trình tải URL ra vùng mạng không chứa dữ liệu phiên.</li>
+  <li><strong>Đối với quản trị vận hành (PM / Ops):</strong> Chuẩn bị sẵn khả năng vô hiệu hóa nhanh từng tính năng, đăng xuất hàng loạt phiên, giới hạn thời hạn phiên và thêm xác thực mạnh cho công cụ quản trị nội bộ; giám sát lỗi bất thường như cách Hatena đã phát hiện sự cố.</li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><span class="badge low">Nguồn chính thức · 2026-12-11</span> Hatena Co., Ltd. - <a href="https://hatena-announce.hatenastaff.com/entry/2026/12/11/163000" target="_blank" rel="noopener noreferrer">Báo cáo và lời xin lỗi về rò rỉ thông tin và sử dụng trái phép tài khoản do khai thác lỗ hổng Hatena Blog</a></li>
+  <li><span class="badge low">Tổng hợp · 2026-12-14</span> <a href="{{ '/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">Báo cáo tổng hợp sự cố CNTT tại Nhật Bản tháng 12/2026 (PiraGo Security News)</a></li>
+</ul>
+</section>
