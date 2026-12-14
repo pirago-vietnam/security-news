@@ -109,7 +109,7 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 </figure>
 <ul>
   <li><strong>侵害された自動化アカウント：</strong><code>hc-github-team-secure-vault-core</code>（ID <code>82990506</code>、<code>hashicorp/vault</code> の <code>main</code>/リリースブランチへの書き込み権限保有）と <code>hashibot-web</code>（ID <code>62622282</code>、ドキュメント同期用）。初期トークンの流出経路は公表されていません。</li>
-  <li><strong>ブランチ保護を回避した4つの実行手法：</strong>（1）8リポジトリに <code>probe-*</code> ブランチと <code>on: push</code> ワークフローを投入、（2）同一リポジトリ PR の <code>*_test.go</code> 内に Go <code>init()</code> を注入（<code>terraform-provider-azurerm</code> #34090、<code>terraform-provider-hcp</code> #1560）、（3）<code>go-discover</code>（#366）の複合アクション <code>action.yml</code> を改変、（4）<code>dev-portal</code> の <code>next.config.ts</code> を <code>[skip ci]</code> 付きで改変し Vercel プレビュービルド上で実行。</li>
+  <li><strong>ブランチ保護を回避した4つの実行手法：</strong>（1）8リポジトリに <code>probe-*</code> ブランチと <code>on: push</code> ワークフローを投入、（2）同一リポジトリ PR の <code>*_test.go</code> 内に Go <code>init()</code> を inject（<code>terraform-provider-azurerm</code> #34090、<code>terraform-provider-hcp</code> #1560）、（3）<code>go-discover</code>（#366）の複合アクション <code>action.yml</code> を改変、（4）<code>dev-portal</code> の <code>next.config.ts</code> を <code>[skip ci]</code> 付きで改変し Vercel プレビュービルド上で実行。</li>
   <li><strong>適応型の検知回避：</strong>GitHub が OIDC と <code>toJSON(secrets)</code> の組み合わせを <code>action_required</code> で保留すると、攻撃者は <code>app.lhr[.]life</code> トンネルや <code>webhook[.]site</code>、1日限定のワークフロー Artifact（<code>t2</code>-<code>t5</code>）、さらに GitHub の平文マスクをすり抜ける base64/hex（<code>xxd -p</code>）公開ログ出力へと段階的に切り替えました。</li>
 </ul>
 </section>

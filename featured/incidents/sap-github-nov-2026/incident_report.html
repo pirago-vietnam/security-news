@@ -1,12 +1,12 @@
 ---
 layout: default
 image: "/featured/incidents/sap-github-nov-2026/sap-github-nov-2026-og.png"
-title: "Sự cố SAP GitHub \"Project Granite\" (11/2026) - Xâm nhập qua token nhân viên & xoay vòng khóa ký mã nguồn"
-description: "Báo cáo sự cố bảo mật SAP (công bố 26–27/11/2026): kẻ tấn công dùng token GitHub nhân viên bị đánh cắp để sao chép và có nguy cơ chỉnh sửa mã nguồn trên môi trường phát triển GitHub; SAP kích hoạt ứng phó khẩn cấp Project Granite, tạm dừng CI/CD và xoay vòng khóa ký mã."
+title: "Sự cố SAP GitHub \"Project Granite\" (11/2026) - Xâm nhập qua token nhân viên & xoay vòng code-signing key"
+description: "Báo cáo sự cố bảo mật SAP (công bố 26–27/11/2026): kẻ tấn công dùng token GitHub nhân viên bị đánh cắp để sao chép và có nguy cơ chỉnh sửa mã nguồn trên môi trường phát triển GitHub; SAP kích hoạt ứng phó khẩn cấp Project Granite, tạm dừng CI/CD và xoay vòng code-signing key."
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
-  <h1>Sự cố SAP GitHub &ldquo;Project Granite&rdquo; (11/2026) - Xâm nhập qua token nhân viên &amp; xoay vòng khóa ký mã nguồn</h1>
+  <h1>Sự cố SAP GitHub &ldquo;Project Granite&rdquo; (11/2026) - Xâm nhập qua token nhân viên &amp; xoay vòng code-signing key</h1>
   <p class="sub">Xảy ra / Công bố: <strong>2026-11-26</strong> (Der Spiegel) · SAP xác nhận <strong>2026-11-27</strong> · Cập nhật đến <strong>2026-11-28</strong> · Nguồn: Der Spiegel, BleepingComputer · Trạng thái: <strong>Đã hạn chế truy cập GitHub, tạm dừng quy trình tự động &amp; xoay vòng khóa ký mã; chưa có bằng chứng lộ dữ liệu khách hàng</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>.</p>
 </div>
 
@@ -15,7 +15,7 @@ category: "Sự cố an ninh"
   <ul>
     <li><strong>Chuyện gì xảy ra?</strong> Kẻ tấn công dùng token GitHub của nhân viên để truy cập kho mã nguồn, sao chép mã và có khả năng đã chỉnh sửa mã nguồn trên môi trường phát triển.</li>
     <li><strong>Nguyên nhân:</strong> Token xác thực GitHub của nhân viên bị đánh cắp (một số báo cáo nêu khả năng có công cụ hỗ trợ AI tham gia).</li>
-    <li><strong>Hiện trạng (28/11):</strong> SAP đã khóa/thu hẹp truy cập GitHub, tạm dừng các luồng phát triển tự động và xoay vòng khóa ký mã nguồn (code-signing keys); SAP cho biết chưa thấy bằng chứng dữ liệu kinh doanh của khách hàng bị truy cập.</li>
+    <li><strong>Hiện trạng (28/11):</strong> SAP đã khóa/thu hẹp truy cập GitHub, tạm dừng các luồng phát triển tự động và xoay vòng code-signing key (code-signing keys); SAP cho biết chưa thấy bằng chứng dữ liệu kinh doanh của khách hàng bị truy cập.</li>
     <li><strong>Cần làm gì?</strong> Nếu dự án dùng sản phẩm/SDK SAP, theo dõi thông báo phát hành bản cập nhật an ninh từ SAP; nội bộ PiraGo rà soát ngay token GitHub (PAT/OAuth), bật 2FA cứng và bảo vệ khóa ký release.</li>
   </ul>
 </blockquote>
@@ -31,7 +31,7 @@ category: "Sự cố an ninh"
   </div>
   <div class="kpi-card">
     <div class="kpi-num high">Code-Signing</div>
-    <div class="kpi-label">SAP tạm dừng luồng dev tự động &amp; xoay vòng khóa ký mã nguồn</div>
+    <div class="kpi-label">SAP tạm dừng luồng dev tự động &amp; xoay vòng code-signing key</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num low">0 Dữ liệu KH</div>
@@ -53,7 +53,7 @@ category: "Sự cố an ninh"
 <ul>
   <li><strong>Đối tượng:</strong> Môi trường phát triển phần mềm của <strong>SAP</strong> lưu trữ trên GitHub <span class="badge low">SAP xác nhận</span>.</li>
   <li><strong>Hoạt động trái phép:</strong> Kẻ tấn công truy cập kho mã nguồn, sao chép mã và có khả năng chỉnh sửa mã trong môi trường phát triển <span class="badge med">Báo cáo</span>.</li>
-  <li><strong>Phản ứng khẩn cấp (&ldquo;Project Granite&rdquo;):</strong> SAP giới hạn quyền truy cập GitHub, tạm dừng các quy trình tự động hóa phát triển và tiến hành xoay vòng khóa ký mã nguồn (code-signing keys) <span class="badge med">Báo cáo</span>.</li>
+  <li><strong>Phản ứng khẩn cấp (&ldquo;Project Granite&rdquo;):</strong> SAP giới hạn quyền truy cập GitHub, tạm dừng các quy trình tự động hóa phát triển và tiến hành xoay vòng code-signing key (code-signing keys) <span class="badge med">Báo cáo</span>.</li>
   <li><strong>Dữ liệu khách hàng:</strong> SAP tuyên bố tính đến 27/11/2026 chưa có bằng chứng dữ liệu kinh doanh của khách hàng bị truy cập <span class="badge low">SAP xác nhận</span>.</li>
 </ul>
 </section>
@@ -89,7 +89,7 @@ category: "Sự cố an ninh"
   <line x1="562" y1="68" x2="590" y2="68" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arr-sap-vi)"/>
 
   <rect x="593" y="25" width="137" height="86" rx="8" class="box" stroke="var(--low)" stroke-width="1.5"/>
-  <text x="661" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--low)">4. Xoay vòng khóa</text>
+  <text x="661" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--low)">4. Rotate key</text>
   <text x="661" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">Rotate code-signing</text>
   <text x="661" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">&amp; rà soát repo</text>
 
@@ -110,7 +110,7 @@ category: "Sự cố an ninh"
   <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th><th>Độ tin cậy</th></tr></thead>
   <tbody>
     <tr><td>26/11/2026</td><td><em>Der Spiegel</em> đưa tin SAP đang điều tra vụ xâm nhập môi trường phát triển trên GitHub qua token nhân viên, với tên gọi nội bộ &ldquo;Project Granite&rdquo;.</td><td><span class="badge med">Báo chí (Der Spiegel)</span></td></tr>
-    <tr><td>27/11/2026</td><td>SAP chính thức xác nhận sự cố an ninh liên quan hoạt động đáng ngờ trên GitHub; cho biết đã giới hạn truy cập, tạm dừng quy trình tự động, xoay vòng khóa ký mã nguồn và chưa thấy bằng chứng dữ liệu kinh doanh khách hàng bị truy cập.</td><td><span class="badge low">SAP xác nhận / BleepingComputer</span></td></tr>
+    <tr><td>27/11/2026</td><td>SAP chính thức xác nhận sự cố an ninh liên quan hoạt động đáng ngờ trên GitHub; cho biết đã giới hạn truy cập, tạm dừng quy trình tự động, xoay vòng code-signing key và chưa thấy bằng chứng dữ liệu kinh doanh khách hàng bị truy cập.</td><td><span class="badge low">SAP xác nhận / BleepingComputer</span></td></tr>
     <tr><td>28/11/2026</td><td>Công tác điều tra và rà soát tính toàn vẹn mã nguồn vẫn tiếp diễn; chưa có báo cáo chi tiết về số lượng repo bị sao chép/sửa đổi.</td><td><span class="badge low">Theo dõi</span></td></tr>
   </tbody>
 </table>
@@ -120,7 +120,7 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="impact">4. Tác động &amp; Rủi ro chuỗi cung ứng</h2>
 <ul>
-  <li><strong>Nguy cơ chèn mã độc vào build/release:</strong> Khi kẻ tấn công có quyền ghi vào repo phát triển, rủi ro lớn nhất là chèn thay đổi độc hại trước bước build hoặc ký gói phát hành - lý do SAP phải tạm dừng automation và xoay vòng code-signing keys ngay lập tức.</li>
+  <li><strong>Nguy cơ inject mã độc vào build/release:</strong> Khi kẻ tấn công có quyền ghi vào repo phát triển, rủi ro lớn nhất là inject thay đổi độc hại trước bước build hoặc ký gói phát hành - lý do SAP phải tạm dừng automation và xoay vòng code-signing keys ngay lập tức.</li>
   <li><strong>Dữ liệu khách hàng:</strong> Chưa có dấu hiệu xâm phạm hệ thống dữ liệu sản xuất của khách hàng.</li>
 </ul>
 </section>
@@ -129,7 +129,7 @@ category: "Sự cố an ninh"
 <h2 id="recommendations">5. Khuyến nghị</h2>
 <ol>
   <li><strong>Loại bỏ PAT dài hạn &amp; siết quyền GitHub:</strong> Chuyển sang fine-grained PAT có thời hạn ngắn hoặc GitHub App/OIDC; bật bắt buộc 2FA phần cứng (passkey/FIDO2) cho toàn bộ tổ chức GitHub.</li>
-  <li><strong>Bảo vệ nhánh chính &amp; ký commit:</strong> Bật branch protection (bắt buộc ≥2 reviewer cho repo lõi/CI, cấm force-push), bật ký commit/tag và tách biệt khóa ký release (code-signing) khỏi quyền của tài khoản dev thông thường.</li>
+  <li><strong>Bảo vệ nhánh chính &amp; ký commit:</strong> Bật branch protection (bắt buộc ≥2 reviewer cho repo lõi/CI, cấm force-push), bật ký commit/tag và tách biệt code-signing key (release) khỏi quyền của tài khoản dev thông thường.</li>
   <li><strong>Giám sát bất thường trên GitHub Audit Log:</strong> Cảnh báo khi có clone hàng loạt repo riêng tư, tạo token/deploy key mới, hoặc thay đổi workflow <code>.github/workflows/</code>.</li>
   <li><strong>Nếu dự án tích hợp SAP:</strong> Kiểm tra các thông báo cập nhật chữ ký/gói phần mềm chính thức từ SAP trong thời gian tới trước khi nâng cấp tự động.</li>
 </ol>

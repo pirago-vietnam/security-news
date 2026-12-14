@@ -244,7 +244,7 @@ location = /status { allow 127.0.0.1; deny all; add_header Content-Security-Poli
   <li><strong>ディストリ／ホスティング：</strong>Debian は修正版を公開済みです（<code>bookworm</code>：<code>8.2.36-1~deb12u1</code> / DLA-4916-1、<code>trixie</code>：<code>8.4.28-1~deb13u1</code> / DSA-6641-1）。Red Hat（RHEL 7/8/9/10）は CVE-2026-115560 について <code>Affected</code>（修正 Errata 未公開）となっています。その他のディストリ（Ubuntu・Amazon Linux など）は本家より遅れる場合があるため、信頼できるビルドを使うか、待つ間は緩和策を適用してください。</li>
   <li><strong>サポート終了ブランチ（8.1 以前）：</strong>更新計画を立て、当面はアクセス制限、upload progress 無効化、WAF を適用。</li>
   <li><strong>PHP 利用状況の棚卸しと製品・機器内部の組み込み（IPA 推奨）：</strong>自組織で開発・運用しているプログラムの棚卸しに加え、PHP はソフトウェア製品やネットワーク機器の内部で利用されている場合があります（利用者側から直接把握できないケースあり）。マニュアルや開発元・提供元のセキュリティ情報を確認し、PHP 利用が判明している製品の今後の情報に注視してください。</li>
-  <li><strong>更新後：</strong>PHP-FPM のエラーログと不審なセッションを確認し、注入の疑いがあればセッションを失効させます。前回の修正は <a href="{{ '/featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/' | relative_url }}">PHP2Shell</a>（8.5.12 / 8.4.27 / 8.3.36 / 8.2.35）を参照。</li>
+  <li><strong>更新後：</strong>PHP-FPM のエラーログと不審なセッションを確認し、inject の疑いがあればセッションを失効させます。前回の修正は <a href="{{ '/featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/' | relative_url }}">PHP2Shell</a>（8.5.12 / 8.4.27 / 8.3.36 / 8.2.35）を参照。</li>
 </ol>
 </section>
 

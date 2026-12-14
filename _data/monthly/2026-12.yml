@@ -207,7 +207,7 @@ sections:
     sev: crit
     summary:
       vi: '<strong>mysql2</strong> (<code>CVE-2026-139877</code>, <strong>9.1</strong>): SQLi qua <code>query()</code> khi bật <code>NO_BACKSLASH_ESCAPES</code>. <strong>cross-spawn</strong> (<code>CVE-2026-137199</code>, <strong>9.2</strong>): Command Injection trên Windows.'
-      ja: '<strong>mysql2</strong>（<code>CVE-2026-139877</code>、<strong>9.1</strong>）：<code>NO_BACKSLASH_ESCAPES</code> 時 SQLi。<strong>cross-spawn</strong>（<strong>9.2</strong>）：Win コマンド注入。'
+      ja: '<strong>mysql2</strong>（<code>CVE-2026-139877</code>、<strong>9.1</strong>）：<code>NO_BACKSLASH_ESCAPES</code> 時 SQLi。<strong>cross-spawn</strong>（<strong>9.2</strong>）：Win Command Injection。'
     impact:
       vi: '<code>mysql2 &le; 3.24.6</code>; Win <code>cross-spawn &lt; 6.0.7 / &lt; 7.1.0</code>.'
       ja: '<code>mysql2 &le; 3.24.6</code>、Win <code>cross-spawn &lt; 6.0.7 / &lt; 7.1.0</code>。'

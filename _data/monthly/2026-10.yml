@@ -200,8 +200,8 @@ sections:
       vi: .NET / ASP.NET Core (Ngoài lịch 25-10)
       ja: .NET / ASP.NET Core（10月25日 臨時更新）
     summary:
-      vi: 'Bản vá ngoài lịch 25-10: CVE-2026-111497 (Brotli ghi ngoài vùng nhớ, 8.1), CVE-2026-114148 (nâng quyền qua tarball ASP.NET Core Linux, 7.8), CVE-2026-102870 (chèn mã debugger Blazor WebAssembly, 8.8).'
-      ja: '10月25日臨時更新：CVE-2026-111497（Brotli 範囲外書込、8.1）、CVE-2026-114148（Linux 版 ASP.NET Core tarball 権限昇格、7.8）、CVE-2026-102870（Blazor Wasm デバッガコード注入、8.8）。'
+      vi: 'Bản vá ngoài lịch 25-10: CVE-2026-111497 (Brotli ghi ngoài vùng nhớ, 8.1), CVE-2026-114148 (nâng quyền qua tarball ASP.NET Core Linux, 7.8), CVE-2026-102870 (Blazor WebAssembly debugger code injection, 8.8).'
+      ja: '10月25日臨時更新：CVE-2026-111497（Brotli 範囲外書込、8.1）、CVE-2026-114148（Linux 版 ASP.NET Core tarball 権限昇格、7.8）、CVE-2026-102870（Blazor Wasm デバッガ code injection、8.8）。'
     sev: high
     impact:
       vi: .NET 8/9/10, ASP.NET Core trên Linux (cài qua tarball) và ứng dụng Blazor WebAssembly.
@@ -278,7 +278,7 @@ sections:
   - name: Quasar
     summary:
       vi: 'Đã vá trên bản hiện tại: prototype pollution <code>extend()</code> (GHSA-qgrf-j65m-5hh8), treo SSR qua regex User-Agent (GHSA-68jq-fhch-4xq4), lộ env trang lỗi dev SSR (GHSA-r5mf-4r5x-q78f), ghi file <code>icongenie</code> (GHSA-wmpw-j6qv-mw88).'
-      ja: '現行版で修正済：<code>extend()</code> 原型汚染（GHSA-qgrf-j65m-5hh8）、UA 正規表現で SSR 停止（GHSA-68jq-fhch-4xq4）、開発 SSR env 漏えい（GHSA-r5mf-4r5x-q78f）、icongenie 書込（GHSA-wmpw-j6qv-mw88）。'
+      ja: '現行版で修正済：<code>extend()</code> prototype pollution（GHSA-qgrf-j65m-5hh8）、UA 正規表現で SSR 停止（GHSA-68jq-fhch-4xq4）、開発 SSR env 漏えい（GHSA-r5mf-4r5x-q78f）、icongenie 書込（GHSA-wmpw-j6qv-mw88）。'
     sev: med
     impact:
       vi: Ứng dụng Quasar dùng SSR/SSG; máy dev dùng <code>icongenie</code>, <code>@quasar/cli</code>, <code>@quasar/app-vite</code>.
@@ -305,7 +305,7 @@ sections:
   - name: AWS
     summary:
       vi: '2026-150-AWS (10-24): Rò rỉ khóa private intermediate CA của eMudhra/emSign (CVE-2026-111943) do lỗi sinh số ngẫu nhiên yếu trên P-384. Khóa đã bị thu hồi 18/19-10.'
-      ja: '2026-150-AWS（10/24）：P-384 乱数生成不備で eMudhra/emSign 中間 CA 秘密鍵が漏えい（CVE-2026-111943）。10/18-19 に失効済。'
+      ja: '2026-150-AWS（10/24）：P-384 乱数生成不備で eMudhra/emSign 中間 CA private key が漏えい（CVE-2026-111943）。10/18-19 に失効済。'
     sev: high
     impact:
       vi: Outbound TLS trust stores, CloudFront, ALB (OIDC/JWT), AL2/AL2023, Corretto, Bottlerocket (≤ 1.67.0), botocore, EMR
@@ -348,8 +348,8 @@ sections:
       ja: イメージ/AMI 内の PHP を新しいバージョンにアップグレードし、upload progress を無効にしてください。
   - name: AWS
     summary:
-      vi: '2026-144, 145-AWS (10-22): lỗi phân quyền Athena v3 (CVE-2026-115416); chèn lệnh OS ở SAM CLI Terraform hook (CVE-2026-115414). Thêm tin 2026-141, 142, 146, 147 (SageMaker SDK, CI/CD).'
-      ja: '2026-144, 145-AWS（10/22）：Athena v3 権限検証不備（CVE-2026-115416）、SAM CLI Terraform hook コマンド注入（CVE-2026-115414）。他 2026-141/142/146/147。'
+      vi: '2026-144, 145-AWS (10-22): lỗi phân quyền Athena v3 (CVE-2026-115416); OS command injection ở SAM CLI Terraform hook (CVE-2026-115414). Thêm tin 2026-141, 142, 146, 147 (SageMaker SDK, CI/CD).'
+      ja: '2026-144, 145-AWS（10/22）：Athena v3 権限検証不備（CVE-2026-115416）、SAM CLI Terraform hook OS command injection（CVE-2026-115414）。他 2026-141/142/146/147。'
     sev: med
     impact:
       vi: Athena, SAM CLI dev/CI, SageMaker SDK, aws-c-mqtt
@@ -370,8 +370,8 @@ sections:
       ja: GCP の推奨に従い、PHP ランタイムと Drupal を更新してください。
   - name: GCP
     summary:
-      vi: 'GCP-2026-071 (10-23): Lỗ hổng khóa riêng tư intermediate CA eMudhra (CVE-2026-111943) do weak entropy.'
-      ja: GCP-2026-071（10月23日）：weak entropy による eMudhra intermediate CA 秘密鍵の脆弱性（CVE-2026-111943）。
+      vi: 'GCP-2026-071 (10-23): Lỗ hổng private key intermediate CA eMudhra (CVE-2026-111943) do weak entropy.'
+      ja: GCP-2026-071（10月23日）：weak entropy による eMudhra intermediate CA private key の脆弱性（CVE-2026-111943）。
     sev: med
     impact:
       vi: Base OS images của GCP, Google Cloud CLI, các dịch vụ nền tảng

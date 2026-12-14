@@ -142,7 +142,7 @@ category: "Phân tích lỗ hổng"
     <tr>
       <td><strong><code>CVE-2026-109113</code></strong></td>
       <td><span class="badge high">High (8.5)</span></td>
-      <td><strong>Merge Request Pipelines (CWE-863):</strong> Lỗi kiểm tra phân quyền trong điều kiện nhất định cho phép người dùng đã xác thực chạy mã trong MR pipeline với quyền truy cập các biến bí mật (environment secrets) và runner vốn chỉ dành riêng cho protected branch.</td>
+      <td><strong>Merge Request Pipelines (CWE-863):</strong> Lỗi kiểm tra phân quyền trong điều kiện nhất định cho phép người dùng đã xác thực chạy mã trong MR pipeline với quyền truy cập các biến secret (environment secrets) và runner vốn chỉ dành riêng cho protected branch.</td>
       <td>CE/EE <code>18.1 .. &lt; 19.4.12</code>, <code>19.5.x &lt; 19.5.10</code>, <code>19.6.x &lt; 19.6.3</code></td>
     </tr>
     <tr>
@@ -376,7 +376,7 @@ curl -sS --header "PRIVATE-TOKEN: &lt;YOUR_TOKEN&gt;" "https://gitlab.example.co
 </blockquote>
 
 <ol class="featured-steps">
-  <li><strong>Sao lưu dữ liệu và tệp bí mật trước khi nâng cấp:</strong> Đảm bảo có bản sao lưu gần nhất của cơ sở dữ liệu, tệp cấu hình <code>/etc/gitlab/gitlab.rb</code> và <code>/etc/gitlab/gitlab-secrets.json</code>. Nếu đang ở phiên bản thấp hơn <code>19.4</code>, kiểm tra lộ trình nâng cấp từng bước (upgrade path) của GitLab để tránh lỗi migration.
+  <li><strong>Sao lưu dữ liệu và tệp secrets trước khi nâng cấp:</strong> Đảm bảo có bản sao lưu gần nhất của cơ sở dữ liệu, tệp cấu hình <code>/etc/gitlab/gitlab.rb</code> và <code>/etc/gitlab/gitlab-secrets.json</code>. Nếu đang ở phiên bản thấp hơn <code>19.4</code>, kiểm tra lộ trình nâng cấp từng bước (upgrade path) của GitLab để tránh lỗi migration.
 <pre><code class="language-bash">sudo gitlab-backup create STRATEGY=copy
 sudo cp /etc/gitlab/gitlab.rb /etc/gitlab/gitlab-secrets.json /root/gitlab-backup-cfg/</code></pre>
   </li>

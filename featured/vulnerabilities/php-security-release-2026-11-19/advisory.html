@@ -242,7 +242,7 @@ location = /status { allow 127.0.0.1; deny all; add_header Content-Security-Poli
   <li><strong>Distro / hosting:</strong> Debian đã phát hành bản vá (<code>bookworm</code>: <code>8.2.36-1~deb12u1</code> / DLA-4916-1; <code>trixie</code>: <code>8.4.28-1~deb13u1</code> / DSA-6641-1). Red Hat (RHEL 7/8/9/10) đang ghi nhận trạng thái <code>Affected</code> cho CVE-2026-115560 (chưa có errata). Các distro khác (Ubuntu, Amazon Linux…) có thể chậm hơn bản gốc - dùng bản build từ nguồn tin cậy hoặc mitigate trong lúc chờ.</li>
   <li><strong>Nhánh hết hỗ trợ (8.1 trở xuống):</strong> lập kế hoạch nâng cấp; tạm thời thu hẹp truy cập, tắt upload progress, dùng WAF.</li>
   <li><strong>Kiểm kê ứng dụng &amp; sản phẩm/thiết bị nhúng PHP (theo khuyến cáo IPA):</strong> rà soát các chương trình tự phát triển/vận hành có dùng PHP; đồng thời lưu ý PHP có thể được nhúng bên trong phần mềm thương mại hoặc thiết bị mạng (người dùng khó tự kiểm tra trực tiếp). Hãy kiểm tra tài liệu sản phẩm và theo dõi thông báo bảo mật từ nhà cung cấp đối với các sản phẩm đã biết có dùng PHP.</li>
-  <li><strong>Sau khi vá:</strong> kiểm tra log lỗi PHP-FPM và session bất thường; xoay vòng session nếu nghi ngờ bị chèn dữ liệu. Tham khảo đợt vá trước: <a href="{{ '/featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/' | relative_url }}">PHP2Shell</a> (8.5.12 / 8.4.27 / 8.3.36 / 8.2.35).</li>
+  <li><strong>Sau khi vá:</strong> kiểm tra log lỗi PHP-FPM và session bất thường; xoay vòng session nếu nghi ngờ bị inject dữ liệu. Tham khảo đợt vá trước: <a href="{{ '/featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/' | relative_url }}">PHP2Shell</a> (8.5.12 / 8.4.27 / 8.3.36 / 8.2.35).</li>
 </ol>
 </section>
 

@@ -205,7 +205,7 @@ sections:
       ja: Next.js（SSRF・キャッシュ 09-30）
     summary:
       vi: 'Đợt 09-30 (7 advisory): Image Optimization SSRF (CVE-2026-94483, 8.3), lẫn <code>use cache</code> (CVE-2026-103004, -94544), nhiễm cache ISR/SSG (CVE-2026-94543, -94484), lộ dữ liệu <code>next dev</code> MCP (CVE-2026-94486).'
-      ja: '09-30 の 7 件: Image Optimization SSRF（CVE-2026-94483、8.3）、<code>use cache</code> 混同（CVE-2026-103004、-94544）、ISR/SSG キャッシュ汚染（CVE-2026-94543、-94484）、<code>next dev</code> MCP 漏えい（CVE-2026-94486）。'
+      ja: '09-30 の 7 件: Image Optimization SSRF（CVE-2026-94483、8.3）、<code>use cache</code> 混同（CVE-2026-103004、-94544）、ISR/SSG cache poisoning（CVE-2026-94543、-94484）、<code>next dev</code> MCP 漏えい（CVE-2026-94486）。'
     sev: high
     impact:
       vi: Next.js 15.x và 16.x (chủ yếu triển khai tự host).
@@ -239,8 +239,8 @@ sections:
       ja: 13.30.0 / 12.69.0 にアップグレードし、本番環境では <code>APP_DEBUG</code> を無効にしてください。
   - name: Quasar
     summary:
-      vi: 'CVE-2026-106101 (09-11, CVSS 3.1): <code>openURL()</code> bị phần tử HTML chèn vào làm hỏng trên iOS (từ chối dịch vụ phía client).'
-      ja: 'CVE-2026-106101（09-11、CVSS 3.1）: 挿入された HTML 要素により iOS で <code>openURL()</code> が破損します（クライアント側のサービス拒否）。'
+      vi: 'CVE-2026-106101 (09-11, CVSS 3.1): <code>openURL()</code> bị inject phần tử HTML làm hỏng trên iOS (client-side DoS).'
+      ja: 'CVE-2026-106101（09-11、CVSS 3.1）: HTML 要素の inject により iOS で <code>openURL()</code> が破損します（クライアント側の DoS）。'
     sev: low
     impact:
       vi: Ứng dụng Quasar trên iOS (Cordova/Capacitor) hiển thị nội dung người dùng nhập.

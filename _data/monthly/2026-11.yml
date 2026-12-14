@@ -56,7 +56,7 @@ card:
   - sev: crit
     label: Ruby (CVE-2026-132825 / ruby2ßhell)
     text:
-      vi: 'CVSS 9.8 (RH) / 8.1 (AL): tràn heap 1 byte khi viết hoa <code>ß</code> trong 14 bảng mã 1-byte cũ (Rails/Sinatra bị ảnh hưởng mặc định qua <code>Rack::MethodOverride</code>). Nâng lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong> (và GitLab/Mastodon/Discourse) hoặc chặn charset <code>iso-8859-/windows-125</code> ở WAF/nginx. Xem <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">phân tích</a>.'
+      vi: 'CVSS 9.8 (RH) / 8.1 (AL): heap overflow 1 byte khi viết hoa <code>ß</code> trong 14 bảng mã 1-byte cũ (Rails/Sinatra bị ảnh hưởng mặc định qua <code>Rack::MethodOverride</code>). Nâng lên <strong>3.3.14 / 3.4.13 / 4.0.10</strong> (và GitLab/Mastodon/Discourse) hoặc chặn charset <code>iso-8859-/windows-125</code> ở WAF/nginx. Xem <a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">phân tích</a>.'
       ja: 'CVSS 9.8（RH）/ 8.1（AL）：14種類の旧1バイト文字セットで <code>ß</code> の大文字化時に1バイトヒープオーバーフロー（Rails/Sinatra は標準で影響）。<strong>3.3.14 / 3.4.13 / 4.0.10</strong> へ更新、または WAF/nginx で <code>iso-8859-/windows-125</code> を遮断。<a href="@home@featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/">分析</a>を参照。'
   - sev: crit
     label: npm cross-spawn (Windows)
@@ -92,7 +92,7 @@ card:
     label: PostgreSQL (RDBMS)
     text:
       vi: 'Đợt cập nhật bảo mật lớn vá 52 CVEs (32 lỗi CVSS 8.8, gồm CVE-2026-6460 RCE qua Type Confusion). Nâng cấp ngay lên 18.7/17.12/16.16/15.20/14.25; PostgreSQL 14 chính thức EOL.'
-      ja: '52件のCVEを修正する大規模セキュリティリリース（型混乱RCE CVE-2026-6460など32件がCVSS 8.8）。直ちに 18.7/17.12/16.16/15.20/14.25 へ更新、PostgreSQL 14 は公式 EOL。'
+      ja: '52件のCVEを修正する大規模セキュリティリリース（Type Confusion RCE CVE-2026-6460など32件がCVSS 8.8）。直ちに 18.7/17.12/16.16/15.20/14.25 へ更新、PostgreSQL 14 は公式 EOL。'
   - sev: crit
     label: Database engines (PG/MySQL/Oracle)
     text:
@@ -116,7 +116,7 @@ card:
   - sev: high
     label: Java (Oracle JDK / OpenJDK)
     text:
-      vi: 'CVE-2026-114938 (Java4Shell, CVSS 8.1): tràn heap ở Base64 decoder trên x86-64 AVX-512 (Java 17.0.6+, 21, 25, 27). Nâng JDK lên 17.0.21.1 / 21.0.13.1 / 25.0.5.1 / 27.0.1.1 (Corretto 17.0.21.1.2) và restart. Xem <a href="@home@featured/vulnerabilities/java-cve-2026-114938/analysis/">phân tích</a>.'
+      vi: 'CVE-2026-114938 (Java4Shell, CVSS 8.1): heap overflow ở Base64 decoder trên x86-64 AVX-512 (Java 17.0.6+, 21, 25, 27). Nâng JDK lên 17.0.21.1 / 21.0.13.1 / 25.0.5.1 / 27.0.1.1 (Corretto 17.0.21.1.2) và restart. Xem <a href="@home@featured/vulnerabilities/java-cve-2026-114938/analysis/">phân tích</a>.'
       ja: 'CVE-2026-114938（Java4Shell, CVSS 8.1）：x86-64 AVX-512 上の Base64 デコーダーでヒープ破壊（Java 17.0.6+、21、25、27）。JDK を 17.0.21.1 / 21.0.13.1 / 25.0.5.1 / 27.0.1.1（Corretto 17.0.21.1.2）へ更新し再起動。<a href="@home@featured/vulnerabilities/java-cve-2026-114938/analysis/">分析</a>を参照。'
   - sev: crit
     label: VS Code &amp; Dev Tools
@@ -432,7 +432,7 @@ sections:
   - name: Ruby (ruby2ßhell - Core)
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong> (CVSS 9.8 RH / 8.1 AL): tràn heap 1 byte khi viết hoa <code>ß</code> trong 14 bảng mã 1-byte (<code>ISO-8859-*</code>, <code>Windows-125*</code>) + 6 lỗi khác.'
+      vi: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong> (CVSS 9.8 RH / 8.1 AL): heap overflow 1 byte khi viết hoa <code>ß</code> trong 14 bảng mã 1-byte (<code>ISO-8859-*</code>, <code>Windows-125*</code>) + 6 lỗi khác.'
       ja: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong>（CVSS 9.8 RH / 8.1 AL）：旧14文字セット（<code>ISO-8859-*</code>、<code>Windows-125*</code>）で <code>ß</code> 大文字化時にヒープ溢れ＋他6件。'
     impact:
       vi: 'Ruby <code>2.4.0-3.3.13</code>, <code>3.4.0-3.4.12</code>, <code>4.0.0-4.0.9</code> (&le; 3.2 EOL); UTF-8 không bị.'
@@ -455,7 +455,7 @@ sections:
     sev: high
     summary:
       vi: '<strong>CVE-2026-109620 (Critical)</strong>: Object Injection &amp; RCE trong một số package tiện ích phổ biến khi phân giải phụ thuộc và ghi cache.'
-      ja: '<strong>CVE-2026-109620（Critical）</strong>：主要ユーティリティパッケージの依存解決・キャッシュ生成時におけるオブジェクト注入および RCE。'
+      ja: '<strong>CVE-2026-109620（Critical）</strong>：主要ユーティリティパッケージの依存解決・キャッシュ生成時における Object Injection および RCE。'
     impact:
       vi: 'Ứng dụng PHP và CI/CD chạy <code>composer install/update</code> với các package bị ảnh hưởng.'
       ja: '影響パッケージを含み <code>composer install/update</code> を実行する PHP アプリ・CI/CD。'
@@ -559,7 +559,7 @@ sections:
   - name: Ruby (ruby2ßhell)
     sev: crit
     summary:
-      vi: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong> (CVSS 9.8 RH / 8.1 AL): tràn heap 1 byte khi viết hoa <code>ß</code> trong 14 bảng mã 1-byte (<code>ISO-8859-*</code>, <code>Windows-125*</code>) + 6 lỗi khác.'
+      vi: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong> (CVSS 9.8 RH / 8.1 AL): heap overflow 1 byte khi viết hoa <code>ß</code> trong 14 bảng mã 1-byte (<code>ISO-8859-*</code>, <code>Windows-125*</code>) + 6 lỗi khác.'
       ja: '<strong>CVE-2026-132825 / GHSA-34m4-m9fh-gqp5</strong>（CVSS 9.8 RH / 8.1 AL）：旧14文字セット（<code>ISO-8859-*</code>、<code>Windows-125*</code>）で <code>ß</code> 大文字化時にヒープ溢れ＋他6件。'
     impact:
       vi: 'Ruby <code>2.4.0-3.3.13</code>, <code>3.4.0-3.4.12</code>, <code>4.0.0-4.0.9</code> (&le; 3.2 EOL); Rails/Sinatra, GitLab, Mastodon.'
@@ -758,7 +758,7 @@ sections:
   - name: ClickHouse
     sev: high
     summary:
-      vi: '<strong>Chưa có CVE</strong>: tràn số nguyên ghi ngoài bộ nhớ ở RowBinary khi đặt <code>format_binary_max_string_size = 0</code> và có <code>CREATE TEMPORARY TABLE</code> (tái hiện trên 26.7.5.10).'
+      vi: '<strong>Chưa có CVE</strong>: integer overflow (out-of-bounds write) ở RowBinary khi đặt <code>format_binary_max_string_size = 0</code> và có <code>CREATE TEMPORARY TABLE</code> (tái hiện trên 26.7.5.10).'
       ja: '<strong>CVE 未割当</strong>：<code>format_binary_max_string_size = 0</code> と <code>CREATE TEMPORARY TABLE</code> により RowBinary で範囲外書込（26.7.5.10 で再現）。'
     impact:
       vi: 'ClickHouse cho phép user tạo bảng tạm và tự đổi <code>format_binary_max_string_size</code> (chưa có bản sửa xác nhận).'
@@ -939,8 +939,8 @@ sections:
   type: list
   items:
   - vi: '<strong>Đối chiếu nguồn chính thức PostgreSQL &amp; Help Net Security:</strong> Ngày 12-11-2026, PostgreSQL Global Development Group phát hành bản cập nhật bảo mật định kỳ quý 4/2026 vá 52 CVEs cho tất cả các nhánh hỗ trợ (18.7, 17.12, 16.16, 15.20, 14.25), trong đó có 32 lỗi CVSS 8.8 (tiêu biểu là CVE-2026-6460 RCE qua Type Confusion), đồng thời công bố phiên bản 14.25 là bản phát hành cuối cùng đánh dấu PostgreSQL 14 chính thức End-of-Life (EOL).'
-    ja: '<strong>PostgreSQL 公式および Help Net Security との照合済み:</strong> 2026年11月12日、PostgreSQL Global Development Group はサポート対象ブランチ（18.7、17.12、16.16、15.20、14.25）に対して計52件のCVEを修正する定期セキュリティリリースを公開。32件が CVSS 8.8（代表例：型混乱 RCE CVE-2026-6460）に達し、同時にバージョン 14.25 が最終リリースとなり、PostgreSQL 14 が公式に EOL（サポート終了）となったことを発表。'
-  - vi: '<strong>Đối chiếu nguồn chính thức Apache HTTP Server &amp; CVE.org (CVE-2026-119618):</strong> Lỗi đồng bộ trong <code>mod_http2</code> (<code>assign_headers()</code>) do Anthropic OSS Scanner và Google Cloud Vulnerability Research phát hiện, đã được Apache Software Foundation xác nhận và vá trong bản phát hành Apache HTTP Server 2.4.71 ngày 11-11-2026.'
+    ja: '<strong>PostgreSQL 公式および Help Net Security との照合済み:</strong> 2026年11月12日、PostgreSQL Global Development Group はサポート対象ブランチ（18.7、17.12、16.16、15.20、14.25）に対して計52件のCVEを修正する定期セキュリティリリースを公開。32件が CVSS 8.8（代表例：Type Confusion RCE CVE-2026-6460）に達し、同時にバージョン 14.25 が最終リリースとなり、PostgreSQL 14 が公式に EOL（サポート終了）となったことを発表。'
+  - vi: '<strong>Đối chiếu nguồn chính thức Apache HTTP Server &amp; CVE.org (CVE-2026-119618):</strong> Race condition trong <code>mod_http2</code> (<code>assign_headers()</code>) do Anthropic OSS Scanner và Google Cloud Vulnerability Research phát hiện, đã được Apache Software Foundation xác nhận và vá trong bản phát hành Apache HTTP Server 2.4.71 ngày 11-11-2026.'
     ja: '<strong>Apache HTTP Server &amp; CVE.org 公式ソースとの照合済み（CVE-2026-119618）:</strong> <code>mod_http2</code>（<code>assign_headers()</code>）の競合状態は Anthropic OSS Scanner および Google Cloud Vulnerability Research により報告され、Apache Software Foundation により2026年11月11日リリースの Apache HTTP Server 2.4.71 で修正されました。'
   - vi: '<strong>Đối chiếu nguồn chính thức Microsoft MSRC &amp; Patch Tuesday:</strong> CVE-2026-120779, CVE-2026-120780 (Visual Studio Code), CVE-2026-118746 (.NET), CVE-2026-114146/47 (ASP.NET Core) và CVE-2026-114151 (Visual Studio) được công bố trong bản tin bảo mật Patch Tuesday tháng 11/2026.'
     ja: '<strong>Microsoft MSRC &amp; Patch Tuesday 公式ソースとの照合済み:</strong> CVE-2026-120779、CVE-2026-120780（VS Code）、CVE-2026-118746（.NET）、CVE-2026-114146/47（ASP.NET Core）、CVE-2026-114151（Visual Studio）は 2026年11月 Patch Tuesday にて公開。'

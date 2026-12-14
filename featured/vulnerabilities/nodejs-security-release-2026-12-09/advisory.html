@@ -112,7 +112,7 @@ category: "Phân tích lỗ hổng"
     <tr>
       <td><strong><code>CVE-2026-143941</code></strong></td>
       <td><span class="badge high">High</span></td>
-      <td><strong>HTTP/2 <code>respondWithFD()</code> UAF:</strong> Khi đang đọc file bất đồng bộ và nhận khung <code>RST_STREAM</code> đặt lại stream, bộ nhớ bị giải phóng sớm (Use-After-Free), gây crash segfault từ xa không cần xác thực.</td>
+      <td><strong>HTTP/2 <code>respondWithFD()</code> UAF:</strong> Khi đang đọc file bất đồng bộ và nhận frame <code>RST_STREAM</code> đặt lại stream, bộ nhớ bị giải phóng sớm (Use-After-Free), gây crash segfault từ xa không cần xác thực.</td>
       <td>26.x, 24.x, 22.x</td>
     </tr>
     <tr>

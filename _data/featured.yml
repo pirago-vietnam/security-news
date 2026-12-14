@@ -156,7 +156,7 @@
   items:
     - sev: crit
       label: {vi: "Nguy cơ", ja: "リスク"}
-      text: {vi: "<strong>NemesIIS</strong> (<code>CVE-2026-142748</code>, CVSS 9.8, <strong>CISA KEV 09-12</strong>): Tiêm mã <code>CWE-94</code> trong biên dịch động ASP.NET cho phép RCE không cần xác thực ngay trên IIS mặc định; <strong>IIS2Bleed</strong> (<code>CVE-2026-145705</code>, CVSS 7.5 / chuỗi 9.8) đọc tràn <code>HTTP.sys</code> qua HTTP/2-3 làm lộ <code>machineKey</code>.", ja: "<strong>NemesIIS</strong>（<code>CVE-2026-142748</code>、CVSS 9.8、<strong>12/9 CISA KEV</strong>）：ASP.NET 動的コンパイルの <code>CWE-94</code> により標準 IIS でも認証不要 RCE。<strong>IIS2Bleed</strong>（<code>CVE-2026-145705</code>、CVSS 7.5 / 連鎖 9.8）は HTTP/2・3 経由で <code>machineKey</code> を漏えい。"}
+      text: {vi: "<strong>NemesIIS</strong> (<code>CVE-2026-142748</code>, CVSS 9.8, <strong>CISA KEV 09-12</strong>): Code injection <code>CWE-94</code> trong biên dịch động ASP.NET cho phép RCE không cần xác thực ngay trên IIS mặc định; <strong>IIS2Bleed</strong> (<code>CVE-2026-145705</code>, CVSS 7.5 / chuỗi 9.8) đọc tràn <code>HTTP.sys</code> qua HTTP/2-3 làm lộ <code>machineKey</code>.", ja: "<strong>NemesIIS</strong>（<code>CVE-2026-142748</code>、CVSS 9.8、<strong>12/9 CISA KEV</strong>）：ASP.NET 動的コンパイルの <code>CWE-94</code> により標準 IIS でも認証不要 RCE。<strong>IIS2Bleed</strong>（<code>CVE-2026-145705</code>、CVSS 7.5 / 連鎖 9.8）は HTTP/2・3 経由で <code>machineKey</code> を漏えい。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "対象"}
       text: {vi: "IIS + .NET Framework <strong>3.5 / 4.6.2 - 4.8.1</strong> (NemesIIS) và Windows Server 2016-2025 / Win 10-11 bật HTTP/2-3 (IIS2Bleed); .NET hiện đại không bị NemesIIS.", ja: "IIS ＋ .NET Framework <strong>3.5 / 4.6.2 - 4.8.1</strong>（NemesIIS）、および HTTP/2・3 有効の Windows Server 2016-2025 / Win 10-11（IIS2Bleed）。モダン .NET は NemesIIS 非該当。"}
@@ -380,13 +380,13 @@
   accent: true
   badge: {sev: high, text: "HIGH · 7.5 · 14 CVE"}
   nav: {vi: "Node.js undici (14 CVE)", ja: "Node.js undici (14件)"}
-  title: {vi: "Node.js undici (14 CVE tháng 12/2026) - DoS HTTP/1.1/HTTP2, Bypass TLS & Cache Poisoning (CVSS 7.5)", ja: "Node.js undici（2026年12月 14件の CVE）- DoS・TLS 検証回避・キャッシュ汚染（CVSS 7.5）"}
+  title: {vi: "Node.js undici (14 CVE tháng 12/2026) - DoS HTTP/1.1/HTTP2, Bypass TLS & Cache Poisoning (CVSS 7.5)", ja: "Node.js undici（2026年12月 14件の CVE）- DoS・TLS 検証回避・cache poisoning（CVSS 7.5）"}
   date: {vi: "Công bố 2026-12-05 · Tag vá 2026-12-04 · nodejs/undici", ja: "2026年12月5日公開 · 修正リリース 2026-12-04 · nodejs/undici"}
   link: {vi: "Xem danh sách 14 CVE & cách vá →", ja: "14件の CVE 一覧と対策を見る →"}
   items:
     - sev: high
       label: {vi: "Nhóm lỗi", ja: "主な影響"}
-      text: {vi: "8 CVE <strong>High (7.4–7.5)</strong> (DoS parser/stream/HTTP2, bypass TLS <code>servername</code>/<code>EnvHttpProxyAgent</code>, cache poisoning) + 6 Med/Low.", ja: "<strong>High（7.4–7.5）8件</strong>（パーサー/HTTP2 DoS、TLS <code>servername</code>/<code>EnvHttpProxyAgent</code> 回避、キャッシュ汚染）＋ Med/Low 6件。"}
+      text: {vi: "8 CVE <strong>High (7.4–7.5)</strong> (DoS parser/stream/HTTP2, bypass TLS <code>servername</code>/<code>EnvHttpProxyAgent</code>, cache poisoning) + 6 Med/Low.", ja: "<strong>High（7.4–7.5）8件</strong>（パーサー/HTTP2 DoS、TLS <code>servername</code>/<code>EnvHttpProxyAgent</code> 回避、cache poisoning）＋ Med/Low 6件。"}
     - sev: med
       label: {vi: "Phạm vi", ja: "対象版"}
       text: {vi: "<code>undici</code> <code>&lt; 6.29.2</code>, <code>&lt; 7.30.4</code>, <code>&lt; 8.14.1</code> (kèm <code>fetch</code> tích hợp trên Node.js).", ja: "<code>undici</code> <code>&lt; 6.29.2</code>・<code>&lt; 7.30.4</code>・<code>&lt; 8.14.1</code>（Node.js 内蔵 <code>fetch</code> 含む）。"}
@@ -530,7 +530,7 @@
   items:
     - sev: crit
       label: {vi: "Nguy cơ", ja: "リスク"}
-      text: {vi: "<code>mysql2 &le; 3.24.6</code> luôn escape bằng dấu <code>\\</code> bất kể <code>sql_mode</code>; khi MySQL bật <code>NO_BACKSLASH_ESCAPES</code>, kẻ tấn công có thể chèn SQL qua <code>connection.query()</code>.", ja: "<code>mysql2 &le; 3.24.6</code> は <code>sql_mode</code> に関わらず <code>\\</code> でエスケープするため、MySQL で <code>NO_BACKSLASH_ESCAPES</code> 有効時に <code>connection.query()</code> 経由で SQL 注入の恐れ。"}
+      text: {vi: "<code>mysql2 &le; 3.24.6</code> luôn escape bằng dấu <code>\\</code> bất kể <code>sql_mode</code>; khi MySQL bật <code>NO_BACKSLASH_ESCAPES</code>, kẻ tấn công có thể inject SQL qua <code>connection.query()</code>.", ja: "<code>mysql2 &le; 3.24.6</code> は <code>sql_mode</code> に関わらず <code>\\</code> でエスケープするため、MySQL で <code>NO_BACKSLASH_ESCAPES</code> 有効時に <code>connection.query()</code> 経由で SQL injection の恐れ。"}
     - sev: med
       label: {vi: "Tạm thời", ja: "暫定対策"}
       text: {vi: "Chuyển truy vấn chứa dữ liệu người dùng sang <code>connection.execute()</code> (prepared statements) hoặc gỡ <code>NO_BACKSLASH_ESCAPES</code> khỏi <code>sql_mode</code>.", ja: "外部入力を含む処理を <code>connection.execute()</code>（プリペアドステートメント）へ切替、または <code>sql_mode</code> から <code>NO_BACKSLASH_ESCAPES</code> を解除。"}
@@ -809,7 +809,7 @@
   accent: true
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: 'Linux NFSD CVE-2026-99362', ja: 'Linux NFSD CVE-2026-99362'}
-  title: {vi: 'Linux Kernel NFSD CVE-2026-99362 - Tràn bộ đệm slab-out-of-bounds trong NFSv4.1+ SEQUENCE (CVSS 9.8)', ja: 'Linux Kernel NFSD CVE-2026-99362 - NFSv4.1+ SEQUENCE における slab-out-of-bounds（CVSS 9.8）'}
+  title: {vi: 'Linux Kernel NFSD CVE-2026-99362 - Buffer overflow (slab-out-of-bounds) trong NFSv4.1+ SEQUENCE (CVSS 9.8)', ja: 'Linux Kernel NFSD CVE-2026-99362 - NFSv4.1+ SEQUENCE における slab-out-of-bounds（CVSS 9.8）'}
   date: {vi: 'Cập nhật đến 2026-11-23 · CVSS 9.8 · Ảnh hưởng Linux ≥ 3.16 (nfsd NFSv4.1+) · Đã vá ở 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1', ja: '2026年11月23日 時点 · CVSS 9.8 · Linux 3.16以降（nfsd NFSv4.1+）が対象 · 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1 で修正済み'}
   link: {vi: 'Xem phân tích & hướng dẫn →', ja: '分析・対策ガイドを見る →'}
   items:
@@ -970,7 +970,7 @@
   items:
     - sev: crit
       label: {vi: "Nguy cơ", ja: "リスク"}
-      text: {vi: "Tràn heap 1 byte (CWE-193) trên 14 bảng mã 1 byte cũ (ISO-8859 / Windows-125x); Rails và Sinatra classic bị ảnh hưởng mặc định qua Rack MethodOverride; Ruby xác nhận có PoC RCE riêng tư.", ja: "14 種の旧 1 バイト文字コード（ISO-8859 / Windows-125x）で 1 バイトのヒープ溢れ（CWE-193）。Rails と Sinatra classic は Rack MethodOverride 経由で既定影響、Ruby 側は非公開 RCE PoC を確認。"}
+      text: {vi: "Heap overflow 1 byte (CWE-193) trên 14 bảng mã 1 byte cũ (ISO-8859 / Windows-125x); Rails và Sinatra classic bị ảnh hưởng mặc định qua Rack MethodOverride; Ruby xác nhận có PoC RCE riêng tư.", ja: "14 種の旧 1 バイト文字コード（ISO-8859 / Windows-125x）で 1 バイトのヒープ溢れ（CWE-193）。Rails と Sinatra classic は Rack MethodOverride 経由で既定影響、Ruby 側は非公開 RCE PoC を確認。"}
     - sev: high
       label: {vi: "Phạm vi & Bản vá", ja: "影響範囲・修正状況"}
       text: {vi: "Ruby 2.4.0–4.0.9 (≤3.2 EOL). Vendor & distro lớn đã vá: GitLab (19.6.1/19.5.8/19.4.10), GHES (3.22.6+), Mastodon, OpenProject, Discourse, Chatwoot, Docker Hub, Debian/Ubuntu/RHEL/Alpine/AL2023, Heroku, AWS EB/Lambda (ZIP rollout đến 01/12).", ja: "Ruby 2.4.0〜4.0.9（3.2 以下 EOL）。主要製品・ディストリは修正済み：GitLab (19.6.1/19.5.8/19.4.10)、GHES (3.22.6+)、Mastodon、OpenProject、Discourse、Chatwoot、Docker Hub、Debian/Ubuntu/RHEL/Alpine/AL2023、Heroku、AWS EB/Lambda（ZIP は 12/1 までに展開完了）。"}
@@ -1018,7 +1018,7 @@
   accent: true
   badge: {sev: high, text: "HIGH"}
   nav: {vi: "Java4Shell CVE-2026-114938", ja: "Java4Shell CVE-2026-114938"}
-  title: {vi: "Java4Shell (CVE-2026-114938) - Tràn heap ở Base64 decoder của Java 17+ (x86-64 AVX-512), nguy cơ RCE", ja: "Java4Shell（CVE-2026-114938）- Java 17+ Base64 デコーダーのヒープ破壊（x86-64 AVX-512）、RCE の恐れ"}
+  title: {vi: "Java4Shell (CVE-2026-114938) - Heap overflow ở Base64 decoder của Java 17+ (x86-64 AVX-512), nguy cơ RCE", ja: "Java4Shell（CVE-2026-114938）- Java 17+ Base64 デコーダーのヒープ破壊（x86-64 AVX-512）、RCE の恐れ"}
   date: {vi: "Cập nhật 2026-11-18 · CVSS 8.1 · Bản vá 17.0.21.1 / 21.0.13.1 / 25.0.5.1 / 27.0.1.1 · Chưa thấy khai thác thực tế", ja: "2026年11月18日更新 · CVSS 8.1 · 17.0.21.1 / 21.0.13.1 / 25.0.5.1 / 27.0.1.1 で修正 · 実環境での悪用は未確認"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
@@ -1095,16 +1095,16 @@
   accent: true
   badge: {sev: high, text: "HIGH"}
   nav: {vi: "PostgreSQL 52 CVEs", ja: "PostgreSQL 52件のCVE"}
-  title: {vi: "PostgreSQL vá 52 CVEs (CVSS 8.8) - RCE qua Type Confusion DDL (CVE-2026-6460) & PostgreSQL 14 EOL", ja: "PostgreSQL 52件のCVE修正（CVSS 8.8）- 型混乱 DDL RCE（CVE-2026-6460）および PostgreSQL 14 EOL"}
+  title: {vi: "PostgreSQL vá 52 CVEs (CVSS 8.8) - RCE qua Type Confusion DDL (CVE-2026-6460) & PostgreSQL 14 EOL", ja: "PostgreSQL 52件のCVE修正（CVSS 8.8）- Type Confusion DDL RCE（CVE-2026-6460）および PostgreSQL 14 EOL"}
   date: {vi: "Cập nhật đến 2026-11-13 · 52 CVEs · Bản vá 18.7/17.12/16.16/15.20/14.25 · PostgreSQL 14 chính thức EOL", ja: "2026年11月13日 時点 · 52件のCVE · 18.7/17.12/16.16/15.20/14.25 リリース · PostgreSQL 14 公式 EOL"}
   link: {vi: "Xem phân tích & hướng dẫn REINDEX/Backup →", ja: "分析・REINDEX/バックアップ対策ガイドを見る →"}
   items:
     - sev: high
       label: {vi: "Nguy cơ", ja: "リスク"}
-      text: {vi: "52 CVEs với 32 lỗi CVSS 8.8; tiêu biểu là CVE-2026-6460 Type Confusion qua lệnh DDL (ALTER COLUMN SET DATA TYPE) dẫn tới RCE quyền postgres.", ja: "52件中32件がCVSS 8.8。代表例 CVE-2026-6460 では DDL操作（ALTER COLUMN SET DATA TYPE）時の型混乱により postgres 権限でのRCEに至る恐れ。"}
+      text: {vi: "52 CVEs với 32 lỗi CVSS 8.8; tiêu biểu là CVE-2026-6460 Type Confusion qua lệnh DDL (ALTER COLUMN SET DATA TYPE) dẫn tới RCE quyền postgres.", ja: "52件中32件がCVSS 8.8。代表例 CVE-2026-6460 では DDL操作（ALTER COLUMN SET DATA TYPE）時のType Confusion により postgres 権限での RCE に至る恐れ。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "影響範囲"}
-      text: {vi: "Mọi phiên bản PostgreSQL trước 18.7, 17.12, 16.16, 15.20, 14.25. Client tools pg_dump, reindexdb cũng bị lỗi tiêm mã SQL/command injection.", ja: "18.7、17.12、16.16、15.20、14.25 未満の全バージョン。クライアントツール（pg_dump、reindexdb）の SQLi / コマンド注入も含む。"}
+      text: {vi: "Mọi phiên bản PostgreSQL trước 18.7, 17.12, 16.16, 15.20, 14.25. Client tools pg_dump, reindexdb cũng bị lỗi SQL/command injection.", ja: "18.7、17.12、16.16、15.20、14.25 未満の全バージョン。クライアントツール（pg_dump、reindexdb）の SQLi / command injection も含む。"}
     - sev: med
       label: {vi: "Bảo trì", ja: "保守作業"}
       text: {vi: "Bắt buộc REINDEX các chỉ mục GIN, GiST (pg_trgm) và bpchar bị nghi ngờ lỗi; chụp ngay bản Full Backup mới nếu đang dùng incremental backup.", ja: "破損が疑われる GIN、GiST（pg_trgm）、bpchar インデックスの REINDEX が必須。増分バックアップ運用時は直ちに新規フルバックアップを取得。"}
@@ -1148,13 +1148,13 @@
   accent: true
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: "Apache CVE-2026-119618", ja: "Apache CVE-2026-119618"}
-  title: {vi: "Apache HTTP Server mod_http2 RCE (CVE-2026-119618) - Lỗi đồng bộ HTTP/2 gây chiếm quyền máy chủ", ja: "Apache HTTP Server mod_http2 RCE（CVE-2026-119618）- HTTP/2 同期不備によるサーバー乗っ取りの恐れ"}
+  title: {vi: "Apache HTTP Server mod_http2 RCE (CVE-2026-119618) - Race condition HTTP/2 gây chiếm quyền máy chủ", ja: "Apache HTTP Server mod_http2 RCE（CVE-2026-119618）- HTTP/2 同期不備によるサーバー乗っ取りの恐れ"}
   date: {vi: "Cập nhật đến 2026-11-12 · Race Condition trong assign_headers() · Đã vá ở 2.4.71", ja: "2026年11月12日 時点 · assign_headers() の競合状態 · 2.4.71 で修正済み"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
       label: {vi: "Nguy cơ", ja: "リスク"}
-      text: {vi: "Lỗi đồng bộ (CWE-362) trong mod_http2 assign_headers() gây heap corruption và có thể dẫn đến RCE không cần xác thực.", ja: "mod_http2 の assign_headers() における同期不備（CWE-362）によりヒープ破壊および認証不要の RCE に至る恐れ。"}
+      text: {vi: "Race condition (CWE-362) trong mod_http2 assign_headers() gây heap corruption và có thể dẫn đến RCE không cần xác thực.", ja: "mod_http2 の assign_headers() における同期不備（CWE-362）によりヒープ破壊および認証不要の RCE に至る恐れ。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "影響範囲"}
       text: {vi: "Apache HTTP Server 2.4.55 đến 2.4.70 (và mod_h2 2.0.8–2.0.42) có bật mod_http2 / giao thức h2 hoặc h2c.", ja: "mod_http2（h2 / h2c）を有効にしている Apache HTTP Server 2.4.55〜2.4.70（および mod_h2 2.0.8〜2.0.42）。"}
