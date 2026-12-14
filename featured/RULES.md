@@ -78,6 +78,7 @@ Mọi trang trong `featured/` đều tuân theo thứ tự các khối sau:
    - **ID neo (`id` / `#`) bắt buộc dùng tiếng Anh** (ví dụ `#tldr`, `#summary`, `#scope`, `#remediation`, `#sources`) và dùng thống nhất cho cả bản `vi` và `ja`.
 5. **Các phân đoạn nội dung (`<section class="an-sec">`)**:
    - Mỗi section bắt đầu bằng `<h2 id="...">...</h2>`, bên trong dùng danh sách `<ul>`/`<ol>`, bảng bọc trong `<div class="table-wrap"><table>...</table></div>`, khối lệnh `<pre><code class="language-bash">...</code></pre>` (tự động highlight bởi `Shiki` trong `_layouts/default.html`), và sơ đồ `<figure class="fig">`.
+   - **Không dịch các từ ngữ kỹ thuật:** Giữ nguyên tiếng Anh đối với thuật ngữ kỹ thuật chuyên ngành (như RCE, XSS, SSRF, UAF, OAuth, API, webhook, payload, endpoint, container, sandbox, token, secret, inject, advisory...) ở cả bản `vi` và `ja` (riêng phần `TL;DR (dễ hiểu)` ưu tiên diễn giải bằng ngôn ngữ phổ thông cho người non-tech).
 
 ---
 

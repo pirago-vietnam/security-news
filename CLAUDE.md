@@ -84,5 +84,6 @@ Every new vulnerability analysis page (`featured/vulnerabilities/<case>/analysis
 - **Featured sorting**: Keep `_data/featured.yml` ordered by initial disclosure/occurrence date (newest first) for both incidents and vulnerabilities, and annotate each entry with `# disclosed: YYYY-MM-DD` above `- id:` so future updates preserve the exact chronological order. Every featured page (`vi` and `ja`) must also display `Công bố: YYYY-MM-DD` / `公開日：YYYY-MM-DD` (or `Xảy ra / Công bố` / `発生・公開日` for incidents) in its `<p class="sub">` header.
 - **Never commit or push without permission**: Never run `git commit` or `git push` automatically; always ask the user for explicit confirmation before committing or pushing any changes.
 - **No emdash**: Never use emdash (`—`); always use hyphen (`-`) instead.
+- **Keep technical terms untranslated**: Do not translate technical terms (e.g., RCE, XSS, SSRF, UAF, OAuth, API, webhook, payload, endpoint, container, sandbox, token, secret, inject, advisory, etc.) into Vietnamese or Japanese; keep them in their original English form across both `vi` and `ja` content.
 - **Task Observer**: Always invoke the `task-observer` skill in every session to log observations and continuously improve workflows.
 
