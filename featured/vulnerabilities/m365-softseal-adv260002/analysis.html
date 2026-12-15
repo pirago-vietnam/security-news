@@ -1,17 +1,17 @@
 ---
 layout: default
 title: "Microsoft 365 SoftSeal (ADV260002) - Lỗ hổng Exchange Online cho phép spoof hơn 100 thương hiệu vượt SPF, DMARC & ARC"
-description: "Phân tích kỹ thuật lỗ hổng SoftSeal (Microsoft ADV260002, công bố MSRC 2026-12-10, Guardio Labs 2026-12-14) trên Exchange Online Enhanced Filtering cho phép spoof email hơn 100 thương hiệu vượt SPF/DMARC/ARC, cách kiểm tra domain và biện pháp phòng thủ."
+description: "Phân tích kỹ thuật lỗ hổng SoftSeal (Microsoft ADV260002, công bố MSRC 10/12/2026, Guardio Labs 14/12/2026) trên Exchange Online Enhanced Filtering cho phép spoof email hơn 100 thương hiệu vượt SPF/DMARC/ARC, cách kiểm tra domain và biện pháp phòng thủ."
 image: "/featured/vulnerabilities/m365-softseal-adv260002/m365-softseal-adv260002-og.png"
 category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
   <h1>Microsoft 365 SoftSeal (ADV260002) - Lỗ hổng Exchange Online cho phép spoof hơn 100 thương hiệu vượt SPF, DMARC &amp; ARC</h1>
-  <p class="sub">Công bố: <strong>2026-12-10</strong> (Microsoft MSRC <code>ADV260002</code>) · Báo cáo chi tiết Guardio Labs: <strong>2026-12-14</strong> · Cập nhật đến <strong>2026-12-15</strong>. Lỗi chuỗi tin cậy giữa On-Premises Inbound Connector, Enhanced Filtering và ARC trong Exchange Online Protection. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span> (đã bị khai thác diện rộng trước bản vá 06-12).</p>
+  <p class="sub">Công bố: <strong>10/12/2026</strong> (Microsoft MSRC <code>ADV260002</code>) · Báo cáo chi tiết Guardio Labs: <strong>14/12/2026</strong> · Cập nhật đến <strong>15/12/2026</strong>. Lỗi chuỗi tin cậy giữa On-Premises Inbound Connector, Enhanced Filtering và ARC trong Exchange Online Protection. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span> (đã bị khai thác diện rộng trước bản vá 06/12).</p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>Đọc trước:</strong> Microsoft đã triển khai bản vá khẩn cấp ngoài chu kỳ (<strong>Out-of-Band</strong>) trên toàn cầu trong <strong>Microsoft Defender for Office 365</strong> vào ngày <strong>06-12-2026</strong> và vô hiệu hóa các tenant tấn công (<code>ADV260002</code>). Khách hàng <strong>không cần thao tác để nhận bản vá phía dịch vụ</strong> và <strong>không cần tắt</strong> tính năng Enhanced Filtering for Connectors nếu đang dùng hợp pháp với gateway bên thứ ba. Tuy nhiên, mọi tổ chức nên kiểm tra DMARC aggregate report, ký <strong>DKIM</strong> đầy đủ, siết <strong>DMARC</strong> sang <code>quarantine</code>/<code>reject</code> và săn dấu hiệu header bất thường trong log email giai đoạn tháng 10 - 12/2026. Trang này không chứa mã khai thác.</p>
+  <p><strong>Đọc trước:</strong> Microsoft đã triển khai bản vá khẩn cấp ngoài chu kỳ (<strong>Out-of-Band</strong>) trên toàn cầu trong <strong>Microsoft Defender for Office 365</strong> vào ngày <strong>06/12/2026</strong> và vô hiệu hóa các tenant tấn công (<code>ADV260002</code>). Khách hàng <strong>không cần thao tác để nhận bản vá phía dịch vụ</strong> và <strong>không cần tắt</strong> tính năng Enhanced Filtering for Connectors nếu đang dùng hợp pháp với gateway bên thứ ba. Tuy nhiên, mọi tổ chức nên kiểm tra DMARC aggregate report, ký <strong>DKIM</strong> đầy đủ, siết <strong>DMARC</strong> sang <code>quarantine</code>/<code>reject</code> và săn dấu hiệu header bất thường trong log email giai đoạn tháng 10 - 12/2026. Trang này không chứa mã khai thác.</p>
 </blockquote>
 
 <div class="kpi-grid">
@@ -24,7 +24,7 @@ category: "Phân tích lỗ hổng"
     <div class="kpi-label">~10M+ người nhận · 1/6 top 10K domain bị phơi nhiễm</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num low">Đã vá OOB 06-12</div>
+    <div class="kpi-num low">Đã vá OOB 06/12</div>
     <div class="kpi-label">Defender for Office 365 · Không cần thao tác vá</div>
   </div>
   <div class="kpi-card">
@@ -48,8 +48,8 @@ category: "Phân tích lỗ hổng"
 <ul>
   <li><strong>SoftSeal là gì?</strong> Là tên chiến dịch và kỹ thuật tấn công do Guardio Labs phát hiện (Microsoft định danh <code>ADV260002</code>), lợi dụng cách <strong>Microsoft 365 / Exchange Online</strong> xử lý inbound connector và Enhanced Filtering để gửi email giả mạo (spoof) từ địa chỉ thật của các thương hiệu lớn mà vẫn vượt qua toàn bộ kiểm tra <strong>SPF, DMARC và ARC</strong>.</li>
   <li><strong>Nguy hiểm thế nào?</strong> Kẻ tấn công không cần xâm nhập hệ thống của nạn nhân; chỉ cần một tenant Microsoft 365 miễn phí để khiến máy chủ Microsoft tự ký chứng thực (ARC seal) cho email giả và chuyển tiếp qua hạ tầng gửi mail dùng chung. Hơn <strong>101 thương hiệu</strong> (GitHub, Cisco, Accenture, Hilton, American Airlines, UBS...) đã bị giả mạo từ tháng 10/2026, ước tính tiếp cận <strong>hơn 10 triệu người dùng</strong> ngay trong hộp thư chính (inbox) mà không có cảnh báo.</li>
-  <li><strong>Dự án / Doanh nghiệp có bị ảnh hưởng không?</strong> Có hai góc độ: (1) bất kỳ domain nào có <code>include:spf.protection.outlook.com</code> trong bản ghi SPF (~1/6 top 10.000 domain toàn cầu) đều có thể bị mạo danh trước ngày 06-12-2026 mà không xuất hiện trong log gửi mail của chính doanh nghiệp; (2) nhân sự, kỹ sư (vd: nhận email giả <code>noreply@github.com</code>) là mục tiêu trực tiếp của phishing độ tin cậy cực cao.</li>
-  <li><strong>PM / Quản lý cần làm gì?</strong> Microsoft đã triển khai quy tắc chặn toàn cầu ngày <strong>06-12-2026</strong> và khẳng định <strong>không có dấu hiệu xâm nhập tenant hay hộp thư khách hàng</strong>. Đội vận hành cần rà soát bản ghi <strong>DKIM/DMARC</strong> (hướng tới <code>p=quarantine</code> hoặc <code>p=reject</code>), kiểm tra DMARC aggregate report để phát hiện mạo danh trong giai đoạn 10 - 12/2026 và nhắc nhân sự cảnh giác với email yêu cầu đăng nhập gấp.</li>
+  <li><strong>Dự án / Doanh nghiệp có bị ảnh hưởng không?</strong> Có hai góc độ: (1) bất kỳ domain nào có <code>include:spf.protection.outlook.com</code> trong bản ghi SPF (~1/6 top 10.000 domain toàn cầu) đều có thể bị mạo danh trước ngày 06/12/2026 mà không xuất hiện trong log gửi mail của chính doanh nghiệp; (2) nhân sự, kỹ sư (vd: nhận email giả <code>noreply@github.com</code>) là mục tiêu trực tiếp của phishing độ tin cậy cực cao.</li>
+  <li><strong>PM / Quản lý cần làm gì?</strong> Microsoft đã triển khai quy tắc chặn toàn cầu ngày <strong>06/12/2026</strong> và khẳng định <strong>không có dấu hiệu xâm nhập tenant hay hộp thư khách hàng</strong>. Đội vận hành cần rà soát bản ghi <strong>DKIM/DMARC</strong> (hướng tới <code>p=quarantine</code> hoặc <code>p=reject</code>), kiểm tra DMARC aggregate report để phát hiện mạo danh trong giai đoạn 10 - 12/2026 và nhắc nhân sự cảnh giác với email yêu cầu đăng nhập gấp.</li>
 </ul>
 </section>
 
@@ -88,7 +88,7 @@ category: "Phân tích lỗ hổng"
   <text x="656.5" y="86" text-anchor="middle" font-size="9.5" class="mut">→ dmarc=pass, không cảnh báo</text>
 
   <rect x="0" y="116" width="740" height="50" rx="8" fill="none" stroke="var(--low)" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="16" y="138" font-size="11.5" font-weight="700" fill="var(--low)">Bản vá OOB Microsoft (06-12-2026):</text>
+  <text x="16" y="138" font-size="11.5" font-weight="700" fill="var(--low)">Bản vá OOB Microsoft (06/12/2026):</text>
   <text x="16" y="155" font-size="10.5" class="mut">Quy tắc chặn toàn cầu trong Defender for Office 365 khiến các email khớp mẫu này trượt xác thực tại hệ thống nhận, chấm dứt chiến dịch.</text>
 </svg>
 <figcaption>Chuỗi khai thác 4 bước của SoftSeal (ADV260002): mỗi lớp Exchange Online tin tưởng lớp trước mà không xác minh quyền sở hữu domain.</figcaption>
@@ -109,7 +109,7 @@ category: "Phân tích lỗ hổng"
   <rect class="box" x="0" y="10" width="740" height="52" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
   <rect x="12" y="23" width="116" height="26" rx="5" fill="var(--crit)"/>
   <text x="70" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PHƠI NHIỄM CAO</text>
-  <text x="144" y="33" font-size="12" font-weight="700" fill="currentColor">Domain có include:spf.protection.outlook.com (trước 06-12-2026)</text>
+  <text x="144" y="33" font-size="12" font-weight="700" fill="currentColor">Domain có include:spf.protection.outlook.com (trước 06/12/2026)</text>
   <text x="144" y="50" font-size="10" class="mut">Ước tính ~1/6 top 10.000 domain toàn cầu; 101 thương hiệu lớn đã bị mạo danh (GitHub, Cisco, Hilton, UBS...).</text>
 
   <rect class="box" x="0" y="72" width="740" height="52" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
@@ -121,7 +121,7 @@ category: "Phân tích lỗ hổng"
   <rect class="box" x="0" y="134" width="740" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
   <rect x="12" y="147" width="116" height="26" rx="5" fill="var(--low)"/>
   <text x="70" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">ĐÃ CHẶN OOB</text>
-  <text x="144" y="157" font-size="12" font-weight="700" fill="var(--low)">Microsoft Defender for Office 365 (từ 06-12-2026) &amp; Enhanced Filtering hợp pháp</text>
+  <text x="144" y="157" font-size="12" font-weight="700" fill="var(--low)">Microsoft Defender for Office 365 (từ 06/12/2026) &amp; Enhanced Filtering hợp pháp</text>
   <text x="144" y="174" font-size="10" class="mut">Quy tắc chặn toàn cầu tự động phía dịch vụ (không cần thao tác); Microsoft đang thử bảo vệ dài hạn (monitoring).</text>
 </svg>
 <figcaption>Phân loại mức độ ảnh hưởng của SoftSeal (ADV260002) đối với domain gửi mail, hệ thống nhận mail và dịch vụ Exchange Online.</figcaption>
@@ -133,9 +133,9 @@ category: "Phân tích lỗ hổng"
     <tr><th>Đối tượng / Thành phần</th><th>Trạng thái ảnh hưởng</th><th>Hành động khuyến nghị</th></tr>
   </thead>
   <tbody>
-    <tr><td>Domain có <code>include:spf.protection.outlook.com</code> trong SPF</td><td>Có thể bị mạo danh trước <strong>06-12-2026</strong> (~1/6 top 10K domain)</td><td>Kiểm tra DMARC RUA report tháng 10 - 12/2026; ký DKIM và bật DMARC <code>quarantine</code>/<code>reject</code></td></tr>
+    <tr><td>Domain có <code>include:spf.protection.outlook.com</code> trong SPF</td><td>Có thể bị mạo danh trước <strong>06/12/2026</strong> (~1/6 top 10K domain)</td><td>Kiểm tra DMARC RUA report tháng 10 - 12/2026; ký DKIM và bật DMARC <code>quarantine</code>/<code>reject</code></td></tr>
     <tr><td>Người dùng / Kỹ sư nhận email từ thương hiệu lớn (GitHub, ngân hàng...)</td><td>Mục tiêu của hơn <strong>50.000+</strong> email quan sát (ước tính 10M+ toàn cầu)</td><td>Săn header SoftSeal trong mail log; cảnh báo phishing dù email không hiện cảnh báo đỏ</td></tr>
-    <tr><td>Microsoft Defender for Office 365 / Exchange Online Protection</td><td><strong>Đã vá OOB ngày 06-12-2026</strong> (tự động toàn cầu)</td><td>Không cần thao tác từ khách hàng; theo dõi Message Center cho lớp bảo vệ dài hạn</td></tr>
+    <tr><td>Microsoft Defender for Office 365 / Exchange Online Protection</td><td><strong>Đã vá OOB ngày 06/12/2026</strong> (tự động toàn cầu)</td><td>Không cần thao tác từ khách hàng; theo dõi Message Center cho lớp bảo vệ dài hạn</td></tr>
     <tr><td>Khách hàng dùng Enhanced Filtering với gateway bên thứ ba / Exchange on-prem</td><td>Không bị yêu cầu tắt tính năng</td><td><strong>Giữ nguyên cấu hình</strong> theo khuyến nghị chính thức của Microsoft <code>ADV260002</code></td></tr>
     <tr><td>Tenant khách hàng, hộp thư và dữ liệu nội bộ M365</td><td><strong>Không bị xâm nhập</strong> (theo MSRC)</td><td>Không cần reset hàng loạt trừ khi phát hiện nhân sự đã nhập mật khẩu vào link phishing</td></tr>
   </tbody>
@@ -295,18 +295,18 @@ v=DMARC1; p=quarantine; sp=quarantine; adkim=r; aspf=r; pct=100; rua=mailto:dmar
 <section class="an-sec">
 <h2 id="confidence">5. Độ tin cậy thông tin &amp; Mốc thời gian</h2>
 <ul>
-  <li><strong>Xác nhận song song từ Microsoft (MSRC) và Guardio Labs:</strong> Microsoft đã công bố Security Advisory chính thức <code>ADV260002</code> ngày <strong>10-12-2026</strong>, xác nhận kỹ thuật khai thác Enhanced Filtering for Connectors trên Exchange Online, xác nhận có hành vi lợi dụng trong thực tế và ghi nhận công lao báo cáo cho Shaked Biner và Yuval Barkan (Guardio).</li>
-  <li><strong>Mốc thời gian xác minh:</strong> Chiến dịch bắt đầu từ <strong>tháng 10/2026</strong>; Guardio báo cáo cho MSRC ngày <strong>09-11-2026</strong> (case <code>179287</code>); Microsoft xác nhận ngày <strong>05-12-2026</strong> và đẩy bản vá OOB ngày <strong>06-12-2026</strong> (chiến dịch dừng hẳn cùng ngày); MSRC phát hành <code>ADV260002</code> ngày <strong>10-12-2026</strong>; Guardio công bố báo cáo kỹ thuật SoftSeal ngày <strong>14-12-2026</strong>.</li>
-  <li><strong>Về giới hạn tạo Inbound Connector:</strong> Tài liệu FAQ của Microsoft nêu việc tạo On-Premises Inbound Connector cần xét duyệt qua Microsoft Support, tuy nhiên Phó chủ tịch nghiên cứu Guardio (Yuval Barkan) cho biết nhóm đã tái hiện thành công trên tenant dùng thử miễn phí mà không gặp rào cản này. Bản vá OOB ngày 06-12 là lớp chặn chính thức tại thời điểm hiện tại.</li>
+  <li><strong>Xác nhận song song từ Microsoft (MSRC) và Guardio Labs:</strong> Microsoft đã công bố Security Advisory chính thức <code>ADV260002</code> ngày <strong>10/12/2026</strong>, xác nhận kỹ thuật khai thác Enhanced Filtering for Connectors trên Exchange Online, xác nhận có hành vi lợi dụng trong thực tế và ghi nhận công lao báo cáo cho Shaked Biner và Yuval Barkan (Guardio).</li>
+  <li><strong>Mốc thời gian xác minh:</strong> Chiến dịch bắt đầu từ <strong>tháng 10/2026</strong>; Guardio báo cáo cho MSRC ngày <strong>09/11/2026</strong> (case <code>179287</code>); Microsoft xác nhận ngày <strong>05/12/2026</strong> và đẩy bản vá OOB ngày <strong>06/12/2026</strong> (chiến dịch dừng hẳn cùng ngày); MSRC phát hành <code>ADV260002</code> ngày <strong>10/12/2026</strong>; Guardio công bố báo cáo kỹ thuật SoftSeal ngày <strong>14/12/2026</strong>.</li>
+  <li><strong>Về giới hạn tạo Inbound Connector:</strong> Tài liệu FAQ của Microsoft nêu việc tạo On-Premises Inbound Connector cần xét duyệt qua Microsoft Support, tuy nhiên Phó chủ tịch nghiên cứu Guardio (Yuval Barkan) cho biết nhóm đã tái hiện thành công trên tenant dùng thử miễn phí mà không gặp rào cản này. Bản vá OOB ngày 06/12 là lớp chặn chính thức tại thời điểm hiện tại.</li>
 </ul>
 </section>
 
 <section class="an-sec">
 <h2 id="sources">6. Nguồn tham khảo</h2>
 <ul>
-  <li><a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260002" target="_blank" rel="noopener noreferrer">Microsoft MSRC Security Advisory - ADV260002: Microsoft guidance on email spoofing through Exchange Online inbound connector configurations (2026-12-10)</a></li>
-  <li><a href="https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands" target="_blank" rel="noopener noreferrer">Guardio Labs - "SoftSeal": Microsoft 365 flaw let phishers forge brands (2026-12-14)</a></li>
-  <li><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" target="_blank" rel="noopener noreferrer">The Hacker News - Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication (2026-12-14)</a></li>
+  <li><a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260002" target="_blank" rel="noopener noreferrer">Microsoft MSRC Security Advisory - ADV260002: Microsoft guidance on email spoofing through Exchange Online inbound connector configurations (10/12/2026)</a></li>
+  <li><a href="https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands" target="_blank" rel="noopener noreferrer">Guardio Labs - "SoftSeal": Microsoft 365 flaw let phishers forge brands (14/12/2026)</a></li>
+  <li><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" target="_blank" rel="noopener noreferrer">The Hacker News - Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication (14/12/2026)</a></li>
   <li><a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure" target="_blank" rel="noopener noreferrer">Microsoft Learn - Configure DKIM for Microsoft 365</a></li>
   <li><a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" target="_blank" rel="noopener noreferrer">Microsoft Learn - Configure DMARC for Microsoft 365</a></li>
   <li><a href="https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-connectors-to-configure-mail-flow/inbound-connector-faq" target="_blank" rel="noopener noreferrer">Microsoft Learn - Inbound Connector FAQ</a></li>

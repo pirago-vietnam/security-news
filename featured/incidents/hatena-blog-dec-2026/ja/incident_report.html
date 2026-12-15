@@ -2,20 +2,20 @@
 layout: default
 lang: ja
 title: "はてなブログ（12/2026）- 外部URL取得機能の脆弱性を悪用、最大18,835人の通信情報が閲覧"
-description: "2026年12月11日公表：はてなが、はてなブログの外部URL取得機能（ブログカード）の脆弱性を悪用した不正アクセスを報告。12月6日から最大18,835人の通信情報が閲覧され、128アカウントがなりすまし利用。パスワード・カード情報は含まれず、脆弱性は12月8日に修正済み。"
+description: "2026/12/11公表：はてなが、はてなブログの外部URL取得機能（ブログカード）の脆弱性を悪用した不正アクセスを報告。12/06から最大18,835人の通信情報が閲覧され、128アカウントがなりすまし利用。パスワード・カード情報は含まれず、脆弱性は12/08に修正済み。"
 image: "/featured/incidents/hatena-blog-dec-2026/hatena-blog-dec-2026-og.png"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/hatena-blog-dec-2026/incident_report/
 ---
 <div class="report-header">
   <h1>はてなブログ - 外部URL取得機能の脆弱性を悪用した不正アクセス（最大18,835人）</h1>
-  <p class="sub">発生・公開日：<strong>2026-12-11</strong>（不正アクセス開始 <strong>2026-12-06</strong>） · 更新日：<strong>2026-12-14</strong> · 出典：株式会社はてな公式発表 · 状況：<strong>12月8日に脆弱性を修正済み、管理画面の強化を継続</strong>。まとめ：<a href="{{ '/ja/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">2026年12月の国内ITインシデント</a>。<span class="badge high">INCIDENT</span></p>
+  <p class="sub">発生・公開日：<strong>2026/12/11</strong>（不正アクセス開始 <strong>2026/12/06</strong>） · 更新日：<strong>2026/12/14</strong> · 出典：株式会社はてな公式発表 · 状況：<strong>12/08に脆弱性を修正済み、管理画面の強化を継続</strong>。まとめ：<a href="{{ '/ja/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">2026年12月の国内ITインシデント</a>。<span class="badge high">INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR（かんたん解説）：</strong><strong>2026年12月11日</strong>、<strong>株式会社はてな</strong>は、はてなブログの<strong>外部URLの内容を取得する機能</strong>（ブログカード表示）の脆弱性を悪用され、内部データを読み取られた結果、利用者のログイン維持情報が閲覧されたと報告しました。</p>
+  <p><strong>TL;DR（かんたん解説）：</strong><strong>2026/12/11</strong>、<strong>株式会社はてな</strong>は、はてなブログの<strong>外部URLの内容を取得する機能</strong>（ブログカード表示）の脆弱性を悪用され、内部データを読み取られた結果、利用者のログイン維持情報が閲覧されたと報告しました。</p>
   <ul>
-    <li><strong>何が起きたか：</strong>12月6日23:33に不正アクセスが始まり、12月7日21時頃にエラー監視で異常を検知。12月8日に機能を停止して修正し、14:55頃に再開しました。</li>
+    <li><strong>何が起きたか：</strong>12/0623:33に不正アクセスが始まり、12/0721時頃にエラー監視で異常を検知。12/08に機能を停止して修正し、14:55頃に再開しました。</li>
     <li><strong>規模（最大・重複あり）：</strong>通信情報の閲覧<strong>18,835人</strong>（確認不能4,102人含む）、なりすまし利用<strong>128アカウント</strong>、下書き閲覧<strong>2,170人</strong>、社内管理画面での閲覧<strong>92人</strong>。</li>
     <li><strong>情報の種類：</strong>ログイン維持情報、IPアドレス、アクセスURL、アカウント登録情報、下書き本文。<strong>パスワードとクレジットカード番号は含まれない</strong>と発表されています。</li>
     <li><strong>やること：</strong>再ログイン（パスワード変更は必須ではない）、投稿・プロフィール・外部リンク・メール通知設定の確認、なりすましメールへの警戒。</li>
@@ -33,7 +33,7 @@ permalink: /ja/featured/incidents/hatena-blog-dec-2026/incident_report/
   </div>
   <div class="kpi-card">
     <div class="kpi-num med">79,574</div>
-    <div class="kpi-label">予防的にログアウトしたアカウント（12月8日まで）</div>
+    <div class="kpi-label">予防的にログアウトしたアカウント（12/08まで）</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num low">0</div>
@@ -52,7 +52,7 @@ permalink: /ja/featured/incidents/hatena-blog-dec-2026/incident_report/
 
 <section class="an-sec">
 <h2 id="summary">1. 概要・影響範囲</h2>
-<p>数値は<strong>2026年12月11日時点の最大値</strong>で、各区分は重複することがあります（同一人物が複数区分に含まれる場合があります）。</p>
+<p>数値は<strong>2026/12/11時点の最大値</strong>で、各区分は重複することがあります（同一人物が複数区分に含まれる場合があります）。</p>
 <div class="table-wrap">
 <table>
   <thead>
@@ -152,24 +152,24 @@ permalink: /ja/featured/incidents/hatena-blog-dec-2026/incident_report/
   </thead>
   <tbody>
     <tr>
-      <td><strong>2026-12-06 23:33</strong></td>
+      <td><strong>2026/12/06 23:33</strong></td>
       <td>外部URL取得機能の脆弱性を悪用した不正アクセスが始まる。</td>
     </tr>
     <tr>
-      <td><strong>2026-12-07 21時頃</strong></td>
+      <td><strong>2026/12/07 21時頃</strong></td>
       <td>エラー監視で異常を検知。</td>
     </tr>
     <tr>
-      <td><strong>2026-12-08</strong></td>
+      <td><strong>2026/12/08</strong></td>
       <td>機能を停止（2時頃）、脆弱性を修正して再開（14:55頃）。セッション情報URLの露出を停止し、79,574アカウントを予防的にログアウト。</td>
     </tr>
     <tr>
-      <td><strong>2026-12-09</strong></td>
+      <td><strong>2026/12/09</strong></td>
       <td>警察に相談。</td>
     </tr>
     <tr>
-      <td><strong>2026-12-11</strong></td>
-      <td>個人情報保護法に基づき所管機関へ報告し、公表・対象者へメール通知。これ以降の公式更新は確認できていません（12月14日時点）。</td>
+      <td><strong>2026/12/11</strong></td>
+      <td>個人情報保護法に基づき所管機関へ報告し、公表・対象者へメール通知。これ以降の公式更新は確認できていません（12/14時点）。</td>
     </tr>
   </tbody>
 </table>
@@ -198,7 +198,7 @@ permalink: /ja/featured/incidents/hatena-blog-dec-2026/incident_report/
 <section class="an-sec">
 <h2 id="sources">6. 情報源</h2>
 <ul>
-  <li><span class="badge low">公式発表 · 2026-12-11</span> 株式会社はてな - <a href="https://hatena-announce.hatenastaff.com/entry/2026/12/11/163000" target="_blank" rel="noopener noreferrer">「はてなブログ」の脆弱性を悪用した不正アクセスによる、当社サービスにおける情報漏えいおよびアカウントの不正利用に関するお詫びとご報告</a></li>
-  <li><span class="badge low">まとめ · 2026-12-14</span> <a href="{{ '/ja/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">2026年12月の国内ITインシデント まとめ（PiraGo Security News）</a></li>
+  <li><span class="badge low">公式発表 · 2026/12/11</span> 株式会社はてな - <a href="https://hatena-announce.hatenastaff.com/entry/2026/12/11/163000" target="_blank" rel="noopener noreferrer">「はてなブログ」の脆弱性を悪用した不正アクセスによる、当社サービスにおける情報漏えいおよびアカウントの不正利用に関するお詫びとご報告</a></li>
+  <li><span class="badge low">まとめ · 2026/12/14</span> <a href="{{ '/ja/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}">2026年12月の国内ITインシデント まとめ（PiraGo Security News）</a></li>
 </ul>
 </section>

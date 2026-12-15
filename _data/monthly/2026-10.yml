@@ -14,8 +14,8 @@ h1:
   vi: Báo cáo bảo mật tháng 10/2026
   ja: 2026年10月 セキュリティレポート
 sub:
-  vi: Số liệu tính đến <strong>2026-10-30</strong>; riêng mục Linux kernel (Ubuntu) và .NET đã cập nhật lại ngày <strong>2026-11-03</strong>.
-  ja: <strong>2026年10月30日</strong>時点の情報です。ただし Linux カーネル（Ubuntu）と .NET の項目は <strong>2026年11月3日</strong>に再更新しています。
+  vi: Số liệu tính đến <strong>30/10/2026</strong>; riêng mục Linux kernel (Ubuntu) và .NET đã cập nhật lại ngày <strong>03/11/2026</strong>.
+  ja: <strong>2026/10/30</strong>時点の情報です。ただし Linux カーネル（Ubuntu）と .NET の項目は <strong>2026/11/03</strong>に再更新しています。
 placeholder:
   vi: '🔍 Tìm kiếm CVE, framework, thư viện (vd: PHP, Next.js, AWS, RCE)...'
   ja: '🔍 CVE、フレームワーク、ライブラリで検索（例: PHP, Next.js, AWS, RCE）...'
@@ -34,15 +34,15 @@ tldr:
     ja: '<strong>PHP・Next.js・Laravel（最優先）：</strong> <strong>PHP2Shell</strong>（<code>CVE-2026-109618/-109619</code>、CVSS 9.2 RCE）＋ <code>CVE-2026-115560</code>（<code>8.5.12〜8.2.35</code> へ更新、<code>session.upload_progress.enabled=0</code>）、<strong>Next.js</strong> RCE 2件（<code>16.4.1 / 15.5.28</code>）、<strong>Laravel</strong> MySQL/MariaDB なりすまし（<code>CVE-2026-114509</code>、<code>13.38.0 / 12.70.1</code>）。'
   - vi: '<strong>Node.js, Nuxt &amp; Linux Kernel:</strong> <strong>Node.js</strong> vá lỗi ghi ngoài vùng nhớ Brotli (<code>CVE-2026-111497</code>) và bypass TLS ở <code>26.12.1 / 24.22.1 / 22.23.4</code>; <strong>Nuxt</strong> lên <code>4.6.2</code> (Nuxt 3 đã EOL); <strong>Linux kernel</strong> vá <code>CVE-2026-98432</code> (TCP IPv4 UAF, CVSS 9.8 CNA).'
     ja: '<strong>Node.js・Nuxt・Linux カーネル：</strong> <strong>Node.js</strong> は Brotli 境界外書込（<code>CVE-2026-111497</code>）と TLS 検証回避を修正（<code>26.12.1 / 24.22.1 / 22.23.4</code>）；<strong>Nuxt</strong> <code>4.6.2</code>（Nuxt 3 は EOL）；<strong>Linux カーネル</strong> <code>CVE-2026-98432</code>（TCP IPv4 UAF、CVSS 9.8 CNA）。'
-  - vi: '<strong>AWS/GCP, Java, .NET &amp; Chrome:</strong> Thay chứng chỉ &amp; cập nhật trust bundle cho sự cố rò rỉ khóa intermediate CA <strong>eMudhra</strong> (<code>CVE-2026-111943</code>); cập nhật <strong>Java</strong> (Oracle CPU 10-20), <strong>.NET</strong> (Patch Tuesday 10-13) và <strong>Chrome</strong> <code>155.x</code>.'
+  - vi: '<strong>AWS/GCP, Java, .NET &amp; Chrome:</strong> Thay chứng chỉ &amp; cập nhật trust bundle cho sự cố rò rỉ khóa intermediate CA <strong>eMudhra</strong> (<code>CVE-2026-111943</code>); cập nhật <strong>Java</strong> (Oracle CPU 20/10), <strong>.NET</strong> (Patch Tuesday 13/10) và <strong>Chrome</strong> <code>155.x</code>.'
     ja: '<strong>AWS/GCP・Java・.NET・Chrome：</strong> <strong>eMudhra</strong> 中間 CA 鍵漏えい（<code>CVE-2026-111943</code>）に伴う証明書交換とトラストバンドル更新；<strong>Java</strong>（10/20 CPU）、<strong>.NET</strong>（10/13 Patch Tuesday）、<strong>Chrome</strong> <code>155.x</code> を適用。'
 card:
   title:
     vi: Báo cáo tháng 10/2026
     ja: 2026年10月レポート
   date:
-    vi: Cập nhật đến 2026-11-03 · Định kỳ hàng tháng
-    ja: 2026年11月3日 時点 · 月次定期レポート
+    vi: Cập nhật đến 03/11/2026 · Định kỳ hàng tháng
+    ja: 2026/11/03 時点 · 月次定期レポート
   items:
   - sev: crit
     label: PHP
@@ -67,8 +67,8 @@ card:
   - sev: high
     label: AWS/GCP
     text:
-      vi: 'Rò rỉ khóa intermediate CA eMudhra (CVE-2026-111943): cập nhật trust bundle (<code>yum update ca-certificates</code>, botocore ≥ 1.43.117) và thay thế chứng chỉ liên quan trước <strong>28-10-2026</strong>.'
-      ja: 'eMudhra の中間CA鍵の漏えい (CVE-2026-111943): トラストバンドルを更新 (<code>yum update ca-certificates</code>、botocore ≥ 1.43.117) し、関連する証明書を <strong>2026年10月28日</strong>までに交換してください。'
+      vi: 'Rò rỉ khóa intermediate CA eMudhra (CVE-2026-111943): cập nhật trust bundle (<code>yum update ca-certificates</code>, botocore ≥ 1.43.117) và thay thế chứng chỉ liên quan trước <strong>28/10/2026</strong>.'
+      ja: 'eMudhra の中間CA鍵の漏えい (CVE-2026-111943): トラストバンドルを更新 (<code>yum update ca-certificates</code>、botocore ≥ 1.43.117) し、関連する証明書を <strong>2026/10/28</strong>までに交換してください。'
 sections:
 - title:
     vi: 1. Việc cần làm ngay
@@ -94,57 +94,57 @@ sections:
       ja: <strong>Laravel</strong> を 13.38.0 / 12.70.1 にアップグレードする（最低でも 13.29.0 / 12.68.0。トークン不要のなりすましログインとデータ削除の脆弱性）
     sev: crit
     due:
-      vi: Ngay lập tức nếu dùng token API với MySQL/MariaDB; trước 06-11-2026 với hệ thống khác
-      ja: MySQL/MariaDB で API トークンを使用している場合は即時、その他は 2026年11月6日まで
+      vi: Ngay lập tức nếu dùng token API với MySQL/MariaDB; trước 06/11/2026 với hệ thống khác
+      ja: MySQL/MariaDB で API トークンを使用している場合は即時、その他は 2026/11/06まで
   - task:
       vi: Cập nhật chứng chỉ CA và trust bundle trên <strong>AWS &amp; GCP</strong> do sự cố rò rỉ khóa CA eMudhra (CVE-2026-111943); thay thế chứng chỉ trước hạn
       ja: eMudhra CA の鍵漏えいインシデント（CVE-2026-111943）に伴い、<strong>AWS &amp; GCP</strong> 上の CA 証明書と trust bundle を更新し、期限前に証明書を差し替える
     sev: high
     due:
-      vi: Trước 28-10-2026
-      ja: 2026年10月28日まで
+      vi: Trước 28/10/2026
+      ja: 2026/10/28まで
   - task:
       vi: Nâng cấp <strong>Node.js</strong> lên 26.12.1 / 24.22.1 / 22.23.4 (4 lỗi mức cao, có 1 lỗi chiếm quyền qua Brotli). <a href="@home@featured/vulnerabilities/brotli-cve-2026-111497/analysis/">Chi tiết Brotli CVE-2026-111497</a>
       ja: <strong>Node.js</strong> を 26.12.1 / 24.22.1 / 22.23.4 にアップグレードする（高レベルの脆弱性 4 件。うち 1 件は Brotli 経由の乗っ取りが可能）。<a href="@home@featured/vulnerabilities/brotli-cve-2026-111497/analysis/">Brotli CVE-2026-111497 の詳細</a>
     sev: high
     due:
-      vi: Trước 06-11-2026
-      ja: 2026年11月6日まで
+      vi: Trước 06/11/2026
+      ja: 2026/11/06まで
   - task:
-      vi: Nâng cấp <strong>Nuxt</strong> lên 4.6.2 (vá 5 advisory ngày 16-10; Nuxt 3 đã EOL không có bản vá, cần kế hoạch lên Nuxt 4)
-      ja: <strong>Nuxt</strong> を 4.6.2 にアップグレードする（10月16日に 5 件のアドバイザリを修正。Nuxt 3 は EOL でパッチなし、Nuxt 4 への移行計画が必要）
+      vi: Nâng cấp <strong>Nuxt</strong> lên 4.6.2 (vá 5 advisory ngày 16/10; Nuxt 3 đã EOL không có bản vá, cần kế hoạch lên Nuxt 4)
+      ja: <strong>Nuxt</strong> を 4.6.2 にアップグレードする（10/16に 5 件のアドバイザリを修正。Nuxt 3 は EOL でパッチなし、Nuxt 4 への移行計画が必要）
     sev: high
     due:
-      vi: Trước 06-11-2026 (lập kế hoạch bỏ Nuxt 3 trước 30-11-2026)
-      ja: 2026年11月6日まで（Nuxt 3 移行計画は 2026年11月30日まで）
+      vi: Trước 06/11/2026 (lập kế hoạch bỏ Nuxt 3 trước 30/11/2026)
+      ja: 2026/11/06まで（Nuxt 3 移行計画は 2026/11/30まで）
   - task:
       vi: 'Cập nhật <strong>kernel Linux</strong> (EC2/GCE, node EKS/GKE, Docker host) cho CVE-2026-98432 rồi reboot; ưu tiên máy mở cổng TCP ra internet. <a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">Phân tích chi tiết</a>'
       ja: 'CVE-2026-98432 に対応するため、<strong>Linux カーネル</strong> (EC2/GCE、EKS/GKE ノード、Docker ホスト) を更新して再起動する。インターネットに TCP ポートを公開しているホストを優先。<a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">詳細分析</a>'
     sev: high
     due:
-      vi: Trước 06-11-2026 (áp dụng biện pháp tạm ngay lập tức nếu mở TCP ra internet)
-      ja: 2026年11月6日まで（TCP インターネット公開時は暫定対策を即時適用）
+      vi: Trước 06/11/2026 (áp dụng biện pháp tạm ngay lập tức nếu mở TCP ra internet)
+      ja: 2026/11/06まで（TCP インターネット公開時は暫定対策を即時適用）
   - task:
-      vi: Cập nhật <strong>Java</strong> (Oracle CPU 10-20, Corretto) và <strong>.NET / ASP.NET Core</strong> (Patch Tuesday 10-13)
-      ja: <strong>Java</strong>（Oracle CPU 10月20日、Corretto）と <strong>.NET / ASP.NET Core</strong>（Patch Tuesday 10月13日）を更新する
+      vi: Cập nhật <strong>Java</strong> (Oracle CPU 20/10, Corretto) và <strong>.NET / ASP.NET Core</strong> (Patch Tuesday 13/10)
+      ja: <strong>Java</strong>（Oracle CPU 10/20、Corretto）と <strong>.NET / ASP.NET Core</strong>（Patch Tuesday 10/13）を更新する
     sev: high
     due:
-      vi: Trước 06-11-2026
-      ja: 2026年11月6日まで
+      vi: Trước 06/11/2026
+      ja: 2026/11/06まで
   - task:
       vi: Cập nhật <strong>Chrome/Chromium</strong> lên bản 155.x mới nhất
       ja: <strong>Chrome/Chromium</strong> を最新の 155.x に更新する
     sev: high
     due:
-      vi: Trước 06-11-2026
-      ja: 2026年11月6日まで
+      vi: Trước 06/11/2026
+      ja: 2026/11/06まで
   - task:
       vi: Cập nhật <strong>Quasar</strong> lên 2.35.2 / @quasar/app-vite 3.10.3 và rà soát gói phụ thuộc <strong>npm</strong>
       ja: <strong>Quasar</strong> を 2.35.2 / @quasar/app-vite 3.10.3 に更新し、<strong>npm</strong> の依存パッケージを点検する
     sev: med
     due:
-      vi: Trước 30-11-2026
-      ja: 2026年11月30日まで
+      vi: Trước 30/11/2026
+      ja: 2026/11/30まで
 - title:
     vi: 2. Ngôn ngữ
     ja: 2. 言語
@@ -153,7 +153,7 @@ sections:
   - name: PHP
     summary:
       vi: 'CVE-2026-109618, -109619 ("PHP2Shell", CVSS 9.2, RCE không cần đăng nhập). Thông báo 10-23: CVE-2026-115560 gây RCE nếu đổi serialize handler sang <code>php</code> ở runtime khi bật upload progress.'
-      ja: 'CVE-2026-109618, -109619（「PHP2Shell」、CVSS 9.2、認証不要 RCE）。10月23日に CVE-2026-115560 も公開：upload progress 有効時に実行時 serialize handler を <code>php</code> へ変更すると RCE の恐れ。'
+      ja: 'CVE-2026-109618, -109619（「PHP2Shell」、CVSS 9.2、認証不要 RCE）。10/23に CVE-2026-115560 も公開：upload progress 有効時に実行時 serialize handler を <code>php</code> へ変更すると RCE の恐れ。'
     sev: crit
     impact:
       vi: Mọi ứng dụng PHP (PHP-FPM, mod_php, FrankenPHP, LiteSpeed, Laravel, Drupal). Nhánh ≤ 8.1 đã EOL, không có bản vá.
@@ -164,7 +164,7 @@ sections:
   - name: Node.js
     summary:
       vi: 'Phát hành 10-21: lỗi ghi ngoài vùng nhớ Brotli (<a href="@home@featured/vulnerabilities/brotli-cve-2026-111497/analysis/">CVE-2026-111497</a>, có thể RCE); 2 lỗi bypass tên miền TLS (CVE-2026-105483, -106069); lỗi <code>dns.resolve</code> (CVE-2026-105482) và 6 lỗi nhẹ.'
-      ja: '10月21日公開：Brotli 範囲外書込（<a href="@home@featured/vulnerabilities/brotli-cve-2026-111497/analysis/">CVE-2026-111497</a>、RCE の恐れ）、TLS ホスト名検証回避 2 件（CVE-2026-105483, -106069）、<code>dns.resolve</code>（CVE-2026-105482）他 6 件。'
+      ja: '10/21公開：Brotli 範囲外書込（<a href="@home@featured/vulnerabilities/brotli-cve-2026-111497/analysis/">CVE-2026-111497</a>、RCE の恐れ）、TLS ホスト名検証回避 2 件（CVE-2026-105483, -106069）、<code>dns.resolve</code>（CVE-2026-105482）他 6 件。'
     sev: high
     impact:
       vi: Dịch vụ Node.js 22.x, 24.x, 26.x (API, SSR, worker, Next.js, Nuxt); client gọi HTTPS qua Node có nguy cơ bị nghe lén.
@@ -175,17 +175,17 @@ sections:
   - name: Java
     summary:
       vi: 'Oracle CPU 10-20: 55 bản vá cho Java SE, 49 lỗi khai thác từ xa không cần đăng nhập (điểm cao nhất khoảng 7.5). AWS Corretto phát hành bản vá cập nhật trust bundle cho sự cố eMudhra CA.'
-      ja: Oracle CPU 10月20日：Java SE 向けに 55 件のパッチ、認証不要でリモートから悪用可能な脆弱性が 49 件（最高スコアは約 7.5）。AWS Corretto は eMudhra CA インシデントに対応した trust bundle 更新パッチをリリースしました。
+      ja: Oracle CPU 10/20：Java SE 向けに 55 件のパッチ、認証不要でリモートから悪用可能な脆弱性が 49 件（最高スコアは約 7.5）。AWS Corretto は eMudhra CA インシデントに対応した trust bundle 更新パッチをリリースしました。
     sev: high
     impact:
       vi: Oracle JDK/JRE, OpenJDK và Amazon Corretto cùng nhánh, gồm ứng dụng Spring Boot. Nặng hơn với ứng dụng chạy mã không tin cậy.
       ja: Oracle JDK/JRE、OpenJDK、Amazon Corretto（Spring Boot 等）。非信頼コード実行時は影響大。
     fix:
-      vi: 'Nâng lên 27.0.1 / 25.0.5 / 21.0.13 / 17.0.21 / 11.0.33 / 8u511 hoặc Corretto tương ứng. Đợt tiếp theo: 11-17.'
-      ja: 27.0.1 / 25.0.5 / 21.0.13 / 17.0.21 / 11.0.33 / 8u511、または対応する Corretto にアップグレードしてください。次回のリリースは 11月17日です。
+      vi: 'Nâng lên 27.0.1 / 25.0.5 / 21.0.13 / 17.0.21 / 11.0.33 / 8u511 hoặc Corretto tương ứng. Đợt tiếp theo: 17/11.'
+      ja: 27.0.1 / 25.0.5 / 21.0.13 / 17.0.21 / 11.0.33 / 8u511、または対応する Corretto にアップグレードしてください。次回のリリースは 11/17です。
   - name:
-      vi: .NET (Patch Tuesday 10-13)
-      ja: .NET（Patch Tuesday 10月13日）
+      vi: .NET (Patch Tuesday 13/10)
+      ja: .NET（Patch Tuesday 10/13）
     summary:
       vi: 'Hơn 30 CVE .NET &amp; 13 CVE ASP.NET Core: 5 lỗi RCE (CVSS 8.8), CVE-2026-88092 (can thiệp request, 9.4), CVE-2026-70188 (bypass bảo mật, 9.1). Microsoft xếp Important, chưa thấy khai thác.'
       ja: '.NET 30 件超・ASP.NET Core 13 件の CVE：RCE 5 件（CVSS 8.8）、CVE-2026-88092（リクエスト改ざん、9.4）、CVE-2026-70188（バイパス、9.1）。全て Important、悪用未確認。'
@@ -194,14 +194,14 @@ sections:
       vi: Ứng dụng .NET 8/9/10, .NET Framework (Windows, Linux, container) và ASP.NET Core sau reverse proxy.
       ja: .NET 8/9/10・.NET Framework（Windows/Linux/コンテナ）、リバースプロキシ背後の ASP.NET Core。
     fix:
-      vi: Cập nhật runtime/SDK lên bản Patch Tuesday 10-13 trở lên (tối thiểu 8.0.33 / 9.0.22 / 10.0.14); build lại container.
-      ja: 10月13日以降の最新ランタイム/SDK（最低 8.0.33 / 9.0.22 / 10.0.14）へ更新し、コンテナを再ビルド。
+      vi: Cập nhật runtime/SDK lên bản Patch Tuesday 13/10 trở lên (tối thiểu 8.0.33 / 9.0.22 / 10.0.14); build lại container.
+      ja: 10/13以降の最新ランタイム/SDK（最低 8.0.33 / 9.0.22 / 10.0.14）へ更新し、コンテナを再ビルド。
   - name:
-      vi: .NET / ASP.NET Core (Ngoài lịch 25-10)
-      ja: .NET / ASP.NET Core（10月25日 臨時更新）
+      vi: .NET / ASP.NET Core (Ngoài lịch 25/10)
+      ja: .NET / ASP.NET Core（10/25 臨時更新）
     summary:
-      vi: 'Bản vá ngoài lịch 25-10: CVE-2026-111497 (Brotli ghi ngoài vùng nhớ, 8.1), CVE-2026-114148 (nâng quyền qua tarball ASP.NET Core Linux, 7.8), CVE-2026-102870 (Blazor WebAssembly debugger code injection, 8.8).'
-      ja: '10月25日臨時更新：CVE-2026-111497（Brotli 範囲外書込、8.1）、CVE-2026-114148（Linux 版 ASP.NET Core tarball 権限昇格、7.8）、CVE-2026-102870（Blazor Wasm デバッガ code injection、8.8）。'
+      vi: 'Bản vá ngoài lịch 25/10: CVE-2026-111497 (Brotli ghi ngoài vùng nhớ, 8.1), CVE-2026-114148 (nâng quyền qua tarball ASP.NET Core Linux, 7.8), CVE-2026-102870 (Blazor WebAssembly debugger code injection, 8.8).'
+      ja: '10/25臨時更新：CVE-2026-111497（Brotli 範囲外書込、8.1）、CVE-2026-114148（Linux 版 ASP.NET Core tarball 権限昇格、7.8）、CVE-2026-102870（Blazor Wasm デバッガ code injection、8.8）。'
     sev: high
     impact:
       vi: .NET 8/9/10, ASP.NET Core trên Linux (cài qua tarball) và ứng dụng Blazor WebAssembly.
@@ -213,7 +213,7 @@ sections:
       vi: JavaScript (trình duyệt + npm)
       ja: JavaScript（ブラウザ + npm）
     summary:
-      vi: '<strong>Trình duyệt:</strong> Chrome 155 (10-06) sửa 247 lỗi (4 Critical), vá thêm 10-13/15/20. <strong>npm:</strong> chiến dịch gói giả "Apex Web3" (10-13) đánh cắp dữ liệu, nhắm cả AI coding agent.'
+      vi: '<strong>Trình duyệt:</strong> Chrome 155 (06/10) sửa 247 lỗi (4 Critical), vá thêm 10-13/15/20. <strong>npm:</strong> chiến dịch gói giả "Apex Web3" (13/10) đánh cắp dữ liệu, nhắm cả AI coding agent.'
       ja: '<strong>ブラウザ:</strong> Chrome 155（10/6）で 247 件修正（Critical 4 件）、10/13・15・20 に追加パッチ。<strong>npm:</strong> 偽「Apex Web3」パッケージ（10/13）が情報窃取、AI エージェントも標的。'
     sev: high
     impact:
@@ -230,7 +230,7 @@ sections:
   - name: Next.js
     summary:
       vi: 'Bản vá 10-14: (1) RCE khi <code>use cache</code> trả về typed array (GHSA-673q-mjm6-r5xr, không có workaround); (2) RCE qua Image Optimization với SVG (CVE-2026-96889, GHSA-2464-fhr4-w9xw); (3) DoS qua Server Actions (GHSA-p3m5-59mp-jv5r).'
-      ja: '10月14日修正：(1) <code>use cache</code> の typed array 返却による RCE（GHSA-673q-mjm6-r5xr、回避策なし）、(2) SVG Image Optimization 経由の RCE（CVE-2026-96889、GHSA-2464-fhr4-w9xw）、(3) Server Actions DoS（GHSA-p3m5-59mp-jv5r）。'
+      ja: '10/14修正：(1) <code>use cache</code> の typed array 返却による RCE（GHSA-673q-mjm6-r5xr、回避策なし）、(2) SVG Image Optimization 経由の RCE（CVE-2026-96889、GHSA-2464-fhr4-w9xw）、(3) Server Actions DoS（GHSA-p3m5-59mp-jv5r）。'
     sev: crit
     impact:
       vi: Ứng dụng Next.js 15.x, 16.x dùng App Router; lỗi Image Optimization do <code>sharp</code> trên Linux glibc.
@@ -241,7 +241,7 @@ sections:
   - name: Laravel
     summary:
       vi: 'Advisory 10-19: CVE-2026-114509 (CVSS 9.2, GHSA-f9x3-7vq9-cph6) giả danh không cần token trên MySQL/MariaDB; CVE-2026-114508 (6.5, GHSA-5wcm-3v2w-8362) request đọc kích hoạt xóa dữ liệu liên quan.'
-      ja: '10月19日公開：CVE-2026-114509（CVSS 9.2、GHSA-f9x3-7vq9-cph6）MySQL/MariaDB でトークンなしなりすまし。CVE-2026-114508（6.5、GHSA-5wcm-3v2w-8362）読取リクエストで関連データ削除の恐れ。'
+      ja: '10/19公開：CVE-2026-114509（CVSS 9.2、GHSA-f9x3-7vq9-cph6）MySQL/MariaDB でトークンなしなりすまし。CVE-2026-114508（6.5、GHSA-5wcm-3v2w-8362）読取リクエストで関連データ削除の恐れ。'
     sev: crit
     impact:
       vi: App dùng <code>TokenGuard</code> trên MySQL/MariaDB hoặc nạp quan hệ ở endpoint chỉ đọc (vẫn cần vá PHP).
@@ -250,15 +250,15 @@ sections:
       vi: Nâng lên 13.38.0 / 12.70.1 (tối thiểu 13.29.0 / 12.68.0). Luôn tắt <code>APP_DEBUG</code> ở production.
       ja: 13.38.0 / 12.70.1（最低 13.29.0 / 12.68.0）へ更新。本番では <code>APP_DEBUG</code> を無効化。
   - name:
-      vi: Nuxt (Route &amp; Server Islands 10-16)
+      vi: Nuxt (Route &amp; Server Islands 16/10)
       ja: Nuxt（ルート・Server Islands 10/16）
     summary:
       vi: 'Advisory 10-16: bypass route rules/middleware qua chữ hoa/thường (GHSA-vjh5-4x84-xrqp) hoặc mã % (GHSA-6gq8-jgmh-3ffp); <code>useHeadSafe</code> ở Server Islands (GHSA-xfq5-w38q-pc2x).'
-      ja: '10月16日公開：大文字小文字（GHSA-vjh5-4x84-xrqp）や % エンコード（GHSA-6gq8-jgmh-3ffp）によるルートルール/ミドルウェア回避、Server Islands の <code>useHeadSafe</code> 未サニタイズ描画（GHSA-xfq5-w38q-pc2x）。'
+      ja: '10/16公開：大文字小文字（GHSA-vjh5-4x84-xrqp）や % エンコード（GHSA-6gq8-jgmh-3ffp）によるルートルール/ミドルウェア回避、Server Islands の <code>useHeadSafe</code> 未サニタイズ描画（GHSA-xfq5-w38q-pc2x）。'
     sev: high
     impact:
-      vi: Nuxt 3/4 dùng route rules, middleware, Server Islands. Nuxt 3 đã EOL (31-07-2026), không có bản vá.
-      ja: ルートルール・ミドルウェア・Server Islands 利用の Nuxt 3/4。Nuxt 3 は EOL（2026/7/31）でパッチなし。
+      vi: Nuxt 3/4 dùng route rules, middleware, Server Islands. Nuxt 3 đã EOL (31/07/2026), không có bản vá.
+      ja: ルートルール・ミドルウェア・Server Islands 利用の Nuxt 3/4。Nuxt 3 は EOL（2026/07/31）でパッチなし。
     fix:
       vi: Nâng lên <strong>≥ 4.6.2</strong> (hoặc 4.4.4 / 4.5.2); lập kế hoạch nâng cấp Nuxt 3 lên Nuxt 4.
       ja: <strong>≥ 4.6.2</strong>（または 4.4.4 / 4.5.2）へ更新。Nuxt 3 は Nuxt 4 への移行計画が必要。
@@ -267,7 +267,7 @@ sections:
       ja: Nuxt（NuxtLink・Router・SSR キャッシュ）
     summary:
       vi: 'Advisory 10-16: URL <code>javascript:</code> ở <code>&lt;NuxtLink&gt;</code> (GHSA-jjm6-p2m9-9w4x), lỗi <code>getRouterParam</code> với <code>%3F</code> (GHSA-w7gw-66vg-99gq). Còn hiệu lực: CVE-2026-71316 (lộ dữ liệu SSR cache).'
-      ja: '10月16日公開：<code>&lt;NuxtLink&gt;</code> の <code>javascript:</code> URL（GHSA-jjm6-p2m9-9w4x）、<code>%3F</code> 含む <code>getRouterParam</code> 不具合（GHSA-w7gw-66vg-99gq）。継続：CVE-2026-71316（SSR キャッシュ漏えい）。'
+      ja: '10/16公開：<code>&lt;NuxtLink&gt;</code> の <code>javascript:</code> URL（GHSA-jjm6-p2m9-9w4x）、<code>%3F</code> 含む <code>getRouterParam</code> 不具合（GHSA-w7gw-66vg-99gq）。継続：CVE-2026-71316（SSR キャッシュ漏えい）。'
     sev: high
     impact:
       vi: Nuxt 3/4 dùng <code>&lt;NuxtLink&gt;</code>, router param hoặc cache SSR (Nuxt 3 đã EOL).
@@ -304,18 +304,18 @@ sections:
   rows:
   - name: AWS
     summary:
-      vi: '2026-150-AWS (10-24): Rò rỉ khóa private intermediate CA của eMudhra/emSign (CVE-2026-111943) do lỗi sinh số ngẫu nhiên yếu trên P-384. Khóa đã bị thu hồi 18/19-10.'
+      vi: '2026-150-AWS (24/10): Rò rỉ khóa private intermediate CA của eMudhra/emSign (CVE-2026-111943) do lỗi sinh số ngẫu nhiên yếu trên P-384. Khóa đã bị thu hồi 18/19-10.'
       ja: '2026-150-AWS（10/24）：P-384 乱数生成不備で eMudhra/emSign 中間 CA private key が漏えい（CVE-2026-111943）。10/18-19 に失効済。'
     sev: high
     impact:
       vi: Outbound TLS trust stores, CloudFront, ALB (OIDC/JWT), AL2/AL2023, Corretto, Bottlerocket (≤ 1.67.0), botocore, EMR
       ja: TLS trust store、CloudFront、ALB (OIDC/JWT)、AL2/AL2023、Corretto、Bottlerocket (≤ 1.67.0)、botocore、EMR
     fix:
-      vi: Chạy <code>yum update ca-certificates</code> (AL2/AL2023), botocore ≥ 1.43.117, cập nhật Corretto; thay chứng chỉ emSign trước <strong>28-10-2026</strong>.
+      vi: Chạy <code>yum update ca-certificates</code> (AL2/AL2023), botocore ≥ 1.43.117, cập nhật Corretto; thay chứng chỉ emSign trước <strong>28/10/2026</strong>.
       ja: AL2/AL2023 で <code>yum update ca-certificates</code>、botocore ≥ 1.43.117、Corretto 更新。emSign 証明書は <strong>2026/10/28</strong> までに交換。
   - name: AWS
     summary:
-      vi: '2026-148-AWS (10-23): Lỗ hổng ở Amazon Web Services Multi Model Server (MMS ≤ 1.1.11, CVE-2026-115812 ghi file tùy ý/RCE qua giải nén, CVE-2026-115813 SSRF).'
+      vi: '2026-148-AWS (23/10): Lỗ hổng ở Amazon Web Services Multi Model Server (MMS ≤ 1.1.11, CVE-2026-115812 ghi file tùy ý/RCE qua giải nén, CVE-2026-115813 SSRF).'
       ja: '2026-148-AWS（10/23）：AWS Multi Model Server（MMS ≤ 1.1.11、CVE-2026-115812 展開時任意書込/RCE、CVE-2026-115813 SSRF）。'
     sev: high
     impact:
@@ -326,8 +326,8 @@ sections:
       ja: MMS は EOL のため他基盤へ移行。暫定で管理ポートを loopback 限定にし、モデル取得 URL を制限。
   - name: AWS
     summary:
-      vi: '2026-149-AWS (10-23): Bỏ sót kiểm tra đầu vào ở sandbox Python <code>run_script</code> trong AWS MCP Server (CVE-2026-115845).'
-      ja: 2026-149-AWS（10月23日）：AWS MCP Server の Python サンドボックス <code>run_script</code> における入力検証の不備（CVE-2026-115845）。
+      vi: '2026-149-AWS (23/10): Bỏ sót kiểm tra đầu vào ở sandbox Python <code>run_script</code> trong AWS MCP Server (CVE-2026-115845).'
+      ja: 2026-149-AWS（10/23）：AWS MCP Server の Python サンドボックス <code>run_script</code> における入力検証の不備（CVE-2026-115845）。
     sev: low
     impact:
       vi: AWS MCP Server
@@ -337,8 +337,8 @@ sections:
       ja: AWS がインフラ全体で修正済みのため、お客様側での対応は不要です。
   - name: AWS
     summary:
-      vi: '2026-143-AWS (10-21): Lỗi PHP RCE (CVE-2026-109618, CVE-2026-109619). Nhánh 5.4 đến 8.1 chưa có bản vá từ upstream.'
-      ja: 2026-143-AWS（10月21日）：PHP RCE の脆弱性（CVE-2026-109618、CVE-2026-109619）。5.4 から 8.1 のブランチには upstream のパッチがありません。
+      vi: '2026-143-AWS (21/10): Lỗi PHP RCE (CVE-2026-109618, CVE-2026-109619). Nhánh 5.4 đến 8.1 chưa có bản vá từ upstream.'
+      ja: 2026-143-AWS（10/21）：PHP RCE の脆弱性（CVE-2026-109618、CVE-2026-109619）。5.4 から 8.1 のブランチには upstream のパッチがありません。
     sev: crit
     impact:
       vi: EC2, ECS/EKS, Lambda (custom runtime), Elastic Beanstalk chạy PHP
@@ -348,7 +348,7 @@ sections:
       ja: イメージ/AMI 内の PHP を新しいバージョンにアップグレードし、upload progress を無効にしてください。
   - name: AWS
     summary:
-      vi: '2026-144, 145-AWS (10-22): lỗi phân quyền Athena v3 (CVE-2026-115416); OS command injection ở SAM CLI Terraform hook (CVE-2026-115414). Thêm tin 2026-141, 142, 146, 147 (SageMaker SDK, CI/CD).'
+      vi: '2026-144, 145-AWS (22/10): lỗi phân quyền Athena v3 (CVE-2026-115416); OS command injection ở SAM CLI Terraform hook (CVE-2026-115414). Thêm tin 2026-141, 142, 146, 147 (SageMaker SDK, CI/CD).'
       ja: '2026-144, 145-AWS（10/22）：Athena v3 権限検証不備（CVE-2026-115416）、SAM CLI Terraform hook OS command injection（CVE-2026-115414）。他 2026-141/142/146/147。'
     sev: med
     impact:
@@ -359,8 +359,8 @@ sections:
       ja: SAM CLI、SageMaker Python SDK、および関連ライブラリを更新してください。
   - name: GCP
     summary:
-      vi: 'GCP-2026-072 (10-24): Lỗi PHP RCE (CVE-2026-109618, CVE-2026-109619) ảnh hưởng đến Apigee Developer Portal do khách hàng tự triển khai chạy trên nền Drupal.'
-      ja: GCP-2026-072（10月24日）：PHP RCE の脆弱性（CVE-2026-109618、CVE-2026-109619）が、お客様が自前でデプロイした Drupal ベースの Apigee Developer Portal に影響します。
+      vi: 'GCP-2026-072 (24/10): Lỗi PHP RCE (CVE-2026-109618, CVE-2026-109619) ảnh hưởng đến Apigee Developer Portal do khách hàng tự triển khai chạy trên nền Drupal.'
+      ja: GCP-2026-072（10/24）：PHP RCE の脆弱性（CVE-2026-109618、CVE-2026-109619）が、お客様が自前でデプロイした Drupal ベースの Apigee Developer Portal に影響します。
     sev: crit
     impact:
       vi: Apigee Developer Portal tự triển khai (Drupal-based)
@@ -370,8 +370,8 @@ sections:
       ja: GCP の推奨に従い、PHP ランタイムと Drupal を更新してください。
   - name: GCP
     summary:
-      vi: 'GCP-2026-071 (10-23): Lỗ hổng private key intermediate CA eMudhra (CVE-2026-111943) do weak entropy.'
-      ja: GCP-2026-071（10月23日）：weak entropy による eMudhra intermediate CA private key の脆弱性（CVE-2026-111943）。
+      vi: 'GCP-2026-071 (23/10): Lỗ hổng private key intermediate CA eMudhra (CVE-2026-111943) do weak entropy.'
+      ja: GCP-2026-071（10/23）：weak entropy による eMudhra intermediate CA private key の脆弱性（CVE-2026-111943）。
     sev: med
     impact:
       vi: Base OS images của GCP, Google Cloud CLI, các dịch vụ nền tảng
@@ -381,8 +381,8 @@ sections:
       ja: Google Cloud CLI を更新し、VM/GKE 上の root CA / OS パッケージを更新してください。
   - name: GCP
     summary:
-      vi: 'GCP-2026-070 (10-21): Lỗi PHP RCE. Hạ tầng Google Cloud không bị ảnh hưởng, nhưng workload PHP khách hàng thì có.'
-      ja: GCP-2026-070（10月21日）：PHP RCE の脆弱性。Google Cloud のインフラは影響を受けませんが、お客様の PHP ワークロードは影響を受けます。
+      vi: 'GCP-2026-070 (21/10): Lỗi PHP RCE. Hạ tầng Google Cloud không bị ảnh hưởng, nhưng workload PHP khách hàng thì có.'
+      ja: GCP-2026-070（10/21）：PHP RCE の脆弱性。Google Cloud のインフラは影響を受けませんが、お客様の PHP ワークロードは影響を受けます。
     sev: crit
     impact:
       vi: App Engine, Cloud Run, GKE, Compute Engine chạy PHP
@@ -392,8 +392,8 @@ sections:
       ja: パッチ適用済みの PHP で再デプロイしてください。
   - name: GCP
     summary:
-      vi: GCP-2026-068 (10-14, sửa phân quyền Application Integration - CVE-2026-85298); GCP-2026-069 (10-19, Istio &amp; Envoy).
-      ja: GCP-2026-068（10月14日、Application Integration の権限修正 - CVE-2026-85298）、GCP-2026-069（10月19日、Istio &amp; Envoy）。
+      vi: GCP-2026-068 (14/10, sửa phân quyền Application Integration - CVE-2026-85298); GCP-2026-069 (19/10, Istio &amp; Envoy).
+      ja: GCP-2026-068（10/14、Application Integration の権限修正 - CVE-2026-85298）、GCP-2026-069（10/19、Istio &amp; Envoy）。
     sev: high
     impact:
       vi: Application Integration (đã vá sẵn), Cloud Service Mesh, GKE dùng Istio/Envoy
@@ -405,7 +405,7 @@ sections:
       vi: Linux kernel (Upstream, Debian, AWS/RHEL)
       ja: Linux カーネル（Upstream・Debian・AWS/RHEL）
     summary:
-      vi: 'CVE-2026-98432 (15-10): TCP IPv4 UAF khi race SYN retransmit với giải phóng <code>ireq_opt</code>/<code>inet_opt</code>. CVSS 9.8 (CNA), 8.1 (RH), 7.0 (AWS); EPSS 0,388%; RHEL/AL2 chưa vá (30-10). <a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">Phân tích</a>'
+      vi: 'CVE-2026-98432 (15/10): TCP IPv4 UAF khi race SYN retransmit với giải phóng <code>ireq_opt</code>/<code>inet_opt</code>. CVSS 9.8 (CNA), 8.1 (RH), 7.0 (AWS); EPSS 0,388%; RHEL/AL2 chưa vá (30/10). <a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">Phân tích</a>'
       ja: 'CVE-2026-98432（10/15）：TCP IPv4 で SYN 再送と解放の競合による <code>ireq_opt</code>/<code>inet_opt</code> の UAF。CVSS 9.8（CNA）・8.1（RH）・7.0（AWS）、EPSS 0.388%、RHEL/AL2 未修正（10/30）。<a href="@home@featured/vulnerabilities/linux-cve-2026-98432/analysis/">分析ページ</a>'
     sev: high
     impact:
@@ -415,10 +415,10 @@ sections:
       vi: '5.10.272/5.15.223/6.1.190/6.6.159/6.12.113/6.18.56/7.2.10; Debian 6.1.190-1/6.12.113-1; AL2023 kernel6.12/6.18 + reboot.'
       ja: '5.10.272/5.15.223/6.1.190/6.6.159/6.12.113/6.18.56/7.2.10、Debian 6.1.190-1/6.12.113-1、AL2023 kernel6.12/6.18 へ更新し再起動。'
   - name:
-      vi: Linux kernel (Ubuntu - cập nhật 02-11)
-      ja: Linux カーネル（Ubuntu・11月2日更新）
+      vi: Linux kernel (Ubuntu - cập nhật 02/11)
+      ja: Linux カーネル（Ubuntu・11/02更新）
     summary:
-      vi: 'Trạng thái vá CVE-2026-98432 trên Ubuntu (02-11): 22.04/24.04/26.04 mới ở kho <code>-proposed</code> (chưa USN); 26.10 đã sửa; 16.04-20.04 chưa có. Không có workaround chính thức.'
+      vi: 'Trạng thái vá CVE-2026-98432 trên Ubuntu (02/11): 22.04/24.04/26.04 mới ở kho <code>-proposed</code> (chưa USN); 26.10 đã sửa; 16.04-20.04 chưa có. Không có workaround chính thức.'
       ja: 'Ubuntu の CVE-2026-98432 対応状況（11/2 更新）：22.04/24.04/26.04 は <code>-proposed</code> のみ（USN 未公開）、26.10 は修正済、16.04-20.04 は未定。公式回避策なし。'
     sev: high
     impact:
@@ -432,14 +432,14 @@ sections:
     ja: 5. 情報の信頼性に関する注記
   type: list
   items:
-  - vi: <strong>Đã đối chiếu trực tiếp nguồn chính thức:</strong> Node.js, Next.js, advisory Laravel (GitHub Advisories), advisory Nuxt (GitHub Advisories - xác nhận vá tại 4.6.2, Nuxt 3 EOL), Quasar (GitHub Advisories &amp; Releases - xác nhận vá triệt để tại bản 2.35.2 / app-vite 3.10.3), php.net (thông báo cập nhật CVE-2026-115560 ngày 10-23), toàn bộ bản tin AWS (đến 2026-150-AWS ngày 10-24), toàn bộ bản tin Google Cloud (đến GCP-2026-072 ngày 10-24), danh sách CVE Microsoft qua SANS ISC; bản vá .NET ngày 25-10 và các CVE nêu trên (dotnet/core, dotnet/announcements, 11-03).
-    ja: <strong>公式ソースと直接照合済み:</strong> Node.js、Next.js、Laravel のアドバイザリ（GitHub Advisories）、Nuxt のアドバイザリ（GitHub Advisories - 4.6.2 で修正、Nuxt 3 EOL を確認）、Quasar（GitHub Advisories &amp; Releases - 2.35.2 / app-vite 3.10.3 で完全に修正されたことを確認）、php.net（10月23日の CVE-2026-115560 更新告知）、AWS のすべてのニュース（10月24日の 2026-150-AWS まで）、Google Cloud のすべてのニュース（10月24日の GCP-2026-072 まで）、SANS ISC 経由の Microsoft CVE 一覧、および 10月25日の .NET 修正と上記 CVE（dotnet/core、dotnet/announcements、11月3日）。
+  - vi: <strong>Đã đối chiếu trực tiếp nguồn chính thức:</strong> Node.js, Next.js, advisory Laravel (GitHub Advisories), advisory Nuxt (GitHub Advisories - xác nhận vá tại 4.6.2, Nuxt 3 EOL), Quasar (GitHub Advisories &amp; Releases - xác nhận vá triệt để tại bản 2.35.2 / app-vite 3.10.3), php.net (thông báo cập nhật CVE-2026-115560 ngày 23/10), toàn bộ bản tin AWS (đến 2026-150-AWS ngày 24/10), toàn bộ bản tin Google Cloud (đến GCP-2026-072 ngày 24/10), danh sách CVE Microsoft qua SANS ISC; bản vá .NET ngày 25/10 và các CVE nêu trên (dotnet/core, dotnet/announcements, 03/11).
+    ja: <strong>公式ソースと直接照合済み:</strong> Node.js、Next.js、Laravel のアドバイザリ（GitHub Advisories）、Nuxt のアドバイザリ（GitHub Advisories - 4.6.2 で修正、Nuxt 3 EOL を確認）、Quasar（GitHub Advisories &amp; Releases - 2.35.2 / app-vite 3.10.3 で完全に修正されたことを確認）、php.net（10/23の CVE-2026-115560 更新告知）、AWS のすべてのニュース（10/24の 2026-150-AWS まで）、Google Cloud のすべてのニュース（10/24の GCP-2026-072 まで）、SANS ISC 経由の Microsoft CVE 一覧、および 10/25の .NET 修正と上記 CVE（dotnet/core、dotnet/announcements、11/03）。
   - vi: <strong>Chỉ qua bài tổng hợp:</strong> Oracle CPU (trang trả về 403, chưa có danh sách đầy đủ từng CVE của Java SE); CVE-2026-48019 (Laravel) và CVE-2026-40976 (Spring Boot).
     ja: <strong>まとめ記事のみ:</strong> Oracle CPU（ページが 403 を返し、Java SE の各 CVE の完全な一覧は未取得）、CVE-2026-48019（Laravel）および CVE-2026-40976（Spring Boot）。
   - vi: <strong>AWS:</strong> Bản tin AWS không phân loại mức độ đồng nhất (hầu hết gắn Important hoặc không ghi), cột mức độ trong bảng là đánh giá phân loại rủi ro kỹ thuật. <strong>.NET:</strong> mức độ theo CVSS và loại lỗi (Microsoft xếp tất cả Important).
     ja: <strong>AWS:</strong> AWS のニュースは重大度の分類が統一されておらず（大半が Important か記載なし）、表の重大度列は技術的なリスク分類に基づく評価です。<strong>.NET:</strong> 重大度は CVSS と脆弱性の種類に基づきます（Microsoft はすべて Important に分類）。
-  - vi: <strong>Sự cố eMudhra CA (CVE-2026-111943):</strong> Đã được cả AWS (2026-150-AWS) và GCP (GCP-2026-071) xác nhận; chú ý hạn chót thay thế chứng chỉ trên AWS là 28-10-2026.
-    ja: <strong>eMudhra CA インシデント（CVE-2026-111943）:</strong> AWS（2026-150-AWS）と GCP（GCP-2026-071）の両方で確認済みです。AWS での証明書差し替えの期限は 2026年10月28日である点にご注意ください。
+  - vi: <strong>Sự cố eMudhra CA (CVE-2026-111943):</strong> Đã được cả AWS (2026-150-AWS) và GCP (GCP-2026-071) xác nhận; chú ý hạn chót thay thế chứng chỉ trên AWS là 28/10/2026.
+    ja: <strong>eMudhra CA インシデント（CVE-2026-111943）:</strong> AWS（2026-150-AWS）と GCP（GCP-2026-071）の両方で確認済みです。AWS での証明書差し替えの期限は 2026/10/28である点にご注意ください。
   - vi: '<strong>Linux kernel CVE-2026-98432:</strong> điểm CVSS khác nhau giữa các nguồn (9.8 / 8.1 / 7.0); NVD chưa phân tích. Tình trạng bản vá lấy từ trang tracker của Debian, Ubuntu, Amazon Linux, chưa đọc nguyên văn commit upstream. Chưa xác minh được bulletin của Google/GKE. Việc một mô hình nội bộ chưa phát hành của Anthropic tạo được khai thác từ xa (có nhắc MPTCP) mới chỉ qua bản tóm tắt, chưa đọc nguyên văn bài gốc.'
     ja: '<strong>Linux カーネル CVE-2026-98432:</strong> CVSS は情報源により異なります（9.8 / 8.1 / 7.0）。NVD は未分析です。修正状況は Debian、Ubuntu、Amazon Linux のトラッカーによるもので、upstream のコミット原文は未確認です。Google/GKE のセキュリティ情報も未確認です。Anthropic の未公開内部モデルがリモート攻撃コードを作成したという件（MPTCP に言及）は要約のみで、原文は未確認です。'
 - title:
@@ -449,10 +449,10 @@ sections:
   items:
   - vi: 'PHP: <a href="@home@featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/">tổng quan nội bộ</a>, <a href="https://aws.amazon.com/security/security-bulletins/2026-143-aws/" target="_blank" rel="noopener noreferrer">AWS 2026-143</a>, <a href="https://www.php.net/archive/2026.php" target="_blank" rel="noopener noreferrer">php.net (2026 releases &amp; CVE-2026-115560)</a>'
     ja: 'PHP: <a href="@home@featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/">社内概要</a>, <a href="https://aws.amazon.com/security/security-bulletins/2026-143-aws/" target="_blank" rel="noopener noreferrer">AWS 2026-143</a>, <a href="https://www.php.net/archive/2026.php" target="_blank" rel="noopener noreferrer">php.net (2026 releases &amp; CVE-2026-115560)</a>'
-  - vi: 'Node.js: <a href="https://nodejs.org/en/blog/vulnerability/october-2026-security-releases" target="_blank" rel="noopener noreferrer">Security Releases 2026-10-21</a>, <a href="@home@featured/vulnerabilities/brotli-cve-2026-111497/analysis/">Brotli CVE-2026-111497 (nội bộ)</a>'
-    ja: 'Node.js: <a href="https://nodejs.org/en/blog/vulnerability/october-2026-security-releases" target="_blank" rel="noopener noreferrer">Security Releases 2026-10-21</a>, <a href="@home@featured/vulnerabilities/brotli-cve-2026-111497/analysis/">Brotli CVE-2026-111497（社内分析）</a>'
-  - vi: 'Next.js: <a href="https://nextjs.org/blog/nextjs-security-update-october-14-2026" target="_blank" rel="noopener noreferrer">Security Update 2026-10-14</a>, <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener noreferrer">GitHub Advisories</a>'
-    ja: 'Next.js: <a href="https://nextjs.org/blog/nextjs-security-update-october-14-2026" target="_blank" rel="noopener noreferrer">Security Update 2026-10-14</a>, <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener noreferrer">GitHub Advisories</a>'
+  - vi: 'Node.js: <a href="https://nodejs.org/en/blog/vulnerability/october-2026-security-releases" target="_blank" rel="noopener noreferrer">Security Releases 21/10/2026</a>, <a href="@home@featured/vulnerabilities/brotli-cve-2026-111497/analysis/">Brotli CVE-2026-111497 (nội bộ)</a>'
+    ja: 'Node.js: <a href="https://nodejs.org/en/blog/vulnerability/october-2026-security-releases" target="_blank" rel="noopener noreferrer">Security Releases 2026/10/21</a>, <a href="@home@featured/vulnerabilities/brotli-cve-2026-111497/analysis/">Brotli CVE-2026-111497（社内分析）</a>'
+  - vi: 'Next.js: <a href="https://nextjs.org/blog/nextjs-security-update-october-14-2026" target="_blank" rel="noopener noreferrer">Security Update 14/10/2026</a>, <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener noreferrer">GitHub Advisories</a>'
+    ja: 'Next.js: <a href="https://nextjs.org/blog/nextjs-security-update-october-14-2026" target="_blank" rel="noopener noreferrer">Security Update 2026/10/14</a>, <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener noreferrer">GitHub Advisories</a>'
   - vi: 'Laravel: <a href="https://github.com/laravel/framework/security/advisories/GHSA-f9x3-7vq9-cph6" target="_blank" rel="noopener noreferrer">CVE-2026-114509</a>, <a href="https://github.com/laravel/framework/security/advisories/GHSA-5wcm-3v2w-8362" target="_blank" rel="noopener noreferrer">CVE-2026-114508</a>, <a href="https://github.com/laravel/framework/releases" target="_blank" rel="noopener noreferrer">Laravel Releases</a>'
     ja: 'Laravel: <a href="https://github.com/laravel/framework/security/advisories/GHSA-f9x3-7vq9-cph6" target="_blank" rel="noopener noreferrer">CVE-2026-114509</a>, <a href="https://github.com/laravel/framework/security/advisories/GHSA-5wcm-3v2w-8362" target="_blank" rel="noopener noreferrer">CVE-2026-114508</a>, <a href="https://github.com/laravel/framework/releases" target="_blank" rel="noopener noreferrer">Laravel Releases</a>'
   - vi: 'Nuxt: <a href="https://github.com/nuxt/nuxt/security/advisories/GHSA-vjh5-4x84-xrqp" target="_blank" rel="noopener noreferrer">GHSA-vjh5-4x84-xrqp</a>, <a href="https://github.com/nuxt/nuxt/security/advisories/GHSA-xfq5-w38q-pc2x" target="_blank" rel="noopener noreferrer">GHSA-xfq5-w38q-pc2x</a>, <a href="https://github.com/nuxt/nuxt/security/advisories/GHSA-6gq8-jgmh-3ffp" target="_blank" rel="noopener noreferrer">GHSA-6gq8-jgmh-3ffp</a>'

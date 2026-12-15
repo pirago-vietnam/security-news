@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "Node.js bản vá bảo mật 09-12-2026 (17 CVE): HTTP/2 UAF Crash, Vượt xác thực TLS/mTLS & Crypto TTY DoS"
-description: "Node.js phát hành v22.24.0, v24.24.0 và v26.15.0 ngày 2026-12-09 vá 17 CVE (4 High, 12 Medium, 1 Low) cùng 4 thư viện nhúng (llhttp, OpenSSL, undici, zstd). Phạm vi ảnh hưởng, lệnh kiểm tra và hướng dẫn nâng cấp."
+title: "Node.js bản vá bảo mật 09/12/2026 (17 CVE): HTTP/2 UAF Crash, Vượt xác thực TLS/mTLS & Crypto TTY DoS"
+description: "Node.js phát hành v22.24.0, v24.24.0 và v26.15.0 ngày 09/12/2026 vá 17 CVE (4 High, 12 Medium, 1 Low) cùng 4 thư viện nhúng (llhttp, OpenSSL, undici, zstd). Phạm vi ảnh hưởng, lệnh kiểm tra và hướng dẫn nâng cấp."
 image: "/featured/vulnerabilities/nodejs-security-release-2026-12-09/nodejs-security-release-2026-12-09-og.png"
 category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
-  <h1>Node.js bản vá bảo mật 09-12-2026: 17 CVE (4 High) &amp; 4 thư viện nhúng</h1>
-  <p class="sub">Công bố: <strong>2026-12-09</strong> (Node.js Security Releases) · Cập nhật đến <strong>2026-12-11</strong> · Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge high">Cao (High)</span> (4 High, 12 Medium, 1 Low).</p>
+  <h1>Node.js bản vá bảo mật 09/12/2026: 17 CVE (4 High) &amp; 4 thư viện nhúng</h1>
+  <p class="sub">Công bố: <strong>09/12/2026</strong> (Node.js Security Releases) · Cập nhật đến <strong>11/12/2026</strong> · Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge high">Cao (High)</span> (4 High, 12 Medium, 1 Low).</p>
 </div>
 
 <blockquote class="callout">
@@ -61,7 +61,7 @@ category: "Phân tích lỗ hổng"
 <h2 id="summary">1. Tóm tắt kỹ thuật 17 CVE &amp; 4 thư viện nhúng</h2>
 
 <figure class="fig">
-<svg viewBox="0 0 740 222" role="img" aria-label="Phân nhóm 17 CVE Node.js ngày 2026-12-09 theo bề mặt tấn công">
+<svg viewBox="0 0 740 222" role="img" aria-label="Phân nhóm 17 CVE Node.js ngày 09/12/2026 theo bề mặt tấn công">
   <defs>
     <marker id="nd1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
   </defs>
@@ -95,7 +95,7 @@ category: "Phân tích lỗ hổng"
   <text x="370" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Vá đồng bộ 17 CVE + 4 thư viện nhúng (llhttp, openssl, undici, zstd)</text>
   <text x="370" y="194" text-anchor="middle" font-size="11.5" class="mut">Node.js v22.24.0 · v24.24.0 · v26.15.0</text>
 </svg>
-<figcaption>Phân nhóm 17 CVE và 4 thư viện nhúng trong bản phát hành bảo mật Node.js ngày 2026-12-09.</figcaption>
+<figcaption>Phân nhóm 17 CVE và 4 thư viện nhúng trong bản phát hành bảo mật Node.js ngày 09/12/2026.</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -225,7 +225,7 @@ category: "Phân tích lỗ hổng"
 <h2 id="scope">2. Phạm vi ảnh hưởng &amp; Trạng thái bản vá</h2>
 
 <figure class="fig">
-<svg viewBox="0 0 740 186" role="img" aria-label="Phạm vi phiên bản và bản vá Node.js ngày 2026-12-09">
+<svg viewBox="0 0 740 186" role="img" aria-label="Phạm vi phiên bản và bản vá Node.js ngày 09/12/2026">
   <text x="0" y="14" font-size="11" font-weight="700" class="mut">Nhánh Node.js</text>
   <text x="195" y="14" font-size="11" font-weight="700" class="mut">Phạm vi bị ảnh hưởng</text>
   <text x="440" y="14" font-size="11" font-weight="700" class="mut">Phiên bản đã vá / Trạng thái</text>
@@ -352,7 +352,7 @@ rg -n "respondWithFD|requestCert|addContext|NODE_USE_ENV_PROXY|secureConnection|
 <h2 id="remediation">4. Khắc phục triệt để &amp; Biện pháp tạm thời</h2>
 
 <figure class="fig">
-<svg viewBox="0 0 740 202" role="img" aria-label="Quy trình xử lý 4 bước cho bản vá Node.js ngày 2026-12-09">
+<svg viewBox="0 0 740 202" role="img" aria-label="Quy trình xử lý 4 bước cho bản vá Node.js ngày 09/12/2026">
   <defs>
     <marker id="nd3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
   </defs>
@@ -430,7 +430,7 @@ node -p "process.versions"</code></pre>
 <section class="an-sec">
 <h2 id="confidence">5. Độ tin cậy thông tin &amp; Trạng thái khai thác</h2>
 <ul>
-  <li><strong>Nguồn xác minh trực tiếp:</strong> Toàn bộ 17 mã CVE, 4 thư viện nhúng (<code>llhttp</code>, <code>openssl</code>, <code>undici</code>, <code>zstd</code>) và các mốc phiên bản vá (<code>v22.24.0</code>, <code>v24.24.0</code>, <code>v26.15.0</code>) được đối chiếu trực tiếp từ thông báo chính thức trên blog bảo mật của Node.js công bố ngày <code>2026-12-09</code>.</li>
+  <li><strong>Nguồn xác minh trực tiếp:</strong> Toàn bộ 17 mã CVE, 4 thư viện nhúng (<code>llhttp</code>, <code>openssl</code>, <code>undici</code>, <code>zstd</code>) và các mốc phiên bản vá (<code>v22.24.0</code>, <code>v24.24.0</code>, <code>v26.15.0</code>) được đối chiếu trực tiếp từ thông báo chính thức trên blog bảo mật của Node.js công bố ngày <code>09/12/2026</code>.</li>
   <li><strong>Trạng thái khai thác:</strong> Tại thời điểm công bố, chưa ghi nhận chiến dịch khai thác đại trà ngoài thực tế. Tuy nhiên, các lỗi DoS từ xa không cần xác thực (<code>CVE-2026-143941</code> HTTP/2 UAF và <code>CVE-2026-143948</code> PEM TTY hang) có tác động trực tiếp đến tính sẵn sàng dịch vụ.</li>
 </ul>
 </section>

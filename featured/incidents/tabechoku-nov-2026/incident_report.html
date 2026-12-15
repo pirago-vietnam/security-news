@@ -1,17 +1,17 @@
 ---
 layout: default
 title: "Tabechoku / Vivid Garden (11/2026) - Khai thác lỗ hổng dump DB ra ngoài, đóng sàn nông sản & cập nhật 01/12"
-description: "Công bố 30-11 (cập nhật 01-12-2026): Sàn nông sản Tabechoku bị khai thác lỗ hổng phần mềm dump DB ra vùng lưu trữ ngoài, ảnh hưởng người mua, nhà sản xuất (số TK ngân hàng) và Furusato Nozei; xác nhận không lộ số thẻ tín dụng đầy đủ."
+description: "Công bố 30/11 (cập nhật 01/12/2026): Sàn nông sản Tabechoku bị khai thác lỗ hổng phần mềm dump DB ra vùng lưu trữ ngoài, ảnh hưởng người mua, nhà sản xuất (số TK ngân hàng) và Furusato Nozei; xác nhận không lộ số thẻ tín dụng đầy đủ."
 image: "/featured/incidents/tabechoku-nov-2026/tabechoku-nov-2026-og.png"
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>Tabechoku (食べチョク) - Khai thác lỗ hổng dump DB &amp; đính chính 01/12</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>2026-11-30</strong> (xảy ra <strong>11-27</strong>, cập nhật <strong>12-01</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: Vivid Garden, ITmedia, Niigata Pref. · Trạng thái: <strong>Chức năng mua hàng vẫn tạm ngừng; đang khôi phục trên hạ tầng mới</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">Xảy ra / Công bố: <strong>30/11/2026</strong> (xảy ra <strong>27/11</strong>, cập nhật <strong>01/12</strong>) · Cập nhật đến <strong>03/12/2026</strong> · Nguồn: Vivid Garden, ITmedia, Niigata Pref. · Trạng thái: <strong>Chức năng mua hàng vẫn tạm ngừng; đang khôi phục trên hạ tầng mới</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>30-11-2026</strong>, <strong>Vivid Garden</strong> công bố sàn nông sản <strong>Tabechoku</strong> bị tấn công vào chiều 27-11 qua một lỗ hổng phần mềm, buộc phải đóng website/app.</p>
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>30/11/2026</strong>, <strong>Vivid Garden</strong> công bố sàn nông sản <strong>Tabechoku</strong> bị tấn công vào chiều 27/11 qua một lỗ hổng phần mềm, buộc phải đóng website/app.</p>
   <ul>
     <li><strong>Cơ chế tấn công:</strong> Kẻ tấn công khai thác <strong>lỗ hổng phần mềm</strong> để xuất dữ liệu DB ra vùng lưu trữ truy cập được từ ngoài và lạm dụng credential tích hợp thanh toán trả sau <code>atone</code>.</li>
     <li><strong>Dữ liệu ảnh hưởng:</strong> Người mua/thành viên (tên, email, IP, địa chỉ, SĐT, <code>bcrypt</code> PW), người đóng thuế <strong>Furusato Nozei</strong> (Niigata, Saitama, Nagasaki...), và <strong>nhà sản xuất</strong> (tài khoản ngân hàng nhận tiền, ngày sinh, số hóa đơn).</li>
@@ -104,10 +104,10 @@ category: "Sự cố an ninh"
 <table>
   <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
   <tbody>
-    <tr><td><strong>2026-11-27 16:57 – 18:00</strong></td><td>Xảy ra truy cập trái phép và đội ngũ phát hiện bất thường.</td></tr>
-    <tr><td><strong>2026-11-27 20:22 – 23:50</strong></td><td>Đóng web/app Tabechoku, chặn hoàn toàn đường xâm nhập và thu hồi credential <code>atone</code>.</td></tr>
-    <tr><td><strong>2026-11-30</strong></td><td>Báo cáo sơ bộ PPC và công bố chính thức.</td></tr>
-    <tr><td><strong>2026-12-01</strong></td><td>Đính chính: xác nhận không lộ thông tin thẻ tín dụng đăng ký và lịch sử hỏi đáp.</td></tr>
+    <tr><td><strong>27/11/2026 16:57 – 18:00</strong></td><td>Xảy ra truy cập trái phép và đội ngũ phát hiện bất thường.</td></tr>
+    <tr><td><strong>27/11/2026 20:22 – 23:50</strong></td><td>Đóng web/app Tabechoku, chặn hoàn toàn đường xâm nhập và thu hồi credential <code>atone</code>.</td></tr>
+    <tr><td><strong>30/11/2026</strong></td><td>Báo cáo sơ bộ PPC và công bố chính thức.</td></tr>
+    <tr><td><strong>01/12/2026</strong></td><td>Đính chính: xác nhận không lộ thông tin thẻ tín dụng đăng ký và lịch sử hỏi đáp.</td></tr>
   </tbody>
 </table>
 </div>
@@ -124,7 +124,7 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="sources">5. Nguồn tham khảo</h2>
 <ul>
-  <li><a href="https://vivid-garden.co.jp/news/20261130-security-incident" target="_blank" rel="noopener noreferrer">Thông cáo chính thức của Vivid Garden về sự cố Tabechoku (30-11-2026)</a></li>
-  <li><a href="https://finwave.jp/archives/11349" target="_blank" rel="noopener noreferrer">FinWave Japan - phạm vi dữ liệu liên quan đến vụ Tabechoku (01-12-2026)</a></li>
+  <li><a href="https://vivid-garden.co.jp/news/20261130-security-incident" target="_blank" rel="noopener noreferrer">Thông cáo chính thức của Vivid Garden về sự cố Tabechoku (30/11/2026)</a></li>
+  <li><a href="https://finwave.jp/archives/11349" target="_blank" rel="noopener noreferrer">FinWave Japan - phạm vi dữ liệu liên quan đến vụ Tabechoku (01/12/2026)</a></li>
 </ul>
 </section>

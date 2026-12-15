@@ -9,7 +9,7 @@ permalink: /ja/featured/incidents/japan-data-breaches-2026-11/incident_report/
 ---
 <div class="report-header">
   <h1>国内相次ぐ情報流出（2026年11月20〜21日）- タワーレコード、ピーチ・アビエーション（ユミルリンク）、インフキュリオン Wallet Station / Payどん</h1>
-  <p class="sub">発生・公開日：<strong>2026-11-20</strong>（ピーチ、インフキュリオン）／<strong>2026-11-21</strong>（タワーレコード） · <strong>2026-11-28</strong> 時点 · 出典：各社の公表と国内報道 · 状況：<strong>Payどん は11/26午後再開済み（HAPPAY も 11/27 再開）、タワー通販は停止継続</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。</p>
+  <p class="sub">発生・公開日：<strong>2026/11/20</strong>（ピーチ、インフキュリオン）／<strong>2026/11/21</strong>（タワーレコード） · <strong>2026/11/28</strong> 時点 · 出典：各社の公表と国内報道 · 状況：<strong>Payどん は11/26午後再開済み（HAPPAY も 11/27 再開）、タワー通販は停止継続</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。</p>
 </div>
 
 <blockquote class="callout">
@@ -95,7 +95,7 @@ permalink: /ja/featured/incidents/japan-data-breaches-2026-11/incident_report/
       <td><strong>インフキュリオン Wallet Station / Payどん</strong><br><span class="badge high">11/20 公表</span></td>
       <td>251,172件</td>
       <td>氏名、生年月日、電話番号、性別、メール、<strong>パスワード</strong>（11/25公表で復元困難な別文字列に変換済みと説明）、銀行口座情報、ポイント残高・地域振興券ポイント残高、取引履歴（日時・店舗・金額）、加盟店情報</td>
-      <td>カード情報への言及なし。11/20 6:20 から停止し、<strong>2026年11月26日午後より順次再開予定</strong>（初回ログイン時にパスワード・口座情報の再設定が必須）。不正利用は未確認。</td>
+      <td>カード情報への言及なし。11/20 6:20 から停止し、<strong>2026/11/26午後より順次再開予定</strong>（初回ログイン時にパスワード・口座情報の再設定が必須）。不正利用は未確認。</td>
     </tr>
   </tbody>
 </table>
@@ -157,7 +157,7 @@ permalink: /ja/featured/incidents/japan-data-breaches-2026-11/incident_report/
   <li><strong>ユミルリンク第3報（11/11、ScanNetSecurity 経由）：</strong>プログラムの脆弱性を突いてサポート／QA担当者の認証情報を取得し、他システムで試行。<em>手法1：</em>サーバーにマルウェアを設置し、基幹DBからデータを抽出、管理ネットワーク内で横展開。<em>手法2：</em>ログイン中ユーザーのセッションを窃取し、標準のCSV出力機能を利用。同社は<strong>ランサムウェアではない</strong>と説明、侵入経路・全容は調査中。</li>
   <li><strong>Cuenote FC 全体：</strong>10/26 の第2報では最大 51,628,280 件・49システム（81システムでアクセス痕跡）、第3報で Cuenote FC 47,864,147 件、Cuenote BASE 190 件（社名・氏名・電話・メール）に修正。他のユミルリンク顧客も影響（例：NTTPCコミュニケーションズ 60,929件、11/2 公表）。</li>
   <li><strong>日付の食い違い：</strong>ユミルリンクのアクセス検知は 10/16、ピーチの公表では委託先への侵入は 10/18。ピーチ公表（JP）は 10/18 のみ記載し、影響範囲の確定は 11/6 とあります。10/16 は ScanNetSecurity の要約にのみ見られ、差の理由は未解明です。</li>
-  <li><strong>別件との区別：</strong>2026年10月7日の予約メール委託先 IDCF Cloud へのランサムウェア被害（ピーチ 10/9 公表、当時は流出未確認）は別の事案です。</li>
+  <li><strong>別件との区別：</strong>2026/10/07の予約メール委託先 IDCF Cloud へのランサムウェア被害（ピーチ 10/9 公表、当時は流出未確認）は別の事案です。</li>
 </ul>
 
 <h3>2.2 タワーレコード オンライン</h3>
@@ -169,8 +169,8 @@ permalink: /ja/featured/incidents/japan-data-breaches-2026-11/incident_report/
 <ul>
   <li>インフキュリオンは 11/19 に第三者の不正アクセスを確認。Payどんは「緊急の脆弱性パッチを適用し、アクセス経路を遮断」と説明しますが、<strong>脆弱性や侵入点は非公表</strong>です。</li>
   <li>Payどんは銀行登録の電話番号へのSMS認証を採用しており、流出データだけでは直ちに取引できないとしています（<em>Payどんの説明、独立検証なし</em>）。</li>
-  <li>Wallet Station は複数企業に提供されており、緊急点検のため一部提供先で停止が発生。11/24〜25までに状況が整理され、<strong>ファミペイ</strong>は顧客情報流出なしを確認のうえ 11/24 11:15 に街のお店でのコード決済を再開、<strong>AEON Pay</strong>・<strong>くまモン!Pay</strong>・<strong>ジャックス</strong>も流出なしを確認し 11/21 に再開しました。<strong>モッピーペイ</strong>は停止継続（12月1日の口座維持手数料は非徴収）。なお HAPPAY の停止（11/9告知）はインフキュリオン事案より前の別件です。</li>
-  <li>2026年10月28日にはPayどんのメール配信委託先で別件の事案があり、また 11/18 の Notion AI／Fireworks AI 関連の開示は同社システムへの侵害ではないと説明されています。いずれも別件です。</li>
+  <li>Wallet Station は複数企業に提供されており、緊急点検のため一部提供先で停止が発生。11/24〜25までに状況が整理され、<strong>ファミペイ</strong>は顧客情報流出なしを確認のうえ 11/24 11:15 に街のお店でのコード決済を再開、<strong>AEON Pay</strong>・<strong>くまモン!Pay</strong>・<strong>ジャックス</strong>も流出なしを確認し 11/21 に再開しました。<strong>モッピーペイ</strong>は停止継続（12/01の口座維持手数料は非徴収）。なお HAPPAY の停止（11/9告知）はインフキュリオン事案より前の別件です。</li>
+  <li>2026/10/28にはPayどんのメール配信委託先で別件の事案があり、また 11/18 の Notion AI／Fireworks AI 関連の開示は同社システムへの侵害ではないと説明されています。いずれも別件です。</li>
 </ul>
 </section>
 
@@ -289,7 +289,7 @@ permalink: /ja/featured/incidents/japan-data-breaches-2026-11/incident_report/
   <li>タワーレコード オンライン：
     <ul>
       <li><a href="https://tower.jp/" target="_blank" rel="noopener noreferrer">tower.jp</a> - 公式お知らせ「不正アクセスおよび個人情報流出に関するお詫びとお知らせ」（11/22 18:30 更新）</li>
-      <li><a href="https://incidents.seory.co.jp/incidents/20261121-25a13c/" target="_blank" rel="noopener noreferrer">Seory Incidents - 2026-11-21 の記録</a></li>
+      <li><a href="https://incidents.seory.co.jp/incidents/20261121-25a13c/" target="_blank" rel="noopener noreferrer">Seory Incidents - 2026/11/21 の記録</a></li>
       <li><a href="https://cyber.spool.co.jp/cyber_news/20261123-tower-records-data-breach/" target="_blank" rel="noopener noreferrer">Cyber Spool - 11/23 まとめ</a></li>
       <li><a href="https://news.yahoo.co.jp/articles/2c435a45fad1b2e1a1a2b51fa3211f2e0b5f3144" target="_blank" rel="noopener noreferrer">Business+IT（Yahoo!ニュース）- 11/22 続報</a></li>
       <li><a href="https://www.bloomberg.com/news/articles/2026-11-22/tower-records-becomes-latest-japan-retailer-hit-by-data-breach" target="_blank" rel="noopener noreferrer">Bloomberg - Tower Records becomes latest Japan retailer hit by data breach</a></li>
@@ -307,10 +307,10 @@ permalink: /ja/featured/incidents/japan-data-breaches-2026-11/incident_report/
   </li>
   <li>インフキュリオン Wallet Station / Payどん：
     <ul>
-      <li><a href="https://infcurion.com/news/news-20261125_001/" target="_blank" rel="noopener noreferrer">インフキュリオン - 第4報（2026年11月25日）</a> · <a href="https://infcurion.com/news/news-20261120_001/" target="_blank" rel="noopener noreferrer">11/20 のお知らせ</a></li>
-      <li><a href="https://paydon.jp/2026/11/26/newsrelease20261126" target="_blank" rel="noopener noreferrer">Payどん - 再開後の地域振興券対応（2026年11月26日）</a> · <a href="https://paydon.jp/2026/11/25/newsrelease20261125" target="_blank" rel="noopener noreferrer">11/26 再開のお知らせ（11/25）</a> · <a href="https://paydon.jp/2026/11/20/newsrelease20261120" target="_blank" rel="noopener noreferrer">11/20 ニュースリリース（251,172件）</a></li>
+      <li><a href="https://infcurion.com/news/news-20261125_001/" target="_blank" rel="noopener noreferrer">インフキュリオン - 第4報（2026/11/25）</a> · <a href="https://infcurion.com/news/news-20261120_001/" target="_blank" rel="noopener noreferrer">11/20 のお知らせ</a></li>
+      <li><a href="https://paydon.jp/2026/11/26/newsrelease20261126" target="_blank" rel="noopener noreferrer">Payどん - 再開後の地域振興券対応（2026/11/26）</a> · <a href="https://paydon.jp/2026/11/25/newsrelease20261125" target="_blank" rel="noopener noreferrer">11/26 再開のお知らせ（11/25）</a> · <a href="https://paydon.jp/2026/11/20/newsrelease20261120" target="_blank" rel="noopener noreferrer">11/20 ニュースリリース（251,172件）</a></li>
       <li>提携・関連サービス：<a href="https://www.tsuruha-hd.com/happay/" target="_blank" rel="noopener noreferrer">HAPPAY（11/27再開）</a> · <a href="https://www.yakult-swallows.co.jp/news/detail/32758" target="_blank" rel="noopener noreferrer">スワローズペイ（11/27）</a> · <a href="https://www.trustbank.co.jp/newsroom/newsrelease/news20261126/" target="_blank" rel="noopener noreferrer">トラストバンク（11/26）</a> · <a href="https://famipay.famidigi.jp/info/2026/11/24/206062/" target="_blank" rel="noopener noreferrer">ファミペイ（11/24）</a> · <a href="https://pc.moppy.jp/news/detail.php?news_id=3522" target="_blank" rel="noopener noreferrer">モッピーペイ（11/24）</a></li>
-      <li><a href="https://www.istyle.co.jp/news/info/2026/11/1109-2.html" target="_blank" rel="noopener noreferrer">アイスタイル（@cosme）- Cuenote FC 利用再開（2026年11月25日）</a></li>
+      <li><a href="https://www.istyle.co.jp/news/info/2026/11/1109-2.html" target="_blank" rel="noopener noreferrer">アイスタイル（@cosme）- Cuenote FC 利用再開（2026/11/25）</a></li>
     </ul>
   </li>
 </ul>

@@ -2,18 +2,18 @@
 layout: default
 lang: ja
 title: "ZOZOTOWN / WEAR by ZOZO（2026年11月）- 開発環境からの本番侵入、最大約594万人分流出の恐れ"
-description: "2026年11月27日公表の ZOZOTOWN 不正アクセス事案（10月21日発生）：開発環境の脆弱性を悪用し、管理ページの認証情報から本番環境（クラウド・自社DB）へ侵入。最大約594万人分に流出の恐れ。"
+description: "2026/11/27公表の ZOZOTOWN 不正アクセス事案（10/21発生）：開発環境の脆弱性を悪用し、管理ページの認証情報から本番環境（クラウド・自社DB）へ侵入。最大約594万人分に流出の恐れ。"
 image: "/featured/incidents/zozotown-nov-2026/zozotown-nov-2026-og.png"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/zozotown-nov-2026/incident_report/
 ---
 <div class="report-header">
   <h1>ZOZOTOWN / WEAR by ZOZO（2026年11月）- 開発環境からの本番侵入、最大約594万人分流出の恐れ</h1>
-  <p class="sub">発生・公開日：<strong>2026-11-27</strong>（発生 <strong>2026-10-21</strong>） · <strong>2026-12-02</strong> 時点 · 出典：ZOZO 公式発表、ITmedia、Impress Watch · 状況：<strong>調査および顧客への個別通知を実施中</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">発生・公開日：<strong>2026/11/27</strong>（発生 <strong>2026/10/21</strong>） · <strong>2026/12/02</strong> 時点 · 出典：ZOZO 公式発表、ITmedia、Impress Watch · 状況：<strong>調査および顧客への個別通知を実施中</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR（かんたん解説）：</strong> 2026年11月27日、株式会社 <strong>ZOZO</strong> は「<strong>ZOZOTOWN</strong>」および「<strong>WEAR by ZOZO</strong>」への不正アクセス事案を公表しました（<em>11月20日公表の外部サービス「KARTE」経由の流出とは別件</em>）。</p>
+  <p><strong>TL;DR（かんたん解説）：</strong> 2026/11/27、株式会社 <strong>ZOZO</strong> は「<strong>ZOZOTOWN</strong>」および「<strong>WEAR by ZOZO</strong>」への不正アクセス事案を公表しました（<em>11/20公表の外部サービス「KARTE」経由の流出とは別件</em>）。</p>
   <ul>
     <li><strong>何が起きた？：</strong> 第三者が<strong>開発環境</strong>の脆弱性を悪用して DB を閲覧・取得し、さらに開発環境の管理ページから得た認証情報を使って<strong>本番環境の一部（クラウドおよび自社 DB）</strong>へ侵入しました。</li>
     <li><strong>規模：</strong> 開発環境で最大<strong>約594万人分</strong>（退会者含む）、本番クラウド上のギフトメッセージカード画像最大<strong>約45万6,000人分</strong>、本番自社 DB で<strong>1名分</strong>の流出確定、WEAR 検証環境で最大<strong>2,020人分</strong>に流出の恐れ。</li>
@@ -51,7 +51,7 @@ permalink: /ja/featured/incidents/zozotown-nov-2026/incident_report/
 
 <section class="an-sec">
 <h2 id="summary">1. 概要・影響範囲</h2>
-<p>2026年11月27日の ZOZO 発表によると、2026年10月21日に自社システム（開発環境および本番環境の一部）への不正アクセスが発生しました。なお、11月20日公表のプレイド「KARTE」事案とは独立したインシデントです。</p>
+<p>2026/11/27の ZOZO 発表によると、2026/10/21に自社システム（開発環境および本番環境の一部）への不正アクセスが発生しました。なお、11/20公表のプレイド「KARTE」事案とは独立したインシデントです。</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th>対象環境</th><th>規模</th><th>対象データ・補足</th></tr></thead>
@@ -153,7 +153,7 @@ permalink: /ja/featured/incidents/zozotown-nov-2026/incident_report/
 <section class="an-sec">
 <h2 id="sources">5. 参考情報</h2>
 <ul>
-  <li>株式会社 ZOZO - 不正アクセスに関するお知らせ（2026年11月27日）：<a href="https://corp.zozo.com/" target="_blank" rel="noopener noreferrer">ZOZO コーポレートサイト</a> / <a href="https://zozo.jp/" target="_blank" rel="noopener noreferrer">ZOZOTOWN</a></li>
-  <li>ITmedia・Impress Watch - ZOZOTOWN 開発環境からの不正アクセス報道（2026年11月27日）</li>
+  <li>株式会社 ZOZO - 不正アクセスに関するお知らせ（2026/11/27）：<a href="https://corp.zozo.com/" target="_blank" rel="noopener noreferrer">ZOZO コーポレートサイト</a> / <a href="https://zozo.jp/" target="_blank" rel="noopener noreferrer">ZOZOTOWN</a></li>
+  <li>ITmedia・Impress Watch - ZOZOTOWN 開発環境からの不正アクセス報道（2026/11/27）</li>
 </ul>
 </section>

@@ -14,8 +14,8 @@ h1:
   vi: Báo cáo bảo mật tháng 9/2026
   ja: 2026年9月 セキュリティレポート
 sub:
-  vi: Tháng đã kết thúc. Báo cáo này bổ sung sau, tính đến <strong>2026-10-23</strong>.
-  ja: 9月は終了しています。本レポートは後日追補したもので、<strong>2026-10-23</strong>時点の情報です。
+  vi: Tháng đã kết thúc. Báo cáo này bổ sung sau, tính đến <strong>23/10/2026</strong>.
+  ja: 9月は終了しています。本レポートは後日追補したもので、<strong>2026/10/23</strong>時点の情報です。
 placeholder:
   vi: '🔍 Tìm kiếm CVE, framework, thư viện (vd: Next.js, Chrome, Tomcat, AWS)...'
   ja: '🔍 CVE、フレームワーク、ライブラリで検索（例: Next.js, Chrome, Tomcat, AWS）...'
@@ -41,14 +41,14 @@ card:
     vi: Báo cáo tháng 09/2026
     ja: 2026年9月レポート
   date:
-    vi: Bổ sung đến 2026-10-23 · Lưu trữ
-    ja: 2026年10月23日 まで追補 · アーカイブ
+    vi: Bổ sung đến 23/10/2026 · Lưu trữ
+    ja: 2026/10/23 まで追補 · アーカイブ
   items:
   - sev: crit
     label: Next.js
     text:
-      vi: 'CVE-2026-94545: chiếm quyền server từ xa qua <code>next/og</code> (CVSS 9.5), thêm 7 lỗi cache/SSRF ngày 09-30. Nâng lên 16.3.6 trở lên.'
-      ja: 'CVE-2026-94545: <code>next/og</code> 経由でサーバーを遠隔乗っ取り (CVSS 9.5)。9月30日にはキャッシュ/SSRFの脆弱性7件が追加。16.3.6 以上へアップグレード。'
+      vi: 'CVE-2026-94545: chiếm quyền server từ xa qua <code>next/og</code> (CVSS 9.5), thêm 7 lỗi cache/SSRF ngày 30/09. Nâng lên 16.3.6 trở lên.'
+      ja: 'CVE-2026-94545: <code>next/og</code> 経由でサーバーを遠隔乗っ取り (CVSS 9.5)。09/30にはキャッシュ/SSRFの脆弱性7件が追加。16.3.6 以上へアップグレード。'
   - sev: high
     label: Chrome
     text:
@@ -71,8 +71,8 @@ sections:
   type: actions
   rows:
   - task:
-      vi: Nâng cấp <strong>Next.js</strong> (RCE qua <code>next/og</code>, và 7 lỗi cache/SSRF ngày 09-30)
-      ja: <strong>Next.js</strong> をアップグレード（<code>next/og</code> 経由の RCE、および 09-30 公開のキャッシュ/SSRF 関連 7 件）
+      vi: Nâng cấp <strong>Next.js</strong> (RCE qua <code>next/og</code>, và 7 lỗi cache/SSRF ngày 30/09)
+      ja: <strong>Next.js</strong> をアップグレード（<code>next/og</code> 経由の RCE、および 09/30 公開のキャッシュ/SSRF 関連 7 件）
     sev: crit
     due:
       vi: Ngay lập tức
@@ -89,22 +89,22 @@ sections:
       ja: Spring Boot に同梱される <strong>Tomcat / Netty / Jackson</strong> をアップグレード
     sev: high
     due:
-      vi: Trước 30-10-2026
-      ja: 2026年10月30日まで
+      vi: Trước 30/10/2026
+      ja: 2026/10/30まで
   - task:
       vi: Nâng <strong>PHP</strong> lên bản có vá 11 advisory (nay lên thẳng bản tháng 10)
       ja: <strong>PHP</strong> を 11 件のアドバイザリが修正された版へ更新（現在は 10 月版へ直接更新を推奨）
     sev: high
     due:
-      vi: Trước 30-10-2026 (lên thẳng bản tháng 10)
-      ja: 2026年10月30日まで（10月版へ直接更新）
+      vi: Trước 30/10/2026 (lên thẳng bản tháng 10)
+      ja: 2026/10/30まで（10月版へ直接更新）
   - task:
       vi: Cập nhật <strong>.NET</strong> 8.0.31 / 9.0.20 / 10.0.12; kiểm tra <strong>SSM Agent</strong> và <strong>EKS Network Policy Agent</strong>
       ja: <strong>.NET</strong> 8.0.31 / 9.0.20 / 10.0.12 に更新。<strong>SSM Agent</strong> と <strong>EKS Network Policy Agent</strong> を確認
     sev: high
     due:
-      vi: Trước 30-10-2026
-      ja: 2026年10月30日まで
+      vi: Trước 30/10/2026
+      ja: 2026/10/30まで
 - title:
     vi: 2. Ngôn ngữ
     ja: 2. 言語
@@ -112,8 +112,8 @@ sections:
   rows:
   - name: PHP
     summary:
-      vi: '8.5.11 / 8.4.26 (09-24) vá 11 lỗi: OpenSSL wildcard heap overflow (CVE-2026-91767), sai check domain (CVE-2026-91769), lộ credential HTTP redirect (CVE-2026-91766), lách IPv6 ACL PHP-FPM (CVE-2026-91768), Phar/SOAP/MySQLnd. Chưa thấy khai thác.'
-      ja: '8.5.11 / 8.4.26（09-24）で 11 件修正: OpenSSL ワイルドカード証明書のヒープオーバーフロー（CVE-2026-91767）、ドメイン検証誤り（CVE-2026-91769）、HTTP リダイレクト時の認証情報漏えい（CVE-2026-91766）、PHP-FPM IPv6 ACL 回避（CVE-2026-91768）、Phar/SOAP/MySQLnd。悪用未確認。'
+      vi: '8.5.11 / 8.4.26 (24/09) vá 11 lỗi: OpenSSL wildcard heap overflow (CVE-2026-91767), sai check domain (CVE-2026-91769), lộ credential HTTP redirect (CVE-2026-91766), lách IPv6 ACL PHP-FPM (CVE-2026-91768), Phar/SOAP/MySQLnd. Chưa thấy khai thác.'
+      ja: '8.5.11 / 8.4.26（09/24）で 11 件修正: OpenSSL ワイルドカード証明書のヒープオーバーフロー（CVE-2026-91767）、ドメイン検証誤り（CVE-2026-91769）、HTTP リダイレクト時の認証情報漏えい（CVE-2026-91766）、PHP-FPM IPv6 ACL 回避（CVE-2026-91768）、Phar/SOAP/MySQLnd。悪用未確認。'
     sev: high
     impact:
       vi: Ứng dụng PHP dùng OpenSSL/HTTP stream/SOAP/Phar, PHP-FPM giới hạn client bằng <code>listen.allowed_clients</code>.
@@ -123,8 +123,8 @@ sections:
       ja: 8.5.11 / 8.4.26+ へ更新（<a href="@home@monthly/2026-10/">10月レポート</a>の最新版推奨）。8.3/8.2 系の修正状況は未確認。
   - name: Node.js
     summary:
-      vi: Không có bản vá bảo mật trong tháng 9 (đợt trước 07-29, đợt sau 10-21).
-      ja: 9 月にセキュリティ修正リリースはありませんでした（前回は 07-29、次回は 10-21）。
+      vi: Không có bản vá bảo mật trong tháng 9 (đợt trước 29/07, đợt sau 21/10).
+      ja: 9 月にセキュリティ修正リリースはありませんでした（前回は 07/29、次回は 10/21）。
     sev: low
     impact:
       vi: Không có.
@@ -134,8 +134,8 @@ sections:
       ja: 9 月分として特別な対応は不要です。
   - name: Java
     summary:
-      vi: Không có CPU quý; Oracle ra bản vá nhỏ 09-15 gồm 3 lỗi Java SE (khai thác từ xa không cần auth, chưa rõ CVE/CVSS). Các lỗi 10.0 thuộc sản phẩm khác (WebLogic, Access Manager, Forms...), không phải Java SE.
-      ja: 9 月は四半期 CPU なし。09-15 の小規模更新に Java SE 向け修正 3 件（認証不要でリモート悪用可、CVE/スコア不明）。スコア 10.0 の脆弱性は他製品（WebLogic、Access Manager、Forms 等）が対象。
+      vi: Không có CPU quý; Oracle ra bản vá nhỏ 15/09 gồm 3 lỗi Java SE (khai thác từ xa không cần auth, chưa rõ CVE/CVSS). Các lỗi 10.0 thuộc sản phẩm khác (WebLogic, Access Manager, Forms...), không phải Java SE.
+      ja: 9 月は四半期 CPU なし。09/15 の小規模更新に Java SE 向け修正 3 件（認証不要でリモート悪用可、CVE/スコア不明）。スコア 10.0 の脆弱性は他製品（WebLogic、Access Manager、Forms 等）が対象。
     sev: med
     impact:
       vi: Oracle JDK/JRE; WebLogic và Oracle Fusion Middleware (nếu có dùng).
@@ -148,7 +148,7 @@ sections:
       ja: .NET（ASP.NET Core を含む）
     summary:
       vi: 'Patch Tuesday 09-08: <strong>.NET</strong> vá tại 8.0.31 / 9.0.20 / 10.0.12 gồm 3 lỗi PDB CVSS 8.8 (CVE-2026-69439, -71328, -69522) và DoS ASP.NET Core (CVE-2026-69304). <strong>Windows (tham khảo):</strong> 2 EoP đang bị khai thác (CVE-2026-81963, -85880).'
-      ja: '09-08 Patch Tuesday: <strong>.NET</strong>（8.0.31 / 9.0.20 / 10.0.12）で PDB 処理 CVSS 8.8 の 3 件（CVE-2026-69439、-71328、-69522）と ASP.NET Core DoS（CVE-2026-69304）を修正。<strong>Windows（参考）:</strong> 悪用中 EoP 2 件（CVE-2026-81963、-85880）。'
+      ja: '09/08 Patch Tuesday: <strong>.NET</strong>（8.0.31 / 9.0.20 / 10.0.12）で PDB 処理 CVSS 8.8 の 3 件（CVE-2026-69439、-71328、-69522）と ASP.NET Core DoS（CVE-2026-69304）を修正。<strong>Windows（参考）:</strong> 悪用中 EoP 2 件（CVE-2026-81963、-85880）。'
     sev: high
     impact:
       vi: Ứng dụng .NET 8/9/10 và công cụ build dùng DiaSymReader; máy chủ Windows.
@@ -160,8 +160,8 @@ sections:
       vi: Chrome / Trình duyệt (V8)
       ja: Chrome / ブラウザ（V8）
     summary:
-      vi: 'CVE-2026-87491: lỗi ghi ngoài vùng nhớ ở V8, <strong>đang bị khai thác</strong> (zero-day thứ 7 năm 2026), vá ở Chrome 153.0.8010.36 (09-09) cùng 230 bản vá (nguồn đánh giá High/Medium).'
-      ja: 'CVE-2026-87491: V8 の境界外書き込み、<strong>悪用確認済み</strong>（2026 年 7 件目のゼロデイ）。Chrome 153.0.8010.36（09-09）で他 230 件と共に修正（重大度は High/Medium 両説）。'
+      vi: 'CVE-2026-87491: lỗi ghi ngoài vùng nhớ ở V8, <strong>đang bị khai thác</strong> (zero-day thứ 7 năm 2026), vá ở Chrome 153.0.8010.36 (09/09) cùng 230 bản vá (nguồn đánh giá High/Medium).'
+      ja: 'CVE-2026-87491: V8 の境界外書き込み、<strong>悪用確認済み</strong>（2026 年 7 件目のゼロデイ）。Chrome 153.0.8010.36（09/09）で他 230 件と共に修正（重大度は High/Medium 両説）。'
     sev: high
     impact:
       vi: Người dùng Chrome, Edge, Brave; ứng dụng Electron/WebView.
@@ -191,8 +191,8 @@ sections:
       vi: Next.js (RCE next/og)
       ja: Next.js（next/og RCE）
     summary:
-      vi: '<strong>CVE-2026-94545</strong> (09-22, CVSS 9.5): RCE qua <code>ImageResponse</code> của <code>next/og</code> khi dữ liệu người dùng đi vào nội dung SVG.'
-      ja: '<strong>CVE-2026-94545</strong>（09-22、CVSS 9.5）: ユーザー入力が SVG に渡る場合、<code>next/og</code> の <code>ImageResponse</code> 経由で RCE が可能。'
+      vi: '<strong>CVE-2026-94545</strong> (22/09, CVSS 9.5): RCE qua <code>ImageResponse</code> của <code>next/og</code> khi dữ liệu người dùng đi vào nội dung SVG.'
+      ja: '<strong>CVE-2026-94545</strong>（09/22、CVSS 9.5）: ユーザー入力が SVG に渡る場合、<code>next/og</code> の <code>ImageResponse</code> 経由で RCE が可能。'
     sev: crit
     impact:
       vi: Next.js 16.2.0 đến trước 16.3.6 dùng <code>next/og</code> trên Node.js (không phải Edge).
@@ -201,11 +201,11 @@ sections:
       vi: Nâng lên 16.3.6+ (khuyến nghị lên thẳng 16.4.1 theo bản 10/2026).
       ja: 16.3.6+ へ更新（10 月版の 16.4.1 への直接更新を推奨）。
   - name:
-      vi: Next.js (SSRF & Cache 09-30)
-      ja: Next.js（SSRF・キャッシュ 09-30）
+      vi: Next.js (SSRF & Cache 30/09)
+      ja: Next.js（SSRF・キャッシュ 09/30）
     summary:
       vi: 'Đợt 09-30 (7 advisory): Image Optimization SSRF (CVE-2026-94483, 8.3), lẫn <code>use cache</code> (CVE-2026-103004, -94544), nhiễm cache ISR/SSG (CVE-2026-94543, -94484), lộ dữ liệu <code>next dev</code> MCP (CVE-2026-94486).'
-      ja: '09-30 の 7 件: Image Optimization SSRF（CVE-2026-94483、8.3）、<code>use cache</code> 混同（CVE-2026-103004、-94544）、ISR/SSG cache poisoning（CVE-2026-94543、-94484）、<code>next dev</code> MCP 漏えい（CVE-2026-94486）。'
+      ja: '09/30 の 7 件: Image Optimization SSRF（CVE-2026-94483、8.3）、<code>use cache</code> 混同（CVE-2026-103004、-94544）、ISR/SSG cache poisoning（CVE-2026-94543、-94484）、<code>next dev</code> MCP 漏えい（CVE-2026-94486）。'
     sev: high
     impact:
       vi: Next.js 15.x và 16.x (chủ yếu triển khai tự host).
@@ -228,8 +228,8 @@ sections:
       ja: Tomcat 10.1.60 / 9.0.122、Netty 4.1.138.Final、Jackson 2.18.11 / 2.21.7 へ更新（OSV/GHSA は Netty 漏れ注意）。
   - name: Laravel
     summary:
-      vi: 'CVE-2026-102279 (09-10, CVSS 3.1): XSS ở trang debug khi bật <code>APP_DEBUG</code>, kích hoạt khi rê chuột vào tooltip.'
-      ja: 'CVE-2026-102279（09-10、CVSS 3.1）: <code>APP_DEBUG</code> 有効時のデバッグページでの XSS。ツールチップにマウスを重ねると発動します。'
+      vi: 'CVE-2026-102279 (10/09, CVSS 3.1): XSS ở trang debug khi bật <code>APP_DEBUG</code>, kích hoạt khi rê chuột vào tooltip.'
+      ja: 'CVE-2026-102279（09/10、CVSS 3.1）: <code>APP_DEBUG</code> 有効時のデバッグページでの XSS。ツールチップにマウスを重ねると発動します。'
     sev: low
     impact:
       vi: Ứng dụng Laravel bật debug (thường là môi trường dev/staging).
@@ -239,8 +239,8 @@ sections:
       ja: 13.30.0 / 12.69.0 にアップグレードし、本番環境では <code>APP_DEBUG</code> を無効にしてください。
   - name: Quasar
     summary:
-      vi: 'CVE-2026-106101 (09-11, CVSS 3.1): <code>openURL()</code> bị inject phần tử HTML làm hỏng trên iOS (client-side DoS).'
-      ja: 'CVE-2026-106101（09-11、CVSS 3.1）: HTML 要素の inject により iOS で <code>openURL()</code> が破損します（クライアント側の DoS）。'
+      vi: 'CVE-2026-106101 (11/09, CVSS 3.1): <code>openURL()</code> bị inject phần tử HTML làm hỏng trên iOS (client-side DoS).'
+      ja: 'CVE-2026-106101（09/11、CVSS 3.1）: HTML 要素の inject により iOS で <code>openURL()</code> が破損します（クライアント側の DoS）。'
     sev: low
     impact:
       vi: Ứng dụng Quasar trên iOS (Cordova/Capacitor) hiển thị nội dung người dùng nhập.
@@ -266,8 +266,8 @@ sections:
   rows:
   - name: GCP
     summary:
-      vi: 'GCP-2026-058 (09-02): thiếu kiểm tra quyền project trong API cluster GKE Multi-Cloud. Google xếp Critical, chưa có CVE; chưa đọc chi tiết bản tin.'
-      ja: 'GCP-2026-058（09-02）: GKE Multi-Cloud の cluster API でプロジェクト権限の確認が不足。Google は Critical と評価していますが、CVE は未割り当てです。ニュースの詳細は未確認です。'
+      vi: 'GCP-2026-058 (02/09): thiếu kiểm tra quyền project trong API cluster GKE Multi-Cloud. Google xếp Critical, chưa có CVE; chưa đọc chi tiết bản tin.'
+      ja: 'GCP-2026-058（09/02）: GKE Multi-Cloud の cluster API でプロジェクト権限の確認が不足。Google は Critical と評価していますが、CVE は未割り当てです。ニュースの詳細は未確認です。'
     sev: crit
     impact:
       vi: GKE Multi-Cloud (cluster attached, AWS, Azure)
@@ -277,8 +277,8 @@ sections:
       ja: 対応が必要かどうか、GKE のセキュリティ情報を確認してください。
   - name: GCP
     summary:
-      vi: 'GCP-2026-063 (09-16, CVE-2026-15587): nâng quyền qua header xác thực nội bộ. GCP-2026-064 (09-28, CVE-2026-19759) và -065 (CVE-2026-81867, thực thi mã qua JavaScript Task): lỗi ở Application Integration.'
-      ja: 'GCP-2026-063（09-16、CVE-2026-15587）: 内部認証ヘッダー経由の権限昇格。GCP-2026-064（09-28、CVE-2026-19759）および -065（CVE-2026-81867、JavaScript Task 経由のコード実行）: Application Integration の脆弱性。'
+      vi: 'GCP-2026-063 (16/09, CVE-2026-15587): nâng quyền qua header xác thực nội bộ. GCP-2026-064 (28/09, CVE-2026-19759) và -065 (CVE-2026-81867, thực thi mã qua JavaScript Task): lỗi ở Application Integration.'
+      ja: 'GCP-2026-063（09/16、CVE-2026-15587）: 内部認証ヘッダー経由の権限昇格。GCP-2026-064（09/28、CVE-2026-19759）および -065（CVE-2026-81867、JavaScript Task 経由のコード実行）: Application Integration の脆弱性。'
     sev: crit
     impact:
       vi: Google SecOps SOAR; Application Integration
@@ -288,8 +288,8 @@ sections:
       ja: 対応は不要です。Google が修正済みです（SOAR は 6.3.85 以上に自動アップグレード、Application Integration は 6 月に修正）。
   - name: GCP
     summary:
-      vi: 'GCP-2026-060/-062 (09-04, 09-11): nhiều lỗi Slurm (CVE-2026-65107...). GCP-2026-066 (09-28, CVE-2026-81375): đọc file nội bộ Email Task (vá 06-30). GCP-2026-059 (09-04): lỗi quyền HTTP Connector (vá 12/2025).'
-      ja: 'GCP-2026-060/-062（09-04、09-11）: Slurm の複数脆弱性（CVE-2026-65107 等）。GCP-2026-066（09-28、CVE-2026-81375）: Email Task 内部ファイル読取（06-30 修正済）。GCP-2026-059（09-04）: HTTP Connector 権限不備（12/2025 修正済）。'
+      vi: 'GCP-2026-060/-062 (04/09, 11/09): nhiều lỗi Slurm (CVE-2026-65107...). GCP-2026-066 (28/09, CVE-2026-81375): đọc file nội bộ Email Task (vá 30/06). GCP-2026-059 (04/09): lỗi quyền HTTP Connector (vá 12/2025).'
+      ja: 'GCP-2026-060/-062（09/04、09/11）: Slurm の複数脆弱性（CVE-2026-65107 等）。GCP-2026-066（09/28、CVE-2026-81375）: Email Task 内部ファイル読取（06/30 修正済）。GCP-2026-059（09/04）: HTTP Connector 権限不備（12/2025 修正済）。'
     sev: high
     impact:
       vi: Cluster Toolkit, Cluster Director; Application Integration; Integration Connectors
@@ -299,8 +299,8 @@ sections:
       ja: 'Cluster Toolkit: 製品のセキュリティ情報を確認。それ以外は対応不要。'
   - name: GCP
     summary:
-      vi: 'GCP-2026-061 (09-09): lỗi containerd khi khôi phục container từ checkpoint không tin cậy.'
-      ja: 'GCP-2026-061（09-09）: 信頼できないチェックポイントからコンテナを復元する際の containerd の脆弱性。'
+      vi: 'GCP-2026-061 (09/09): lỗi containerd khi khôi phục container từ checkpoint không tin cậy.'
+      ja: 'GCP-2026-061（09/09）: 信頼できないチェックポイントからコンテナを復元する際の containerd の脆弱性。'
     sev: med
     impact:
       vi: GKE có cài thêm <code>criu</code> trên node (cluster mặc định không bị)
@@ -310,8 +310,8 @@ sections:
       ja: デフォルトのクラスターは対応不要です。
   - name: AWS
     summary:
-      vi: '2026-107-AWS (09-10, CVE-2026-89049): SSM Agent cho port forwarding tới metadata để lấy IAM credentials. 2026-112 (09-14, CVE-2026-86830): TEAM for IAM Identity Center cấp dư quyền ngoài ý muốn.'
-      ja: '2026-107-AWS（09-10、CVE-2026-89049）: SSM Agent でメタデータへポート転送し IAM 認証情報を取得可能。2026-112（09-14、CVE-2026-86830）: TEAM for IAM Identity Center が意図せず高権限を付与。'
+      vi: '2026-107-AWS (10/09, CVE-2026-89049): SSM Agent cho port forwarding tới metadata để lấy IAM credentials. 2026-112 (14/09, CVE-2026-86830): TEAM for IAM Identity Center cấp dư quyền ngoài ý muốn.'
+      ja: '2026-107-AWS（09/10、CVE-2026-89049）: SSM Agent でメタデータへポート転送し IAM 認証情報を取得可能。2026-112（09/14、CVE-2026-86830）: TEAM for IAM Identity Center が意図せず高権限を付与。'
     sev: high
     impact:
       vi: EC2/máy dùng SSM Agent dưới 3.3.4851.0; TEAM dưới 1.5.1
@@ -321,8 +321,8 @@ sections:
       ja: SSM Agent / TEAM を更新、それまで <code>ssm:StartSession</code> を制限。
   - name: AWS
     summary:
-      vi: '2026-113-AWS (09-16, CVE-2026-86831): EKS Network Policy Agent trộn lẫn pod trùng tên giữa namespace, có thể lách NetworkPolicy.'
-      ja: '2026-113-AWS（09-16、CVE-2026-86831）: EKS Network Policy Agent が名前空間をまたいで同名の pod を混同し、NetworkPolicy を回避される可能性があります。'
+      vi: '2026-113-AWS (16/09, CVE-2026-86831): EKS Network Policy Agent trộn lẫn pod trùng tên giữa namespace, có thể lách NetworkPolicy.'
+      ja: '2026-113-AWS（09/16、CVE-2026-86831）: EKS Network Policy Agent が名前空間をまたいで同名の pod を混同し、NetworkPolicy を回避される可能性があります。'
     sev: high
     impact:
       vi: EKS dùng Network Policy Agent dưới 1.4.0 / VPC CNI từ 1.14.0 đến dưới 1.22.3
@@ -367,18 +367,18 @@ sections:
     ja: <strong>Nuxt:</strong> 一覧の最初の 2 ページのみ確認したため、「9 月のアドバイザリなし」は確実ではありません。
   - vi: <strong>Spring Boot:</strong> Tomcat, Netty, Jackson lấy từ một bài tổng hợp (HeroDevs), chưa đối chiếu với Apache/Netty/Jackson. spring.io không có mục tháng 9 (chưa kiểm tra nút "Load more").
     ja: <strong>Spring Boot:</strong> Tomcat、Netty、Jackson は 1 件のまとめ記事（HeroDevs）から引用しており、Apache/Netty/Jackson の公式情報とは照合していません。spring.io には 9 月の項目がありません（「Load more」ボタンは未確認）。
-  - vi: <strong>Java:</strong> bản vá 09-15 của Oracle chỉ có từ một trang tổng hợp (aicybr.com), chưa đọc oracle.com.
-    ja: <strong>Java:</strong> Oracle の 09-15 の修正は、まとめページ（aicybr.com）のみが情報源で、oracle.com は確認していません。
+  - vi: <strong>Java:</strong> bản vá 15/09 của Oracle chỉ có từ một trang tổng hợp (aicybr.com), chưa đọc oracle.com.
+    ja: <strong>Java:</strong> Oracle の 09/15 の修正は、まとめページ（aicybr.com）のみが情報源で、oracle.com は確認していません。
   - vi: <strong>.NET và Windows:</strong> chưa đọc MSRC; số liệu từ Help Net Security, Tenable và aicybr.com. Số CVE tổng khác nhau giữa các nguồn (964 đến 974). Mô tả CVE-2026-69439 chưa thống nhất giữa các nguồn.
     ja: <strong>.NET と Windows:</strong> MSRC は確認しておらず、数値は Help Net Security、Tenable、aicybr.com によるものです。CVE の総数は情報源によって異なります（964 から 974）。CVE-2026-69439 の説明は情報源間で一致していません。
-  - vi: <strong>Chrome:</strong> CVE-2026-87491 từ BleepingComputer; bản 09-09 không thấy trong danh sách Chrome Releases, nên ngày và số bản cần xác minh. Không đọc được nội dung các bản 09-22 và 09-29. MALFEX chỉ có một nguồn.
-    ja: <strong>Chrome:</strong> CVE-2026-87491 は BleepingComputer によるものです。09-09 版は Chrome Releases の一覧に見当たらないため、日付とバージョン番号は要確認です。09-22 と 09-29 のリリースの内容は確認できませんでした。MALFEX は情報源が 1 件のみです。
+  - vi: <strong>Chrome:</strong> CVE-2026-87491 từ BleepingComputer; bản 09/09 không thấy trong danh sách Chrome Releases, nên ngày và số bản cần xác minh. Không đọc được nội dung các bản 22/09 và 29/09. MALFEX chỉ có một nguồn.
+    ja: <strong>Chrome:</strong> CVE-2026-87491 は BleepingComputer によるものです。09/09 版は Chrome Releases の一覧に見当たらないため、日付とバージョン番号は要確認です。09/22 と 09/29 のリリースの内容は確認できませんでした。MALFEX は情報源が 1 件のみです。
   - vi: <strong>GCP:</strong> chỉ đọc trang danh sách, chưa mở từng bản tin; GCP-2026-058 chưa rõ cần làm gì.
     ja: <strong>GCP:</strong> 一覧ページのみ確認し、個別のセキュリティ情報は開いていません。GCP-2026-058 は必要な対応が不明です。
-  - vi: <strong>AWS:</strong> bản tin không nêu mức độ, nên cột mức độ là đánh giá tạm. Chưa kiểm tra bản tin 2026-098 trở xuống (có thể rơi vào 09-01 đến 09-03).
-    ja: <strong>AWS:</strong> セキュリティ情報に重大度が示されていないため、重大度の列は暫定的な評価です。2026-098 以前のセキュリティ情報（09-01 から 09-03 にかかる可能性があります）は確認していません。
-  - vi: <strong>Chuyển từ tháng 8:</strong> GCP-2026-055 (08-25, mức cao) là lỗi RCE ở Next.js và libheif, vá ở Next.js 16.3.3 / 15.5.24 trở lên và cần build lại image với libheif đã vá.
-    ja: <strong>8 月からの持ち越し:</strong> GCP-2026-055（08-25、重大度高）は Next.js と libheif の RCE で、Next.js 16.3.3 / 15.5.24 以上で修正されており、修正済みの libheif でイメージを再ビルドする必要があります。
+  - vi: <strong>AWS:</strong> bản tin không nêu mức độ, nên cột mức độ là đánh giá tạm. Chưa kiểm tra bản tin 2026-098 trở xuống (có thể rơi vào 01/09 đến 03/09).
+    ja: <strong>AWS:</strong> セキュリティ情報に重大度が示されていないため、重大度の列は暫定的な評価です。2026-098 以前のセキュリティ情報（09/01 から 09/03 にかかる可能性があります）は確認していません。
+  - vi: <strong>Chuyển từ tháng 8:</strong> GCP-2026-055 (25/08, mức cao) là lỗi RCE ở Next.js và libheif, vá ở Next.js 16.3.3 / 15.5.24 trở lên và cần build lại image với libheif đã vá.
+    ja: <strong>8 月からの持ち越し:</strong> GCP-2026-055（08/25、重大度高）は Next.js と libheif の RCE で、Next.js 16.3.3 / 15.5.24 以上で修正されており、修正済みの libheif でイメージを再ビルドする必要があります。
 - title:
     vi: 6. Nguồn tham khảo
     ja: 6. 参考情報源
@@ -388,8 +388,8 @@ sections:
     ja: 'PHP: <a href="https://www.php.net/ChangeLog-8.php" target="_blank" rel="noopener noreferrer">ChangeLog 8.x</a>'
   - vi: 'Node.js: <a href="https://nodejs.org/en/blog/vulnerability" target="_blank" rel="noopener noreferrer">Vulnerability index</a>'
     ja: 'Node.js: <a href="https://nodejs.org/en/blog/vulnerability" target="_blank" rel="noopener noreferrer">Vulnerability index</a>'
-  - vi: 'Next.js: <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener noreferrer">GitHub advisories</a>, <a href="https://nextjs.org/blog/upcoming-nextjs-security-release-september-2026" target="_blank" rel="noopener noreferrer">Thông báo trước ngày 09-23</a>'
-    ja: 'Next.js: <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener noreferrer">GitHub advisories</a>, <a href="https://nextjs.org/blog/upcoming-nextjs-security-release-september-2026" target="_blank" rel="noopener noreferrer">09-23 の事前告知</a>'
+  - vi: 'Next.js: <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener noreferrer">GitHub advisories</a>, <a href="https://nextjs.org/blog/upcoming-nextjs-security-release-september-2026" target="_blank" rel="noopener noreferrer">Thông báo trước ngày 23/09</a>'
+    ja: 'Next.js: <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener noreferrer">GitHub advisories</a>, <a href="https://nextjs.org/blog/upcoming-nextjs-security-release-september-2026" target="_blank" rel="noopener noreferrer">09/23 の事前告知</a>'
   - vi: 'Laravel: <a href="https://github.com/laravel/framework/security/advisories/GHSA-jh5r-qr3c-85q8" target="_blank" rel="noopener noreferrer">CVE-2026-102279</a> · Quasar: <a href="https://github.com/quasarframework/quasar/security/advisories/GHSA-89vp-x45c-52cq" target="_blank" rel="noopener noreferrer">CVE-2026-106101</a> · Nuxt: <a href="https://github.com/nuxt/nuxt/security/advisories" target="_blank" rel="noopener noreferrer">GitHub advisories</a>'
     ja: 'Laravel: <a href="https://github.com/laravel/framework/security/advisories/GHSA-jh5r-qr3c-85q8" target="_blank" rel="noopener noreferrer">CVE-2026-102279</a> · Quasar: <a href="https://github.com/quasarframework/quasar/security/advisories/GHSA-89vp-x45c-52cq" target="_blank" rel="noopener noreferrer">CVE-2026-106101</a> · Nuxt: <a href="https://github.com/nuxt/nuxt/security/advisories" target="_blank" rel="noopener noreferrer">GitHub advisories</a>'
   - vi: 'Spring: <a href="https://spring.io/security" target="_blank" rel="noopener noreferrer">spring.io/security</a>, <a href="https://www.herodevs.com/blog-posts/spring-boot-managed-dependencies-still-get-cves-after-eol-september-2026-patch-round-up" target="_blank" rel="noopener noreferrer">HeroDevs: round-up tháng 9</a>'

@@ -2,18 +2,18 @@
 layout: default
 image: "/featured/incidents/1password-nov-2026/1password-nov-2026-og.png"
 title: "Sự cố 1Password (11/2026) - Xâm nhập tài khoản GitHub nhân viên & đẩy mã độc vào backend"
-description: "Phân tích sự cố bảo mật 1Password công bố ngày 25-11-2026 (phát hiện 19-11): chiếm tài khoản GitHub nhân viên, đẩy mã độc vào backend/CI/CD để tải hồ sơ hành chính một nhóm khách hàng; vault, Master Password và Secret Key vẫn an toàn."
+description: "Phân tích sự cố bảo mật 1Password công bố ngày 25/11/2026 (phát hiện 19/11): chiếm tài khoản GitHub nhân viên, đẩy mã độc vào backend/CI/CD để tải hồ sơ hành chính một nhóm khách hàng; vault, Master Password và Secret Key vẫn an toàn."
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>Sự cố 1Password (11/2026) - Xâm nhập tài khoản GitHub nhân viên &amp; đẩy mã độc vào backend</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>2026-11-25</strong> (phát hiện &amp; điều tra từ <strong>2026-11-19</strong>) · Cập nhật đến <strong>2026-12-01</strong> · Nguồn: 1Password Blog, TechCrunch, The Hacker News, BleepingComputer · Trạng thái: <strong>Đã hoàn tất thông báo khách hàng bị ảnh hưởng (01/12); chờ RCA đầy đủ</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>.</p>
+  <p class="sub">Xảy ra / Công bố: <strong>25/11/2026</strong> (phát hiện &amp; điều tra từ <strong>19/11/2026</strong>) · Cập nhật đến <strong>01/12/2026</strong> · Nguồn: 1Password Blog, TechCrunch, The Hacker News, BleepingComputer · Trạng thái: <strong>Đã hoàn tất thông báo khách hàng bị ảnh hưởng (01/12); chờ RCA đầy đủ</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>.</p>
 </div>
 
 <blockquote class="callout">
   <p><strong>TL;DR (tóm tắt nhanh cho kỹ sư &amp; PM):</strong></p>
   <ul>
-    <li><strong>Điều gì đã xảy ra:</strong> Ngày 19-11-2026, 1Password phát hiện kẻ tấn công chiếm quyền <strong>tài khoản GitHub công ty của một nhân viên</strong>, truy cập repo mã nguồn riêng tư &amp; hệ thống CI/CD, rồi <strong>đẩy mã độc vào backend</strong> để tải dữ liệu hành chính của một nhóm khách hàng.</li>
+    <li><strong>Điều gì đã xảy ra:</strong> Ngày 19/11/2026, 1Password phát hiện kẻ tấn công chiếm quyền <strong>tài khoản GitHub công ty của một nhân viên</strong>, truy cập repo mã nguồn riêng tư &amp; hệ thống CI/CD, rồi <strong>đẩy mã độc vào backend</strong> để tải dữ liệu hành chính của một nhóm khách hàng.</li>
     <li><strong>Dữ liệu bị lộ (chỉ một nhóm khách hàng):</strong> Tên, email đăng nhập, account/user ID, thời điểm tạo &amp; đăng nhập gần nhất, public key, tham số SRP, token trong một số email mời / provisioning (SCIM) / khôi phục tài khoản, và metadata kiến trúc nội bộ không bí mật; ngoài ra có mã nguồn riêng tư &amp; secret hạ tầng CI/CD nội bộ.</li>
     <li><strong>Dữ liệu hoàn toàn an toàn:</strong> Toàn bộ <strong>vault, item/mật khẩu lưu trong vault, khóa mã hóa vault, Master Password, Secret Key và recovery key</strong> đều <strong>không bị truy cập</strong> (do kiến trúc zero-knowledge / mã hóa phía client). Chưa ghi nhận vụ chiếm đoạt tài khoản nào.</li>
     <li><strong>Người dùng cần làm gì:</strong> <strong>Không cần đổi Master Password hay Secret Key</strong>. Kiểm tra xem có nhận email thông báo trực tiếp từ 1Password hay không và <strong>cảnh giác cao với phishing</strong> (email/SMS/cuộc gọi giả mạo mời hoặc khôi phục 1Password).</li>
@@ -23,7 +23,7 @@ category: "Sự cố an ninh"
 <div class="kpi-grid">
   <div class="kpi-card">
     <div class="kpi-num high">19 → 25/11</div>
-    <div class="kpi-label">Phát hiện 19-11-2026 · Công bố chính thức 25-11-2026</div>
+    <div class="kpi-label">Phát hiện 19/11/2026 · Công bố chính thức 25/11/2026</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num crit">1 GitHub Acc</div>
@@ -49,7 +49,7 @@ category: "Sự cố an ninh"
 
 <section class="an-sec">
 <h2 id="attack-chain">1. Chuỗi tấn công (Attack Chain)</h2>
-<p>Theo thông cáo của 1Password ngày 25-11-2026, kẻ tấn công không khai thác lỗ hổng mật mã của vault mà đi qua chuỗi cung ứng phát triển phần mềm nội bộ (tài khoản GitHub nhân viên → CI/CD → backend).</p>
+<p>Theo thông cáo của 1Password ngày 25/11/2026, kẻ tấn công không khai thác lỗ hổng mật mã của vault mà đi qua chuỗi cung ứng phát triển phần mềm nội bộ (tài khoản GitHub nhân viên → CI/CD → backend).</p>
 
 <figure class="fig">
 <svg viewBox="0 0 740 165" role="img" aria-label="Chuỗi tấn công sự cố 1Password tháng 11/2026">
@@ -84,7 +84,7 @@ category: "Sự cố an ninh"
   <text x="657" y="72" text-anchor="middle" font-size="11.5" fill="currentColor">Tải hồ sơ hành chính</text>
   <text x="657" y="88" text-anchor="middle" font-size="11.5" fill="currentColor">(Vault vẫn mã hóa)</text>
 
-  <text x="10" y="145" font-size="11.5" class="mut">Chưa có công bố về cách tài khoản GitHub nhân viên bị chiếm trước ngày 19-11-2026 hay tổng số khách hàng bị ảnh hưởng.</text>
+  <text x="10" y="145" font-size="11.5" class="mut">Chưa có công bố về cách tài khoản GitHub nhân viên bị chiếm trước ngày 19/11/2026 hay tổng số khách hàng bị ảnh hưởng.</text>
 </svg>
 <figcaption>Chuỗi xâm nhập từ tài khoản GitHub nhân viên đến dịch vụ backend của 1Password.</figcaption>
 </figure>
@@ -149,9 +149,9 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="timeline">3. Diễn biến &amp; Biện pháp khắc phục của 1Password</h2>
 <ul>
-  <li><strong>Trước 19-11-2026:</strong> Thời điểm và cách thức tài khoản GitHub công ty của nhân viên bị xâm nhập chưa được 1Password công bố chi tiết.</li>
-  <li><strong>19-11-2026:</strong> 1Password phát hiện dấu hiệu bất thường và khởi động điều tra về việc kẻ tấn công truy cập tài khoản GitHub nhân viên.</li>
-  <li><strong>25-11-2026:</strong> 1Password công bố sự cố công khai trên blog chính thức và xác nhận đã hoàn tất các bước ngăn chặn:
+  <li><strong>Trước 19/11/2026:</strong> Thời điểm và cách thức tài khoản GitHub công ty của nhân viên bị xâm nhập chưa được 1Password công bố chi tiết.</li>
+  <li><strong>19/11/2026:</strong> 1Password phát hiện dấu hiệu bất thường và khởi động điều tra về việc kẻ tấn công truy cập tài khoản GitHub nhân viên.</li>
+  <li><strong>25/11/2026:</strong> 1Password công bố sự cố công khai trên blog chính thức và xác nhận đã hoàn tất các bước ngăn chặn:
     <ul>
       <li>Vô hiệu hóa tài khoản GitHub bị chiếm, thu hồi token bị đánh cắp và gỡ bỏ quyền truy cập do kẻ tấn công tạo ra.</li>
       <li>Khôi phục phiên bản sạch của các dịch vụ backend bị ảnh hưởng.</li>
@@ -160,7 +160,7 @@ category: "Sự cố an ninh"
       <li>Siết chặt kiểm soát GitHub, CI/CD, endpoint và mời chuyên gia an ninh mạng độc lập xác minh.</li>
     </ul>
   </li>
-  <li><strong>01-12-2026:</strong> 1Password cập nhật xác nhận <strong>đã hoàn tất gửi thông báo</strong> tới toàn bộ khách hàng bị ảnh hưởng; báo cáo phân tích nguyên nhân gốc (RCA) đầy đủ sẽ được công bố sau khi điều tra kết thúc.</li>
+  <li><strong>01/12/2026:</strong> 1Password cập nhật xác nhận <strong>đã hoàn tất gửi thông báo</strong> tới toàn bộ khách hàng bị ảnh hưởng; báo cáo phân tích nguyên nhân gốc (RCA) đầy đủ sẽ được công bố sau khi điều tra kết thúc.</li>
 </ul>
 </section>
 
@@ -187,8 +187,8 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="sources">5. Nguồn tham khảo</h2>
 <ul>
-  <li>1Password Official Blog (25-11-2026): <a href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" rel="noopener noreferrer">Update on Nov 2026 Security Incident</a></li>
-  <li>TechCrunch (25-11-2026): <a href="https://techcrunch.com/2026/11/25/1password-said-hackers-broke-into-its-internal-systems-but-customer-passwords-are-safe/" target="_blank" rel="noopener noreferrer">1Password said hackers broke into its internal systems, but customer passwords are safe</a></li>
+  <li>1Password Official Blog (25/11/2026): <a href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" rel="noopener noreferrer">Update on Nov 2026 Security Incident</a></li>
+  <li>TechCrunch (25/11/2026): <a href="https://techcrunch.com/2026/11/25/1password-said-hackers-broke-into-its-internal-systems-but-customer-passwords-are-safe/" target="_blank" rel="noopener noreferrer">1Password said hackers broke into its internal systems, but customer passwords are safe</a></li>
   <li>The Hacker News: <a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" target="_blank" rel="noopener noreferrer">1Password Hacked: Customer Data and Internal Code Accessed via Compromised Employee GitHub</a></li>
   <li>BleepingComputer: <a href="https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/" target="_blank" rel="noopener noreferrer">1Password customer data stolen after employee GitHub account breach</a></li>
 </ul>

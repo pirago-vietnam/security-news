@@ -1,13 +1,13 @@
 ---
 layout: default
 title: "Apache HTTP Server 2.4.72 (14 CVE) - Vá lỗi RCE mod_http2, UAF mod_ssl & Vượt xác thực mTLS"
-description: "Phân tích bản phát hành bảo mật Apache HTTP Server 2.4.72 ngày 09-12-2026 khắc phục 14 CVE, nổi bật là CVE-2026-137827 (Critical, CVSS 9.8) trong mod_http2 và CVE-2026-130807 trong mod_ssl."
+description: "Phân tích bản phát hành bảo mật Apache HTTP Server 2.4.72 ngày 09/12/2026 khắc phục 14 CVE, nổi bật là CVE-2026-137827 (Critical, CVSS 9.8) trong mod_http2 và CVE-2026-130807 trong mod_ssl."
 image: "/featured/vulnerabilities/apache-2-4-72-advisories-2026-12/apache-2-4-72-og.png"
 category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
   <h1>Apache HTTP Server 2.4.72 (14 CVE) - Vá lỗi RCE <code>mod_http2</code>, UAF <code>mod_ssl</code> &amp; Vượt xác thực mTLS</h1>
-  <p class="sub">Công bố: <strong>2026-12-09</strong> · Cập nhật đến <strong>2026-12-11</strong> (theo Apache HTTP Server Project &amp; oss-security). Bản phát hành khắc phục 14 lỗ hổng trên <code>mod_http2</code>, <code>mod_ssl</code>, Event MPM và các module xác thực. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span> (CVSS tối đa <strong>9.8</strong>).</p>
+  <p class="sub">Công bố: <strong>09/12/2026</strong> · Cập nhật đến <strong>11/12/2026</strong> (theo Apache HTTP Server Project &amp; oss-security). Bản phát hành khắc phục 14 lỗ hổng trên <code>mod_http2</code>, <code>mod_ssl</code>, Event MPM và các module xác thực. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span> (CVSS tối đa <strong>9.8</strong>).</p>
 </div>
 
 <blockquote class="callout">
@@ -47,7 +47,7 @@ category: "Phân tích lỗ hổng"
 <h2 id="tldr">TL;DR (dễ hiểu)</h2>
 <ul>
   <li><strong>Apache HTTP Server là gì?</strong> Là phần mềm máy chủ web (web server / reverse proxy) mã nguồn mở rất phổ biến trên Linux và container Docker để phục vụ website PHP, ứng dụng tĩnh hoặc chuyển tiếp lưu lượng vào backend.</li>
-  <li><strong>Nguy hiểm thế nào?</strong> Ngày 09-12-2026, Apache phát hành bản <code>2.4.72</code> vá 14 lỗi bảo mật. Nghiêm trọng nhất là hai lỗi hỏng bộ nhớ trong module HTTP/2 và SSL (<code>CVE-2026-137827</code>, <code>CVE-2026-130807</code>) có thể làm sập tiến trình web từ xa (DoS) hoặc dẫn tới thực thi mã từ xa (RCE), cùng lỗi cho phép vượt qua kiểm tra chứng chỉ khách (mTLS).</li>
+  <li><strong>Nguy hiểm thế nào?</strong> Ngày 09/12/2026, Apache phát hành bản <code>2.4.72</code> vá 14 lỗi bảo mật. Nghiêm trọng nhất là hai lỗi hỏng bộ nhớ trong module HTTP/2 và SSL (<code>CVE-2026-137827</code>, <code>CVE-2026-130807</code>) có thể làm sập tiến trình web từ xa (DoS) hoặc dẫn tới thực thi mã từ xa (RCE), cùng lỗi cho phép vượt qua kiểm tra chứng chỉ khách (mTLS).</li>
   <li><strong>Dự án có bị ảnh hưởng không?</strong> Mọi máy chủ hoặc container đang chạy Apache HTTP Server từ <code>2.4.17</code> đến <code>2.4.71</code> đều có nguy cơ. Rủi ro cao nhất rơi vào các hệ thống đang bật <strong>HTTP/2</strong> (<code>Protocols h2</code>), có rule kiểm tra tên miền nguồn (<code>Require host</code> / <code>HostnameLookups</code>), hoặc dùng chứng chỉ khách hàng (<code>SSLVerifyClient</code>).</li>
   <li><strong>PM / Quản lý cần làm gì?</strong> Yêu cầu đội vận hành kiểm tra phiên bản Apache trên VM và Dockerfile, ưu tiên nâng cấp ngay các máy chủ có bật HTTP/2 hoặc mTLS lên <code>2.4.72</code> (hoặc bản vá mới nhất từ Ubuntu/Debian/RHEL), và áp dụng biện pháp tắt tạm HTTP/2 hoặc reverse DNS nếu chưa kịp bảo trì.</li>
 </ul>
@@ -180,7 +180,7 @@ category: "Phân tích lỗ hổng"
   <rect class="box" x="0" y="24" width="740" height="38" rx="6"/>
   <rect x="0" y="24" width="6" height="38" rx="3" fill="var(--low)"/>
   <text x="16" y="47" font-size="12" font-weight="700" fill="currentColor">Apache HTTP Server 2.4.72 trở lên</text>
-  <text x="385" y="47" font-size="12" font-weight="700" fill="var(--low)">Đã vá toàn bộ 14 CVE (phát hành 2026-12-09)</text>
+  <text x="385" y="47" font-size="12" font-weight="700" fill="var(--low)">Đã vá toàn bộ 14 CVE (phát hành 09/12/2026)</text>
 
   <rect class="box" x="0" y="70" width="740" height="38" rx="6"/>
   <rect x="0" y="70" width="6" height="38" rx="3" fill="var(--crit)"/>
@@ -197,7 +197,7 @@ category: "Phân tích lỗ hổng"
   <text x="16" y="185" font-size="12" font-weight="700" fill="currentColor">Gói Distro (Ubuntu / Debian / RHEL) &amp; Docker</text>
   <text x="385" y="185" font-size="12" font-weight="700" fill="var(--high)">Chờ backport CVE từ vendor hoặc rebuild image</text>
 </svg>
-<figcaption>Tổng quan trạng thái bản vá theo nhánh phiên bản và cấu hình Apache HTTP Server tính đến 2026-12-11.</figcaption>
+<figcaption>Tổng quan trạng thái bản vá theo nhánh phiên bản và cấu hình Apache HTTP Server tính đến 11/12/2026.</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -393,9 +393,9 @@ Protocols http/1.1</code></pre>
 <section class="an-sec">
 <h2 id="confidence">5. Độ tin cậy thông tin &amp; Trạng thái khai thác</h2>
 <ul>
-  <li><strong>Nguồn công bố chính thức:</strong> Cả 14 CVE đều được công bố đồng bộ trong thông báo phát hành Apache HTTP Server <code>2.4.72</code> ngày 09-12-2026 trên kênh chính thức của ASF và danh sách thư <code>oss-security</code>.</li>
+  <li><strong>Nguồn công bố chính thức:</strong> Cả 14 CVE đều được công bố đồng bộ trong thông báo phát hành Apache HTTP Server <code>2.4.72</code> ngày 09/12/2026 trên kênh chính thức của ASF và danh sách thư <code>oss-security</code>.</li>
   <li><strong>Chênh lệch đánh giá CVSS vs. mức Apache:</strong> Apache xếp <code>CVE-2026-137827</code> là <em>Critical</em> (CVSS 9.8) và <code>CVE-2026-130807</code> là <em>Important</em>, nhưng một số cơ sở dữ liệu NVD/vendor chấm cả <code>CVE-2026-130807</code> ở mức <strong>CVSS 9.8 Critical</strong> do có thể kích hoạt UAF từ xa không cần xác thực và không phụ thuộc vào cấu hình reverse DNS.</li>
-  <li><strong>Trạng thái khai thác thực tế:</strong> Tính đến 11-12-2026, chưa ghi nhận báo cáo chính thức về việc khai thác hàng loạt ngoài thực tế hay việc đưa vào danh mục CISA KEV; tuy nhiên do mô tả kỹ thuật của các lỗi <code>mod_http2</code> và <code>mod_ssl</code> đã công khai, cần vá sớm trước khi PoC xuất hiện rộng rãi.</li>
+  <li><strong>Trạng thái khai thác thực tế:</strong> Tính đến 11/12/2026, chưa ghi nhận báo cáo chính thức về việc khai thác hàng loạt ngoài thực tế hay việc đưa vào danh mục CISA KEV; tuy nhiên do mô tả kỹ thuật của các lỗi <code>mod_http2</code> và <code>mod_ssl</code> đã công khai, cần vá sớm trước khi PoC xuất hiện rộng rãi.</li>
 </ul>
 </section>
 
@@ -403,7 +403,7 @@ Protocols http/1.1</code></pre>
 <h2 id="sources">6. Nguồn tham khảo</h2>
 <ul>
   <li><a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">Apache HTTP Server Project - 2.4 Vulnerabilities Registry</a></li>
-  <li><a href="https://seclists.org/oss-sec/2026/q4/146" target="_blank" rel="noopener noreferrer">oss-security - Apache HTTP Server 2.4.72 Security Release Advisory (2026-12-09)</a></li>
+  <li><a href="https://seclists.org/oss-sec/2026/q4/146" target="_blank" rel="noopener noreferrer">oss-security - Apache HTTP Server 2.4.72 Security Release Advisory (09/12/2026)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-137827" target="_blank" rel="noopener noreferrer">CVE Record - CVE-2026-137827 (mod_http2 reverse DNS race condition)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-130807" target="_blank" rel="noopener noreferrer">CVE Record - CVE-2026-130807 (mod_ssl HTTP/2 shutdown UAF)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-121991" target="_blank" rel="noopener noreferrer">CVE Record - CVE-2026-121991 (mod_ssl SSLVerifyClient UAF)</a></li>

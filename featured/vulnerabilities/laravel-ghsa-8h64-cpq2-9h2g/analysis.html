@@ -7,11 +7,11 @@ category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
   <h1>Laravel Framework GHSA-8h64-cpq2-9h2g - DoS cạn kiệt CPU/RAM trong TransformsRequest qua JSON</h1>
-  <p class="sub">Công bố: <strong>2026-11-23</strong> (chưa có CVE) · Trạng thái tại <strong>2026-11-27</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS v3.1 <strong>7.5</strong> · <code>AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code>).</p>
+  <p class="sub">Công bố: <strong>23/11/2026</strong> (chưa có CVE) · Trạng thái tại <strong>27/11/2026</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS v3.1 <strong>7.5</strong> · <code>AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code>).</p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>Đọc trước:</strong> Nâng cấp <code>laravel/framework</code> lên <strong><code>12.74.0+</code></strong> hoặc <strong><code>13.38.0+</code></strong> (khuyến nghị <strong><code>13.39.0+</code></strong> để có đủ tối ưu bộ nhớ). Nhánh <strong>Laravel 11.x đã hết hạn hỗ trợ bảo mật (EOL 2026-03-12)</strong> và <strong>không có bản vá</strong> cho lỗ hổng này. Trang này không chứa mã khai thác.</p>
+  <p><strong>Đọc trước:</strong> Nâng cấp <code>laravel/framework</code> lên <strong><code>12.74.0+</code></strong> hoặc <strong><code>13.38.0+</code></strong> (khuyến nghị <strong><code>13.39.0+</code></strong> để có đủ tối ưu bộ nhớ). Nhánh <strong>Laravel 11.x đã hết hạn hỗ trợ bảo mật (EOL 12/03/2026)</strong> và <strong>không có bản vá</strong> cho lỗ hổng này. Trang này không chứa mã khai thác.</p>
 </blockquote>
 
 <nav class="an-nav" aria-label="nav">
@@ -112,13 +112,13 @@ category: "Phân tích lỗ hổng"
   <rect x="0" y="66" width="6" height="36" rx="3" fill="var(--low)"/>
   <text x="16" y="89" font-size="12.5" font-weight="700" fill="currentColor">Laravel 12.x</text>
   <text x="170" y="89" font-size="12" fill="var(--crit)" font-weight="700">12.0.0 – 12.73.x</text>
-  <text x="430" y="89" font-size="12" fill="var(--low)" font-weight="700">12.74.0+ (phát hành 2026-11-24)</text>
+  <text x="430" y="89" font-size="12" fill="var(--low)" font-weight="700">12.74.0+ (phát hành 24/11/2026)</text>
 
   <rect class="box" x="0" y="108" width="740" height="36" rx="6"/>
   <rect x="0" y="108" width="6" height="36" rx="3" fill="var(--crit)"/>
   <text x="16" y="131" font-size="12.5" font-weight="700" fill="currentColor">Laravel 11.x</text>
   <text x="170" y="131" font-size="12" fill="var(--crit)" font-weight="700">Tất cả phiên bản (đã kiểm tra 11.57.2)</text>
-  <text x="430" y="131" font-size="12" fill="var(--crit)" font-weight="700">EOL (2026-03-12) - Không có bản vá</text>
+  <text x="430" y="131" font-size="12" fill="var(--crit)" font-weight="700">EOL (12/03/2026) - Không có bản vá</text>
 
   <rect class="box" x="0" y="150" width="740" height="36" rx="6"/>
   <rect x="0" y="150" width="6" height="36" rx="3" fill="var(--crit)"/>
@@ -126,7 +126,7 @@ category: "Phân tích lỗ hổng"
   <text x="170" y="173" font-size="12" fill="var(--crit)" font-weight="700">Tất cả phiên bản</text>
   <text x="430" y="173" font-size="12" fill="var(--crit)" font-weight="700">EOL - Không có bản vá</text>
 </svg>
-<figcaption>Đối chiếu trực tiếp từ tag/commit trên repository <code>laravel/framework</code> (tính đến 2026-11-27).</figcaption>
+<figcaption>Đối chiếu trực tiếp từ tag/commit trên repository <code>laravel/framework</code> (tính đến 27/11/2026).</figcaption>
 </figure>
 </section>
 
@@ -212,7 +212,7 @@ composer audit</code></pre>
 composer show laravel/framework | grep versions
 composer audit</code></pre>
   </li>
-  <li><strong>Nếu đang chạy Laravel 11.x trở xuống:</strong> nhánh 11.x đã hết hạn hỗ trợ bảo mật (<code>2026-03-12</code>) và không có bản vá chính thức. Cần lên kế hoạch nâng cấp framework lên Laravel <code>12.74.0+</code> hoặc <code>13.39.0+</code> (hoặc trong thời gian chuyển đổi bắt buộc áp dụng các lớp bảo vệ biên ở Cách 2).</li>
+  <li><strong>Nếu đang chạy Laravel 11.x trở xuống:</strong> nhánh 11.x đã hết hạn hỗ trợ bảo mật (<code>12/03/2026</code>) và không có bản vá chính thức. Cần lên kế hoạch nâng cấp framework lên Laravel <code>12.74.0+</code> hoặc <code>13.39.0+</code> (hoặc trong thời gian chuyển đổi bắt buộc áp dụng các lớp bảo vệ biên ở Cách 2).</li>
   <li><strong>Tùy chỉnh ngưỡng <code>$maxKeyBytes</code> (nếu app hợp lệ cần key lớn/nhỏ hơn 20 MB):</strong> sau khi nâng cấp, các lớp con kế thừa <code>TransformsRequest</code> có thể ghi đè thuộc tính <code>protected $maxKeyBytes</code> để siết chặt hơn (ví dụ <code>2 * 1024 * 1024</code> = 2 MB cho API nhỏ).</li>
   <li><strong>Deploy, xóa cache &amp; restart workers:</strong>
     <pre><code class="language-bash">php artisan optimize:clear

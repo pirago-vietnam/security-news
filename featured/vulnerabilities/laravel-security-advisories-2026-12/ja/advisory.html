@@ -2,18 +2,18 @@
 layout: default
 lang: ja
 title: "Laravel Framework（2026年12月公開 5件の CVE：CVE-2026-142610, 142612, 142634, 142636, 142650）- DoS、Sanctum 認証不備、PostgreSQL SQLi、$guarded 回避"
-description: "2026年12月2日に CVE.org/NVD で公開された laravel/framework の 5 件の CVE（DoS High 2件・CVSS 7.5、Sanctum 認証不備・PostgreSQL JSON SQLi・mass-assignment $guarded 回避の Medium 3件）の影響範囲と 12.74.0+ / 13.44.1+ への更新手順。"
+description: "2026/12/02に CVE.org/NVD で公開された laravel/framework の 5 件の CVE（DoS High 2件・CVSS 7.5、Sanctum 認証不備・PostgreSQL JSON SQLi・mass-assignment $guarded 回避の Medium 3件）の影響範囲と 12.74.0+ / 13.44.1+ への更新手順。"
 image: "/featured/vulnerabilities/laravel-security-advisories-2026-12/laravel-advisories-2026-12-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/
 ---
 <div class="report-header">
   <h1>Laravel Framework - 2026年12月公開 5件の CVE まとめ：DoS、Sanctum 認証不備、PostgreSQL SQLi、<code>$guarded</code> 回避</h1>
-  <p class="sub">公開日：<strong>2026-12-02</strong>（GitHub アドバイザリは 2026-11-18〜2026-11-25 公開、CVE.org・NVD は 2026-12-02 公開）· <strong>2026-12-03</strong>時点 · 一覧：<a href="{{ '/ja/vulnerabilities/' | relative_url }}">脆弱性アーカイブ</a>。重大度：<span class="badge high">高（High）</span>（CVSS v3.1 最大 <strong>7.5</strong>）。</p>
+  <p class="sub">公開日：<strong>2026/12/02</strong>（GitHub アドバイザリは 2026/11/18〜2026/11/25 公開、CVE.org・NVD は 2026/12/02 公開）· <strong>2026/12/03</strong>時点 · 一覧：<a href="{{ '/ja/vulnerabilities/' | relative_url }}">脆弱性アーカイブ</a>。重大度：<span class="badge high">高（High）</span>（CVSS v3.1 最大 <strong>7.5</strong>）。</p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>先にお読みください：</strong>5件すべての CVE をまとめて修正するため、<code>laravel/framework</code> を <strong><code>12.74.0+</code></strong>（12.x 系）または <strong><code>13.44.1+</code></strong>（13.x 系）へ更新してください。<strong>Laravel 11.x 系はサポート終了（EOL：2026-03-12）</strong>のため修正版は提供されません。本ページには攻撃コードは含まれません。</p>
+  <p><strong>先にお読みください：</strong>5件すべての CVE をまとめて修正するため、<code>laravel/framework</code> を <strong><code>12.74.0+</code></strong>（12.x 系）または <strong><code>13.44.1+</code></strong>（13.x 系）へ更新してください。<strong>Laravel 11.x 系はサポート終了（EOL：2026/03/12）</strong>のため修正版は提供されません。本ページには攻撃コードは含まれません。</p>
 </blockquote>
 
 <div class="kpi-grid">
@@ -52,7 +52,7 @@ permalink: /ja/featured/vulnerabilities/laravel-security-advisories-2026-12/advi
 <section class="an-sec">
 <h2 id="tldr">TL;DR（かんたん解説）</h2>
 <ul>
-  <li><strong>何が起きた？</strong> 2026年12月2日、PHP フレームワーク <strong>Laravel</strong> の 5 件の脆弱性（CVE-2026-142610, 142612, 142634, 142636, 142650）に公式 CVE 番号が付与・公開されました（修正自体は 11 月末までに GitHub で公開済み）。</li>
+  <li><strong>何が起きた？</strong> 2026/12/02、PHP フレームワーク <strong>Laravel</strong> の 5 件の脆弱性（CVE-2026-142610, 142612, 142634, 142636, 142650）に公式 CVE 番号が付与・公開されました（修正自体は 11 月末までに GitHub で公開済み）。</li>
   <li><strong>どれくらい危険？</strong> High 2件（CVSS 7.5）は、細工した JSON や巨大な指数表現の数値で Web サーバーを停止させる DoS です。Medium 3件（5.3〜6.8）は、条件次第で Sanctum での別ユーザー誤認、PostgreSQL での SQL インジェクション、<code>$guarded</code> 保護の回避につながります。</li>
   <li><strong>影響を受けるプロジェクトは？</strong> <code>laravel/framework</code> が <code>12.74.0</code> 未満（12.x）または <code>13.44.1</code> 未満（13.x）のプロジェクトは、利用機能に応じて影響を受けます。11.x 以下は EOL のため修正版がありません。</li>
   <li><strong>PM / リードは何をすべき？</strong> <code>composer.lock</code> のバージョンを確認し、<code>composer update laravel/framework</code> で <strong><code>12.74.0+</code></strong> または <strong><code>13.44.1+</code></strong> への更新と PHP-FPM / Octane の再起動を手配してください。</li>
@@ -87,7 +87,7 @@ permalink: /ja/featured/vulnerabilities/laravel-security-advisories-2026-12/advi
   <text x="370" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">1回の更新で 5件すべてを同時に修正可能</text>
   <text x="370" y="170" text-anchor="middle" font-size="11.5" class="mut">Laravel 12.x → 12.74.0 以降 · Laravel 13.x → 13.44.1 以降（11.x は EOL）</text>
 </svg>
-<figcaption>2026-12-02 公開の Laravel 5 CVE の技術的分類と一括修正バージョン。</figcaption>
+<figcaption>2026/12/02 公開の Laravel 5 CVE の技術的分類と一括修正バージョン。</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -172,7 +172,7 @@ permalink: /ja/featured/vulnerabilities/laravel-security-advisories-2026-12/advi
   <rect x="0" y="104" width="6" height="34" rx="3" fill="var(--crit)"/>
   <text x="16" y="125" font-size="12.5" font-weight="700" fill="currentColor">Laravel 11.x</text>
   <text x="165" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">影響あり</text>
-  <text x="415" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">EOL（2026-03-12）- 修正版なし</text>
+  <text x="415" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">EOL（2026/03/12）- 修正版なし</text>
 
   <rect class="box" x="0" y="144" width="740" height="34" rx="6"/>
   <rect x="0" y="144" width="6" height="34" rx="3" fill="var(--crit)"/>
@@ -210,7 +210,7 @@ permalink: /ja/featured/vulnerabilities/laravel-security-advisories-2026-12/advi
       <td><strong>Laravel 11.x・10.x 以下</strong></td>
       <td>公式のセキュリティ修正対象外</td>
       <td><strong>なし（EOL）</strong></td>
-      <td>11.x は <code>2026-03-12</code> にセキュリティ修正が終了。系列移行までセクション4の暫定策を適用してください。</td>
+      <td>11.x は <code>2026/03/12</code> にセキュリティ修正が終了。系列移行までセクション4の暫定策を適用してください。</td>
     </tr>
   </tbody>
 </table>
@@ -343,7 +343,7 @@ $posts = Post::with(['likes' =&gt; fn ($q) =&gt; $q-&gt;where('user_id', $userId
 <h2 id="confidence">5. 情報の信頼性・悪用状況</h2>
 <ul>
   <li><strong>一次情報での検証：</strong>5件すべての CVE ID、CVSS v3.1 スコア、CWE、影響・修正バージョン、修正 PR/コミットは、CVE.org の CNA レコード、NVD API v2.0、および <code>laravel/framework</code> の GitHub Security Advisories で直接確認しています。</li>
-  <li><strong>公開タイムライン：</strong>コード修正は <code>2026-08</code>（<code>12.67.0</code> / <code>13.24.0</code>）および <code>2026-11</code>（<code>12.73.0</code>–<code>12.74.0</code> / <code>13.38.0</code>–<code>13.44.1</code>）にリリースされ、GitHub アドバイザリは <code>2026-11-18</code>〜<code>2026-11-25</code>、CVE.org / NVD の公式レコードは <code>2026-12-02</code> に一斉公開されました。</li>
+  <li><strong>公開タイムライン：</strong>コード修正は <code>2026-08</code>（<code>12.67.0</code> / <code>13.24.0</code>）および <code>2026-11</code>（<code>12.73.0</code>–<code>12.74.0</code> / <code>13.38.0</code>–<code>13.44.1</code>）にリリースされ、GitHub アドバイザリは <code>2026/11/18</code>〜<code>2026/11/25</code>、CVE.org / NVD の公式レコードは <code>2026/12/02</code> に一斉公開されました。</li>
   <li><strong>悪用状況：</strong>いずれの CVE も <strong>CISA KEV</strong> には未登録であり、公開情報上で実環境での悪用事例は確認されていません（修正コミットには回帰テストが含まれています）。</li>
 </ul>
 </section>

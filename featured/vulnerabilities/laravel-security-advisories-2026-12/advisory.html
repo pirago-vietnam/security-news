@@ -1,17 +1,17 @@
 ---
 layout: default
 title: "Laravel Framework (5 CVE tháng 12/2026: CVE-2026-142610, 142612, 142634, 142636, 142650) - DoS, Vượt quyền Sanctum, SQLi PostgreSQL & Bypass $guarded"
-description: "Tổng hợp 5 CVE trong laravel/framework công bố trên CVE.org/NVD ngày 2026-12-02: 2 lỗi DoS High (CVSS 7.5) và 3 lỗi Medium (Sanctum guard, PostgreSQL JSON SQLi, mass-assignment $guarded). Hướng dẫn kiểm tra và nâng cấp lên 12.74.0+ / 13.44.1+."
+description: "Tổng hợp 5 CVE trong laravel/framework công bố trên CVE.org/NVD ngày 02/12/2026: 2 lỗi DoS High (CVSS 7.5) và 3 lỗi Medium (Sanctum guard, PostgreSQL JSON SQLi, mass-assignment $guarded). Hướng dẫn kiểm tra và nâng cấp lên 12.74.0+ / 13.44.1+."
 image: "/featured/vulnerabilities/laravel-security-advisories-2026-12/laravel-advisories-2026-12-og.png"
 category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
   <h1>Laravel Framework - Tổng hợp 5 CVE (12/2026): DoS, Sanctum AuthZ, PostgreSQL SQLi &amp; Bypass <code>$guarded</code></h1>
-  <p class="sub">Công bố: <strong>2026-12-02</strong> (GitHub advisory đăng 2026-11-18 – 2026-11-25; CVE.org &amp; NVD công bố 2026-12-02) · Cập nhật đến <strong>2026-12-03</strong> · Lưu trữ: <a href="{{ '/vulnerabilities/' | relative_url }}">Danh mục lỗ hổng</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS v3.1 tối đa <strong>7.5</strong>).</p>
+  <p class="sub">Công bố: <strong>02/12/2026</strong> (GitHub advisory đăng 18/11/2026 – 25/11/2026; CVE.org &amp; NVD công bố 02/12/2026) · Cập nhật đến <strong>03/12/2026</strong> · Lưu trữ: <a href="{{ '/vulnerabilities/' | relative_url }}">Danh mục lỗ hổng</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS v3.1 tối đa <strong>7.5</strong>).</p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>Đọc trước:</strong> Nâng cấp <code>laravel/framework</code> lên tối thiểu <strong><code>12.74.0+</code></strong> (nhánh 12.x) hoặc <strong><code>13.44.1+</code></strong> (nhánh 13.x) để vá đồng thời cả 5 CVE. Nhánh <strong>Laravel 11.x đã hết hạn hỗ trợ bảo mật (EOL 2026-03-12)</strong> và <strong>không có bản vá</strong>. Trang này không chứa mã khai thác.</p>
+  <p><strong>Đọc trước:</strong> Nâng cấp <code>laravel/framework</code> lên tối thiểu <strong><code>12.74.0+</code></strong> (nhánh 12.x) hoặc <strong><code>13.44.1+</code></strong> (nhánh 13.x) để vá đồng thời cả 5 CVE. Nhánh <strong>Laravel 11.x đã hết hạn hỗ trợ bảo mật (EOL 12/03/2026)</strong> và <strong>không có bản vá</strong>. Trang này không chứa mã khai thác.</p>
 </blockquote>
 
 <div class="kpi-grid">
@@ -85,7 +85,7 @@ category: "Phân tích lỗ hổng"
   <text x="370" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Vá đồng bộ toàn bộ 5 CVE trong một lần nâng cấp</text>
   <text x="370" y="170" text-anchor="middle" font-size="11.5" class="mut">Laravel 12.x → 12.74.0 trở lên · Laravel 13.x → 13.44.1 trở lên (11.x đã EOL)</text>
 </svg>
-<figcaption>Phân nhóm 5 CVE Laravel công bố trên CVE.org / NVD ngày 2026-12-02 theo tác động kỹ thuật.</figcaption>
+<figcaption>Phân nhóm 5 CVE Laravel công bố trên CVE.org / NVD ngày 02/12/2026 theo tác động kỹ thuật.</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -170,7 +170,7 @@ category: "Phân tích lỗ hổng"
   <rect x="0" y="104" width="6" height="34" rx="3" fill="var(--crit)"/>
   <text x="16" y="125" font-size="12.5" font-weight="700" fill="currentColor">Laravel 11.x</text>
   <text x="165" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">Chịu ảnh hưởng</text>
-  <text x="415" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">EOL (2026-03-12) - Không có bản vá</text>
+  <text x="415" y="125" font-size="11.5" fill="var(--crit)" font-weight="700">EOL (12/03/2026) - Không có bản vá</text>
 
   <rect class="box" x="0" y="144" width="740" height="34" rx="6"/>
   <rect x="0" y="144" width="6" height="34" rx="3" fill="var(--crit)"/>
@@ -208,7 +208,7 @@ category: "Phân tích lỗ hổng"
       <td><strong>Laravel 11.x &amp; ≤ 10.x</strong></td>
       <td>Không còn bản vá bảo mật chính thức</td>
       <td><strong>Không có (EOL)</strong></td>
-      <td>Nhánh 11.x hết hạn vá lỗi bảo mật ngày <code>2026-03-12</code>. Bắt buộc lên kế hoạch nâng nhánh + áp dụng workaround ở Mục 4.</td>
+      <td>Nhánh 11.x hết hạn vá lỗi bảo mật ngày <code>12/03/2026</code>. Bắt buộc lên kế hoạch nâng nhánh + áp dụng workaround ở Mục 4.</td>
     </tr>
   </tbody>
 </table>
@@ -341,7 +341,7 @@ $posts = Post::with(['likes' =&gt; fn ($q) =&gt; $q-&gt;where('user_id', $userId
 <h2 id="confidence">5. Độ tin cậy thông tin &amp; Trạng thái khai thác</h2>
 <ul>
   <li><strong>Nguồn xác minh trực tiếp:</strong> Toàn bộ mã CVE, điểm CVSS v3.1, mã CWE, phạm vi phiên bản và commit/PR vá lỗi được đối chiếu trực tiếp từ bản ghi CNA trên CVE.org, NVD API v2.0 và GitHub Security Advisories của <code>laravel/framework</code>.</li>
-  <li><strong>Mốc thời gian công bố:</strong> Các bản vá đã được merge và phát hành trên GitHub từ <code>2026-08</code> (<code>12.67.0</code> / <code>13.24.0</code>) và <code>2026-11</code> (<code>12.73.0</code>–<code>12.74.0</code> / <code>13.38.0</code>–<code>13.44.1</code>), GitHub advisory đăng từ <code>2026-11-18</code> đến <code>2026-11-25</code>, và đồng loạt công bố mã CVE chính thức trên CVE.org / NVD vào ngày <code>2026-12-02</code>.</li>
+  <li><strong>Mốc thời gian công bố:</strong> Các bản vá đã được merge và phát hành trên GitHub từ <code>2026-08</code> (<code>12.67.0</code> / <code>13.24.0</code>) và <code>2026-11</code> (<code>12.73.0</code>–<code>12.74.0</code> / <code>13.38.0</code>–<code>13.44.1</code>), GitHub advisory đăng từ <code>18/11/2026</code> đến <code>25/11/2026</code>, và đồng loạt công bố mã CVE chính thức trên CVE.org / NVD vào ngày <code>02/12/2026</code>.</li>
   <li><strong>Trạng thái khai thác:</strong> Không có CVE nào trong 5 mã này nằm trong danh mục <strong>CISA KEV</strong> và chưa ghi nhận chiến dịch khai thác thực tế công khai (các commit vá lỗi có kèm unit test hồi quy).</li>
 </ul>
 </section>

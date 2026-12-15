@@ -20,8 +20,8 @@ h1:
   vi: "Báo cáo bảo mật tháng MM/YYYY"
   ja: "YYYY年M月 セキュリティレポート"
 sub:
-  vi: "Số liệu tính đến <strong>YYYY-MM-DD</strong>."
-  ja: "<strong>YYYY年M月D日</strong>時点の情報です。"
+  vi: "Số liệu tính đến <strong>DD/MM/YYYY</strong>."
+  ja: "<strong>YYYY/MM/DD</strong> 時点の情報です。"
 placeholder:                 # placeholder của ô tìm kiếm #tableFilterInput
   vi: "🔍 Tìm kiếm CVE, framework, thư viện (vd: PHP, Next.js, AWS, RCE)..."
   ja: "🔍 CVE、フレームワーク、ライブラリで検索（例: PHP, Next.js, AWS, RCE）..."
@@ -34,8 +34,8 @@ card:                        # thẻ tóm tắt ở index.html (vi) và ja/index
     vi: "Báo cáo tháng MM/YYYY"
     ja: "YYYY年M月レポート"
   date:
-    vi: "Cập nhật đến YYYY-MM-DD · Định kỳ hàng tháng"
-    ja: "YYYY年M月D日 時点 · 月次定期レポート"
+    vi: "Cập nhật đến DD/MM/YYYY · Định kỳ hàng tháng"
+    ja: "YYYY/MM/DD 時点 · 月次定期レポート"
   items:
     - sev: crit
       label: "PHP"           # nhãn badge, dùng chung cho hai ngôn ngữ
@@ -45,7 +45,7 @@ card:                        # thẻ tóm tắt ở index.html (vi) và ja/index
 
 sections:
   # type: actions -> cột: #, Việc cần làm, Mức độ, Hạn đề xuất (số thứ tự tự đánh)
-  # Hạn đề xuất (due) ghi cụ thể thời điểm cần làm (vd: "Ngay lập tức", "Trước DD-MM-YYYY", "Trước khi deploy...", "Sau khi ..."); không ghi chung chung như "Trong tuần" hay "Trong tháng".
+  # Hạn đề xuất (due) ghi cụ thể thời điểm cần làm (vd: "Ngay lập tức", "Trước DD/MM/YYYY", "Trước khi deploy...", "Sau khi ..."); không ghi chung chung như "Trong tuần" hay "Trong tháng".
   - type: actions
     title:
       vi: "1. Việc cần làm ngay"

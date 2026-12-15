@@ -11,7 +11,7 @@ redirect_from:
 ---
 <div class="report-header">
   <h1>Ruby「ruby2ßhell」（CVE-2026-132825 / GHSA-34m4-m9fh-gqp5）- 図解サマリー</h1>
-  <p class="sub">公開日：<strong>2026-11-18</strong> · <strong>2026年11月25日</strong> 時点 · 月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a> · 重大度：<span class="badge crit">Critical</span> · CVSS v3.1：<strong>9.8</strong>（RH）/ <strong>8.1</strong>（AL）/ <strong>7.4</strong>（MITRE）。</p>
+  <p class="sub">公開日：<strong>2026/11/18</strong> · <strong>2026/11/25</strong> 時点 · 月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a> · 重大度：<span class="badge crit">Critical</span> · CVSS v3.1：<strong>9.8</strong>（RH）/ <strong>8.1</strong>（AL）/ <strong>7.4</strong>（MITRE）。</p>
 </div>
 
 <blockquote class="callout">
@@ -52,7 +52,7 @@ redirect_from:
 <ul>
   <li><strong>何が起きた？</strong> 古い 1 バイト文字コードで「ß」を大文字（"SS"）にする際、Ruby のバッファ計算が不足して 1 バイト隣へ溢れ、プロセス停止やリモートコード実行（RCE）につながる恐れがあります。</li>
   <li><strong>誰が対象？</strong> Ruby 2.4.0〜4.0.9 を使う環境（Rails、Sinatra classic、および GitLab・GHES・Mastodon・Discourse など同梱製品を含む）。</li>
-  <li><strong>修正版はある？</strong> はい。2026-11-25 時点で、Ruby 本体・Docker Hub・主要 Linux ディストリ・クラウド（AWS/Heroku/Render）・主要製品すべてに修正版が出ています。</li>
+  <li><strong>修正版はある？</strong> はい。2026/11/25 時点で、Ruby 本体・Docker Hub・主要 Linux ディストリ・クラウド（AWS/Heroku/Render）・主要製品すべてに修正版が出ています。</li>
   <li><strong>今やるべきことは？</strong> Veria Labs の RCE PoC 公開予定（11/25 以降）に先立ち、インターネット公開中のサービスから優先して更新と稼働確認を完了してください。</li>
 </ul>
 </section>
@@ -78,11 +78,11 @@ redirect_from:
 <h2 id="scope">2. 影響範囲・修正状況</h2>
 <figure class="fig">
 <svg viewBox="0 0 740 264" role="img" aria-label="修正状況の全体像"><text x="16" y="14" font-size="11" font-weight="700" class="mut">区分</text><text x="205" y="14" font-size="11" font-weight="700" class="mut">範囲・状況</text><text x="460" y="14" font-size="11" font-weight="700" class="mut">修正版・対応</text><rect class="box" x="0" y="24" width="740" height="38" rx="6"/><rect x="0" y="24" width="6" height="38" rx="3" fill="var(--crit)"/><text x="16" y="48" font-size="12.5" font-weight="700" fill="currentColor">Ruby 3.2 以下 (EOL)</text><text x="205" y="48" font-size="11.5" fill="currentColor">2.4.0 以降の全版</text><text x="460" y="48" font-size="11.5" font-weight="700" fill="currentColor">3.3 / 3.4 / 4.0 へ移行</text><rect class="box" x="0" y="70" width="740" height="38" rx="6"/><rect x="0" y="70" width="6" height="38" rx="3" fill="var(--low)"/><text x="16" y="94" font-size="12.5" font-weight="700" fill="currentColor">Ruby 3.3 / 3.4 / 4.0</text><text x="205" y="94" font-size="11.5" fill="currentColor">3.3.13 / 3.4.12 / 4.0.9 まで</text><text x="460" y="94" font-size="11.5" font-weight="700" fill="currentColor">3.3.14 / 3.4.13 / 4.0.10 (修正済)</text><rect class="box" x="0" y="116" width="740" height="38" rx="6"/><rect x="0" y="116" width="6" height="38" rx="3" fill="var(--low)"/><text x="16" y="140" font-size="12.5" font-weight="700" fill="currentColor">セルフホスト製品</text><text x="205" y="140" font-size="11.5" fill="currentColor">GitLab, GHES, Mastodon等</text><text x="460" y="140" font-size="11.5" font-weight="700" fill="currentColor">修正版公開済 (11/19〜22)</text><rect class="box" x="0" y="162" width="740" height="38" rx="6"/><rect x="0" y="162" width="6" height="38" rx="3" fill="var(--low)"/><text x="16" y="186" font-size="12.5" font-weight="700" fill="currentColor">Docker・Linux</text><text x="205" y="186" font-size="11.5" fill="currentColor">Hub, Debian, Ubuntu, RHEL等</text><text x="460" y="186" font-size="11.5" font-weight="700" fill="currentColor">イメージ・パッケージ公開済</text><rect class="box" x="0" y="208" width="740" height="38" rx="6"/><rect x="0" y="208" width="6" height="38" rx="3" fill="var(--med)"/><text x="16" y="232" font-size="12.5" font-weight="700" fill="currentColor">Cloud / PaaS</text><text x="205" y="232" font-size="11.5" fill="currentColor">Heroku, Render, AWS EB/Lambda</text><text x="460" y="232" font-size="11.5" font-weight="700" fill="currentColor">EB/PaaS 済・ZIP 〜12/1</text></svg>
-<figcaption>2026-11-25 時点の修正状況概要。Ruby 3.3 はレガシーメンテナンス期間（EOL 2027年3月末）へ移行しました。</figcaption>
+<figcaption>2026/11/25 時点の修正状況概要。Ruby 3.3 はレガシーメンテナンス期間（EOL 2027年3月末）へ移行しました。</figcaption>
 </figure>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>区分</th><th>影響範囲</th><th>修正版・備考（2026-11-25 時点）</th></tr></thead>
+  <thead><tr><th>区分</th><th>影響範囲</th><th>修正版・備考（2026/11/25 時点）</th></tr></thead>
   <tbody>
     <tr><td>Ruby 本体</td><td><code>2.4.0</code>〜<code>3.3.13</code>、<code>3.4.0</code>〜<code>3.4.12</code>、<code>4.0.0</code>〜<code>4.0.9</code></td><td><strong><code>3.3.14</code> / <code>3.4.13</code> / <code>4.0.10</code></strong>（3.2 以下は EOL）。</td></tr>
     <tr><td>Rails / Sinatra</td><td><code>Rack::MethodOverride</code> により既定で影響</td><td>Ruby 更新が必須。Rails は防御 PR <code>#59872</code> をマージ済み（gem 未公開）。Rack <code>3.2.9</code>（11/20）は別件の修正。</td></tr>
@@ -90,7 +90,7 @@ redirect_from:
     <tr><td>他セルフホスト製品</td><td>Mastodon、OpenProject、Discourse、Chatwoot 旧版</td><td>Mastodon <strong><code>4.7.6 / 4.6.12 / 4.5.22 / 4.4.29</code></strong>、OpenProject <strong><code>17.9.8 / 17.8.3</code></strong>、Chatwoot <strong><code>4.20.1</code></strong>、Discourse base <strong><code>2.0.20261119-0203</code></strong>（CLI 再ビルド必須）。</td></tr>
     <tr><td>Docker・ツール</td><td>11/19 以前の公式イメージ・ランナー</td><td>Docker Hub <code>ruby:3.3.14 / 3.4.13 / 4.0.10</code>、<code>ruby-build v20261119</code>、<code>ruby/setup-ruby</code> 対応済み。</td></tr>
     <tr><td>Linux ディストリ</td><td>Debian、Ubuntu、RHEL、Alpine、Amazon Linux</td><td>Debian <code>DSA-6644-1</code> / <code>DLA-4926-1</code>、Ubuntu <code>USN-9176-1</code>、RHEL 8/9/10 <code>RHSA</code>、Alpine <code>3.21–3.23</code>、AL2023 <code>ALAS2023-2026-3509..3511</code>（AL2 Extras・Debian <code>sid</code> は未修正）。</td></tr>
-    <tr><td>Cloud / PaaS</td><td>Heroku、Render、AWS EB・Lambda</td><td>Heroku・Render 既定 <code>3.4.13</code>、AWS EB <code>4.15.4</code>。Lambda コンテナは再ビルド必要、マネージド ZIP は <code>2026-12-01</code> までに適用完了。</td></tr>
+    <tr><td>Cloud / PaaS</td><td>Heroku、Render、AWS EB・Lambda</td><td>Heroku・Render 既定 <code>3.4.13</code>、AWS EB <code>4.15.4</code>。Lambda コンテナは再ビルド必要、マネージド ZIP は <code>2026/12/01</code> までに適用完了。</td></tr>
   </tbody>
 </table>
 </div>
@@ -193,7 +193,7 @@ if ($http_content_type ~* "charset\s*=\s*(iso-8859-|windows-125)") {
 <h2 id="confidence">5. 悪用状況・注意点</h2>
 <ul>
   <li><strong>実環境での悪用：</strong> 未確認（Cloudflare・watchTowr・CrowdSec・Aikido）。CISA KEV にも未掲載です。</li>
-  <li><strong>PoC の状況（2026-11-25）：</strong> 最小クラッシュ再現手順（<code>durendal.sh</code>）は公開済みですが、RCE エクスプロイトは未公開。GHES が 11/22 に修正されたため、Veria Labs の Rails RCE PoC は 2026-11-25 以降の公開が迫っています。</li>
+  <li><strong>PoC の状況（2026/11/25）：</strong> 最小クラッシュ再現手順（<code>durendal.sh</code>）は公開済みですが、RCE エクスプロイトは未公開。GHES が 11/22 に修正されたため、Veria Labs の Rails RCE PoC は 2026/11/25 以降の公開が迫っています。</li>
   <li><strong>情報反映のタイムラグ：</strong> GitHub Advisory と <code>ruby-lang.org</code> にはまだ <code>CVE-2026-132825</code> が反映されておらず、同時修正された他 6 件も CVE 未付与です。JVN / JPCERT/CC / IPA は未公表（JVNDB は障害メンテナンス中、窓の杜は 11/24 に GitLab 緊急パッチを報道）。</li>
   <li><strong>混同注意：</strong> <code>CVE-2026-66066</code>（Rails Active Storage）、<code>CVE-2026-97229</code>（GitLab CI/CD）、Rack <code>3.2.9</code>（11/20）はいずれも別の問題です。</li>
 </ul>

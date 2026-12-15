@@ -9,11 +9,11 @@ permalink: /ja/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/
 ---
 <div class="report-header">
   <h1>Laravel Framework GHSA-8h64-cpq2-9h2g - TransformsRequest の JSON 処理による DoS</h1>
-  <p class="sub">公開日：<strong>2026-11-23</strong>（CVE 未採番）· <strong>2026年11月27日</strong> 時点。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。重大度：<span class="badge high">高（High）</span>（CVSS v3.1 <strong>7.5</strong> · <code>AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code>）。</p>
+  <p class="sub">公開日：<strong>2026/11/23</strong>（CVE 未採番）· <strong>2026/11/27</strong> 時点。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。重大度：<span class="badge high">高（High）</span>（CVSS v3.1 <strong>7.5</strong> · <code>AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code>）。</p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>最初にお読みください：</strong><code>laravel/framework</code> を <strong><code>12.74.0+</code></strong> または <strong><code>13.38.0+</code></strong>（メモリ最適化まで含む <strong><code>13.39.0+</code></strong> を推奨）へ更新してください。<strong>Laravel 11.x はセキュリティサポート終了（EOL：2026-03-12）</strong>のため修正版は提供されません。本ページに攻撃コードは含みません。</p>
+  <p><strong>最初にお読みください：</strong><code>laravel/framework</code> を <strong><code>12.74.0+</code></strong> または <strong><code>13.38.0+</code></strong>（メモリ最適化まで含む <strong><code>13.39.0+</code></strong> を推奨）へ更新してください。<strong>Laravel 11.x はセキュリティサポート終了（EOL：2026/03/12）</strong>のため修正版は提供されません。本ページに攻撃コードは含みません。</p>
 </blockquote>
 
 <nav class="an-nav" aria-label="nav">
@@ -114,13 +114,13 @@ permalink: /ja/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/
   <rect x="0" y="66" width="6" height="36" rx="3" fill="var(--low)"/>
   <text x="16" y="89" font-size="12.5" font-weight="700" fill="currentColor">Laravel 12.x</text>
   <text x="170" y="89" font-size="12" fill="var(--crit)" font-weight="700">12.0.0〜12.73.x</text>
-  <text x="430" y="89" font-size="12" fill="var(--low)" font-weight="700">12.74.0+（2026-11-24 公開）</text>
+  <text x="430" y="89" font-size="12" fill="var(--low)" font-weight="700">12.74.0+（2026/11/24 公開）</text>
 
   <rect class="box" x="0" y="108" width="740" height="36" rx="6"/>
   <rect x="0" y="108" width="6" height="36" rx="3" fill="var(--crit)"/>
   <text x="16" y="131" font-size="12.5" font-weight="700" fill="currentColor">Laravel 11.x</text>
   <text x="170" y="131" font-size="12" fill="var(--crit)" font-weight="700">全バージョン（11.57.2 でも未修正確認）</text>
-  <text x="430" y="131" font-size="12" fill="var(--crit)" font-weight="700">EOL（2026-03-12）- 修正版なし</text>
+  <text x="430" y="131" font-size="12" fill="var(--crit)" font-weight="700">EOL（2026/03/12）- 修正版なし</text>
 
   <rect class="box" x="0" y="150" width="740" height="36" rx="6"/>
   <rect x="0" y="150" width="6" height="36" rx="3" fill="var(--crit)"/>
@@ -128,7 +128,7 @@ permalink: /ja/featured/vulnerabilities/laravel-ghsa-8h64-cpq2-9h2g/analysis/
   <text x="170" y="173" font-size="12" fill="var(--crit)" font-weight="700">全バージョン</text>
   <text x="430" y="173" font-size="12" fill="var(--crit)" font-weight="700">EOL - 修正版なし</text>
 </svg>
-<figcaption><code>laravel/framework</code> リポジトリのタグ・コミット直接照合結果（2026-11-27 時点）。</figcaption>
+<figcaption><code>laravel/framework</code> リポジトリのタグ・コミット直接照合結果（2026/11/27 時点）。</figcaption>
 </figure>
 </section>
 
@@ -214,7 +214,7 @@ composer audit</code></pre>
 composer show laravel/framework | grep versions
 composer audit</code></pre>
   </li>
-  <li><strong>Laravel 11.x 以前を稼働中の場合：</strong>11.x はセキュリティサポート終了済み（<code>2026-03-12</code>）で公式パッチは提供されません。<code>12.74.0+</code> または <code>13.39.0+</code> への移行計画を立てつつ、移行完了までは方法 2 の防御策を適用してください。</li>
+  <li><strong>Laravel 11.x 以前を稼働中の場合：</strong>11.x はセキュリティサポート終了済み（<code>2026/03/12</code>）で公式パッチは提供されません。<code>12.74.0+</code> または <code>13.39.0+</code> への移行計画を立てつつ、移行完了までは方法 2 の防御策を適用してください。</li>
   <li><strong><code>$maxKeyBytes</code> の調整（必要な場合）：</strong>更新後、<code>TransformsRequest</code> のサブクラスで <code>protected $maxKeyBytes</code> をオーバーライドし、小規模 API では上限をさらに引き下げる（例：2 MB）ことも可能です。</li>
   <li><strong>デプロイ・キャッシュ削除・ワーカー再起動：</strong>
     <pre><code class="language-bash">php artisan optimize:clear

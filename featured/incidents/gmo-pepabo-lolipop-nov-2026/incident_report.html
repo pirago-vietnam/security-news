@@ -1,22 +1,22 @@
 ---
 layout: default
 title: "GMO Pepabo / Lolipop! (11/2026) - Xâm nhập nền tảng phân tích dữ liệu, lộ 516.564 hồ sơ & 118.100 mật khẩu plaintext"
-description: "Báo cáo sự cố GMO Pepabo công bố ngày 27-11-2026 (phát hiện 24-11): kẻ tấn công xâm nhập hệ thống nội bộ và trích xuất 516.564 hồ sơ khách hàng Lolipop! cùng 118.100 mật khẩu lưu dạng plaintext qua nền tảng phân tích dữ liệu."
+description: "Báo cáo sự cố GMO Pepabo công bố ngày 27/11/2026 (phát hiện 24/11): kẻ tấn công xâm nhập hệ thống nội bộ và trích xuất 516.564 hồ sơ khách hàng Lolipop! cùng 118.100 mật khẩu lưu dạng plaintext qua nền tảng phân tích dữ liệu."
 image: "/featured/incidents/gmo-pepabo-lolipop-nov-2026/gmo-pepabo-lolipop-nov-2026-og.png"
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>GMO Pepabo / Lolipop! (11/2026) - Xâm nhập nền tảng phân tích dữ liệu, lộ 516.564 hồ sơ &amp; 118.100 mật khẩu plaintext</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>2026-11-27</strong> (phát hiện <strong>2026-11-24</strong>) · Cập nhật đến <strong>2026-12-02</strong> · Nguồn: GMO Pepabo, ITmedia, Impress Watch · Trạng thái: <strong>Đã chặn đường xâm nhập &amp; cưỡng chế reset 118.100 mật khẩu</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">Xảy ra / Công bố: <strong>27/11/2026</strong> (phát hiện <strong>24/11/2026</strong>) · Cập nhật đến <strong>02/12/2026</strong> · Nguồn: GMO Pepabo, ITmedia, Impress Watch · Trạng thái: <strong>Đã chặn đường xâm nhập &amp; cưỡng chế reset 118.100 mật khẩu</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>27-11-2026</strong>, <strong>GMO Pepabo</strong> (nhà cung cấp dịch vụ web hosting phổ biến tại Nhật Bản) thông báo hệ thống nội bộ bị xâm nhập, làm rò rỉ dữ liệu khách hàng của chuỗi dịch vụ <strong>Lolipop!</strong></p>
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>27/11/2026</strong>, <strong>GMO Pepabo</strong> (nhà cung cấp dịch vụ web hosting phổ biến tại Nhật Bản) thông báo hệ thống nội bộ bị xâm nhập, làm rò rỉ dữ liệu khách hàng của chuỗi dịch vụ <strong>Lolipop!</strong></p>
   <ul>
     <li><strong>Chuyện gì xảy ra:</strong> Kẻ tấn công xâm nhập vào hệ thống nội bộ của GMO Pepabo và rút dữ liệu khách hàng ra ngoài thông qua <strong>nền tảng phân tích dữ liệu (data analysis platform)</strong> nội bộ.</li>
     <li><strong>Quy mô &amp; Điểm nghiêm trọng:</strong> Tổng cộng <strong>516.564 hồ sơ khách hàng</strong> (gồm cả người đã hủy dịch vụ do dữ liệu chưa được xóa đồng bộ) và đặc biệt là <strong>118.100 mật khẩu lưu ở dạng văn bản thuần (plaintext)</strong> không mã hóa (Basic Auth, FTP/WebDAV, mật khẩu ban đầu).</li>
     <li><strong>Dữ liệu an toàn:</strong> Thẻ tín dụng và tài khoản ngân hàng <strong>không</strong> bị ảnh hưởng. Mật khẩu FTP/WebDAV hoặc trang quản trị do người dùng tự đổi sau khi đăng ký cũng không nằm trong danh sách lộ.</li>
-    <li><strong>Cần làm gì?</strong> Nếu dự án/khách hàng dùng <strong>Lolipop! Rental Server</strong> hoặc <strong>Muumuu Domain</strong>, kiểm tra email thông báo từ GMO Pepabo, cập nhật lại thông tin Basic Auth / FTP / WebDAV (đã bị cưỡng chế reset từ 25-11) và đổi mật khẩu nếu có dùng chung.</li>
+    <li><strong>Cần làm gì?</strong> Nếu dự án/khách hàng dùng <strong>Lolipop! Rental Server</strong> hoặc <strong>Muumuu Domain</strong>, kiểm tra email thông báo từ GMO Pepabo, cập nhật lại thông tin Basic Auth / FTP / WebDAV (đã bị cưỡng chế reset từ 25/11) và đổi mật khẩu nếu có dùng chung.</li>
   </ul>
 </blockquote>
 
@@ -130,9 +130,9 @@ category: "Sự cố an ninh"
 <table>
   <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
   <tbody>
-    <tr><td><strong>24-11-2026</strong></td><td>Phát hiện truy cập trái phép vào hệ thống nội bộ; chặn ngay đường xâm nhập và vô hiệu hóa các token liên quan.</td></tr>
-    <tr><td><strong>25-11-2026</strong></td><td>Hoàn tất cưỡng chế reset toàn bộ 118.100 mật khẩu bị ảnh hưởng (khóa đăng nhập bằng mật khẩu cũ) và báo cáo lên Bộ Nội vụ &amp; Truyền thông Nhật Bản (MIC).</td></tr>
-    <tr><td><strong>27-11-2026</strong></td><td>Công bố sự cố công khai và gửi email thông báo tới khách hàng bị ảnh hưởng.</td></tr>
+    <tr><td><strong>24/11/2026</strong></td><td>Phát hiện truy cập trái phép vào hệ thống nội bộ; chặn ngay đường xâm nhập và vô hiệu hóa các token liên quan.</td></tr>
+    <tr><td><strong>25/11/2026</strong></td><td>Hoàn tất cưỡng chế reset toàn bộ 118.100 mật khẩu bị ảnh hưởng (khóa đăng nhập bằng mật khẩu cũ) và báo cáo lên Bộ Nội vụ &amp; Truyền thông Nhật Bản (MIC).</td></tr>
+    <tr><td><strong>27/11/2026</strong></td><td>Công bố sự cố công khai và gửi email thông báo tới khách hàng bị ảnh hưởng.</td></tr>
   </tbody>
 </table>
 </div>
@@ -150,7 +150,7 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="sources">5. Nguồn tham khảo</h2>
 <ul>
-  <li>GMO Pepabo, Inc. - Thông cáo về sự cố truy cập trái phép chuỗi dịch vụ Lolipop! (27-11-2026): <a href="https://pepabo.com/" target="_blank" rel="noopener noreferrer">GMO Pepabo</a> / <a href="https://lolipop.jp/" target="_blank" rel="noopener noreferrer">Lolipop!</a></li>
-  <li>ITmedia Security / Impress Watch - Phân tích chi tiết 516.564 hồ sơ và 118.100 mật khẩu plaintext (27-11-2026)</li>
+  <li>GMO Pepabo, Inc. - Thông cáo về sự cố truy cập trái phép chuỗi dịch vụ Lolipop! (27/11/2026): <a href="https://pepabo.com/" target="_blank" rel="noopener noreferrer">GMO Pepabo</a> / <a href="https://lolipop.jp/" target="_blank" rel="noopener noreferrer">Lolipop!</a></li>
+  <li>ITmedia Security / Impress Watch - Phân tích chi tiết 516.564 hồ sơ và 118.100 mật khẩu plaintext (27/11/2026)</li>
 </ul>
 </section>

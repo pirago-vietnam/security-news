@@ -1,17 +1,17 @@
 ---
 layout: default
 title: "easyDNS (11/2026) - Xâm nhập hệ thống giám sát, lộ ~100K user, ~600 AWS key khách hàng & 28.941 hash easyMail"
-description: "Công bố 27-11-2026: Nhà cung cấp DNS easyDNS bị xâm nhập hệ thống giám sát nội bộ từ 25-11, làm lộ ~100K user, ~600 AWS key BYOK của easyRoute53 (đã bị lạm dụng) và 28.941 hash SHA-256 không salt của easyMail."
+description: "Công bố 27/11/2026: Nhà cung cấp DNS easyDNS bị xâm nhập hệ thống giám sát nội bộ từ 25/11, làm lộ ~100K user, ~600 AWS key BYOK của easyRoute53 (đã bị lạm dụng) và 28.941 hash SHA-256 không salt của easyMail."
 image: "/featured/incidents/easydns-nov-2026/easydns-nov-2026-og.png"
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>easyDNS - Xâm nhập hệ thống giám sát, lộ ~600 AWS key khách hàng &amp; 100K user</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>2026-11-27</strong> (xâm nhập <strong>11-25</strong>, phát hiện <strong>11-26</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: easyDNS (Mark E. Jeftovic), BleepingComputer, SecurityWeek · Trạng thái: <strong>Đã ngắt easyRoute53; cưỡng chế reset mật khẩu control panel</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">Xảy ra / Công bố: <strong>27/11/2026</strong> (xâm nhập <strong>25/11</strong>, phát hiện <strong>26/11</strong>) · Cập nhật đến <strong>03/12/2026</strong> · Nguồn: easyDNS (Mark E. Jeftovic), BleepingComputer, SecurityWeek · Trạng thái: <strong>Đã ngắt easyRoute53; cưỡng chế reset mật khẩu control panel</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>27-11-2026</strong>, CEO <strong>Mark E. Jeftovic</strong> của <strong>easyDNS Technologies</strong> công bố vụ xâm nhập nghiêm trọng xảy ra từ 25-11 làm lộ dữ liệu khách hàng và hàng trăm AWS key.</p>
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>27/11/2026</strong>, CEO <strong>Mark E. Jeftovic</strong> của <strong>easyDNS Technologies</strong> công bố vụ xâm nhập nghiêm trọng xảy ra từ 25/11 làm lộ dữ liệu khách hàng và hàng trăm AWS key.</p>
   <ul>
     <li><strong>Nguyên nhân:</strong> Kẻ tấn công chiếm quyền một <strong>hệ thống giám sát nội bộ</strong> có tính năng thực thi lệnh trên nhiều máy chủ easyDNS, từ đó sao chép bảng DB và truy cập API credential.</li>
     <li><strong>Thiệt hại AWS &amp; User:</strong> <strong>~100.000 user</strong> (tên, địa chỉ, email, SĐT, 4 số cuối thẻ Stripe/PayPal - không lộ số thẻ đầy đủ); <strong>~600 AWS key khách hàng (BYOK)</strong> + 150 sub-key cho dịch vụ <code>easyRoute53</code> (khoảng 550 khách hàng đã bị lạm dụng key thực tế).</li>
@@ -103,9 +103,9 @@ category: "Sự cố an ninh"
 <table>
   <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
   <tbody>
-    <tr><td><strong>2026-11-25</strong></td><td>Kẻ tấn công bắt đầu xâm nhập hệ thống giám sát nội bộ easyDNS.</td></tr>
-    <tr><td><strong>2026-11-26 (Sáng)</strong></td><td>Khách hàng báo cáo AWS key bị dùng trái phép; easyDNS phát hiện đăng nhập AWS lạ và cảnh báo ~550 khách hàng BYOK.</td></tr>
-    <tr><td><strong>2026-11-27</strong></td><td>CEO Mark E. Jeftovic công bố chính thức; ngắt easyRoute53 và ép reset mật khẩu.</td></tr>
+    <tr><td><strong>25/11/2026</strong></td><td>Kẻ tấn công bắt đầu xâm nhập hệ thống giám sát nội bộ easyDNS.</td></tr>
+    <tr><td><strong>26/11/2026 (Sáng)</strong></td><td>Khách hàng báo cáo AWS key bị dùng trái phép; easyDNS phát hiện đăng nhập AWS lạ và cảnh báo ~550 khách hàng BYOK.</td></tr>
+    <tr><td><strong>27/11/2026</strong></td><td>CEO Mark E. Jeftovic công bố chính thức; ngắt easyRoute53 và ép reset mật khẩu.</td></tr>
   </tbody>
 </table>
 </div>
@@ -114,7 +114,7 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="recommendations">4. Khuyến nghị</h2>
 <ol>
-  <li><strong>Xoay vòng ngay mọi AWS Access Key từng cấp cho easyDNS/bên thứ ba:</strong> Kiểm tra CloudTrail để phát hiện IAM user/role hoặc EC2/crypto-mining lạ được tạo từ 25-11.</li>
+  <li><strong>Xoay vòng ngay mọi AWS Access Key từng cấp cho easyDNS/bên thứ ba:</strong> Kiểm tra CloudTrail để phát hiện IAM user/role hoặc EC2/crypto-mining lạ được tạo từ 25/11.</li>
   <li><strong>Chuyển từ BYOK Key tĩnh sang IAM Cross-Account Role:</strong> Tuyệt đối không lưu secret key tĩnh của khách hàng trong DB.</li>
   <li><strong>Đổi mật khẩu easyMail:</strong> Hash SHA-256 không salt dễ bị bẻ khóa nhanh chóng.</li>
 </ol>
@@ -123,8 +123,8 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="sources">5. Nguồn tham khảo</h2>
 <ul>
-  <li><a href="https://easydns.com/blog/2026/11/27/easydns-data-breach/" target="_blank" rel="noopener noreferrer">Thông báo chính thức của easyDNS về sự cố dữ liệu (27-11-2026)</a></li>
-  <li><a href="https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/" target="_blank" rel="noopener noreferrer">easyDNS - khuyến cáo chính thức về xoay vòng khóa AWS (26-11-2026)</a></li>
+  <li><a href="https://easydns.com/blog/2026/11/27/easydns-data-breach/" target="_blank" rel="noopener noreferrer">Thông báo chính thức của easyDNS về sự cố dữ liệu (27/11/2026)</a></li>
+  <li><a href="https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/" target="_blank" rel="noopener noreferrer">easyDNS - khuyến cáo chính thức về xoay vòng khóa AWS (26/11/2026)</a></li>
   <li><a href="https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/" target="_blank" rel="noopener noreferrer">BleepingComputer - dữ liệu khách hàng và khóa AWS liên quan đến sự cố easyDNS</a></li>
 </ul>
 </section>

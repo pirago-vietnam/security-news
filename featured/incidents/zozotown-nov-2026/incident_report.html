@@ -1,17 +1,17 @@
 ---
 layout: default
 title: "ZOZOTOWN / WEAR by ZOZO (11/2026) - Xâm nhập từ môi trường dev sang production, nguy cơ lộ ~5,94 triệu hồ sơ"
-description: "Báo cáo sự cố an ninh ZOZOTOWN công bố ngày 27-11-2026 (xảy ra 21-10): kẻ tấn công khai thác lỗ hổng môi trường dev, lấy credential trang quản trị dev để xâm nhập production cloud & DB on-prem; ảnh hưởng tối đa ~5,94 triệu người dùng."
+description: "Báo cáo sự cố an ninh ZOZOTOWN công bố ngày 27/11/2026 (xảy ra 21/10): kẻ tấn công khai thác lỗ hổng môi trường dev, lấy credential trang quản trị dev để xâm nhập production cloud & DB on-prem; ảnh hưởng tối đa ~5,94 triệu người dùng."
 image: "/featured/incidents/zozotown-nov-2026/zozotown-nov-2026-og.png"
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>ZOZOTOWN / WEAR by ZOZO (11/2026) - Xâm nhập từ môi trường dev sang production, nguy cơ lộ ~5,94 triệu hồ sơ</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>2026-11-27</strong> (xảy ra <strong>2026-10-21</strong>) · Cập nhật đến <strong>2026-12-02</strong> · Nguồn: ZOZO, Inc., ITmedia, Impress Watch · Trạng thái: <strong>Đang điều tra &amp; thông báo khách hàng</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">Xảy ra / Công bố: <strong>27/11/2026</strong> (xảy ra <strong>21/10/2026</strong>) · Cập nhật đến <strong>02/12/2026</strong> · Nguồn: ZOZO, Inc., ITmedia, Impress Watch · Trạng thái: <strong>Đang điều tra &amp; thông báo khách hàng</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>27-11-2026</strong>, tập đoàn <strong>ZOZO</strong> (Nhật Bản) công bố sự cố xâm nhập nội bộ vào hệ thống <strong>ZOZOTOWN</strong> và <strong>WEAR by ZOZO</strong> (<em>riêng biệt với vụ rò rỉ qua bên thứ ba PLAID KARTE công bố ngày 20-11</em>).</p>
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>27/11/2026</strong>, tập đoàn <strong>ZOZO</strong> (Nhật Bản) công bố sự cố xâm nhập nội bộ vào hệ thống <strong>ZOZOTOWN</strong> và <strong>WEAR by ZOZO</strong> (<em>riêng biệt với vụ rò rỉ qua bên thứ ba PLAID KARTE công bố ngày 20/11</em>).</p>
   <ul>
     <li><strong>Chuyện gì xảy ra:</strong> Kẻ tấn công khai thác lỗ hổng trong <strong>môi trường phát triển (dev)</strong>, sau đó lấy thông tin đăng nhập từ trang quản trị của môi trường dev để nhảy sang xâm nhập một phần <strong>môi trường vận hành thật (production)</strong> trên cloud và máy chủ DB nội bộ.</li>
     <li><strong>Quy mô ảnh hưởng:</strong> Nguy cơ rò rỉ dữ liệu lịch sử của tối đa <strong>~5,94 triệu người dùng</strong> (gồm cả tài khoản đã hủy) lưu trong môi trường dev, tối đa <strong>~456.000 ảnh thiệp quà tặng</strong> trên cloud production, <strong>1 người dùng</strong> xác nhận bị lộ thông tin trên DB production và tối đa <strong>2.020 người</strong> trên môi trường kiểm thử WEAR.</li>
@@ -49,7 +49,7 @@ category: "Sự cố an ninh"
 
 <section class="an-sec">
 <h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
-<p>Theo thông cáo ngày 27-11-2026 của Công ty Cổ phần ZOZO, cuộc tấn công diễn ra vào ngày 21-10-2026 nhằm vào hạ tầng nội bộ của ZOZOTOWN và WEAR by ZOZO (không liên quan đến sự cố nhà cung cấp PLAID KARTE trước đó).</p>
+<p>Theo thông cáo ngày 27/11/2026 của Công ty Cổ phần ZOZO, cuộc tấn công diễn ra vào ngày 21/10/2026 nhằm vào hạ tầng nội bộ của ZOZOTOWN và WEAR by ZOZO (không liên quan đến sự cố nhà cung cấp PLAID KARTE trước đó).</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Môi trường</th><th>Quy mô</th><th>Dữ liệu bị ảnh hưởng / Lưu ý</th></tr></thead>
@@ -131,9 +131,9 @@ category: "Sự cố an ninh"
 <table>
   <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
   <tbody>
-    <tr><td><strong>21-10-2026</strong></td><td>Xảy ra truy cập trái phép vào môi trường phát triển ZOZOTOWN và từ đó xâm nhập một phần môi trường production.</td></tr>
-    <tr><td><strong>20-11-2026</strong></td><td>ZOZO công bố sự cố riêng biệt liên quan đến dịch vụ bên thứ ba PLAID KARTE (không liên quan vụ tấn công hệ thống nội bộ).</td></tr>
-    <tr><td><strong>27-11-2026</strong></td><td>ZOZO chính thức công bố vụ xâm nhập hệ thống nội bộ (~5,94M hồ sơ dev, ~456K ảnh quà tặng prod, 1 hồ sơ DB prod, 2.020 hồ sơ WEAR) và tiến hành thông báo khách hàng.</td></tr>
+    <tr><td><strong>21/10/2026</strong></td><td>Xảy ra truy cập trái phép vào môi trường phát triển ZOZOTOWN và từ đó xâm nhập một phần môi trường production.</td></tr>
+    <tr><td><strong>20/11/2026</strong></td><td>ZOZO công bố sự cố riêng biệt liên quan đến dịch vụ bên thứ ba PLAID KARTE (không liên quan vụ tấn công hệ thống nội bộ).</td></tr>
+    <tr><td><strong>27/11/2026</strong></td><td>ZOZO chính thức công bố vụ xâm nhập hệ thống nội bộ (~5,94M hồ sơ dev, ~456K ảnh quà tặng prod, 1 hồ sơ DB prod, 2.020 hồ sơ WEAR) và tiến hành thông báo khách hàng.</td></tr>
   </tbody>
 </table>
 </div>
@@ -151,7 +151,7 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="sources">5. Nguồn tham khảo</h2>
 <ul>
-  <li>ZOZO, Inc. - Thông cáo chính thức về sự cố truy cập trái phép ZOZOTOWN (27-11-2026): <a href="https://corp.zozo.com/" target="_blank" rel="noopener noreferrer">ZOZO Corporate</a> / <a href="https://zozo.jp/" target="_blank" rel="noopener noreferrer">ZOZOTOWN</a></li>
-  <li>ITmedia Security / Impress Watch - Tổng hợp phạm vi ~5,94 triệu bản ghi và cơ chế xâm nhập từ môi trường dev (27-11-2026)</li>
+  <li>ZOZO, Inc. - Thông cáo chính thức về sự cố truy cập trái phép ZOZOTOWN (27/11/2026): <a href="https://corp.zozo.com/" target="_blank" rel="noopener noreferrer">ZOZO Corporate</a> / <a href="https://zozo.jp/" target="_blank" rel="noopener noreferrer">ZOZOTOWN</a></li>
+  <li>ITmedia Security / Impress Watch - Tổng hợp phạm vi ~5,94 triệu bản ghi và cơ chế xâm nhập từ môi trường dev (27/11/2026)</li>
 </ul>
 </section>

@@ -1,15 +1,15 @@
 ---
 layout: default
-title: "PHP bản vá bảo mật CRITICAL 19-11-2026: 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 vá 17 CVE (gồm CVE-2026-115560)"
-description: "PHP đã phát hành 8.5.13, 8.4.28, 8.3.37, 8.2.36 và 8.6.0 GA ngày 19-11-2026. Đợt vá sửa 17 lỗ hổng, 7 lỗi CVSS 9.2 (RCE/UAF), gồm CVE-2026-115560 (session upload progress). Danh sách CVE, phạm vi và việc cần làm."
+title: "PHP bản vá bảo mật CRITICAL 19/11/2026: 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 vá 17 CVE (gồm CVE-2026-115560)"
+description: "PHP đã phát hành 8.5.13, 8.4.28, 8.3.37, 8.2.36 và 8.6.0 GA ngày 19/11/2026. Đợt vá sửa 17 lỗ hổng, 7 lỗi CVSS 9.2 (RCE/UAF), gồm CVE-2026-115560 (session upload progress). Danh sách CVE, phạm vi và việc cần làm."
 image: "/featured/vulnerabilities/php-security-release-2026-11-19/php-release-og.png"
 category: "Phân tích lỗ hổng"
 redirect_from:
   - /featured/php-security-release-2026-11-19/advisory/
 ---
 <div class="report-header">
-  <h1>PHP bản vá bảo mật CRITICAL 19-11-2026: 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 vá 17 CVE</h1>
-  <p class="sub">Công bố: <strong>2026-11-19</strong> · Cập nhật <strong>2026-11-19 22:30 ICT (UTC+7)</strong>: PHP đã <strong>phát hành</strong> (GitHub advisory đăng 14:05–14:08 UTC). Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span>, CVSS 4.0 cao nhất <strong>9.2</strong>.</p>
+  <h1>PHP bản vá bảo mật CRITICAL 19/11/2026: 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 vá 17 CVE</h1>
+  <p class="sub">Công bố: <strong>19/11/2026</strong> · Cập nhật <strong>19/11/2026 22:30 ICT (UTC+7)</strong>: PHP đã <strong>phát hành</strong> (GitHub advisory đăng 14:05–14:08 UTC). Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span>, CVSS 4.0 cao nhất <strong>9.2</strong>.</p>
 </div>
 
 <blockquote class="callout">
@@ -40,8 +40,8 @@ redirect_from:
 <ul>
   <li><strong>Phiên bản:</strong> PHP <code>8.5.13</code>, <code>8.4.28</code>, <code>8.3.37</code>, <code>8.2.36</code> (bản bảo mật) và <code>8.6.0</code> (GA, phát hành cùng ngày), theo PHP.net archive. Tag tương ứng đã có trên GitHub.</li>
   <li><strong>Quy mô:</strong> 17 GHSA, trong đó <strong>7 lỗi CVSS 9.2 (Critical)</strong>: 4 lỗi UAF/bộ nhớ ở engine, ext/date, ext/session; 2 lỗi deserialization/RCE ở ext/session; 1 lỗi request smuggling ở PHP-FPM. 4 lỗi High, 6 lỗi Moderate. PHP.net lưu ý các lỗi CRITICAL <strong>cần cấu hình không mặc định hoặc thiết lập ít gặp</strong>.</li>
-  <li><strong>CVE-2026-115560</strong> là mục PHP đã hứa công bố đầy đủ ở bản này (advisory 23-10). cve.org: CNA PHP Group, CVSS 4.0 <strong>9.2</strong>, CWE-20 / CWE-502. Bản October (8.5.12…) <strong>không</strong> sửa lỗi này.</li>
-  <li><strong>Cảnh báo từ IPA (19-11-2026):</strong> Trước giờ phát hành (23:00–23:30 JST), IPA ra thông báo chuẩn bị sớm; tại thời điểm đăng chưa ghi nhận tấn công khai thác thực tế. IPA lưu ý khác với đợt <a href="{{ '/featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/' | relative_url }}">PHP2Shell</a> tháng 10 (CVE-2026-109618 / 109619), đợt này nhắm vào cấu hình không mặc định/ít gặp, nhưng cảnh báo kẻ tấn công có thể khai thác trong thời gian rất ngắn sau khi bản vá công bố và thực tế vẫn còn nhiều hệ thống dùng PHP hết hỗ trợ.</li>
+  <li><strong>CVE-2026-115560</strong> là mục PHP đã hứa công bố đầy đủ ở bản này (advisory 23/10). cve.org: CNA PHP Group, CVSS 4.0 <strong>9.2</strong>, CWE-20 / CWE-502. Bản October (8.5.12…) <strong>không</strong> sửa lỗi này.</li>
+  <li><strong>Cảnh báo từ IPA (19/11/2026):</strong> Trước giờ phát hành (23:00–23:30 JST), IPA ra thông báo chuẩn bị sớm; tại thời điểm đăng chưa ghi nhận tấn công khai thác thực tế. IPA lưu ý khác với đợt <a href="{{ '/featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/' | relative_url }}">PHP2Shell</a> tháng 10 (CVE-2026-109618 / 109619), đợt này nhắm vào cấu hình không mặc định/ít gặp, nhưng cảnh báo kẻ tấn công có thể khai thác trong thời gian rất ngắn sau khi bản vá công bố và thực tế vẫn còn nhiều hệ thống dùng PHP hết hỗ trợ.</li>
 </ul>
 <figure class="fig">
 <svg viewBox="0 0 740 106" role="img" aria-label="Chuỗi tấn công CVE-2026-115560"><defs><marker id="q1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker></defs><rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/><text x="83.5" y="50.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Upload multipart</text><text x="83.5" y="68.0" text-anchor="middle" font-size="11" class="mut">upload progress bật</text><line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#q1)"/><rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/><text x="274.5" y="50.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Ghi vào session</text><text x="274.5" y="68.0" text-anchor="middle" font-size="11" class="mut">php_binary/php_serialize</text><line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#q1)"/><rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--med);stroke-width:1.6"/><text x="465.5" y="50.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Đọc bằng handler php</text><text x="465.5" y="68.0" text-anchor="middle" font-size="11" class="mut">ini_set hoặc app khác</text><line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#q1)"/><rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--crit);stroke-width:1.6"/><text x="656.5" y="50.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">unserialize</text><text x="656.5" y="68.0" text-anchor="middle" font-size="11" class="mut">→ RCE (cần gadget)</text></svg>
@@ -249,10 +249,10 @@ location = /status { allow 127.0.0.1; deny all; add_header Content-Security-Poli
 <section class="an-sec">
 <h2 id="sources">5. Nguồn tham khảo</h2>
 <ul>
-  <li><a href="https://www.php.net/archive/2026.php" target="_blank" rel="noopener noreferrer">PHP.net - Archive 2026</a> (18-11 thông báo trước; 19-11 phát hành 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 / 8.6.0)</li>
+  <li><a href="https://www.php.net/archive/2026.php" target="_blank" rel="noopener noreferrer">PHP.net - Archive 2026</a> (18/11 thông báo trước; 19/11 phát hành 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 / 8.6.0)</li>
   <li><a href="https://www.php.net/ChangeLog-8.php" target="_blank" rel="noopener noreferrer">PHP.net - ChangeLog 8</a></li>
   <li><a href="https://github.com/php/php-src/security/advisories" target="_blank" rel="noopener noreferrer">GitHub php/php-src - Security advisories</a>, ví dụ <a href="https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx" target="_blank" rel="noopener noreferrer">GHSA-658j-r8rw-q6mx</a> (CVE-2026-115560)</li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-115560" target="_blank" rel="noopener noreferrer">cve.org - CVE-2026-115560</a></li>
-  <li><a href="https://www.ipa.go.jp/security/security-alert/2026/pre-alert20261119.html" target="_blank" rel="noopener noreferrer">IPA - 【事前準備のお願い】PHPのセキュリティリリース公開予定について（11月）</a> (19-11-2026; cảnh báo sớm, lưu ý về sản phẩm/thiết bị nhúng PHP và rủi ro bị khai thác nhanh sau khi có bản vá)</li>
+  <li><a href="https://www.ipa.go.jp/security/security-alert/2026/pre-alert20261119.html" target="_blank" rel="noopener noreferrer">IPA - 【事前準備のお願い】PHPのセキュリティリリース公開予定について（11月）</a> (19/11/2026; cảnh báo sớm, lưu ý về sản phẩm/thiết bị nhúng PHP và rủi ro bị khai thác nhanh sau khi có bản vá)</li>
 </ul>
 </section>

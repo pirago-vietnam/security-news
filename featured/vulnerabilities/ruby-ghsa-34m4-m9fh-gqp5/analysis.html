@@ -9,7 +9,7 @@ redirect_from:
 ---
 <div class="report-header">
   <h1>Ruby "ruby2ßhell" (CVE-2026-132825 / GHSA-34m4-m9fh-gqp5) - Tổng quan qua sơ đồ</h1>
-  <p class="sub">Công bố: <strong>2026-11-18</strong> · Cập nhật đến <strong>2026-11-25</strong> · Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a> · Mức độ: <span class="badge crit">Critical</span> · CVSS v3.1: <strong>9.8</strong> (RH) / <strong>8.1</strong> (AL) / <strong>7.4</strong> (MITRE).</p>
+  <p class="sub">Công bố: <strong>18/11/2026</strong> · Cập nhật đến <strong>25/11/2026</strong> · Bản tin tháng: <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo tháng 11/2026</a> · Mức độ: <span class="badge crit">Critical</span> · CVSS v3.1: <strong>9.8</strong> (RH) / <strong>8.1</strong> (AL) / <strong>7.4</strong> (MITRE).</p>
 </div>
 
 <blockquote class="callout">
@@ -50,8 +50,8 @@ redirect_from:
 <ul>
   <li><strong>Chuyện gì xảy ra?</strong> Khi Ruby chuyển ký tự "ß" sang chữ hoa ("SS") trong một số bảng mã cũ, bộ đệm bị tính thiếu nên ghi tràn 1 byte sang vùng nhớ kế bên, có thể làm sập ứng dụng hoặc thực thi mã từ xa (RCE).</li>
   <li><strong>Ai bị ảnh hưởng?</strong> Hệ thống chạy Ruby 2.4.0–4.0.9 (gồm cả Rails, Sinatra classic và sản phẩm đóng gói sẵn Ruby như GitLab, GHES, Mastodon, Discourse).</li>
-  <li><strong>Đã vá được chưa?</strong> Có - Ruby, Docker Hub, các distro Linux, cloud (AWS/Heroku/Render) và hầu hết sản phẩm tự host lớn đều đã có bản vá tính đến 2026-11-25.</li>
-  <li><strong>Cần làm gì ngay?</strong> Ưu tiên nâng cấp các dịch vụ lộ internet trước khi Veria Labs công bố PoC RCE (dự kiến từ 2026-11-25 trở đi), sau đó kiểm tra lại phiên bản Ruby thực chạy.</li>
+  <li><strong>Đã vá được chưa?</strong> Có - Ruby, Docker Hub, các distro Linux, cloud (AWS/Heroku/Render) và hầu hết sản phẩm tự host lớn đều đã có bản vá tính đến 25/11/2026.</li>
+  <li><strong>Cần làm gì ngay?</strong> Ưu tiên nâng cấp các dịch vụ lộ internet trước khi Veria Labs công bố PoC RCE (dự kiến từ 25/11/2026 trở đi), sau đó kiểm tra lại phiên bản Ruby thực chạy.</li>
 </ul>
 </section>
 
@@ -76,11 +76,11 @@ redirect_from:
 <h2 id="scope">2. Phạm vi &amp; Trạng thái bản vá</h2>
 <figure class="fig">
 <svg viewBox="0 0 740 264" role="img" aria-label="Tổng quan trạng thái bản vá"><text x="16" y="14" font-size="11" font-weight="700" class="mut">Nhóm</text><text x="205" y="14" font-size="11" font-weight="700" class="mut">Phạm vi / Trạng thái</text><text x="460" y="14" font-size="11" font-weight="700" class="mut">Bản vá / Hành động</text><rect class="box" x="0" y="24" width="740" height="38" rx="6"/><rect x="0" y="24" width="6" height="38" rx="3" fill="var(--crit)"/><text x="16" y="48" font-size="12.5" font-weight="700" fill="currentColor">Ruby ≤ 3.2 (EOL)</text><text x="205" y="48" font-size="11.5" fill="currentColor">Từ 2.4.0 trở lên</text><text x="460" y="48" font-size="11.5" font-weight="700" fill="currentColor">Nâng lên 3.3 / 3.4 / 4.0</text><rect class="box" x="0" y="70" width="740" height="38" rx="6"/><rect x="0" y="70" width="6" height="38" rx="3" fill="var(--low)"/><text x="16" y="94" font-size="12.5" font-weight="700" fill="currentColor">Ruby 3.3 / 3.4 / 4.0</text><text x="205" y="94" font-size="11.5" fill="currentColor">≤ 3.3.13 / 3.4.12 / 4.0.9</text><text x="460" y="94" font-size="11.5" font-weight="700" fill="currentColor">3.3.14 / 3.4.13 / 4.0.10 (Đã vá)</text><rect class="box" x="0" y="116" width="740" height="38" rx="6"/><rect x="0" y="116" width="6" height="38" rx="3" fill="var(--low)"/><text x="16" y="140" font-size="12.5" font-weight="700" fill="currentColor">Sản phẩm tự host</text><text x="205" y="140" font-size="11.5" fill="currentColor">GitLab, GHES, Mastodon...</text><text x="460" y="140" font-size="11.5" font-weight="700" fill="currentColor">Đã có bản vá (19–22/11)</text><rect class="box" x="0" y="162" width="740" height="38" rx="6"/><rect x="0" y="162" width="6" height="38" rx="3" fill="var(--low)"/><text x="16" y="186" font-size="12.5" font-weight="700" fill="currentColor">Docker &amp; Linux</text><text x="205" y="186" font-size="11.5" fill="currentColor">Hub, Debian, Ubuntu, RHEL...</text><text x="460" y="186" font-size="11.5" font-weight="700" fill="currentColor">Image &amp; gói distro đã có</text><rect class="box" x="0" y="208" width="740" height="38" rx="6"/><rect x="0" y="208" width="6" height="38" rx="3" fill="var(--med)"/><text x="16" y="232" font-size="12.5" font-weight="700" fill="currentColor">Cloud / PaaS</text><text x="205" y="232" font-size="11.5" fill="currentColor">Heroku, Render, AWS EB/Lambda</text><text x="460" y="232" font-size="11.5" font-weight="700" fill="currentColor">EB/PaaS đã vá; ZIP đến 01/12</text></svg>
-<figcaption>Tóm tắt trạng thái bản vá đến 2026-11-25. Nhánh Ruby 3.3 chuyển sang legacy maintenance (EOL 03/2027).</figcaption>
+<figcaption>Tóm tắt trạng thái bản vá đến 25/11/2026. Nhánh Ruby 3.3 chuyển sang legacy maintenance (EOL 03/2027).</figcaption>
 </figure>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Nhóm</th><th>Phạm vi ảnh hưởng</th><th>Bản đã vá / Ghi chú (2026-11-25)</th></tr></thead>
+  <thead><tr><th>Nhóm</th><th>Phạm vi ảnh hưởng</th><th>Bản đã vá / Ghi chú (25/11/2026)</th></tr></thead>
   <tbody>
     <tr><td>Ruby Core</td><td><code>2.4.0</code>–<code>3.3.13</code>, <code>3.4.0</code>–<code>3.4.12</code>, <code>4.0.0</code>–<code>4.0.9</code></td><td><strong><code>3.3.14</code> / <code>3.4.13</code> / <code>4.0.10</code></strong> (3.2 trở xuống EOL).</td></tr>
     <tr><td>Rails / Sinatra</td><td>Bị ảnh hưởng mặc định qua <code>Rack::MethodOverride</code></td><td>Cần nâng Ruby. Rails đã merge PR phòng thủ <code>#59872</code> (chưa ra gem). Rack <code>3.2.9</code> (20/11) vá lỗi khác.</td></tr>
@@ -88,7 +88,7 @@ redirect_from:
     <tr><td>Ứng dụng tự host khác</td><td>Mastodon, OpenProject, Discourse, Chatwoot cũ</td><td>Mastodon <strong><code>4.7.6 / 4.6.12 / 4.5.22 / 4.4.29</code></strong>; OpenProject <strong><code>17.9.8 / 17.8.3</code></strong>; Chatwoot <strong><code>4.20.1</code></strong>; Discourse base <strong><code>2.0.20261119-0203</code></strong> (bắt buộc CLI rebuild).</td></tr>
     <tr><td>Docker &amp; Toolchain</td><td>Image và runner trước 19/11</td><td>Docker Hub official <code>ruby:3.3.14 / 3.4.13 / 4.0.10</code>; <code>ruby-build v20261119</code>; <code>ruby/setup-ruby</code>.</td></tr>
     <tr><td>Linux Distro</td><td>Debian, Ubuntu, RHEL, Alpine, Amazon Linux</td><td>Debian <code>DSA-6644-1</code> / <code>DLA-4926-1</code>; Ubuntu <code>USN-9176-1</code>; RHEL 8/9/10 <code>RHSA</code>; Alpine <code>3.21–3.23</code>; AL2023 <code>ALAS2023-2026-3509..3511</code> (AL2 Extras &amp; Debian <code>sid</code> chưa vá).</td></tr>
-    <tr><td>Cloud / PaaS</td><td>Heroku, Render, AWS EB &amp; Lambda</td><td>Heroku/Render mặc định <code>3.4.13</code>; AWS EB <code>4.15.4</code>; Lambda container image cần rebuild, managed ZIP rollout xong trước <code>2026-12-01</code>.</td></tr>
+    <tr><td>Cloud / PaaS</td><td>Heroku, Render, AWS EB &amp; Lambda</td><td>Heroku/Render mặc định <code>3.4.13</code>; AWS EB <code>4.15.4</code>; Lambda container image cần rebuild, managed ZIP rollout xong trước <code>01/12/2026</code>.</td></tr>
   </tbody>
 </table>
 </div>
@@ -191,7 +191,7 @@ if ($http_content_type ~* "charset\s*=\s*(iso-8859-|windows-125)") {
 <h2 id="confidence">5. Trạng thái khai thác &amp; Lưu ý</h2>
 <ul>
   <li><strong>Khai thác thực tế:</strong> Chưa ghi nhận ngoài thực tế (theo Cloudflare, WatchTowr, CrowdSec, Aikido); chưa nằm trong CISA KEV.</li>
-  <li><strong>Trạng thái PoC (2026-11-25):</strong> Đã có PoC gây crash tối thiểu (<code>durendal.sh</code>), chưa có mã RCE công khai; Veria Labs dự kiến công bố PoC RCE trên Rails từ 2026-11-25 trở đi sau khi GHES đã phát hành bản vá ngày 22/11.</li>
+  <li><strong>Trạng thái PoC (25/11/2026):</strong> Đã có PoC gây crash tối thiểu (<code>durendal.sh</code>), chưa có mã RCE công khai; Veria Labs dự kiến công bố PoC RCE trên Rails từ 25/11/2026 trở đi sau khi GHES đã phát hành bản vá ngày 22/11.</li>
   <li><strong>Khoảng trống theo dõi:</strong> <code>CVE-2026-132825</code> chưa được đồng bộ lên trang GitHub Advisory và <code>ruby-lang.org</code>; 6 GHSA đi kèm chưa có CVE. JVN / JPCERT/CC / IPA chưa phát hành cảnh báo riêng (JVNDB đang bảo trì; Impress Watch đã đưa tin bản vá GitLab ngày 24/11).</li>
   <li><strong>Đừng nhầm lẫn:</strong> <code>CVE-2026-66066</code> (Rails Active Storage), <code>CVE-2026-97229</code> (GitLab CI/CD) và Rack <code>3.2.9</code> (20/11) đều là các lỗ hổng khác.</li>
 </ul>

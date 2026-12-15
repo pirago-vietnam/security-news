@@ -1,17 +1,17 @@
 ---
 layout: default
 title: "Hugging Face & GitHub (12/2026) - Chiến dịch 3.501 HF Spaces & 1.559 repo GitHub phát tán ClickFix infostealer"
-description: "JFrog công bố 01-12-2026: Chiến dịch tự động tạo 3.501 Hugging Face Spaces và 1.559 repo GitHub bơm ~340.000 sao giả, lừa người dùng chạy lệnh ClickFix PowerShell để cài mã độc đánh cắp mật khẩu & dùng EtherHiding C2."
+description: "JFrog công bố 01/12/2026: Chiến dịch tự động tạo 3.501 Hugging Face Spaces và 1.559 repo GitHub bơm ~340.000 sao giả, lừa người dùng chạy lệnh ClickFix PowerShell để cài mã độc đánh cắp mật khẩu & dùng EtherHiding C2."
 image: "/featured/incidents/huggingface-github-clickfix-dec-2026/huggingface-github-clickfix-dec-2026-og.png"
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>Hugging Face &amp; GitHub - Chiến dịch 3.501 Spaces &amp; 1.559 repo phát tán ClickFix</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>2026-12-01</strong> (tải lên <strong>11-29–30</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: JFrog Security Research, The Hacker News · Trạng thái: <strong>GitHub đã gỡ ~500 repo đợt đầu; hai nền tảng đang tiếp tục điều tra</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">MALWARE CAMPAIGN</span></p>
+  <p class="sub">Xảy ra / Công bố: <strong>01/12/2026</strong> (tải lên <strong>29–30/11</strong>) · Cập nhật đến <strong>03/12/2026</strong> · Nguồn: JFrog Security Research, The Hacker News · Trạng thái: <strong>GitHub đã gỡ ~500 repo đợt đầu; hai nền tảng đang tiếp tục điều tra</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">MALWARE CAMPAIGN</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>01-12-2026</strong>, <strong>JFrog</strong> phanh phui chiến dịch phát tán mã độc quy mô lớn lợi dụng <strong>Hugging Face Spaces</strong> và <strong>GitHub</strong> với tốc độ tạo ~1 repo mỗi 30 giây.</p>
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>01/12/2026</strong>, <strong>JFrog</strong> phanh phui chiến dịch phát tán mã độc quy mô lớn lợi dụng <strong>Hugging Face Spaces</strong> và <strong>GitHub</strong> với tốc độ tạo ~1 repo mỗi 30 giây.</p>
   <ul>
     <li><strong>Hạ tầng mồi nhử:</strong> <strong>3.501 Hugging Face Spaces</strong> (trên 175 tài khoản cũ/bị chiếm) dẫn về <strong>1.559 repo GitHub</strong> được bơm <strong>~340.000 sao giả</strong> (~200 sao/repo).</li>
     <li><strong>Kỹ thuật ClickFix &amp; EtherHiding:</strong> Lừa nạn nhân sao chép lệnh cài đặt, nhấn <code>Win+R</code> dán chạy PowerShell tải Windows infostealer (đánh cắp mật khẩu trình duyệt, cookie, clipboard, ảnh màn hình, token Steam/Roblox). C2 ẩn qua smart contract Ethereum (<strong>EtherHiding</strong>).</li>
@@ -104,8 +104,8 @@ category: "Sự cố an ninh"
   <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
   <tbody>
     <tr><td><strong>Giữa 11/2026</strong></td><td>Tạo hàng loạt tài khoản GitHub mới; đợt đầu ~500 repo bị GitHub gỡ bỏ.</td></tr>
-    <tr><td><strong>2026-11-29 – 30</strong></td><td>Tải lên đợt mới liên tục ~11 giờ (1 repo mỗi 30 giây).</td></tr>
-    <tr><td><strong>2026-12-01</strong></td><td>JFrog công bố báo cáo kỹ thuật; Hugging Face và GitHub tiếp tục xử lý.</td></tr>
+    <tr><td><strong>29–30/11/2026</strong></td><td>Tải lên đợt mới liên tục ~11 giờ (1 repo mỗi 30 giây).</td></tr>
+    <tr><td><strong>01/12/2026</strong></td><td>JFrog công bố báo cáo kỹ thuật; Hugging Face và GitHub tiếp tục xử lý.</td></tr>
   </tbody>
 </table>
 </div>
@@ -122,6 +122,6 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="sources">5. Nguồn tham khảo</h2>
 <ul>
-  <li><a href="https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/" target="_blank" rel="noopener noreferrer">JFrog Security Research - nghiên cứu chiến dịch ClickFix trên Hugging Face Spaces và GitHub (01-12-2026)</a></li>
+  <li><a href="https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/" target="_blank" rel="noopener noreferrer">JFrog Security Research - nghiên cứu chiến dịch ClickFix trên Hugging Face Spaces và GitHub (01/12/2026)</a></li>
 </ul>
 </section>

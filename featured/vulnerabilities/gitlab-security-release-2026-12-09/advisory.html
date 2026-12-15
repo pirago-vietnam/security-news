@@ -1,13 +1,13 @@
 ---
 layout: default
 title: "GitLab Patch Release 19.6.3 / 19.5.10 / 19.4.12 (5 CVE) - Vượt quyền MR Pipeline, Token định danh tổng hợp & Giả mạo lệnh Slack"
-description: "Tổng hợp bản vá bảo mật GitLab 19.6.3, 19.5.10 và 19.4.12 phát hành ngày 2026-12-09 xử lý 5 CVE (nổi bật CVE-2026-109113 CVSS 8.5 và CVE-2026-137111 CVSS 7.6), phạm vi ảnh hưởng, lệnh kiểm tra và hướng dẫn nâng cấp Self-Managed."
+description: "Tổng hợp bản vá bảo mật GitLab 19.6.3, 19.5.10 và 19.4.12 phát hành ngày 09/12/2026 xử lý 5 CVE (nổi bật CVE-2026-109113 CVSS 8.5 và CVE-2026-137111 CVSS 7.6), phạm vi ảnh hưởng, lệnh kiểm tra và hướng dẫn nâng cấp Self-Managed."
 image: "/featured/vulnerabilities/gitlab-security-release-2026-12-09/gitlab-19-6-3-og.png"
 category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
   <h1>GitLab Patch Release 19.6.3 / 19.5.10 / 19.4.12 (5 CVE) - Vượt quyền MR Pipeline &amp; Composite Identity Token</h1>
-  <p class="sub">Công bố: <strong>2026-12-09</strong> · Cập nhật đến <strong>2026-12-11</strong> (theo GitLab Security Patch Release). Xử lý 5 lỗ hổng phân quyền và xác thực trên GitLab CE/EE. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS tối đa <strong>8.5</strong>).</p>
+  <p class="sub">Công bố: <strong>09/12/2026</strong> · Cập nhật đến <strong>11/12/2026</strong> (theo GitLab Security Patch Release). Xử lý 5 lỗ hổng phân quyền và xác thực trên GitLab CE/EE. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge high">Cao (High)</span> (CVSS tối đa <strong>8.5</strong>).</p>
 </div>
 
 <blockquote class="callout">
@@ -28,7 +28,7 @@ category: "Phân tích lỗ hổng"
     <div class="kpi-label">Đã vá cho CE &amp; EE · GitLab.com/Dedicated đã cập nhật</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num med">5 CVE (09-12-2026)</div>
+    <div class="kpi-num med">5 CVE (09/12/2026)</div>
     <div class="kpi-label">2 High · 2 Medium (4.8 / 4.3) · 1 Low (3.7)</div>
   </div>
 </div>
@@ -46,7 +46,7 @@ category: "Phân tích lỗ hổng"
 <section class="an-sec">
 <h2 id="tldr">TL;DR (dễ hiểu)</h2>
 <ul>
-  <li><strong>Là gì?</strong> Ngày 09-12-2026, GitLab phát hành bản vá bảo mật định kỳ (<code>19.6.3</code>, <code>19.5.10</code>, <code>19.4.12</code>) sửa 5 lỗi phân quyền và kiểm tra danh tính trong hệ thống quản lý mã nguồn và CI/CD của GitLab.</li>
+  <li><strong>Là gì?</strong> Ngày 09/12/2026, GitLab phát hành bản vá bảo mật định kỳ (<code>19.6.3</code>, <code>19.5.10</code>, <code>19.4.12</code>) sửa 5 lỗi phân quyền và kiểm tra danh tính trong hệ thống quản lý mã nguồn và CI/CD của GitLab.</li>
   <li><strong>Nguy hiểm thế nào?</strong> Hai lỗi nghiêm trọng nhất cho phép người dùng đã đăng nhập chạy mã trong Merge Request pipeline để chạm tới biến bí mật (secret/token) và runner vốn chỉ dành riêng cho nhánh được bảo vệ (protected branch), hoặc kích hoạt pipeline trái phép bằng composite identity token. Ngoài ra còn có lỗi giả mạo lệnh Slack và chỉnh sửa quy trình tuân thủ.</li>
   <li><strong>Dự án có bị ảnh hưởng không?</strong> Có nếu đội ngũ tự vận hành máy chủ <strong>GitLab Self-Managed (CE hoặc EE)</strong> ở phiên bản thấp hơn <code>19.4.12</code>, <code>19.5.10</code> hoặc <code>19.6.3</code>. Nếu dự án dùng <code>gitlab.com</code> hoặc <code>GitLab Dedicated</code> thì đã được GitLab vá sẵn.</li>
   <li><strong>PM / Quản lý cần làm gì?</strong> Yêu cầu DevOps kiểm tra phiên bản máy chủ GitLab nội bộ và lên lịch nâng cấp lên bản vá tương ứng; ưu tiên xử lý ngay các máy chủ chạy CI/CD có lưu secret triển khai hoặc cho phép contributor ngoài tạo Merge Request.</li>
@@ -91,7 +91,7 @@ category: "Phân tích lỗ hổng"
 </figure>
 
 <figure class="fig">
-<svg viewBox="0 0 740 218" role="img" aria-label="Phân nhóm 5 CVE trong đợt vá GitLab ngày 2026-12-09">
+<svg viewBox="0 0 740 218" role="img" aria-label="Phân nhóm 5 CVE trong đợt vá GitLab ngày 09/12/2026">
   <defs>
     <marker id="gl2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
   </defs>
@@ -125,7 +125,7 @@ category: "Phân tích lỗ hổng"
   <text x="370" y="171" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Vá đồng bộ cả 5 CVE trong một lần nâng cấp</text>
   <text x="370" y="190" text-anchor="middle" font-size="11.5" class="mut">GitLab CE / EE 19.6.3 · 19.5.10 · 19.4.12</text>
 </svg>
-<figcaption>Phân nhóm 5 CVE trong bản phát hành bảo mật GitLab ngày 2026-12-09 theo bề mặt tác động.</figcaption>
+<figcaption>Phân nhóm 5 CVE trong bản phát hành bảo mật GitLab ngày 09/12/2026 theo bề mặt tác động.</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -180,7 +180,7 @@ category: "Phân tích lỗ hổng"
 <figure class="fig">
 <svg viewBox="0 0 740 224" role="img" aria-label="Trạng thái bản vá GitLab 19.6.3 / 19.5.10 / 19.4.12 theo loại triển khai">
   <text x="0" y="14" font-size="11" font-weight="700" class="mut">Môi trường / Nhánh GitLab</text>
-  <text x="355" y="14" font-size="11" font-weight="700" class="mut">Trạng thái bản vá ngày 2026-12-09</text>
+  <text x="355" y="14" font-size="11" font-weight="700" class="mut">Trạng thái bản vá ngày 09/12/2026</text>
 
   <rect class="box" x="0" y="24" width="740" height="38" rx="6"/>
   <rect x="0" y="24" width="6" height="38" rx="3" fill="var(--low)"/>
@@ -401,7 +401,7 @@ cat /opt/gitlab/version-manifest.txt | head -n 3</code></pre>
     <ul>
       <li><strong>Cô lập CI/CD &amp; Runner:</strong> Kiểm tra các dự án bật <em>Merged results pipelines</em> hoặc nhận Merge Request từ nguồn bên ngoài; đảm bảo biến CI/CD nhạy cảm (deploy key, cloud token) được đánh dấu <code>Protected</code> và <code>Masked</code>, và tách riêng runner không chạy job MR công khai.</li>
       <li><strong>Kiểm soát Composite Identity &amp; Slack:</strong> Rà soát lịch sử pipeline chạy bởi service account/composite identity token trên protected branch/tag, đồng thời kiểm tra hoặc tạm vô hiệu hóa tích hợp <strong>GitLab for Slack</strong> ở các project không sử dụng.</li>
-      <li><strong>Kiểm tra Compliance &amp; Audit Log:</strong> Với bản Enterprise Edition, kiểm tra log thay đổi Compliance Framework và xoay vòng secret triển khai nếu phát hiện MR pipeline lạ truy cập protected runner trước ngày 09-12-2026.</li>
+      <li><strong>Kiểm tra Compliance &amp; Audit Log:</strong> Với bản Enterprise Edition, kiểm tra log thay đổi Compliance Framework và xoay vòng secret triển khai nếu phát hiện MR pipeline lạ truy cập protected runner trước ngày 09/12/2026.</li>
     </ul>
   </li>
 </ol>
@@ -410,16 +410,16 @@ cat /opt/gitlab/version-manifest.txt | head -n 3</code></pre>
 <section class="an-sec">
 <h2 id="confidence">5. Độ tin cậy thông tin &amp; Trạng thái khai thác</h2>
 <ul>
-  <li><strong>Nguồn chính thức từ GitLab:</strong> Toàn bộ thông tin phiên bản vá (<code>19.6.3</code>, <code>19.5.10</code>, <code>19.4.12</code>), phạm vi phiên bản ảnh hưởng và mô tả kỹ thuật của 5 CVE đều đối chiếu trực tiếp từ thông báo phát hành bảo mật chính thức của GitLab ngày 2026-12-09 và bản ghi CVE/NVD.</li>
-  <li><strong>Trạng thái khai thác thực tế:</strong> Tính đến 2026-12-11, chưa có ghi nhận khai thác đại trà ngoài thực tế hay trên danh mục CISA KEV đối với 5 CVE trong đợt vá này. Tuy nhiên, <code>CVE-2026-109113</code> (CVSS 8.5) chỉ yêu cầu quyền người dùng thông thường để tác động tới secret và runner của protected branch, nên mức độ ưu tiên vá trên môi trường CI/CD dùng chung là <strong>Cao</strong>.</li>
-  <li><strong>Phân biệt với sự cố AI Context:</strong> Vấn đề khối ẩn <code>data-testid="ai-context"</code> trên trang issue (<code>MR !280416</code>) là sự kiện riêng phát sinh ngày 10-11/12/2026 và không nằm trong đợt vá <code>19.6.3</code> ngày 09-12-2026.</li>
+  <li><strong>Nguồn chính thức từ GitLab:</strong> Toàn bộ thông tin phiên bản vá (<code>19.6.3</code>, <code>19.5.10</code>, <code>19.4.12</code>), phạm vi phiên bản ảnh hưởng và mô tả kỹ thuật của 5 CVE đều đối chiếu trực tiếp từ thông báo phát hành bảo mật chính thức của GitLab ngày 09/12/2026 và bản ghi CVE/NVD.</li>
+  <li><strong>Trạng thái khai thác thực tế:</strong> Tính đến 11/12/2026, chưa có ghi nhận khai thác đại trà ngoài thực tế hay trên danh mục CISA KEV đối với 5 CVE trong đợt vá này. Tuy nhiên, <code>CVE-2026-109113</code> (CVSS 8.5) chỉ yêu cầu quyền người dùng thông thường để tác động tới secret và runner của protected branch, nên mức độ ưu tiên vá trên môi trường CI/CD dùng chung là <strong>Cao</strong>.</li>
+  <li><strong>Phân biệt với sự cố AI Context:</strong> Vấn đề khối ẩn <code>data-testid="ai-context"</code> trên trang issue (<code>MR !280416</code>) là sự kiện riêng phát sinh ngày 10-11/12/2026 và không nằm trong đợt vá <code>19.6.3</code> ngày 09/12/2026.</li>
 </ul>
 </section>
 
 <section class="an-sec">
 <h2 id="sources">6. Nguồn tham khảo</h2>
 <ul>
-  <li><a href="https://about.gitlab.com/releases/2026/12/09/patch-release-gitlab-19-6-3-released/" target="_blank" rel="noopener noreferrer">GitLab Releases - GitLab Patch Release: 19.6.3, 19.5.10, 19.4.12 (2026-12-09)</a></li>
+  <li><a href="https://about.gitlab.com/releases/2026/12/09/patch-release-gitlab-19-6-3-released/" target="_blank" rel="noopener noreferrer">GitLab Releases - GitLab Patch Release: 19.6.3, 19.5.10, 19.4.12 (09/12/2026)</a></li>
   <li><a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/" target="_blank" rel="noopener noreferrer">GitLab Docs - Patch Release 19.6.3 Notes</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-109113" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-109113 (Merge Request Pipelines Incorrect Authorization)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-137111" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-137111 (Composite Identity Tokens Incorrect Authorization)</a></li>

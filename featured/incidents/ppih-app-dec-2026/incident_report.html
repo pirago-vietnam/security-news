@@ -1,21 +1,21 @@
 ---
 layout: default
 title: "Operation Shared Service / App Toys\"R\"Us Nhật (12/2026) - Lạm dụng credential API tra cứu điểm thưởng"
-description: "Công bố 02-12-2026: Hệ thống quản lý khách hàng của ứng dụng chính thức Toys\"R\"Us / Babies\"R\"Us (Operation Shared Service / PPIH) bị truy cập trái phép bằng credential kết nối app-to-server."
+description: "Công bố 02/12/2026: Hệ thống quản lý khách hàng của ứng dụng chính thức Toys\"R\"Us / Babies\"R\"Us (Operation Shared Service / PPIH) bị truy cập trái phép bằng credential kết nối app-to-server."
 image: "/featured/incidents/ppih-app-dec-2026/ppih-app-dec-2026-og.png"
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>Operation Shared Service / App Toys"R"Us - Lạm dụng credential API tra cứu điểm</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>2026-12-02</strong> (xảy ra <strong>2026-11-14–15</strong>, chặn <strong>11-27</strong>) · Cập nhật đến <strong>2026-12-03</strong> · Nguồn: Operation Shared Service (PPIH), ITmedia · Trạng thái: <strong>Đã chặn nguồn kết nối trái phép (27/11); đang điều tra</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">INCIDENT</span></p>
+  <p class="sub">Xảy ra / Công bố: <strong>02/12/2026</strong> (xảy ra <strong>14–15/11/2026</strong>, chặn <strong>27/11</strong>) · Cập nhật đến <strong>03/12/2026</strong> · Nguồn: Operation Shared Service (PPIH), ITmedia · Trạng thái: <strong>Đã chặn nguồn kết nối trái phép (27/11); đang điều tra</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>02-12-2026</strong>, <strong>Operation Shared Service</strong> (công ty con thuộc PPIH) thông báo hệ thống tra cứu điểm thưởng của ứng dụng <strong>Toys"R"Us / Babies"R"Us Nhật Bản</strong> bị truy cập trái phép.</p>
+  <p><strong>TL;DR (dễ hiểu):</strong> Ngày <strong>02/12/2026</strong>, <strong>Operation Shared Service</strong> (công ty con thuộc PPIH) thông báo hệ thống tra cứu điểm thưởng của ứng dụng <strong>Toys"R"Us / Babies"R"Us Nhật Bản</strong> bị truy cập trái phép.</p>
   <ul>
     <li><strong>Cơ chế tấn công:</strong> Kẻ tấn công lạm dụng <strong>thông tin xác thực kết nối giữa app và máy chủ</strong> (dùng cho chức năng tra cứu số dư điểm) để truy vấn trái phép dữ liệu khách hàng.</li>
     <li><strong>Dữ liệu có nguy cơ lộ:</strong> Họ tên, giới tính, email, SĐT di động, địa chỉ, ngày sinh, mã hội viên, số dư/hạn điểm và <strong>thông tin trẻ em</strong> (chưa xác nhận chắc chắn đã bị trích xuất).</li>
-    <li><strong>Xử lý:</strong> Đơn vị vận hành phát hiện bất thường ngày 14–15/11, xác nhận tấn công mạng qua phân tích log và chặn nguồn kết nối ngày 27-11.</li>
+    <li><strong>Xử lý:</strong> Đơn vị vận hành phát hiện bất thường ngày 14–15/11, xác nhận tấn công mạng qua phân tích log và chặn nguồn kết nối ngày 27/11.</li>
   </ul>
 </blockquote>
 
@@ -101,9 +101,9 @@ category: "Sự cố an ninh"
 <table>
   <thead><tr><th>Thời điểm</th><th>Diễn biến chính</th></tr></thead>
   <tbody>
-    <tr><td><strong>2026-11-14 – 15</strong></td><td>Ghi nhận truy cập bất thường vào hệ thống tra cứu điểm.</td></tr>
-    <tr><td><strong>2026-11-27</strong></td><td>Đơn vị kỹ thuật phân tích log, xác nhận khả năng cao là tấn công mạng và chặn nguồn kết nối.</td></tr>
-    <tr><td><strong>2026-12-02</strong></td><td>Operation Shared Service chính thức công bố sự cố.</td></tr>
+    <tr><td><strong>14–15/11/2026</strong></td><td>Ghi nhận truy cập bất thường vào hệ thống tra cứu điểm.</td></tr>
+    <tr><td><strong>27/11/2026</strong></td><td>Đơn vị kỹ thuật phân tích log, xác nhận khả năng cao là tấn công mạng và chặn nguồn kết nối.</td></tr>
+    <tr><td><strong>02/12/2026</strong></td><td>Operation Shared Service chính thức công bố sự cố.</td></tr>
   </tbody>
 </table>
 </div>
@@ -120,7 +120,7 @@ category: "Sự cố an ninh"
 <section class="an-sec">
 <h2 id="sources">5. Nguồn tham khảo</h2>
 <ul>
-  <li><a href="https://donkifan.com/info/toysrus-app-unauthorized-access-2026-12/" target="_blank" rel="noopener noreferrer">Donki Fan (nguồn thứ cấp) - sự cố ứng dụng Toys“R”Us và Babies“R”Us, dẫn thông báo ngày 02-12-2026</a></li>
+  <li><a href="https://donkifan.com/info/toysrus-app-unauthorized-access-2026-12/" target="_blank" rel="noopener noreferrer">Donki Fan (nguồn thứ cấp) - sự cố ứng dụng Toys“R”Us và Babies“R”Us, dẫn thông báo ngày 02/12/2026</a></li>
 </ul>
 <p>Chưa xác minh trực tiếp PDF thông báo của đơn vị vận hành; liên kết trên là bài viết dẫn lại công bố.</p>
 </section>
