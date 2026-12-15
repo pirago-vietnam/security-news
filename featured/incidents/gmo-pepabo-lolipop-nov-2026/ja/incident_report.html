@@ -2,23 +2,23 @@
 layout: default
 lang: ja
 title: "GMOペパボ / ロリポップ！（2026年11月）- データ分析基盤経由で51万6,564件・平文パスワード11万8,100件流出の恐れ"
-description: "2026/11/27公表の GMOペパボ不正アクセス事案（11/24検知）：社内データ分析基盤経由でロリポップ！等の顧客情報516,564件および平文保存されていたパスワード118,100件が外部へ持ち出された可能性。"
+description: "2026年11月27日公表の GMOペパボ不正アクセス事案（11月24日検知）：社内データ分析基盤経由でロリポップ！等の顧客情報516,564件および平文保存されていたパスワード118,100件が外部へ持ち出された可能性。"
 image: "/featured/incidents/gmo-pepabo-lolipop-nov-2026/gmo-pepabo-lolipop-nov-2026-og.png"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/
 ---
 <div class="report-header">
   <h1>GMOペパボ / ロリポップ！（2026年11月）- データ分析基盤経由で51万6,564件・平文パスワード11万8,100件流出の恐れ</h1>
-  <p class="sub">発生・公開日：<strong>2026/11/27</strong>（検知 <strong>2026/11/24</strong>） · <strong>2026/12/02</strong> 時点 · 出典：GMOペパボ、ITmedia、Impress Watch · 状況：<strong>侵入経路遮断・118,100件のパスワード強制リセット完了</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">発生・公開日：<strong>2026年11月27日</strong>（検知 <strong>2026年11月24日</strong>） · <strong>2026年12月2日</strong> 時点 · 出典：GMOペパボ、ITmedia、Impress Watch · 状況：<strong>侵入経路遮断・118,100件のパスワード強制リセット完了</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR（かんたん解説）：</strong> 2026/11/27、<strong>GMOペパボ株式会社</strong>は社内システムへの不正アクセスにより、「<strong>ロリポップ！レンタルサーバー</strong>」等の顧客情報が流出した可能性があると公表しました。</p>
+  <p><strong>TL;DR（かんたん解説）：</strong> 2026年11月27日、<strong>GMOペパボ株式会社</strong>は社内システムへの不正アクセスにより、「<strong>ロリポップ！レンタルサーバー</strong>」等の顧客情報が流出した可能性があると公表しました。</p>
   <ul>
     <li><strong>何が起きた？：</strong> 攻撃者が社内システムへ侵入し、社内の<strong>データ分析基盤</strong>を経由して顧客データを外部へ持ち出しました。</li>
     <li><strong>規模と深刻な点：</strong> 顧客基本情報 <strong>516,564件</strong>（システム不整合で残存していた退会者含む）に加え、<strong>平文（暗号化なし）で保存されていたパスワード計 118,100件</strong>（Basic 認証、FTP/WebDAV・ユーザーページ初期 PW）が対象となりました。</li>
     <li><strong>安全だった情報：</strong> クレジットカード情報および銀行口座情報は<strong>含まれていません</strong>。利用者が自身で変更した後の FTP/WebDAV・ユーザーページ PW も対象外です。</li>
-    <li><strong>やること：</strong> 顧客案件でロリポップ！の Basic 認証や初期 FTP/WebDAV を利用している場合、公式通知を確認し、11/25に強制リセットされた認証情報の再設定と使い回し PW の変更を行う。</li>
+    <li><strong>やること：</strong> 顧客案件でロリポップ！の Basic 認証や初期 FTP/WebDAV を利用している場合、公式通知を確認し、11月25日に強制リセットされた認証情報の再設定と使い回し PW の変更を行う。</li>
   </ul>
 </blockquote>
 
@@ -37,7 +37,7 @@ permalink: /ja/featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/
   </div>
   <div class="kpi-card">
     <div class="kpi-num low">カード・口座 0</div>
-    <div class="kpi-label">決済情報への影響なし · 11/25までに強制リセット済み</div>
+    <div class="kpi-label">決済情報への影響なし · 11月25日までに強制リセット済み</div>
   </div>
 </div>
 
@@ -132,9 +132,9 @@ permalink: /ja/featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/
 <table>
   <thead><tr><th>日時</th><th>主な出来事</th></tr></thead>
   <tbody>
-    <tr><td><strong>2026/11/24</strong></td><td>社内システムへの不正アクセスを検知。侵入経路を遮断し、関連トークンを失効。</td></tr>
-    <tr><td><strong>2026/11/25</strong></td><td>対象となる 118,100件のパスワード強制リセットを完了（旧パスワードでのログイン不可化）、総務省へ報告。</td></tr>
-    <tr><td><strong>2026/11/27</strong></td><td>公式発表を実施し、影響顧客へ個別メール通知を開始。</td></tr>
+    <tr><td><strong>2026年11月24日</strong></td><td>社内システムへの不正アクセスを検知。侵入経路を遮断し、関連トークンを失効。</td></tr>
+    <tr><td><strong>2026年11月25日</strong></td><td>対象となる 118,100件のパスワード強制リセットを完了（旧パスワードでのログイン不可化）、総務省へ報告。</td></tr>
+    <tr><td><strong>2026年11月27日</strong></td><td>公式発表を実施し、影響顧客へ個別メール通知を開始。</td></tr>
   </tbody>
 </table>
 </div>
@@ -152,7 +152,7 @@ permalink: /ja/featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/
 <section class="an-sec">
 <h2 id="sources">5. 参考情報</h2>
 <ul>
-  <li>GMOペパボ株式会社 - ロリポップ！等への不正アクセスに関するお知らせ（2026/11/27）：<a href="https://pepabo.com/" target="_blank" rel="noopener noreferrer">GMOペパボ</a> / <a href="https://lolipop.jp/" target="_blank" rel="noopener noreferrer">ロリポップ！</a></li>
-  <li>ITmedia・Impress Watch - 516,564件流出および平文パスワード 118,100件の詳細報道（2026/11/27）</li>
+  <li>GMOペパボ株式会社 - ロリポップ！等への不正アクセスに関するお知らせ（2026年11月27日）：<a href="https://pepabo.com/" target="_blank" rel="noopener noreferrer">GMOペパボ</a> / <a href="https://lolipop.jp/" target="_blank" rel="noopener noreferrer">ロリポップ！</a></li>
+  <li>ITmedia・Impress Watch - 516,564件流出および平文パスワード 118,100件の詳細報道（2026年11月27日）</li>
 </ul>
 </section>

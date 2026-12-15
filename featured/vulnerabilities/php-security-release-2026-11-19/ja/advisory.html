@@ -1,8 +1,8 @@
 ---
 layout: default
 lang: ja
-title: "PHP の CRITICAL 級セキュリティ修正版（2026/11/19）：8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 で 17 件の CVE を修正"
-description: "PHP は 2026/11/19に 8.5.13・8.4.28・8.3.37・8.2.36 と 8.6.0 GA を公開しました。17 件の脆弱性（CVSS 9.2 が 7 件）を修正し、CVE-2026-115560（セッション upload progress）を含みます。CVE 一覧、影響範囲、対応手順。"
+title: "PHP の CRITICAL 級セキュリティ修正版（2026年11月19日）：8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 で 17 件の CVE を修正"
+description: "PHP は 2026年11月19日に 8.5.13・8.4.28・8.3.37・8.2.36 と 8.6.0 GA を公開しました。17 件の脆弱性（CVSS 9.2 が 7 件）を修正し、CVE-2026-115560（セッション upload progress）を含みます。CVE 一覧、影響範囲、対応手順。"
 image: "/featured/vulnerabilities/php-security-release-2026-11-19/php-release-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/php-security-release-2026-11-19/advisory/
@@ -10,8 +10,8 @@ redirect_from:
   - /ja/featured/php-security-release-2026-11-19/advisory/
 ---
 <div class="report-header">
-  <h1>PHP の CRITICAL 級セキュリティ修正版（2026/11/19）：8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 で 17 件の CVE を修正</h1>
-  <p class="sub">公開日：<strong>2026/11/19</strong> · <strong>2026/11/19 00:30（JST, UTC+9、日付は 11/20）</strong>更新：PHP が修正版を<strong>公開済み</strong>です（GitHub アドバイザリは 14:05〜14:08 UTC に公開）。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>、CVSS 4.0 最大 <strong>9.2</strong>。</p>
+  <h1>PHP の CRITICAL 級セキュリティ修正版（2026年11月19日）：8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 で 17 件の CVE を修正</h1>
+  <p class="sub">公開日：<strong>2026年11月19日</strong> · <strong>2026年11月19日 00:30（JST, UTC+9、日付は 11月20日）</strong>更新：PHP が修正版を<strong>公開済み</strong>です（GitHub アドバイザリは 14:05〜14:08 UTC に公開）。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>、CVSS 4.0 最大 <strong>9.2</strong>。</p>
 </div>
 
 <blockquote class="callout">
@@ -30,7 +30,7 @@ redirect_from:
 <section class="an-sec">
 <h2 id="tldr">TL;DR（かんたん解説）</h2>
 <ul>
-  <li><strong>何が起きた？</strong> 2026/11/19、PHP 開発チームが <strong>17 件の脆弱性</strong>を一度に修正するセキュリティ更新を公開しました。うち 7 件は最も深刻なレベル（CVSS 9.2）です。</li>
+  <li><strong>何が起きた？</strong> 2026年11月19日、PHP 開発チームが <strong>17 件の脆弱性</strong>を一度に修正するセキュリティ更新を公開しました。うち 7 件は最も深刻なレベル（CVSS 9.2）です。</li>
   <li><strong>どれくらい危険？</strong> 悪用されると、Web サーバー上でメモリが破壊されたり、第三者にプログラムを実行されたりする恐れがあります。ただし深刻な脆弱性の多くは、デフォルトではない設定や珍しい構成が前提です。現時点で実際の攻撃は確認されていません。</li>
   <li><strong>自分たちのプロジェクトは影響を受ける？</strong> PHP を使うすべてのプロジェクト（Laravel、WordPress など）が確認対象です。PHP 8.1 以前は<strong>修正版がない</strong>ため、バージョンの引き上げが必要です。</li>
   <li><strong>PM・管理者がすべきこと</strong> PHP のバージョン棚卸しをエンジニアに依頼し、8.2.36 / 8.3.37 / 8.4.28 / 8.5.13 への更新と再起動を直近の計画に組み込んでください。8.1 以前を使うプロジェクトは大きめの移行計画が必要です。</li>
@@ -42,8 +42,8 @@ redirect_from:
 <ul>
   <li><strong>バージョン：</strong>PHP <code>8.5.13</code>、<code>8.4.28</code>、<code>8.3.37</code>、<code>8.2.36</code>（セキュリティリリース）と <code>8.6.0</code>（GA、同日公開）。PHP.net アーカイブによる。GitHub にも対応タグがあります。</li>
   <li><strong>規模：</strong>GHSA 17 件、うち <strong>CVSS 9.2（Critical）が 7 件</strong>：エンジン／ext/date／ext/session のメモリ破壊（UAF）4 件、ext/session のデシリアライズ／RCE 2 件、PHP-FPM のリクエストスマグリング 1 件。High 4 件、Moderate 6 件。PHP.net は CRITICAL でも<strong>非デフォルト設定または稀な構成</strong>が必要としています。</li>
-  <li><strong>CVE-2026-115560</strong> は 10/23 のアドバイザリで「次のリリースで詳細公開」とされていた件です。cve.org：CNA は PHP Group、CVSS 4.0 <strong>9.2</strong>、CWE-20 / CWE-502。10 月のリリース（8.5.12 など）では<strong>修正されていません</strong>。</li>
-  <li><strong>IPA による事前注意喚起（2026/11/19）：</strong>公開予定時刻（JST 23:00〜23:30 頃）に先立ち、IPA が事前準備を呼びかけました。公開時点で IPA は悪用攻撃を確認していません。10 月の <a href="{{ '/ja/featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/' | relative_url }}">PHP2Shell</a>（CVE-2026-109618 / 109619）の予告時とは異なり「非デフォルト設定または一般的ではないセットアップ」が対象とされているものの、公開後きわめて短時間で悪用される可能性や、サポート終了版の稼働が依然見られる点に注意を促しています。</li>
+  <li><strong>CVE-2026-115560</strong> は 10月23日 のアドバイザリで「次のリリースで詳細公開」とされていた件です。cve.org：CNA は PHP Group、CVSS 4.0 <strong>9.2</strong>、CWE-20 / CWE-502。10 月のリリース（8.5.12 など）では<strong>修正されていません</strong>。</li>
+  <li><strong>IPA による事前注意喚起（2026年11月19日）：</strong>公開予定時刻（JST 23:00〜23:30 頃）に先立ち、IPA が事前準備を呼びかけました。公開時点で IPA は悪用攻撃を確認していません。10 月の <a href="{{ '/ja/featured/vulnerabilities/php-cve-2026-109618-109619/php2shell/' | relative_url }}">PHP2Shell</a>（CVE-2026-109618 / 109619）の予告時とは異なり「非デフォルト設定または一般的ではないセットアップ」が対象とされているものの、公開後きわめて短時間で悪用される可能性や、サポート終了版の稼働が依然見られる点に注意を促しています。</li>
 </ul>
 <figure class="fig">
 <svg viewBox="0 0 740 106" role="img" aria-label="CVE-2026-115560 の攻撃チェーン"><defs><marker id="q1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker></defs><rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/><text x="83.5" y="50.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">multipart アップロード</text><text x="83.5" y="68.0" text-anchor="middle" font-size="11" class="mut">upload progress 有効</text><line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#q1)"/><rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/><text x="274.5" y="50.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">セッションへ書込</text><text x="274.5" y="68.0" text-anchor="middle" font-size="11" class="mut">php_binary/php_serialize</text><line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#q1)"/><rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--med);stroke-width:1.6"/><text x="465.5" y="50.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">php ハンドラで読込</text><text x="465.5" y="68.0" text-anchor="middle" font-size="11" class="mut">ini_set／別アプリ</text><line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#q1)"/><rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--crit);stroke-width:1.6"/><text x="656.5" y="50.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">unserialize</text><text x="656.5" y="68.0" text-anchor="middle" font-size="11" class="mut">→ RCE（要ガジェット）</text></svg>
@@ -251,10 +251,10 @@ location = /status { allow 127.0.0.1; deny all; add_header Content-Security-Poli
 <section class="an-sec">
 <h2 id="sources">5. 参考情報</h2>
 <ul>
-  <li><a href="https://www.php.net/archive/2026.php" target="_blank" rel="noopener noreferrer">PHP.net - Archive 2026</a>（11/18 予告、11/19 に 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 / 8.6.0 公開）</li>
+  <li><a href="https://www.php.net/archive/2026.php" target="_blank" rel="noopener noreferrer">PHP.net - Archive 2026</a>（11月18日 予告、11月19日 に 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 / 8.6.0 公開）</li>
   <li><a href="https://www.php.net/ChangeLog-8.php" target="_blank" rel="noopener noreferrer">PHP.net - ChangeLog 8</a></li>
   <li><a href="https://github.com/php/php-src/security/advisories" target="_blank" rel="noopener noreferrer">GitHub php/php-src - Security advisories</a>（例：<a href="https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx" target="_blank" rel="noopener noreferrer">GHSA-658j-r8rw-q6mx</a>、CVE-2026-115560）</li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-115560" target="_blank" rel="noopener noreferrer">cve.org - CVE-2026-115560</a></li>
-  <li><a href="https://www.ipa.go.jp/security/security-alert/2026/pre-alert20261119.html" target="_blank" rel="noopener noreferrer">IPA - 【事前準備のお願い】PHPのセキュリティリリース公開予定について（11月）</a>（2026/11/19 公開。事前注意喚起、製品・機器内部での PHP 利用、公開後の短時間での悪用リスクに関する注意）</li>
+  <li><a href="https://www.ipa.go.jp/security/security-alert/2026/pre-alert20261119.html" target="_blank" rel="noopener noreferrer">IPA - 【事前準備のお願い】PHPのセキュリティリリース公開予定について（11月）</a>（2026年11月19日 公開。事前注意喚起、製品・機器内部での PHP 利用、公開後の短時間での悪用リスクに関する注意）</li>
 </ul>
 </section>

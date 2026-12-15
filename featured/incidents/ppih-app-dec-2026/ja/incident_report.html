@@ -2,22 +2,22 @@
 layout: default
 lang: ja
 title: "オペレーションシェアードサービス / トイザらス公式アプリ（2026年12月）- アプリ間認証情報の悪用"
-description: "2026/12/02公表：PPIH 子会社が運営するトイザらス・ベビーザらス公式アプリのポイント残高照会連携において、アプリ間認証情報が悪用され顧客情報流出の恐れ。"
+description: "2026年12月2日公表：PPIH 子会社が運営するトイザらス・ベビーザらス公式アプリのポイント残高照会連携において、アプリ間認証情報が悪用され顧客情報流出の恐れ。"
 image: "/featured/incidents/ppih-app-dec-2026/ppih-app-dec-2026-og.png"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/ppih-app-dec-2026/incident_report/
 ---
 <div class="report-header">
   <h1>オペレーションシェアードサービス / トイザらス公式アプリ - 認証情報悪用による不正アクセス</h1>
-  <p class="sub">発生・公開日：<strong>2026/12/02</strong>（11/14〜15発生・11/27遮断） · <strong>2026/12/03</strong> 時点 · 出典: オペレーションシェアードサービス（PPIH）、ITmedia · 状況: <strong>不正接続元を遮断済み（11/27）・影響調査中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge high">INCIDENT</span></p>
+  <p class="sub">発生・公開日：<strong>2026年12月2日</strong>（11月14日〜15日発生・11月27日遮断） · <strong>2026年12月3日</strong> 時点 · 出典: オペレーションシェアードサービス（PPIH）、ITmedia · 状況: <strong>不正接続元を遮断済み（11月27日）・影響調査中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge high">INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026/12/02</strong>、PPIH 傘下の<strong>オペレーションシェアードサービス</strong>は、「トイザらス・ベビーザらス公式アプリ」のポイント照会機能に対する不正アクセスを公表しました。</p>
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月2日</strong>、PPIH 傘下の<strong>オペレーションシェアードサービス</strong>は、「トイザらス・ベビーザらス公式アプリ」のポイント照会機能に対する不正アクセスを公表しました。</p>
   <ul>
     <li><strong>攻撃手法：</strong> アプリと顧客情報管理サーバーを接続するための<strong>認証情報（アプリ間クレデンシャル）が外部から悪用</strong>されました。</li>
     <li><strong>流出の恐れがある情報：</strong> 氏名・性別・メール・携帯番号・住所・生年月日・会員 ID・ポイント残高/期限および<strong>お子様の情報</strong>（確定ではなく流出懸念）。</li>
-    <li><strong>対応状況：</strong> 11/14〜15に不審アクセスを検知し、11/27にログ解析で外部攻撃と特定・接続元を遮断しました。</li>
+    <li><strong>対応状況：</strong> 11月14日〜15日に不審アクセスを検知し、11月27日にログ解析で外部攻撃と特定・接続元を遮断しました。</li>
   </ul>
 </blockquote>
 
@@ -31,8 +31,8 @@ permalink: /ja/featured/incidents/ppih-app-dec-2026/incident_report/
     <div class="kpi-label">氏名・住所・ポイント・子供の情報が対象範囲</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num med">11/14 → 11/27</div>
-    <div class="kpi-label">11/14〜15発生・11/27に攻撃特定し遮断</div>
+    <div class="kpi-num med">11月14日 → 11月27日</div>
+    <div class="kpi-label">11月14日〜15日発生・11月27日に攻撃特定し遮断</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num low">接続元遮断済</div>
@@ -103,9 +103,9 @@ permalink: /ja/featured/incidents/ppih-app-dec-2026/incident_report/
 <table>
   <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
   <tbody>
-    <tr><td><strong>2026/11/14〜15</strong></td><td>ポイント残高照会システムへの不審なアクセスを検知。</td></tr>
-    <tr><td><strong>2026/11/27</strong></td><td>ログ解析により外部攻撃の可能性が高いと判断し、接続元を遮断。</td></tr>
-    <tr><td><strong>2026/12/02</strong></td><td>事案を公式公表。</td></tr>
+    <tr><td><strong>2026年11月14日〜15日</strong></td><td>ポイント残高照会システムへの不審なアクセスを検知。</td></tr>
+    <tr><td><strong>2026年11月27日</strong></td><td>ログ解析により外部攻撃の可能性が高いと判断し、接続元を遮断。</td></tr>
+    <tr><td><strong>2026年12月2日</strong></td><td>事案を公式公表。</td></tr>
   </tbody>
 </table>
 </div>
@@ -122,7 +122,7 @@ permalink: /ja/featured/incidents/ppih-app-dec-2026/incident_report/
 <section class="an-sec">
 <h2 id="sources">5. 参考情報</h2>
 <ul>
-  <li><a href="https://donkifan.com/info/toysrus-app-unauthorized-access-2026-12/" target="_blank" rel="noopener noreferrer">ドンキファン（二次情報）- 2026/12/02の公式発表を引用したトイザらス・ベビーザらス公式アプリの不正アクセス報道</a></li>
+  <li><a href="https://donkifan.com/info/toysrus-app-unauthorized-access-2026-12/" target="_blank" rel="noopener noreferrer">ドンキファン（二次情報）- 2026年12月2日の公式発表を引用したトイザらス・ベビーザらス公式アプリの不正アクセス報道</a></li>
 </ul>
 <p>運営会社の公式PDFは直接確認できていません。上記は発表を引用した二次情報です。</p>
 </section>

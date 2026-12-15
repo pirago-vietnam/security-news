@@ -9,7 +9,7 @@ permalink: /ja/featured/incidents/sap-github-nov-2026/incident_report/
 ---
 <div class="report-header">
   <h1>SAP GitHub 開発基盤侵害「Project Granite」（2026年11月）- 従業員トークン悪用とコード署名鍵のローテーション</h1>
-  <p class="sub">発生・公開日：<strong>2026/11/26</strong>（Der Spiegel 報道）· SAP 公式確認 <strong>2026/11/27</strong> · <strong>2026/11/28</strong> 時点 · 出典：Der Spiegel、BleepingComputer · 状況：<strong>GitHub アクセス制限・開発自動化停止・コード署名鍵ローテーション実施済み、顧客データへのアクセス証拠なし</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月 月次レポート</a>。</p>
+  <p class="sub">発生・公開日：<strong>2026年11月26日</strong>（Der Spiegel 報道）· SAP 公式確認 <strong>2026年11月27日</strong> · <strong>2026年11月28日</strong> 時点 · 出典：Der Spiegel、BleepingComputer · 状況：<strong>GitHub アクセス制限・開発自動化停止・コード署名鍵ローテーション実施済み、顧客データへのアクセス証拠なし</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月 月次レポート</a>。</p>
 </div>
 
 <blockquote class="callout">
@@ -17,15 +17,15 @@ permalink: /ja/featured/incidents/sap-github-nov-2026/incident_report/
   <ul>
     <li><strong>何が起きた？</strong> 攻撃者が従業員の GitHub トークンを悪用してリポジトリにアクセスし、ソースコードの複製および改ざんの可能性が生じたと報じられています。</li>
     <li><strong>原因：</strong> 従業員の GitHub 認証トークン窃取（一部報道では AI 支援ツールの関与の可能性にも言及）。</li>
-    <li><strong>現状（11/28時点）：</strong> SAP は GitHub アクセスを制限し、自動化された開発ワークフローを一時停止、コード署名鍵をローテーションしました。現時点で顧客の業務データへのアクセス証拠はないとしています。</li>
+    <li><strong>現状（11月28日時点）：</strong> SAP は GitHub アクセスを制限し、自動化された開発ワークフローを一時停止、コード署名鍵をローテーションしました。現時点で顧客の業務データへのアクセス証拠はないとしています。</li>
     <li><strong>やること：</strong> SAP 製品・SDK 利用案件では公式のセキュリティ通知・署名更新を注視。社内では GitHub トークン（PAT/OAuth）の棚卸し、ハードウェア 2FA 徹底、署名鍵の分離を再確認。</li>
   </ul>
 </blockquote>
 
 <div class="kpi-grid">
   <div class="kpi-card">
-    <div class="kpi-num high">11/26 → 11/27</div>
-    <div class="kpi-label">11/26 Der Spiegel 報道 · 11/27 SAP が公式確認</div>
+    <div class="kpi-num high">11月26日 → 11月27日</div>
+    <div class="kpi-label">11月26日 Der Spiegel 報道 · 11月27日 SAP が公式確認</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num crit">GitHub Token</div>
@@ -56,7 +56,7 @@ permalink: /ja/featured/incidents/sap-github-nov-2026/incident_report/
   <li><strong>対象：</strong>GitHub 上でホストされている <strong>SAP</strong> のソフトウェア開発環境 <span class="badge low">SAP 確認</span>。</li>
   <li><strong>不正行為：</strong>攻撃者がソースコードの複製および改ざんを行えた可能性が報じられています <span class="badge med">報道</span>。</li>
   <li><strong>緊急対応（Project Granite）：</strong>SAP は GitHub アクセスを制限し、自動化された開発パイプラインを一時停止したうえで、code-signing keys のローテーションを実施しました <span class="badge med">報道</span>。</li>
-  <li><strong>顧客データ：</strong>11/27時点で、顧客の業務データがアクセスされた証拠はないと SAP は説明しています <span class="badge low">SAP 確認</span>。</li>
+  <li><strong>顧客データ：</strong>11月27日時点で、顧客の業務データがアクセスされた証拠はないと SAP は説明しています <span class="badge low">SAP 確認</span>。</li>
 </ul>
 </section>
 
@@ -100,7 +100,7 @@ permalink: /ja/featured/incidents/sap-github-nov-2026/incident_report/
 <figcaption>従業員 GitHub トークン悪用から SAP の Project Granite 封じ込めまでの流れ。</figcaption>
 </figure>
 <ul>
-  <li><strong>認証経路の悪用：</strong>公開されたソフトウェア脆弱性ではなく、従業員の GitHub 認証トークンが狙われました。前日に公表された <a href="{{ '/ja/featured/incidents/1password-nov-2026/incident_report/' | relative_url }}">1Password の従業員 GitHub 侵害（11/25）</a>と連続しており、開発者アカウント・トークンを標的とした攻撃が続いています。</li>
+  <li><strong>認証経路の悪用：</strong>公開されたソフトウェア脆弱性ではなく、従業員の GitHub 認証トークンが狙われました。前日に公表された <a href="{{ '/ja/featured/incidents/1password-nov-2026/incident_report/' | relative_url }}">1Password の従業員 GitHub 侵害（11月25日）</a>と連続しており、開発者アカウント・トークンを標的とした攻撃が続いています。</li>
 </ul>
 </section>
 
@@ -110,9 +110,9 @@ permalink: /ja/featured/incidents/sap-github-nov-2026/incident_report/
 <table>
   <thead><tr><th>日時</th><th>主な出来事</th><th>信頼度</th></tr></thead>
   <tbody>
-    <tr><td>2026/11/26</td><td>独 <em>Der Spiegel</em> が、SAP が従業員トークン悪用による GitHub 開発環境への侵入を社内コードネーム「Project Granite」で調査中と報道。</td><td><span class="badge med">報道（Der Spiegel）</span></td></tr>
-    <tr><td>2026/11/27</td><td>SAP が不審な GitHub アクティビティに伴うセキュリティインシデントを公式確認。アクセス制限、開発自動化の一時停止、コード署名鍵のローテーションを実施し、顧客業務データへのアクセス証拠はないと表明。</td><td><span class="badge low">SAP 確認 / BleepingComputer</span></td></tr>
-    <tr><td>2026/11/28</td><td>コードの完全性確認と調査を継続中（影響リポジトリ数などの詳細は未公表）。</td><td><span class="badge low">継続監視</span></td></tr>
+    <tr><td>2026年11月26日</td><td>独 <em>Der Spiegel</em> が、SAP が従業員トークン悪用による GitHub 開発環境への侵入を社内コードネーム「Project Granite」で調査中と報道。</td><td><span class="badge med">報道（Der Spiegel）</span></td></tr>
+    <tr><td>2026年11月27日</td><td>SAP が不審な GitHub アクティビティに伴うセキュリティインシデントを公式確認。アクセス制限、開発自動化の一時停止、コード署名鍵のローテーションを実施し、顧客業務データへのアクセス証拠はないと表明。</td><td><span class="badge low">SAP 確認 / BleepingComputer</span></td></tr>
+    <tr><td>2026年11月28日</td><td>コードの完全性確認と調査を継続中（影響リポジトリ数などの詳細は未公表）。</td><td><span class="badge low">継続監視</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -138,7 +138,7 @@ permalink: /ja/featured/incidents/sap-github-nov-2026/incident_report/
 <section class="an-sec">
 <h2 id="sources">6. 参考情報</h2>
 <ul>
-  <li><a href="https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/" target="_blank" rel="noopener noreferrer">BleepingComputer - SAP confirms security incident after suspicious GitHub activity（2026/11/27）</a></li>
-  <li><em>Der Spiegel</em>（2026/11/26）-「Project Granite」に関する初回報道（BleepingComputer 経由）。</li>
+  <li><a href="https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/" target="_blank" rel="noopener noreferrer">BleepingComputer - SAP confirms security incident after suspicious GitHub activity（2026年11月27日）</a></li>
+  <li><em>Der Spiegel</em>（2026年11月26日）-「Project Granite」に関する初回報道（BleepingComputer 経由）。</li>
 </ul>
 </section>

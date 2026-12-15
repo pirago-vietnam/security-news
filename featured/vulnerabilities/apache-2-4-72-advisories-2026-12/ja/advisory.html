@@ -2,14 +2,14 @@
 layout: default
 lang: ja
 title: "Apache HTTP Server 2.4.72（14件の CVE）- mod_http2 RCE、mod_ssl UAF および mTLS 回避の修正"
-description: "2026/12/09公開の Apache HTTP Server 2.4.72 セキュリティリリース（14件の CVE）の解説。CVE-2026-137827（Critical・CVSS 9.8）、CVE-2026-130807（mod_ssl UAF）の影響範囲、確認コマンド、暫定対策ガイド。"
+description: "2026年12月9日公開の Apache HTTP Server 2.4.72 セキュリティリリース（14件の CVE）の解説。CVE-2026-137827（Critical・CVSS 9.8）、CVE-2026-130807（mod_ssl UAF）の影響範囲、確認コマンド、暫定対策ガイド。"
 image: "/featured/vulnerabilities/apache-2-4-72-advisories-2026-12/apache-2-4-72-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisory/
 ---
 <div class="report-header">
   <h1>Apache HTTP Server 2.4.72（14件の CVE）- <code>mod_http2</code> RCE、<code>mod_ssl</code> UAF および mTLS 回避の修正</h1>
-  <p class="sub">公開日：<strong>2026/12/09</strong> · <strong>2026/12/11</strong> 時点（Apache HTTP Server Project および oss-security に基づく）。<code>mod_http2</code>、<code>mod_ssl</code>、Event MPM、認証モジュール等における計 14 件の脆弱性を修正。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>（最大 CVSS <strong>9.8</strong>）。</p>
+  <p class="sub">公開日：<strong>2026年12月9日</strong> · <strong>2026年12月11日</strong> 時点（Apache HTTP Server Project および oss-security に基づく）。<code>mod_http2</code>、<code>mod_ssl</code>、Event MPM、認証モジュール等における計 14 件の脆弱性を修正。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>（最大 CVSS <strong>9.8</strong>）。</p>
 </div>
 
 <blockquote class="callout">
@@ -49,7 +49,7 @@ permalink: /ja/featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisor
 <h2 id="tldr">TL;DR（かんたん解説）</h2>
 <ul>
   <li><strong>Apache HTTP Server とは？</strong>Web サイト公開やアプリサーバーの前段（リバースプロキシ）として Linux サーバーや Docker コンテナで広く使われている定番の Web サーバーソフトウェアです。</li>
-  <li><strong>何が危険？</strong>2026/12/09公開のバージョン <code>2.4.72</code> で 14 件の脆弱性が修正されました。最重要な <code>mod_http2</code> や <code>mod_ssl</code> のメモリ破損（<code>CVE-2026-137827</code> / <code>CVE-2026-130807</code>）では、外部からの通信でサーバープロセスを異常終了（DoS）させたり、条件次第で任意コード実行（RCE）やクライアント証明書認証（mTLS）の回避につながる恐れがあります。</li>
+  <li><strong>何が危険？</strong>2026年12月9日公開のバージョン <code>2.4.72</code> で 14 件の脆弱性が修正されました。最重要な <code>mod_http2</code> や <code>mod_ssl</code> のメモリ破損（<code>CVE-2026-137827</code> / <code>CVE-2026-130807</code>）では、外部からの通信でサーバープロセスを異常終了（DoS）させたり、条件次第で任意コード実行（RCE）やクライアント証明書認証（mTLS）の回避につながる恐れがあります。</li>
   <li><strong>自プロジェクトは対象？</strong>Apache <code>2.4.17</code> から <code>2.4.71</code> を稼働させているサーバーやコンテナ全般が対象候補です。とくに <strong>HTTP/2</strong>（<code>Protocols h2</code>）、クライアント IP の逆引き設定（<code>Require host</code> / <code>HostnameLookups</code>）、または <code>SSLVerifyClient</code> を有効にしている場合はリスクが高くなります。</li>
   <li><strong>PM／管理者の対応：</strong>インフラ担当に VM・Docker イメージの Apache バージョン確認を指示し、HTTP/2 や mTLS を利用する公開サーバーから優先して <code>2.4.72</code>（またはベンダーの修正パッケージ）へ更新してください。即時更新が難しい場合は HTTP/2 や逆引きの一時無効化を検討してください。</li>
 </ul>
@@ -199,7 +199,7 @@ permalink: /ja/featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisor
   <text x="16" y="185" font-size="12" font-weight="700" fill="currentColor">ディストリ標準パッケージ ＆ Docker イメージ</text>
   <text x="385" y="185" font-size="12" font-weight="700" fill="var(--high)">ベンダーのバックポート適用またはイメージ再ビルド</text>
 </svg>
-<figcaption>2026/12/11時点のバージョン・構成別リスクおよび修正状況。</figcaption>
+<figcaption>2026年12月11日時点のバージョン・構成別リスクおよび修正状況。</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -395,9 +395,9 @@ Protocols http/1.1</code></pre>
 <section class="an-sec">
 <h2 id="confidence">5. 情報の確度・悪用状況</h2>
 <ul>
-  <li><strong>一次情報による裏付け：</strong>14 件すべての CVE は、2026/12/09の Apache HTTP Server <code>2.4.72</code> リリース告知および <code>oss-security</code> メーリングリストで公式に開示されています。</li>
+  <li><strong>一次情報による裏付け：</strong>14 件すべての CVE は、2026年12月9日の Apache HTTP Server <code>2.4.72</code> リリース告知および <code>oss-security</code> メーリングリストで公式に開示されています。</li>
   <li><strong>重大度表記の差異：</strong>ASF の分類では <code>CVE-2026-137827</code> が <em>Critical</em>（CVSS 9.8）、<code>CVE-2026-130807</code> が <em>Important</em> ですが、NVD・一部セキュリティベンダーは <code>CVE-2026-130807</code> についても逆引き DNS 不要でリモートから UAF を誘発し得るため <strong>CVSS 9.8 Critical</strong> と評価しています。</li>
-  <li><strong>実環境での悪用状況：</strong>2026/12/11時点で広範な実環境悪用や CISA KEV 登録の公式報告は確認されていません。ただし <code>mod_http2</code> と <code>mod_ssl</code> の詳細なトリガー条件が公開済みであるため、公開 PoC の流通前に計画的なパッチ適用を推奨します。</li>
+  <li><strong>実環境での悪用状況：</strong>2026年12月11日時点で広範な実環境悪用や CISA KEV 登録の公式報告は確認されていません。ただし <code>mod_http2</code> と <code>mod_ssl</code> の詳細なトリガー条件が公開済みであるため、公開 PoC の流通前に計画的なパッチ適用を推奨します。</li>
 </ul>
 </section>
 
@@ -405,7 +405,7 @@ Protocols http/1.1</code></pre>
 <h2 id="sources">6. 参考情報</h2>
 <ul>
   <li><a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">Apache HTTP Server Project - 2.4 Vulnerabilities Registry</a></li>
-  <li><a href="https://seclists.org/oss-sec/2026/q4/146" target="_blank" rel="noopener noreferrer">oss-security - Apache HTTP Server 2.4.72 Security Release Advisory (2026/12/09)</a></li>
+  <li><a href="https://seclists.org/oss-sec/2026/q4/146" target="_blank" rel="noopener noreferrer">oss-security - Apache HTTP Server 2.4.72 Security Release Advisory (2026年12月9日)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-137827" target="_blank" rel="noopener noreferrer">CVE Record - CVE-2026-137827 (mod_http2 reverse DNS race condition)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-130807" target="_blank" rel="noopener noreferrer">CVE Record - CVE-2026-130807 (mod_ssl HTTP/2 shutdown UAF)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-121991" target="_blank" rel="noopener noreferrer">CVE Record - CVE-2026-121991 (mod_ssl SSLVerifyClient UAF)</a></li>

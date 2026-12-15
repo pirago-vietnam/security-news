@@ -1,15 +1,15 @@
 ---
 layout: default
 lang: ja
-title: "Node.js 2026/12/09 セキュリティリリース（17件の CVE）：HTTP/2 UAF クラッシュ、TLS/mTLS 検証回避、Crypto TTY DoS"
-description: "2026/12/09に公開された Node.js v22.24.0 / v24.24.0 / v26.15.0 の解説。17件の CVE（High 4件・Medium 12件・Low 1件）と 4つの同梱ライブラリ（llhttp・OpenSSL・undici・zstd）の修正内容、影響範囲、確認コマンドおよび更新手順。"
+title: "Node.js 2026年12月9日 セキュリティリリース（17件の CVE）：HTTP/2 UAF クラッシュ、TLS/mTLS 検証回避、Crypto TTY DoS"
+description: "2026年12月9日に公開された Node.js v22.24.0 / v24.24.0 / v26.15.0 の解説。17件の CVE（High 4件・Medium 12件・Low 1件）と 4つの同梱ライブラリ（llhttp・OpenSSL・undici・zstd）の修正内容、影響範囲、確認コマンドおよび更新手順。"
 image: "/featured/vulnerabilities/nodejs-security-release-2026-12-09/nodejs-security-release-2026-12-09-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/
 ---
 <div class="report-header">
-  <h1>Node.js 2026/12/09 セキュリティリリース：17件の CVE（High 4件）と 4つの同梱依存更新</h1>
-  <p class="sub">公開日：<strong>2026/12/09</strong>（Node.js Security Releases）· <strong>2026/12/11</strong>時点 · 月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge high">高（High）</span>（High 4件・Medium 12件・Low 1件）。</p>
+  <h1>Node.js 2026年12月9日 セキュリティリリース：17件の CVE（High 4件）と 4つの同梱依存更新</h1>
+  <p class="sub">公開日：<strong>2026年12月9日</strong>（Node.js Security Releases）· <strong>2026年12月11日</strong>時点 · 月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge high">高（High）</span>（High 4件・Medium 12件・Low 1件）。</p>
 </div>
 
 <blockquote class="callout">
@@ -52,7 +52,7 @@ permalink: /ja/featured/vulnerabilities/nodejs-security-release-2026-12-09/advis
 <section class="an-sec">
 <h2 id="tldr">TL;DR（かんたん解説）</h2>
 <ul>
-  <li><strong>何が起きた？</strong> 2026/12/09、Node.js チームがサポート中の全3系統向けにセキュリティリリースを公開し、<strong>17件の脆弱性</strong>（High 4件・Medium 12件・Low 1件）と 4つのコア同梱ライブラリ（<code>llhttp</code>・<code>openssl</code>・<code>undici</code>・<code>zstd</code>）を修正しました。</li>
+  <li><strong>何が起きた？</strong> 2026年12月9日、Node.js チームがサポート中の全3系統向けにセキュリティリリースを公開し、<strong>17件の脆弱性</strong>（High 4件・Medium 12件・Low 1件）と 4つのコア同梱ライブラリ（<code>llhttp</code>・<code>openssl</code>・<code>undici</code>・<code>zstd</code>）を修正しました。</li>
   <li><strong>どれくらい危険？</strong> High クラスの脆弱性により、未認証の攻撃者が HTTP/2 サーバーをリモートから異常終了（UAF segfault）させたり、細工された PEM 公開鍵でイベントループを停止させたり、TLS/mTLS 証明書検証や IPv6 SAN 検証を回避したりする恐れがあります。</li>
   <li><strong>影響を受けるプロジェクトは？</strong> Node.js <code>22.24.0 未満</code>、<code>24.24.0 未満</code>、<code>26.15.0 未満</code>、またはサポート終了（EOL）系統（<code>20.x 以下</code>・<code>23.x</code>・<code>25.x</code>）で動作するすべてのバックエンド、API、SSR（Next.js / Nuxt）、ワーカーが対象です。</li>
   <li><strong>PM / テックリードは何をすべき？</strong> サーバー・CI/CD・Dockerfile の <code>node -v</code> を確認し、<strong><code>v22.24.0</code> / <code>v24.24.0</code> / <code>v26.15.0</code></strong> への更新、コンテナ再ビルド、および全 Node.js プロセスの再起動を手配してください。</li>
@@ -97,7 +97,7 @@ permalink: /ja/featured/vulnerabilities/nodejs-security-release-2026-12-09/advis
   <text x="370" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">17件の CVE と 4つの同梱依存（llhttp・openssl・undici・zstd）を一括修正</text>
   <text x="370" y="194" text-anchor="middle" font-size="11.5" class="mut">Node.js v22.24.0 · v24.24.0 · v26.15.0</text>
 </svg>
-<figcaption>2026/12/09公開の Node.js セキュリティリリースにおける 17件の CVE と同梱依存の分類。</figcaption>
+<figcaption>2026年12月9日公開の Node.js セキュリティリリースにおける 17件の CVE と同梱依存の分類。</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -432,7 +432,7 @@ node -p "process.versions"</code></pre>
 <section class="an-sec">
 <h2 id="confidence">5. 情報の信頼性と悪用状況</h2>
 <ul>
-  <li><strong>一次情報による直接確認：</strong>17件の CVE ID、4つの同梱ライブラリ（<code>llhttp</code>・<code>openssl</code>・<code>undici</code>・<code>zstd</code>）、および修正バージョン（<code>v22.24.0</code>・<code>v24.24.0</code>・<code>v26.15.0</code>）は、2026/12/09公開の Node.js 公式セキュリティブログから直接確認しています。</li>
+  <li><strong>一次情報による直接確認：</strong>17件の CVE ID、4つの同梱ライブラリ（<code>llhttp</code>・<code>openssl</code>・<code>undici</code>・<code>zstd</code>）、および修正バージョン（<code>v22.24.0</code>・<code>v24.24.0</code>・<code>v26.15.0</code>）は、2026年12月9日公開の Node.js 公式セキュリティブログから直接確認しています。</li>
   <li><strong>悪用状況：</strong>公開時点で実環境における大規模な悪用や CISA KEV への登録は確認されていませんが、未認証で実行可能なリモート DoS（<code>CVE-2026-143941</code> および <code>CVE-2026-143948</code>）が含まれるため迅速な更新が推奨されます。</li>
 </ul>
 </section>

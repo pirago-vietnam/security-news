@@ -2,18 +2,18 @@
 layout: default
 lang: ja
 title: "Microsoft 365 SoftSeal（ADV260002）- Exchange Online の欠陥により 100 超のブランドになりすまし SPF・DMARC・ARC を回避"
-description: "Exchange Online Protection の Enhanced Filtering を悪用し 100 超の主要ブランドを詐称して SPF・DMARC・ARC を通過させた「SoftSeal」（Microsoft ADV260002、MSRC 2026/12/10 公開、Guardio Labs 2026/12/14 詳報）の技術分析、確認手順および対策ガイド。"
+description: "Exchange Online Protection の Enhanced Filtering を悪用し 100 超の主要ブランドを詐称して SPF・DMARC・ARC を通過させた「SoftSeal」（Microsoft ADV260002、MSRC 2026年12月10日 公開、Guardio Labs 2026年12月14日 詳報）の技術分析、確認手順および対策ガイド。"
 image: "/featured/vulnerabilities/m365-softseal-adv260002/m365-softseal-adv260002-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/m365-softseal-adv260002/analysis/
 ---
 <div class="report-header">
   <h1>Microsoft 365 SoftSeal（ADV260002）- Exchange Online の欠陥により 100 超のブランドになりすまし SPF・DMARC・ARC を回避</h1>
-  <p class="sub">公開日：<strong>2026/12/10</strong>（Microsoft MSRC <code>ADV260002</code>） · Guardio Labs 技術詳報：<strong>2026/12/14</strong> · <strong>2026/12/15</strong> 時点。Exchange Online Protection における On-Premises Inbound Connector・Enhanced Filtering・ARC の信頼連鎖の欠陥。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>（12/6 の修正前まで大規模に悪用確認）。</p>
+  <p class="sub">公開日：<strong>2026年12月10日</strong>（Microsoft MSRC <code>ADV260002</code>） · Guardio Labs 技術詳報：<strong>2026年12月14日</strong> · <strong>2026年12月15日</strong> 時点。Exchange Online Protection における On-Premises Inbound Connector・Enhanced Filtering・ARC の信頼連鎖の欠陥。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>（12月6日 の修正前まで大規模に悪用確認）。</p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>最初にお読みください：</strong>Microsoft は <strong>2026/12/06</strong> に <strong>Microsoft Defender for Office 365</strong> で定例外（<strong>Out-of-Band</strong>）の封じ込めルールを全世界へ展開し、悪用された攻撃者 tenant への措置を実施しました（<code>ADV260002</code>）。サービス側保護を受けるための<strong>顧客側パッチ適用は不要</strong>であり、サードパーティ gateway 等で正規利用している Enhanced Filtering for Connectors を<strong>無効化する必要もありません</strong>。一方で、全組織において DMARC aggregate report の確認、<strong>DKIM</strong> 署名の徹底、<strong>DMARC</strong> ポリシーの <code>quarantine</code> / <code>reject</code> 化、および 2026年10〜12月の不審 header 調査を推奨します。本ページに攻撃コードは含みません。</p>
+  <p><strong>最初にお読みください：</strong>Microsoft は <strong>2026年12月6日</strong> に <strong>Microsoft Defender for Office 365</strong> で定例外（<strong>Out-of-Band</strong>）の封じ込めルールを全世界へ展開し、悪用された攻撃者 tenant への措置を実施しました（<code>ADV260002</code>）。サービス側保護を受けるための<strong>顧客側パッチ適用は不要</strong>であり、サードパーティ gateway 等で正規利用している Enhanced Filtering for Connectors を<strong>無効化する必要もありません</strong>。一方で、全組織において DMARC aggregate report の確認、<strong>DKIM</strong> 署名の徹底、<strong>DMARC</strong> ポリシーの <code>quarantine</code> / <code>reject</code> 化、および 2026年10〜12月の不審 header 調査を推奨します。本ページに攻撃コードは含みません。</p>
 </blockquote>
 
 <div class="kpi-grid">
@@ -26,7 +26,7 @@ permalink: /ja/featured/vulnerabilities/m365-softseal-adv260002/analysis/
     <div class="kpi-label">推定 1,000万人超へ到達 · 上位1万 domain の 1/6 が対象</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num low">12/6 OOB 修正済</div>
+    <div class="kpi-num low">12月6日 OOB 修正済</div>
     <div class="kpi-label">Defender for Office 365 · 顧客側パッチ不要</div>
   </div>
   <div class="kpi-card">
@@ -50,8 +50,8 @@ permalink: /ja/featured/vulnerabilities/m365-softseal-adv260002/analysis/
 <ul>
   <li><strong>SoftSeal とは？</strong>Guardio Labs が発見・命名した大規模 phishing キャンペーンおよび攻撃手法（Microsoft <code>ADV260002</code>）です。<strong>Microsoft 365 / Exchange Online</strong> の inbound connector と Enhanced Filtering の挙動を連鎖悪用し、他社ブランドの正規メールアドレスになりすましたまま <strong>SPF・DMARC・ARC</strong> すべてを通過させました。</li>
   <li><strong>何が危険？</strong>攻撃者は被害企業の環境へ侵入する必要がなく、無料の Microsoft 365 tenant だけで Microsoft 自身に偽装メールへ正規の ARC 署名を付けさせ、共有 outbound pool から送信できました。2026年10月以降、GitHub・Cisco・Accenture・Hilton・American Airlines・UBS など <strong>101 の主要ブランド</strong>が詐称され、推定 <strong>1,000万人超</strong>の受信トレイへ警告なしで到達しました。</li>
-  <li><strong>自社・プロジェクトは対象？</strong>2つの観点があります。（1）SPF レコードに <code>include:spf.protection.outlook.com</code> を含む domain（世界の上位 10,000 domain の約 1/6）は 12/06以前になりすましの対象になり得ましたが、自社 M365 の送信ログには残りません。（2）開発者や従業員（例：<code>noreply@github.com</code> 詐称）が高精度 phishing の直接標的となります。</li>
-  <li><strong>PM／管理者の対応：</strong>Microsoft は <strong>2026/12/06</strong> にグローバル封じ込めルールを展開済みで、<strong>顧客 tenant・メールボックス・データへの不正アクセスは確認されていない</strong>としています。運用担当に <strong>DKIM・DMARC</strong>（<code>p=quarantine</code> / <code>p=reject</code>）の整備と 10〜12月の DMARC aggregate report 確認を依頼し、従業員へ緊急ログイン誘導メールへの注意喚起を行ってください。</li>
+  <li><strong>自社・プロジェクトは対象？</strong>2つの観点があります。（1）SPF レコードに <code>include:spf.protection.outlook.com</code> を含む domain（世界の上位 10,000 domain の約 1/6）は 12月6日以前になりすましの対象になり得ましたが、自社 M365 の送信ログには残りません。（2）開発者や従業員（例：<code>noreply@github.com</code> 詐称）が高精度 phishing の直接標的となります。</li>
+  <li><strong>PM／管理者の対応：</strong>Microsoft は <strong>2026年12月6日</strong> にグローバル封じ込めルールを展開済みで、<strong>顧客 tenant・メールボックス・データへの不正アクセスは確認されていない</strong>としています。運用担当に <strong>DKIM・DMARC</strong>（<code>p=quarantine</code> / <code>p=reject</code>）の整備と 10〜12月の DMARC aggregate report 確認を依頼し、従業員へ緊急ログイン誘導メールへの注意喚起を行ってください。</li>
 </ul>
 </section>
 
@@ -135,9 +135,9 @@ permalink: /ja/featured/vulnerabilities/m365-softseal-adv260002/analysis/
     <tr><th>対象・コンポーネント</th><th>影響・修正状況</th><th>推奨対応</th></tr>
   </thead>
   <tbody>
-    <tr><td>SPF に <code>include:spf.protection.outlook.com</code> を含む domain</td><td><strong>2026/12/06 以前</strong>になりすまし可能（上位 1万 domain の約 1/6）</td><td>10〜12月の DMARC RUA レポートを確認し、DKIM 署名＋DMARC <code>quarantine</code> / <code>reject</code> へ移行</td></tr>
+    <tr><td>SPF に <code>include:spf.protection.outlook.com</code> を含む domain</td><td><strong>2026年12月6日 以前</strong>になりすまし可能（上位 1万 domain の約 1/6）</td><td>10〜12月の DMARC RUA レポートを確認し、DKIM 署名＋DMARC <code>quarantine</code> / <code>reject</code> へ移行</td></tr>
     <tr><td>主要ブランドからのメールを受信する従業員・開発者</td><td>Guardio 観測だけで <strong>50,000通超</strong>（全体推定 1,000万人超）の phishing 標的</td><td>受信ログで SoftSeal header 特徴を調査し、警告なし phishing への注意喚起を実施</td></tr>
-    <tr><td>Microsoft Defender for Office 365 / Exchange Online Protection</td><td><strong>2026/12/06 に OOB 修正展開済み</strong>（全世界自動適用）</td><td>顧客側パッチ操作は不要。Message Center で長期保護策の事前通知を監視</td></tr>
+    <tr><td>Microsoft Defender for Office 365 / Exchange Online Protection</td><td><strong>2026年12月6日 に OOB 修正展開済み</strong>（全世界自動適用）</td><td>顧客側パッチ操作は不要。Message Center で長期保護策の事前通知を監視</td></tr>
     <tr><td>サードパーティ gateway / Exchange on-prem で Enhanced Filtering 利用中</td><td>設定変更・無効化は不要</td><td>MSRC <code>ADV260002</code> の公式案内どおり<strong>設定を維持</strong></td></tr>
     <tr><td>顧客の Microsoft 365 tenant・メールボックス・データ</td><td><strong>不正アクセスなし</strong>（MSRC 確認済み）</td><td>phishing リンクへ認証情報を入力した形跡がない限り一括リセット不要</td></tr>
   </tbody>
@@ -296,18 +296,18 @@ v=DMARC1; p=quarantine; sp=quarantine; adkim=r; aspf=r; pct=100; rua=mailto:dmar
 <section class="an-sec">
 <h2 id="confidence">5. 情報の確度・タイムライン</h2>
 <ul>
-  <li><strong>Microsoft（MSRC）と Guardio Labs の双方で確認済み：</strong>Microsoft は <strong>2026/12/10</strong> に公式 Security Advisory <code>ADV260002</code> を公開し、Exchange Online の Enhanced Filtering for Connectors を悪用した spoofing 手法と実環境での悪用を認め、Guardio の Shaked Biner・Yuval Barkan 両氏への謝辞を掲載しています。</li>
-  <li><strong>確認済みタイムライン：</strong>キャンペーン開始は <strong>2026年10月</strong>。Guardio が <strong>2026/11/09</strong> に MSRC へ報告（case <code>179287</code>）、Microsoft が <strong>2026/12/05</strong> に確認、<strong>2026/12/06</strong> に OOB 修正を展開し同日中にキャンペーンが沈静化。<strong>2026/12/10</strong> に MSRC <code>ADV260002</code> 公開、<strong>2026/12/14</strong> に Guardio Labs が SoftSeal 詳細レポートを公開しました。</li>
-  <li><strong>Inbound Connector 作成制限に関する補足：</strong>Microsoft の FAQ ではオンプレミス用 Inbound Connector 利用に Microsoft Support の審査が必要と記載されていますが、Guardio 研究部門 VP（Yuval Barkan 氏）は無料トライアル tenant 上で制限を受けずに再現できたと述べています。現時点での確実な防御は 12/06の OOB 封じ込めルールとなります。</li>
+  <li><strong>Microsoft（MSRC）と Guardio Labs の双方で確認済み：</strong>Microsoft は <strong>2026年12月10日</strong> に公式 Security Advisory <code>ADV260002</code> を公開し、Exchange Online の Enhanced Filtering for Connectors を悪用した spoofing 手法と実環境での悪用を認め、Guardio の Shaked Biner・Yuval Barkan 両氏への謝辞を掲載しています。</li>
+  <li><strong>確認済みタイムライン：</strong>キャンペーン開始は <strong>2026年10月</strong>。Guardio が <strong>2026年11月9日</strong> に MSRC へ報告（case <code>179287</code>）、Microsoft が <strong>2026年12月5日</strong> に確認、<strong>2026年12月6日</strong> に OOB 修正を展開し同日中にキャンペーンが沈静化。<strong>2026年12月10日</strong> に MSRC <code>ADV260002</code> 公開、<strong>2026年12月14日</strong> に Guardio Labs が SoftSeal 詳細レポートを公開しました。</li>
+  <li><strong>Inbound Connector 作成制限に関する補足：</strong>Microsoft の FAQ ではオンプレミス用 Inbound Connector 利用に Microsoft Support の審査が必要と記載されていますが、Guardio 研究部門 VP（Yuval Barkan 氏）は無料トライアル tenant 上で制限を受けずに再現できたと述べています。現時点での確実な防御は 12月6日の OOB 封じ込めルールとなります。</li>
 </ul>
 </section>
 
 <section class="an-sec">
 <h2 id="sources">6. 参考情報</h2>
 <ul>
-  <li><a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260002" target="_blank" rel="noopener noreferrer">Microsoft MSRC Security Advisory - ADV260002: Microsoft guidance on email spoofing through Exchange Online inbound connector configurations（2026/12/10）</a></li>
-  <li><a href="https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands" target="_blank" rel="noopener noreferrer">Guardio Labs - "SoftSeal": Microsoft 365 flaw let phishers forge brands（2026/12/14）</a></li>
-  <li><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" target="_blank" rel="noopener noreferrer">The Hacker News - Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication（2026/12/14）</a></li>
+  <li><a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260002" target="_blank" rel="noopener noreferrer">Microsoft MSRC Security Advisory - ADV260002: Microsoft guidance on email spoofing through Exchange Online inbound connector configurations（2026年12月10日）</a></li>
+  <li><a href="https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands" target="_blank" rel="noopener noreferrer">Guardio Labs - "SoftSeal": Microsoft 365 flaw let phishers forge brands（2026年12月14日）</a></li>
+  <li><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" target="_blank" rel="noopener noreferrer">The Hacker News - Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication（2026年12月14日）</a></li>
   <li><a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure" target="_blank" rel="noopener noreferrer">Microsoft Learn - Configure DKIM for Microsoft 365</a></li>
   <li><a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" target="_blank" rel="noopener noreferrer">Microsoft Learn - Configure DMARC for Microsoft 365</a></li>
   <li><a href="https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-connectors-to-configure-mail-flow/inbound-connector-faq" target="_blank" rel="noopener noreferrer">Microsoft Learn - Inbound Connector FAQ</a></li>

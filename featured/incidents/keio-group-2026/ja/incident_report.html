@@ -2,22 +2,22 @@
 layout: default
 lang: ja
 title: "京王電鉄グループ - ランサムウェア被害（Qilin）で約1,063万人超に個人情報流出の恐れ"
-description: "京王電鉄グループのランサムウェア被害（2026/09/26検知・11/24確報）の分析：グループ46社が対象、顧客・取引先等約1,063万人に流出の恐れ（ホテル宿泊者パスポート写し約160万件・クレジットカード番号約2万件等）、鉄道運行は別系統で影響なし。"
+description: "京王電鉄グループのランサムウェア被害（2026年9月26日検知・11月24日確報）の分析：グループ46社が対象、顧客・取引先等約1,063万人に流出の恐れ（ホテル宿泊者パスポート写し約160万件・クレジットカード番号約2万件等）、鉄道運行は別系統で影響なし。"
 image: "/featured/incidents/keio-group-2026/keio-group-og.png"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/keio-group-2026/incident_report/
 ---
 <div class="report-header">
   <h1>京王電鉄グループ - ランサムウェア被害（Qilin）で約1,063万人超に個人情報流出の恐れ</h1>
-  <p class="sub">発生・公開日：<strong>2026/09/26</strong> · <strong>2026/11/25</strong>時点（11/24 個人情報保護委員会へ<strong>確報</strong>提出） · 対象：<strong>グループ46社</strong> · 鉄道運行システムは別系統のため影響なし。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月 月次レポート</a>。 <span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">発生・公開日：<strong>2026年9月26日</strong> · <strong>2026年11月25日</strong>時点（11月24日 個人情報保護委員会へ<strong>確報</strong>提出） · 対象：<strong>グループ46社</strong> · 鉄道運行システムは別系統のため影響なし。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月 月次レポート</a>。 <span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026/09/26未明</strong>、京王電鉄グループの社内サーバーがランサムウェア攻撃を受けました。</p>
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年9月26日未明</strong>、京王電鉄グループの社内サーバーがランサムウェア攻撃を受けました。</p>
   <ul>
-    <li><strong>何が起きた？</strong> 当日中にネットワークを遮断しましたが、攻撃組織（<strong>Qilin</strong>）が10月に一部情報の公開を主張。<strong>11/24</strong>に調査結果の最終報告（確報）を公表しました。</li>
+    <li><strong>何が起きた？</strong> 当日中にネットワークを遮断しましたが、攻撃組織（<strong>Qilin</strong>）が10月に一部情報の公開を主張。<strong>11月24日</strong>に調査結果の最終報告（確報）を公表しました。</li>
     <li><strong>規模：</strong> 従業員・応募者・賃借人など約12,310人分の流出が確定し、顧客・取引先など<strong>約1,063万人</strong>に流出の恐れ（ホテル宿泊者の<strong>パスポート写し約160万件</strong>、<strong>クレジットカード番号約2万件</strong>、不動産本人確認書類約4.6万件、マイナンバー124件を含む）。</li>
-    <li><strong>実務影響：</strong> 鉄道運行と PASMO は<strong>通常稼働</strong>（別ネットワーク）である一方、京王プレッソインの新規予約停止により宿泊収入が<strong>約18億円減収</strong>見込み、第2四半期決算発表も12/04へ延期されました。</li>
+    <li><strong>実務影響：</strong> 鉄道運行と PASMO は<strong>通常稼働</strong>（別ネットワーク）である一方、京王プレッソインの新規予約停止により宿泊収入が<strong>約18億円減収</strong>見込み、第2四半期決算発表も12月4日へ延期されました。</li>
     <li><strong>現状とやること：</strong> 二次被害・不正利用は未確認。京王グループを装う不審メール・SMS・電話に警戒し、該当カードや百貨店カードの利用明細を確認してください。</li>
   </ul>
 </blockquote>
@@ -41,8 +41,8 @@ permalink: /ja/featured/incidents/keio-group-2026/incident_report/
 <section class="an-sec">
 <h2 id="summary">1. 概要と影響範囲</h2>
 <ul>
-  <li><strong>事案の概要：</strong> 2026/09/26未明、京王電鉄グループのサーバーに対するランサムウェア攻撃を確認 <span class="badge low">公式発表</span>。10月中旬にランサムウェア集団 <strong>Qilin</strong> がダークウェブ上で犯行を主張しました <span class="badge med">国内報道</span>。</li>
-  <li><strong>件数の見方：</strong> 11/24公表の確報では重複の可能性から単一の合算値は示されておらず、各区分の単純合算は<strong>延べ約1,108万人分</strong>（顧客・取引先等 約1,063万＋応募者 約36万＋従業員等 約7.7万＋流出確定 約1.23万）となります。</li>
+  <li><strong>事案の概要：</strong> 2026年9月26日未明、京王電鉄グループのサーバーに対するランサムウェア攻撃を確認 <span class="badge low">公式発表</span>。10月中旬にランサムウェア集団 <strong>Qilin</strong> がダークウェブ上で犯行を主張しました <span class="badge med">国内報道</span>。</li>
+  <li><strong>件数の見方：</strong> 11月24日公表の確報では重複の可能性から単一の合算値は示されておらず、各区分の単純合算は<strong>延べ約1,108万人分</strong>（顧客・取引先等 約1,063万＋応募者 約36万＋従業員等 約7.7万＋流出確定 約1.23万）となります。</li>
   <li><strong>影響を受けなかった領域：</strong> 鉄道の運行管理システム（京王線・井の頭線）および PASMO 等の交通系 IC システムは<strong>別系統のネットワーク</strong>で運用されており、運行への支障は発生していません <span class="badge low">公式発表</span>。</li>
 </ul>
 
@@ -74,7 +74,7 @@ permalink: /ja/featured/incidents/keio-group-2026/incident_report/
 
 <text x="10" y="230" font-size="11" class="mut">出典：京王電鉄 公式確報（2026/11/24）。区分間で重複の可能性があるため単純合算はできません。</text>
 </svg>
-<figcaption>京王グループ 11/24確報に基づく影響区分別の規模。</figcaption>
+<figcaption>京王グループ 11月24日確報に基づく影響区分別の規模。</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -141,7 +141,7 @@ permalink: /ja/featured/incidents/keio-group-2026/incident_report/
 <figcaption>被害を受けたグループ IT ネットワーク（46社）と、別系統で保護された鉄道運行システム。</figcaption>
 </figure>
 <ul>
-  <li><strong>侵入経路（非公表）：</strong> 4回の公式発表および11/17の IR 資料でも技術的な侵入経路（VPN・AD・脆弱性等）は明らかにされておらず、IT ガバナンス上の課題を洗い出して抜本見直しを進めるとしています。</li>
+  <li><strong>侵入経路（非公表）：</strong> 4回の公式発表および11月17日の IR 資料でも技術的な侵入経路（VPN・AD・脆弱性等）は明らかにされておらず、IT ガバナンス上の課題を洗い出して抜本見直しを進めるとしています。</li>
   <li><strong>調査に約2カ月を要した背景：</strong> 対象が<strong>グループ46社</strong>（交通8・不動産4・ホテル6・建設設備5・生活サービス23）に跨がり、外部専門家によるフルフォレンジックと2012〜2018年分を含む過去データの精査が必要でした。</li>
   <li><strong>攻撃者（Qilin）：</strong> 10月中旬にダークウェブで <code>KEIO CORPORATION</code> として業務委託契約書など27枚の画像サンプルを掲載。身代金要求の有無について京王電鉄は回答を控えています。</li>
 </ul>
@@ -186,12 +186,12 @@ permalink: /ja/featured/incidents/keio-group-2026/incident_report/
 <table>
   <thead><tr><th>日時</th><th>主な経緯</th><th>信頼度</th></tr></thead>
   <tbody>
-    <tr><td>2026/09/26</td><td>未明にランサムウェア攻撃を検知し、ネットワーク遮断・警察通報・PPC 速報を実施、<strong>第1報</strong>を公表。鉄道運行に影響なし。</td><td><span class="badge low">京王公式</span></td></tr>
-    <tr><td>09/29〜10/20</td><td>小売店の決済機能（9/29〜30）および京王ポイントサービス（10/10〜20）を順次再開。</td><td><span class="badge low">京王 IR 資料</span></td></tr>
-    <tr><td>10/09・10/16</td><td>警視庁が被害届を受理（10/9、報道）。10/16、攻撃組織（Qilin）による情報公開主張を確認し<strong>第2報</strong>を公表。</td><td><span class="badge med">京王／国内報道</span></td></tr>
-    <tr><td>2026/10/21</td><td><strong>第3報：</strong>外部専門家から情報公開の報告を受け、個人情報流出の可能性について PPC へ報告。</td><td><span class="badge low">京王公式</span></td></tr>
-    <tr><td>10/30・11/17</td><td>経理関連システム停止に伴い第2四半期決算発表を11/10から<strong>12/04</strong>へ延期。11/17の IR 資料で京王プレッソインの約18億円減収見込みを公表。</td><td><span class="badge low">適時開示 IR</span></td></tr>
-    <tr><td>2026/11/24</td><td>PPC へ<strong>確報</strong>を提出し公表：流出確定約1.23万人・流出の恐れ約1,063万人（顧客等）を明示、専用窓口（<code>0120-089-925</code>）を設置。</td><td><span class="badge low">京王公式</span></td></tr>
+    <tr><td>2026年9月26日</td><td>未明にランサムウェア攻撃を検知し、ネットワーク遮断・警察通報・PPC 速報を実施、<strong>第1報</strong>を公表。鉄道運行に影響なし。</td><td><span class="badge low">京王公式</span></td></tr>
+    <tr><td>9月29日〜10月20日</td><td>小売店の決済機能（9月29日〜30日）および京王ポイントサービス（10月10日〜20日）を順次再開。</td><td><span class="badge low">京王 IR 資料</span></td></tr>
+    <tr><td>10月9日・10月16日</td><td>警視庁が被害届を受理（10月9日、報道）。10月16日、攻撃組織（Qilin）による情報公開主張を確認し<strong>第2報</strong>を公表。</td><td><span class="badge med">京王／国内報道</span></td></tr>
+    <tr><td>2026年10月21日</td><td><strong>第3報：</strong>外部専門家から情報公開の報告を受け、個人情報流出の可能性について PPC へ報告。</td><td><span class="badge low">京王公式</span></td></tr>
+    <tr><td>10月30日・11月17日</td><td>経理関連システム停止に伴い第2四半期決算発表を11月10日から<strong>12月4日</strong>へ延期。11月17日の IR 資料で京王プレッソインの約18億円減収見込みを公表。</td><td><span class="badge low">適時開示 IR</span></td></tr>
+    <tr><td>2026年11月24日</td><td>PPC へ<strong>確報</strong>を提出し公表：流出確定約1.23万人・流出の恐れ約1,063万人（顧客等）を明示、専用窓口（<code>0120-089-925</code>）を設置。</td><td><span class="badge low">京王公式</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -200,7 +200,7 @@ permalink: /ja/featured/incidents/keio-group-2026/incident_report/
 <section class="an-sec">
 <h2 id="impact">4. 事業影響と二次リスク</h2>
 <ul>
-  <li><strong>宿泊事業・業績への影響：</strong> <strong>京王プレッソイン</strong>は09/26以降の新規予約受付を停止中（12月中に再開見込み）で、稼働率は10月約30%減・11月約70%減・12月約80%減、宿泊収入は<strong>約18億円の減収</strong>を見込んでいます。</li>
+  <li><strong>宿泊事業・業績への影響：</strong> <strong>京王プレッソイン</strong>は9月26日以降の新規予約受付を停止中（12月中に再開見込み）で、稼働率は10月約30%減・11月約70%減・12月約80%減、宿泊収入は<strong>約18億円の減収</strong>を見込んでいます。</li>
   <li><strong>機微情報（パスポート・本人確認・マイナンバー）のリスク：</strong> 約160万件のパスポート写しや約4.6万件の不動産本人確認書類、124件のマイナンバーが含まれるため、なりすまし口座開設・契約や標的型詐欺の二次リスクに注意が必要です。</li>
   <li><strong>窓口・注意喚起：</strong> 専用窓口 <code>0120-089-925</code> / <code>customer@keio.co.jp</code>（平日 10:00〜17:00）。現時点で金銭賠償の案内はなく、カード明細確認とフィッシング警戒が呼びかけられています。</li>
 </ul>
@@ -246,7 +246,7 @@ permalink: /ja/featured/incidents/keio-group-2026/incident_report/
 <section class="an-sec">
 <h2 id="sources">6. 参考情報</h2>
 <ul>
-  <li><strong>京王電鉄 公式発表：</strong> <a href="https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261124_newsrelease.pdf" target="_blank" rel="noopener noreferrer">確報（2026/11/24 PDF）</a> · <a href="https://www.nikkei.com/markets/ir/irftp/data/tdnr/tdnetg3/20261117/g8gu5x/140120261116581333.pdf" target="_blank" rel="noopener noreferrer">TDnet IR 資料（11/17 PDF）</a> · <a href="https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261021_newsrelease.pdf" target="_blank" rel="noopener noreferrer">第3報（10/21）</a> · <a href="https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261016_newsrelease.pdf" target="_blank" rel="noopener noreferrer">第2報（10/16）</a> · <a href="https://www.keio.co.jp/news/update/announce/nr260926v13404/" target="_blank" rel="noopener noreferrer">第1報（9/26）</a>。</li>
-  <li><strong>専門メディア・国内報道：</strong> <a href="https://internet.watch.impress.co.jp/docs/news/2159048.html" target="_blank" rel="noopener noreferrer">INTERNET Watch（11/25）</a> · <a href="https://www.itmedia.co.jp/news/article/2611/25/2000003429/" target="_blank" rel="noopener noreferrer">ITmedia NEWS（11/25）</a> · <a href="https://www.yomiuri.co.jp/national/20261124-GYT1T00326/" target="_blank" rel="noopener noreferrer">読売新聞（11/24）</a> · <a href="https://www.fnn.jp/articles/-/1158409?display=full" target="_blank" rel="noopener noreferrer">FNN プライムオンライン（11/24）</a> · <a href="https://www.traicy.com/posts/20261122389090/" target="_blank" rel="noopener noreferrer">TRAICY（11/22）</a> · <a href="https://www.risktaisaku.com/articles/-/116384" target="_blank" rel="noopener noreferrer">リスク対策.com（10/21）</a>。</li>
+  <li><strong>京王電鉄 公式発表：</strong> <a href="https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261124_newsrelease.pdf" target="_blank" rel="noopener noreferrer">確報（2026年11月24日 PDF）</a> · <a href="https://www.nikkei.com/markets/ir/irftp/data/tdnr/tdnetg3/20261117/g8gu5x/140120261116581333.pdf" target="_blank" rel="noopener noreferrer">TDnet IR 資料（11月17日 PDF）</a> · <a href="https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261021_newsrelease.pdf" target="_blank" rel="noopener noreferrer">第3報（10月21日）</a> · <a href="https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261016_newsrelease.pdf" target="_blank" rel="noopener noreferrer">第2報（10月16日）</a> · <a href="https://www.keio.co.jp/news/update/announce/nr260926v13404/" target="_blank" rel="noopener noreferrer">第1報（9月26日）</a>。</li>
+  <li><strong>専門メディア・国内報道：</strong> <a href="https://internet.watch.impress.co.jp/docs/news/2159048.html" target="_blank" rel="noopener noreferrer">INTERNET Watch（11月25日）</a> · <a href="https://www.itmedia.co.jp/news/article/2611/25/2000003429/" target="_blank" rel="noopener noreferrer">ITmedia NEWS（11月25日）</a> · <a href="https://www.yomiuri.co.jp/national/20261124-GYT1T00326/" target="_blank" rel="noopener noreferrer">読売新聞（11月24日）</a> · <a href="https://www.fnn.jp/articles/-/1158409?display=full" target="_blank" rel="noopener noreferrer">FNN プライムオンライン（11月24日）</a> · <a href="https://www.traicy.com/posts/20261122389090/" target="_blank" rel="noopener noreferrer">TRAICY（11月22日）</a> · <a href="https://www.risktaisaku.com/articles/-/116384" target="_blank" rel="noopener noreferrer">リスク対策.com（10月21日）</a>。</li>
 </ul>
 </section>

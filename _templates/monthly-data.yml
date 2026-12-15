@@ -21,7 +21,7 @@ h1:
   ja: "YYYY年M月 セキュリティレポート"
 sub:
   vi: "Số liệu tính đến <strong>DD/MM/YYYY</strong>."
-  ja: "<strong>YYYY/MM/DD</strong> 時点の情報です。"
+  ja: "<strong>YYYY年M月D日</strong> 時点の情報です。"
 placeholder:                 # placeholder của ô tìm kiếm #tableFilterInput
   vi: "🔍 Tìm kiếm CVE, framework, thư viện (vd: PHP, Next.js, AWS, RCE)..."
   ja: "🔍 CVE、フレームワーク、ライブラリで検索（例: PHP, Next.js, AWS, RCE）..."
@@ -35,7 +35,7 @@ card:                        # thẻ tóm tắt ở index.html (vi) và ja/index
     ja: "YYYY年M月レポート"
   date:
     vi: "Cập nhật đến DD/MM/YYYY · Định kỳ hàng tháng"
-    ja: "YYYY/MM/DD 時点 · 月次定期レポート"
+    ja: "YYYY年M月D日 時点 · 月次定期レポート"
   items:
     - sev: crit
       label: "PHP"           # nhãn badge, dùng chung cho hai ngôn ngữ

@@ -2,18 +2,18 @@
 layout: default
 lang: ja
 title: "Hugging Face ＆ GitHub 悪性キャンペーン（2026年12月）- 偽スター34万個で ClickFix 情報窃取マルウェア配布"
-description: "2026/12/01 JFrog 報告：3,501件の Hugging Face Spaces と 1,559件の GitHub リポジトリ（偽スター約34万個）を使い、ClickFix 手法で Windows 情報窃取マルウェアを配布する大規模攻撃。"
+description: "2026年12月1日 JFrog 報告：3,501件の Hugging Face Spaces と 1,559件の GitHub リポジトリ（偽スター約34万個）を使い、ClickFix 手法で Windows 情報窃取マルウェアを配布する大規模攻撃。"
 image: "/featured/incidents/huggingface-github-clickfix-dec-2026/huggingface-github-clickfix-dec-2026-og.png"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/huggingface-github-clickfix-dec-2026/incident_report/
 ---
 <div class="report-header">
   <h1>Hugging Face ＆ GitHub - 3,501 Spaces・1,559 リポジトリの ClickFix マルウェア網</h1>
-  <p class="sub">発生・公開日：<strong>2026/12/01</strong>（拡散 <strong>11/29〜30</strong>） · <strong>2026/12/03</strong> 時点 · 出典: JFrog Security Research、The Hacker News · 状況: <strong>GitHub が先行約500件を削除・両プラットフォームで調査継続</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge high">MALWARE CAMPAIGN</span></p>
+  <p class="sub">発生・公開日：<strong>2026年12月1日</strong>（拡散 <strong>11月29日〜30日</strong>） · <strong>2026年12月3日</strong> 時点 · 出典: JFrog Security Research、The Hacker News · 状況: <strong>GitHub が先行約500件を削除・両プラットフォームで調査継続</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge high">MALWARE CAMPAIGN</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026/12/01</strong>、<strong>JFrog</strong> は <strong>Hugging Face Spaces</strong> と <strong>GitHub</strong> を悪用し、30秒に1件のペースでリポジトリを生成する大規模マルウェア配布網を公表しました。</p>
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月1日</strong>、<strong>JFrog</strong> は <strong>Hugging Face Spaces</strong> と <strong>GitHub</strong> を悪用し、30秒に1件のペースでリポジトリを生成する大規模マルウェア配布網を公表しました。</p>
   <ul>
     <li><strong>偽装規模：</strong> <strong>3,501件の HF Spaces</strong>（175アカウント）から、<strong>約34万個の偽スター</strong>を付けた <strong>1,559件の GitHub リポジトリ</strong>へ誘導。</li>
     <li><strong>ClickFix ＆ EtherHiding：</strong> <code>Win+R</code> で PowerShell コマンドを貼り付け実行させ、ブラウザ PW・Cookie・Steam/Roblox トークンを盗む情報窃取型マルウェアに感染。C2 解決に Ethereum スマートコントラクト（<strong>EtherHiding</strong>）を悪用。</li>
@@ -106,8 +106,8 @@ permalink: /ja/featured/incidents/huggingface-github-clickfix-dec-2026/incident_
   <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
   <tbody>
     <tr><td><strong>2026年11月中旬</strong></td><td>大量の GitHub アカウント作成。先行波の約500件は GitHub が削除。</td></tr>
-    <tr><td><strong>2026/11/29〜30</strong></td><td>約11時間にわたり30秒ごとに新規リポジトリを自動アップロード。</td></tr>
-    <tr><td><strong>2026/12/01</strong></td><td>JFrog が調査レポートを公開。HF と GitHub が対策を継続。</td></tr>
+    <tr><td><strong>2026年11月29日〜30日</strong></td><td>約11時間にわたり30秒ごとに新規リポジトリを自動アップロード。</td></tr>
+    <tr><td><strong>2026年12月1日</strong></td><td>JFrog が調査レポートを公開。HF と GitHub が対策を継続。</td></tr>
   </tbody>
 </table>
 </div>
@@ -124,6 +124,6 @@ permalink: /ja/featured/incidents/huggingface-github-clickfix-dec-2026/incident_
 <section class="an-sec">
 <h2 id="sources">5. 参考情報</h2>
 <ul>
-  <li><a href="https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/" target="_blank" rel="noopener noreferrer">JFrog Security Research - Hugging Face SpacesとGitHubを使ったClickFixキャンペーンの調査（2026/12/01）</a></li>
+  <li><a href="https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/" target="_blank" rel="noopener noreferrer">JFrog Security Research - Hugging Face SpacesとGitHubを使ったClickFixキャンペーンの調査（2026年12月1日）</a></li>
 </ul>
 </section>

@@ -3,7 +3,7 @@ layout: default
 image: "/featured/incidents/muji/muji-incident-og.png"
 lang: ja
 title: "無印良品（良品計画）- 最大2,726万件の会員情報 & MUJI Card 約109万件流出の恐れ"
-description: "2026/11/25時点のサービス停止状況、情報流出事案、株主優待の紙カード切替・発送延期（12/11）、カード再発行対応と利用者向け対策"
+description: "2026年11月25日時点のサービス停止状況、情報流出事案、株主優待の紙カード切替・発送延期（12月11日）、カード再発行対応と利用者向け対策"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/muji/muji_security_incident_report/
 redirect_from:
@@ -11,15 +11,15 @@ redirect_from:
 ---
 <div class="report-header">
   <h1>無印良品（良品計画）- 最大2,726万件の会員情報 &amp; MUJI Card 約109万件流出の恐れ</h1>
-  <p class="sub">発生・公開日：<strong>2026/10/30</strong> · <strong>2026/11/25時点</strong>のサービス状況：ネットストアは停止3週目に入っても再開時期未定（実店舗は通常営業）、MUJIアプリは会員証バーコード表示以外を停止し、株主優待も紙カードへ切替（11/24発送予定を12/11へ延期）。ステータス: <strong>進行中</strong>。月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月 セキュリティレポート</a>。</p>
+  <p class="sub">発生・公開日：<strong>2026年10月30日</strong> · <strong>2026年11月25日時点</strong>のサービス状況：ネットストアは停止3週目に入っても再開時期未定（実店舗は通常営業）、MUJIアプリは会員証バーコード表示以外を停止し、株主優待も紙カードへ切替（11月24日発送予定を12月11日へ延期）。ステータス: <strong>進行中</strong>。月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月 セキュリティレポート</a>。</p>
 </div>
 
 <blockquote class="callout">
   <p><strong>TL;DR（かんたん解説）:</strong> 株式会社良品計画の「MUJIアプリ」と「無印良品ネットストア」が、2026年10月末に不正アクセスを受けました。</p>
   <ul>
     <li><strong>規模：</strong> 退会者を含む<strong>最大約2,726万件</strong>の会員情報と、MUJI Card の<strong>約109万件</strong>のカード番号（有効カード約34.5万件）が流出の恐れ。</li>
-    <li><strong>原因（11/12の会見で認めた内容）：</strong> システムの脆弱性、2021年7月の刷新時に破棄すべき16桁カード番号をマスキングせず5年間放置（クレディセゾンの削除依頼2回も未実行）、退会者データの未削除、リスト型攻撃（不正ログイン）。</li>
-    <li><strong>現状（11/25）：</strong> ネットストアは第5報・再開時期とも未定で停止継続。株主優待は電子クーポンを中止し紙カードへ切替（12/11発送へ延期）。クレディセゾンがカード再発行を全額無償で対応し、個人情報保護委員会（PPC）と経産省が調査中です。</li>
+    <li><strong>原因（11月12日の会見で認めた内容）：</strong> システムの脆弱性、2021年7月の刷新時に破棄すべき16桁カード番号をマスキングせず5年間放置（クレディセゾンの削除依頼2回も未実行）、退会者データの未削除、リスト型攻撃（不正ログイン）。</li>
+    <li><strong>現状（11月25日）：</strong> ネットストアは第5報・再開時期とも未定で停止継続。株主優待は電子クーポンを中止し紙カードへ切替（12月11日発送へ延期）。クレディセゾンがカード再発行を全額無償で対応し、個人情報保護委員会（PPC）と経産省が調査中です。</li>
     <li><strong>やること：</strong> 不要データの削除、カード番号を平文で保持しない、リスト型攻撃対策（多要素認証・ログイン試行制限）。</li>
   </ul>
 </blockquote>
@@ -39,13 +39,13 @@ redirect_from:
   </div>
   <div class="kpi-card">
     <div class="kpi-num">停止中</div>
-    <div class="kpi-label">ネットストア再開時期未定（11/25時点）</div>
+    <div class="kpi-label">ネットストア再開時期未定（11月25日時点）</div>
   </div>
 </div>
 
 <nav class="an-nav" aria-label="目次">
   <a href="#summary">1. 概要と被害規模</a>
-  <a href="#timeline">2. 経緯・タイムライン（11/23更新）</a>
+  <a href="#timeline">2. 経緯・タイムライン（11月23日更新）</a>
   <a href="#scope">3. 影響範囲と件数詳細</a>
   <a href="#root-cause">4. 原因分析と技術的課題</a>
   <a href="#response">5. 対応状況・補償・監督官庁の動向</a>
@@ -56,14 +56,14 @@ redirect_from:
 <section class="an-sec">
 <h2 id="summary">1. 概要と被害規模</h2>
 <ul>
-  <li><strong>事案:</strong> 2026/10/29、株式会社良品計画が「MUJIアプリ」および「無印良品ネットストア」関連システムへの外部からの不正アクセスを検知 <span class="badge low">公式発表</span>。</li>
+  <li><strong>事案:</strong> 2026年10月29日、株式会社良品計画が「MUJIアプリ」および「無印良品ネットストア」関連システムへの外部からの不正アクセスを検知 <span class="badge low">公式発表</span>。</li>
   <li><strong>影響規模:</strong> メールアドレス・生年月日・性別・会員IDが最大<strong>約2,726万件</strong>（退会者含む）、氏名・住所・電話番号を含む詳細情報が<strong>約75万件</strong>、MUJI Card の16桁クレジットカード番号全桁が<strong>約109万件</strong>（有効カードは約34.5万件）、代引き受取先情報が<strong>約44万件</strong>など <span class="badge low">公式発表</span>。</li>
-  <li><strong>11/12の記者会見:</strong> 清水智社長および宮澤高浩執行役員が都内で謝罪会見を実施。5年前に破棄すべきだったカード番号や退会者情報が残存していた管理不備を認め、「今振り返れば、初動でより早くネットストアを止めるべきだった」と陳謝。安全確保を最優先としネットストア再開時期は未定と説明 <span class="badge med">国内報道</span>。</li>
+  <li><strong>11月12日の記者会見:</strong> 清水智社長および宮澤高浩執行役員が都内で謝罪会見を実施。5年前に破棄すべきだったカード番号や退会者情報が残存していた管理不備を認め、「今振り返れば、初動でより早くネットストアを止めるべきだった」と陳謝。安全確保を最優先としネットストア再開時期は未定と説明 <span class="badge med">国内報道</span>。</li>
 </ul>
 </section>
 
 <section class="an-sec">
-<h2 id="timeline">2. 経緯・タイムライン（2026/11/23 更新）</h2>
+<h2 id="timeline">2. 経緯・タイムライン（2026年11月23日 更新）</h2>
 <figure class="fig">
 <svg viewBox="0 0 740 170" role="img" aria-label="timeline">
 <rect x="40" y="74" width="352" height="12" rx="6" fill="var(--crit)" opacity=".25"/>
@@ -86,33 +86,33 @@ redirect_from:
 <line x1="700" y1="80" x2="700" y2="118" stroke="var(--pirago-blue)"/><circle cx="700" cy="80" r="5" fill="var(--pirago-blue)"/>
 <text x="700" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">11/13</text><text x="700" y="154" text-anchor="middle" font-size="11" class="mut">セゾン対応</text>
 </svg>
-<figcaption>2026/10/29〜11/13の経緯：検知からネットストア停止まで8日間。</figcaption>
+<figcaption>2026年10月29日〜11月13日の経緯：検知からネットストア停止まで8日間。</figcaption>
 </figure>
 <div class="table-wrap">
 <table id="timeline">
   <thead><tr><th>日時</th><th>出来事</th><th>出典・ステータス</th></tr></thead>
   <tbody>
-    <tr><td>2026/10/29</td><td>外部からの不正アクセスを検知。海外IP遮断および暫定的な修正パッチを適用。</td><td><span class="badge low">良品計画</span></td></tr>
-    <tr><td>2026/10/30</td><td><strong>第一報:</strong> MUJIアプリ利用者のメールアドレス等、最大約2,726万件の流出可能性を公表。</td><td><span class="badge low">良品計画</span></td></tr>
-    <tr><td>2026/11/02</td><td>クレディセゾンに対し MUJI Card 番号流出の可能性を報告。別件のカーテン注文情報（約2万件）も公表。</td><td><span class="badge med">報道・発表</span></td></tr>
-    <tr><td>2026/11/04</td><td><strong>第二報:</strong> ネットストア会員（アプリ未利用者含む）や氏名・住所・電話番号の一部、MUJI Card 約109万件の流出可能性を追加公表。</td><td><span class="badge low">良品計画</span></td></tr>
-    <tr><td>2026/11/06 16:00</td><td><strong>第三報:</strong> セキュリティ総点検のためネットストアを一時停止、MUJIアプリも店舗レジ用バーコード表示以外を停止（当初1〜2日以内の再開を予定）。</td><td><span class="badge low">良品計画</span></td></tr>
-    <tr><td>2026/11/09</td><td><strong>第四報:</strong> ネットストアでリスト型攻撃（Credential Stuffing）による不正ログインを確認し再開を無期限延期。購入履歴等約27万件、氏名等含む件数約75万件、代引き受取先約44万件への影響を公表。</td><td><span class="badge low">良品計画</span></td></tr>
-    <tr><td>2026/11/10〜</td><td>対象となる顧客へメールおよび郵送による個別連絡を開始。問い合わせ窓口が混雑。</td><td><span class="badge low">良品計画</span></td></tr>
-    <tr><td>2026/11/12</td><td><strong>都内記者会見:</strong> 清水智社長と宮澤高浩役員が陳謝。2021年7月以降に破棄すべきだった16桁カード番号の非マスキング残存を認める。ネットストア停止まで8日間要した初動の遅れを反省し、データ収集を最小限に見直す「データミニマム方針」を表明。</td><td><span class="badge med">NHK / 産経 / 朝日 / Japan Times / WWD</span></td></tr>
-    <tr><td>2026/11/13</td><td><strong>ネットストア停止8日目・最新動向:</strong><br>
+    <tr><td>2026年10月29日</td><td>外部からの不正アクセスを検知。海外IP遮断および暫定的な修正パッチを適用。</td><td><span class="badge low">良品計画</span></td></tr>
+    <tr><td>2026年10月30日</td><td><strong>第一報:</strong> MUJIアプリ利用者のメールアドレス等、最大約2,726万件の流出可能性を公表。</td><td><span class="badge low">良品計画</span></td></tr>
+    <tr><td>2026年11月2日</td><td>クレディセゾンに対し MUJI Card 番号流出の可能性を報告。別件のカーテン注文情報（約2万件）も公表。</td><td><span class="badge med">報道・発表</span></td></tr>
+    <tr><td>2026年11月4日</td><td><strong>第二報:</strong> ネットストア会員（アプリ未利用者含む）や氏名・住所・電話番号の一部、MUJI Card 約109万件の流出可能性を追加公表。</td><td><span class="badge low">良品計画</span></td></tr>
+    <tr><td>2026年11月6日 16:00</td><td><strong>第三報:</strong> セキュリティ総点検のためネットストアを一時停止、MUJIアプリも店舗レジ用バーコード表示以外を停止（当初1〜2日以内の再開を予定）。</td><td><span class="badge low">良品計画</span></td></tr>
+    <tr><td>2026年11月9日</td><td><strong>第四報:</strong> ネットストアでリスト型攻撃（Credential Stuffing）による不正ログインを確認し再開を無期限延期。購入履歴等約27万件、氏名等含む件数約75万件、代引き受取先約44万件への影響を公表。</td><td><span class="badge low">良品計画</span></td></tr>
+    <tr><td>2026年11月10日〜</td><td>対象となる顧客へメールおよび郵送による個別連絡を開始。問い合わせ窓口が混雑。</td><td><span class="badge low">良品計画</span></td></tr>
+    <tr><td>2026年11月12日</td><td><strong>都内記者会見:</strong> 清水智社長と宮澤高浩役員が陳謝。2021年7月以降に破棄すべきだった16桁カード番号の非マスキング残存を認める。ネットストア停止まで8日間要した初動の遅れを反省し、データ収集を最小限に見直す「データミニマム方針」を表明。</td><td><span class="badge med">NHK / 産経 / 朝日 / Japan Times / WWD</span></td></tr>
+    <tr><td>2026年11月13日</td><td><strong>ネットストア停止8日目・最新動向:</strong><br>
       • <strong>クレディセゾン:</strong> MUJI Card 会員向け専用窓口を開設、不正検知システムを最高レベルに引き上げ常時監視。カード再発行手数料は全額無償（良品計画負担）。<br>
       • <strong>監督官庁:</strong> 個人情報保護委員会（PPC）が改正法に基づく確報提出を要求、経産省がクレジットカード・セキュリティガイドライン遵守状況を調査。<br>
       • <strong>事業影響:</strong> ネットストア停止が長期化、実店舗は通常営業。良品計画の株式が売られるなど市場への波紋が拡大。</td><td><span class="badge med">各社報道・金融市場</span></td></tr>
-    <tr><td>2026/11/14</td><td><strong>最新状況の確認:</strong> 11/09の第四報より新しい公式発表は確認できず。ネットストアは引き続き停止中で再開時期は未定。良品計画の問い合わせ窓口（<code>0120-36-0470</code>、毎日9:30〜17:00、2026/12/26まで）は継続中。クレディセゾンと良品計画は、ダークウェブでの流通や不正利用の急増は確認されていないとしている。サービス別の件数は報道間で差異が残る。</td><td><span class="badge med">PR TIMES・NHK・日経</span></td></tr>
-    <tr><td>2026/11/16</td><td><strong>サービス状況の確認:</strong> Westeriaによると、ネットストアは全サービス・機能の停止が続き再開時期は未定。MUJIアプリは会員証バーコード表示以外の機能を停止し、店舗は通常営業。これはサービス状況の確認であり、新たな調査結果の公表ではありません。<a href="https://westeria.jp/security-incidents/cases/ryohin-keikaku-muji-2026/" target="_blank" rel="noopener noreferrer">まとめ記事</a> · <a href="https://www.muji.com/content/maintenance_s_20261111.html" target="_blank" rel="noopener noreferrer">MUJIサービス停止のお知らせ</a>。</td><td><span class="badge med">Westeria · 11/16</span></td></tr>
-    <tr><td>2026/11/18〜20</td><td><strong>最新動向・メディアによる深掘り報道（ネットストア停止2週目以降）:</strong><br>
-      • <strong>サービス状況:</strong> 11/09の第四報以降、新たな公式発表（第五報）は出ておらず、無印良品ネットストアの停止およびMUJIアプリの機能制限（会員証バーコード表示のみ）が継続。再開時には全会員へパスワード再設定を求める方針。<br>
-      • <strong>データ削除依頼の未実行:</strong> ITmedia（11/18更新）、東洋経済オンライン、週刊文春等の報道により、クレディセゾン側から過去<strong>2度（2020年のPOSシステム改修時、2021年7月のネットストア改修時）</strong>にわたりカード番号の削除依頼が出されていたにもかかわらず良品計画側で実行されず、カード会社側の完了確認（見届け）も不十分だった点が指摘された。<br>
+    <tr><td>2026年11月14日</td><td><strong>最新状況の確認:</strong> 11月9日の第四報より新しい公式発表は確認できず。ネットストアは引き続き停止中で再開時期は未定。良品計画の問い合わせ窓口（<code>0120-36-0470</code>、毎日9:30〜17:00、2026年12月26日まで）は継続中。クレディセゾンと良品計画は、ダークウェブでの流通や不正利用の急増は確認されていないとしている。サービス別の件数は報道間で差異が残る。</td><td><span class="badge med">PR TIMES・NHK・日経</span></td></tr>
+    <tr><td>2026年11月16日</td><td><strong>サービス状況の確認:</strong> Westeriaによると、ネットストアは全サービス・機能の停止が続き再開時期は未定。MUJIアプリは会員証バーコード表示以外の機能を停止し、店舗は通常営業。これはサービス状況の確認であり、新たな調査結果の公表ではありません。<a href="https://westeria.jp/security-incidents/cases/ryohin-keikaku-muji-2026/" target="_blank" rel="noopener noreferrer">まとめ記事</a> · <a href="https://www.muji.com/content/maintenance_s_20261111.html" target="_blank" rel="noopener noreferrer">MUJIサービス停止のお知らせ</a>。</td><td><span class="badge med">Westeria · 11月16日</span></td></tr>
+    <tr><td>2026年11月18日〜20日</td><td><strong>最新動向・メディアによる深掘り報道（ネットストア停止2週目以降）:</strong><br>
+      • <strong>サービス状況:</strong> 11月9日の第四報以降、新たな公式発表（第五報）は出ておらず、無印良品ネットストアの停止およびMUJIアプリの機能制限（会員証バーコード表示のみ）が継続。再開時には全会員へパスワード再設定を求める方針。<br>
+      • <strong>データ削除依頼の未実行:</strong> ITmedia（11月18日更新）、東洋経済オンライン、週刊文春等の報道により、クレディセゾン側から過去<strong>2度（2020年のPOSシステム改修時、2021年7月のネットストア改修時）</strong>にわたりカード番号の削除依頼が出されていたにもかかわらず良品計画側で実行されず、カード会社側の完了確認（見届け）も不十分だった点が指摘された。<br>
       • <strong>経営・ガバナンスの死角:</strong> 3期連続の過去最高益（営業利益1,000億円超）という好業績の裏で、ITガバナンス・セキュリティ投資が追いついていなかった構造的課題がクローズアップされている。<br>
-      • <strong>顧客対応:</strong> 個別連絡（11/10〜）、専用窓口（<code>0120-36-0470</code>）およびクレディセゾンによるカード無償再発行を継続中。</td><td><span class="badge med">ITmedia / 東洋経済 / 文春 · 11/18〜20</span></td></tr>
-    <tr><td>2026/11/21〜23</td><td><strong>11/23時点の確認:</strong> 第5報や個人情報保護委員会（PPC）向け確報の新たな公表は確認されておらず、ネットストアは「再開時期未定」のまま停止を継続（実店舗は通常営業）。良品計画株（TSE: 7453）は EC 機会損失の長期化や対策コスト懸念から、11月上旬の5,100円台から4,800円前後へ軟調に推移（繊研新聞・株探報道）。</td><td><span class="badge med">株探 / 繊研新聞 / Fashionsnap · 11/23</span></td></tr>
-    <tr><td>2026/11/24〜25</td><td><strong>11/25時点の確認:</strong> 第5報・確報の公表はなく、ネットストアは再開時期未定のまま停止継続。11/24、<a href="https://www.itmedia.co.jp/news/article/2611/24/2000003419/" target="_blank" rel="noopener noreferrer">ITmedia NEWS</a> がアプリ機能制限に伴う2026年8月期株主優待への影響を報道（電子クーポンを中止し<strong>紙の株主優待カード</strong>へ切替、有人レジのみ7%割引・セルフレジやネットストア不可、11/24発送予定を<strong>12/11</strong>へ延期し有効期限を2027/05/31まで延長）。</td><td><span class="badge med">ITmedia / Oricon · 11/24〜25</span></td></tr>
+      • <strong>顧客対応:</strong> 個別連絡（11月10日〜）、専用窓口（<code>0120-36-0470</code>）およびクレディセゾンによるカード無償再発行を継続中。</td><td><span class="badge med">ITmedia / 東洋経済 / 文春 · 11月18日〜20日</span></td></tr>
+    <tr><td>2026年11月21日〜23日</td><td><strong>11月23日時点の確認:</strong> 第5報や個人情報保護委員会（PPC）向け確報の新たな公表は確認されておらず、ネットストアは「再開時期未定」のまま停止を継続（実店舗は通常営業）。良品計画株（TSE: 7453）は EC 機会損失の長期化や対策コスト懸念から、11月上旬の5,100円台から4,800円前後へ軟調に推移（繊研新聞・株探報道）。</td><td><span class="badge med">株探 / 繊研新聞 / Fashionsnap · 11月23日</span></td></tr>
+    <tr><td>2026年11月24日〜25日</td><td><strong>11月25日時点の確認:</strong> 第5報・確報の公表はなく、ネットストアは再開時期未定のまま停止継続。11月24日、<a href="https://www.itmedia.co.jp/news/article/2611/24/2000003419/" target="_blank" rel="noopener noreferrer">ITmedia NEWS</a> がアプリ機能制限に伴う2026年8月期株主優待への影響を報道（電子クーポンを中止し<strong>紙の株主優待カード</strong>へ切替、有人レジのみ7%割引・セルフレジやネットストア不可、11月24日発送予定を<strong>12月11日</strong>へ延期し有効期限を2027年5月31日まで延長）。</td><td><span class="badge med">ITmedia / Oricon · 11月24日〜25日</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -157,7 +157,7 @@ redirect_from:
       <td>上記のうち詳細情報を含む対象</td>
       <td>約75万件</td>
       <td>氏名、住所、電話番号（上記情報に加えて）</td>
-      <td>第四報（11/9）にてDB精査の結果、対象件数が大幅に上方修正。</td>
+      <td>第四報（11月9日）にてDB精査の結果、対象件数が大幅に上方修正。</td>
     </tr>
     <tr>
       <td>リスト型攻撃による不正ログイン疑い</td>
@@ -178,7 +178,7 @@ redirect_from:
       <td>一部マスキング済み形式で保管されていたもの。</td>
     </tr>
     <tr>
-      <td>代金引換配送の受取先（2020/01/02〜2025/02/10受注）</td>
+      <td>代金引換配送の受取先（2020年1月2日〜2025年2月10日受注）</td>
       <td>約44万件</td>
       <td>配送先氏名、配送先郵便番号</td>
       <td>5年以上前の古い注文データがアーカイブ・削除されず保管されていた。</td>
@@ -240,7 +240,7 @@ redirect_from:
 
 <h3>4.4. 初動対応の遅れ（8日間のタイムラグ）</h3>
 <ul>
-  <li>10/29に最初の不正アクセスを検知してから、ネットストアを完全に停止した11/06まで<strong>8日間</strong>を要しました。</li>
+  <li>10月29日に最初の不正アクセスを検知してから、ネットストアを完全に停止した11月6日まで<strong>8日間</strong>を要しました。</li>
   <li>清水社長は<em>「今振り返ってみれば、より早く対応していればよかった」</em>と会見で述べており、早期のサービス切り離しを行わなかったことでリスト型攻撃などの二次被害を拡大させた要因となりました。</li>
 </ul>
 </section>
@@ -250,9 +250,9 @@ redirect_from:
 
 <h3>5.1. 良品計画の対応状況</h3>
 <ul>
-  <li><strong>サービス停止措置:</strong> 11/06よりネットストアを全面停止（11/23現在も再開時期未定）。MUJIアプリは店舗での会員コード提示以外の機能を停止。</li>
+  <li><strong>サービス停止措置:</strong> 11月6日よりネットストアを全面停止（11月23日現在も再開時期未定）。MUJIアプリは店舗での会員コード提示以外の機能を停止。</li>
   <li><strong>第三者フォレンジック調査:</strong> 外部の専門セキュリティ機関と連携し、ソースコード全般、DBアクセス権限、WAFログの包括的なフォレンジック調査を実施中。</li>
-  <li><strong>個別通知と強制パスワード再設定:</strong> 11/10よりメール・郵送での通知を継続。ネットストア再開時には<strong>全会員に対する強制パスワード再設定</strong>を実施予定。</li>
+  <li><strong>個別通知と強制パスワード再設定:</strong> 11月10日よりメール・郵送での通知を継続。ネットストア再開時には<strong>全会員に対する強制パスワード再設定</strong>を実施予定。</li>
 </ul>
 
 <h3>5.2. クレディセゾンの対応とカード無料再発行</h3>
@@ -327,11 +327,11 @@ redirect_from:
 <ul>
   <li>株式会社良品計画 公式発表:
     <ul>
-      <li><a href="https://www.ryohin-keikaku.jp/news/articles/2026_1104_02" target="_blank" rel="noopener">第二報（2026/11/04）- ネットストアおよびMUJI Card情報流出の可能性</a></li>
-      <li><a href="https://www.ryohin-keikaku.jp/news/articles/2026_1109_01" target="_blank" rel="noopener">第四報（2026/11/09）- リスト型攻撃の確認およびネットストア再開延期</a></li>
+      <li><a href="https://www.ryohin-keikaku.jp/news/articles/2026_1104_02" target="_blank" rel="noopener">第二報（2026年11月4日）- ネットストアおよびMUJI Card情報流出の可能性</a></li>
+      <li><a href="https://www.ryohin-keikaku.jp/news/articles/2026_1109_01" target="_blank" rel="noopener">第四報（2026年11月9日）- リスト型攻撃の確認およびネットストア再開延期</a></li>
     </ul>
   </li>
-  <li>11/12 記者会見関連 国内報道:
+  <li>11月12日 記者会見関連 国内報道:
     <ul>
       <li><a href="https://www.wwdjapan.com/articles/2550904" target="_blank" rel="noopener">WWD Japan - 16桁カード番号をマスクなし放置、5年前の削除漏れ認める</a></li>
       <li><a href="https://www.wwdjapan.com/articles/2551414" target="_blank" rel="noopener">WWD Japan - 清水智社長「持たないことを最優先」データミニマムへ転換</a></li>
@@ -353,10 +353,10 @@ redirect_from:
   </li>
   <li>セキュリティ専門ポータル・技術まとめ:
     <ul>
-      <li><a href="https://piyolog.hatenadiary.jp/entry/2026/11/13/162738" target="_blank" rel="noopener">piyolog - MUJIインシデントの経緯まとめ（2026/11/13）</a></li>
-      <li><a href="https://prtimes.jp/main/html/rd/p/000001882.000000987.html" target="_blank" rel="noopener">PR TIMES - 第四報（2026/11/09）、問い合わせ窓口</a></li>
+      <li><a href="https://piyolog.hatenadiary.jp/entry/2026/11/13/162738" target="_blank" rel="noopener">piyolog - MUJIインシデントの経緯まとめ（2026年11月13日）</a></li>
+      <li><a href="https://prtimes.jp/main/html/rd/p/000001882.000000987.html" target="_blank" rel="noopener">PR TIMES - 第四報（2026年11月9日）、問い合わせ窓口</a></li>
       <li><a href="https://scan.netsecurity.ne.jp/article/2026/11/12/56758.html" target="_blank" rel="noopener">ScanNetSecurity - 良品計画 不正アクセス事案の時系列と公表内容まとめ</a></li>
-      <li><a href="https://incidentlog.jp/incidents/ryohin-keikaku-20261030" target="_blank" rel="noopener">IncidentLog - 良品計画インシデント詳細ログ（2026/10/30）</a></li>
+      <li><a href="https://incidentlog.jp/incidents/ryohin-keikaku-20261030" target="_blank" rel="noopener">IncidentLog - 良品計画インシデント詳細ログ（2026年10月30日）</a></li>
       <li><a href="https://westeria.jp/security-incidents/cases/ryohin-keikaku-muji-2026/" target="_blank" rel="noopener">Westeria Security Cases - 脆弱性とリスト型攻撃の複合リスク分析</a></li>
     </ul>
   </li>

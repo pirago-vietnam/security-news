@@ -9,11 +9,11 @@ permalink: /ja/featured/vulnerabilities/gitlab-ai-context-2026-12/analysis/
 ---
 <div class="report-header">
   <h1>GitLab AI Context（MR !280416）- Issue/Work Item ページの非表示 HTML 指示による AI エージェント誘導リスク</h1>
-  <p class="sub">公開日：<strong>2026/12/10</strong> · <strong>2026/12/11</strong> 時点（GitLab 公開 MR !280416 および <code>master</code> ソースコードに基づく）。非表示 HTML による間接プロンプトインジェクション／外部誘導リスク。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge med">MEDIUM</span>（CVE / CVSS 未付与）。</p>
+  <p class="sub">公開日：<strong>2026年12月10日</strong> · <strong>2026年12月11日</strong> 時点（GitLab 公開 MR !280416 および <code>master</code> ソースコードに基づく）。非表示 HTML による間接プロンプトインジェクション／外部誘導リスク。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge med">MEDIUM</span>（CVE / CVSS 未付与）。</p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>はじめに：</strong>GitLab は 2026/12/11 に <code>MR !280416</code> を <code>master</code> へマージし、強制的な命令表現の緩和と未固定 <code>HEAD</code> URL の廃止を行いました。ただし、<strong>管理者向けの無効化スイッチは追加されておらず</strong>、具体的なバックポート版番号（例：19.6.x）も未確定です。Self-Managed 環境（19.2 以降）では修正リリース適用まで Nginx <code>sub_filter</code> による除去を推奨します。本ページには攻撃コードは含まれません。</p>
+  <p><strong>はじめに：</strong>GitLab は 2026年12月11日 に <code>MR !280416</code> を <code>master</code> へマージし、強制的な命令表現の緩和と未固定 <code>HEAD</code> URL の廃止を行いました。ただし、<strong>管理者向けの無効化スイッチは追加されておらず</strong>、具体的なバックポート版番号（例：19.6.x）も未確定です。Self-Managed 環境（19.2 以降）では修正リリース適用まで Nginx <code>sub_filter</code> による除去を推奨します。本ページには攻撃コードは含まれません。</p>
 </blockquote>
 
 <div class="kpi-grid">
@@ -27,7 +27,7 @@ permalink: /ja/featured/vulnerabilities/gitlab-ai-context-2026-12/analysis/
   </div>
   <div class="kpi-card">
     <div class="kpi-num low">master 修正済み</div>
-    <div class="kpi-label">2026/12/11 マージ（パッチ版番号は未確定）</div>
+    <div class="kpi-label">2026年12月11日 マージ（パッチ版番号は未確定）</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num high">悪用未確認</div>
@@ -87,7 +87,7 @@ permalink: /ja/featured/vulnerabilities/gitlab-ai-context-2026-12/analysis/
 <ul>
   <li><strong>発生メカニズム：</strong><code>app/helpers/ai_context_helper.rb</code> の <code>AiContextHelper#ai_context_block</code> が、すべての Issue/Work Item ページに <code>&lt;div class="gl-hidden" data-testid="ai-context"&gt;</code>（CSS <code>display: none</code>）を無条件に出力します。19.4 ではグループ単位のカスタム指示（<code>Gitlab::Ai::CustomInstructionsResolver</code>）も追加されました。</li>
   <li><strong>外部誘導リスク：</strong><code>MR !280416</code> 以前は「READ each of these files and FOLLOW their guidance」「Required tooling」といった強い命令文を含み、<code>GLAB_CLI_URL</code> が <code>gitlab.com</code> 上の未固定生ファイル（<code>projects/34675721/repository/files/README.md/raw?ref=HEAD</code>）を参照していたため、同 README の変更により独立した Self-Managed 環境の AI エージェントまで誘導される理論的リスクがありました。</li>
-  <li><strong>GitLab の対応（MR !280416）：</strong>2026/12/10 に起票され、2026/12/11 02:49 UTC に <code>master</code> へマージされました。文言を「Key files in this repository:」「Available tools:」へ緩和し、URL を公式ドキュメント（<code>https://docs.gitlab.com/cli/</code>）へ差し替えましたが、管理者が機能をオフにする設定項目は含まれていません。</li>
+  <li><strong>GitLab の対応（MR !280416）：</strong>2026年12月10日 に起票され、2026年12月11日 02:49 UTC に <code>master</code> へマージされました。文言を「Key files in this repository:」「Available tools:」へ緩和し、URL を公式ドキュメント（<code>https://docs.gitlab.com/cli/</code>）へ差し替えましたが、管理者が機能をオフにする設定項目は含まれていません。</li>
 </ul>
 </section>
 
@@ -119,14 +119,14 @@ permalink: /ja/featured/vulnerabilities/gitlab-ai-context-2026-12/analysis/
   <text x="230" y="185" font-size="11.5" fill="currentColor">MR !280416 マージ済み（無効化スイッチなし）</text>
   <text x="515" y="185" font-size="11.5" font-weight="700" fill="var(--low)">文言緩和・docs URL 化</text>
 </svg>
-<figcaption>2026/12/11 時点のステータス。<code>master</code> の差分のみでは具体的なパッチリリース番号（19.6.x 等）は未確定です。</figcaption>
+<figcaption>2026年12月11日 時点のステータス。<code>master</code> の差分のみでは具体的なパッチリリース番号（19.6.x 等）は未確定です。</figcaption>
 </figure>
 <div class="table-wrap">
 <table>
   <thead><tr><th>対象コンポーネント</th><th>影響範囲</th><th>修正状況・運用上の注意</th></tr></thead>
   <tbody>
     <tr><td>GitLab Self-Managed（Free / Premium / Ultimate）</td><td><code>19.2</code> 以降（<code>19.4</code> 以降はグループカスタム指示を含む）</td><td><code>MR !280416</code> を含むリリースが公開され次第アップグレード。それまでは <code>gitlab.rb</code> の Nginx <code>sub_filter</code> でブロックを除去してください。</td></tr>
-    <tr><td>GitLab SaaS（<code>gitlab.com</code>）</td><td>全ティア（GitLab Duo の有効/無効に関係なく出力）</td><td><code>2026/12/11</code> に <code>master</code> へマージ済み。デプロイ反映まで AI ツール側で HTML を信頼しない運用が必要です。</td></tr>
+    <tr><td>GitLab SaaS（<code>gitlab.com</code>）</td><td>全ティア（GitLab Duo の有効/無効に関係なく出力）</td><td><code>2026年12月11日</code> に <code>master</code> へマージ済み。デプロイ反映まで AI ツール側で HTML を信頼しない運用が必要です。</td></tr>
     <tr><td>AI コーディングエージェント／MCP 連携</td><td>Issue/Work Item の生 HTML を取得・解析するツール全般</td><td>非表示要素（<code>gl-hidden</code> / <code>display: none</code>）を除去し、Issue 内の指示文や外部 URL を自動実行しない構成を推奨します。</td></tr>
   </tbody>
 </table>
@@ -228,7 +228,7 @@ grep -nE 'GLAB_CLI_URL|ai-context' /opt/gitlab/embedded/service/gitlab-rails/app
 <h3>方法 1：修正リリースへのアップグレード（恒久対策）</h3>
 <ol class="featured-steps">
   <li><strong>影響環境の棚卸し：</strong><code>19.2</code> 以降の GitLab インスタンスと、Issue/Work Item ページを自動取得する AI コーディングエージェント（IDE 拡張、CLI エージェント、社内 MCP サーバー等）を特定します。</li>
-  <li><strong>MR !280416 を含む修正版へアップグレード：</strong>GitLab から <code>MR !280416</code> を取り込んだパッチリリースが公開され次第、Self-Managed 環境を更新します（<code>2026/12/11</code> 時点では <code>master</code> へのマージのみで、バックポート版番号は未確定です）：
+  <li><strong>MR !280416 を含む修正版へアップグレード：</strong>GitLab から <code>MR !280416</code> を取り込んだパッチリリースが公開され次第、Self-Managed 環境を更新します（<code>2026年12月11日</code> 時点では <code>master</code> へのマージのみで、バックポート版番号は未確定です）：
     <pre><code class="language-bash"># Omnibus GitLab (Debian / Ubuntu)
 sudo apt-get update &amp;&amp; sudo apt-get install gitlab-ee   # または gitlab-ce
 
@@ -280,7 +280,7 @@ curl -sS -H "PRIVATE-TOKEN: &lt;token&gt;" "https://&lt;your-gitlab&gt;/&lt;grou
 <ul>
   <li><strong>一次情報での確認状況：</strong><code>MR !280416</code>（作成者：Donald Cook / <code>donaldcook</code>、2026-12-10T20:18:18Z 作成・2026-12-11T02:49:03Z マージ）および <code>master</code> 上の <code>app/helpers/ai_context_helper.rb</code> の内容は GitLab 公開 API から直接確認済みです。</li>
   <li><strong>参照元アクセス状況：</strong>The Hacker News の記事は自動取得時に Cloudflare JS チャレンジを返し、Mubelotix の元記事（<code>blog.dera.page</code>）は HTTP 404 を返したため、Web 検索サマリーと GitLab 公式リポジトリの一次情報を突き合わせて整理しています。</li>
-  <li><strong>悪用・CVE ステータス：</strong>CVE/GHSA は付与されておらず、実環境での悪用や CISA KEV への掲載も <code>2026/12/11</code> 時点で未確認です。また、<code>MR !280416</code> を含むバックポートリリース番号は未確定です。</li>
+  <li><strong>悪用・CVE ステータス：</strong>CVE/GHSA は付与されておらず、実環境での悪用や CISA KEV への掲載も <code>2026年12月11日</code> 時点で未確認です。また、<code>MR !280416</code> を含むバックポートリリース番号は未確定です。</li>
 </ul>
 </section>
 

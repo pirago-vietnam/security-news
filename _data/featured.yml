@@ -13,7 +13,7 @@
   badge: {sev: crit, text: "OOB FIXED · ADV260002 · SOFTSEAL"}
   nav: {vi: "Microsoft 365 SoftSeal (ADV260002)", ja: "Microsoft 365 SoftSeal（ADV260002）"}
   title: {vi: "Microsoft 365 SoftSeal (ADV260002) - Lỗ hổng Exchange Online cho phép spoof hơn 100 thương hiệu vượt SPF, DMARC & ARC", ja: "Microsoft 365 SoftSeal（ADV260002）- Exchange Online の欠陥により 100 超のブランドになりすまし SPF・DMARC・ARC を回避"}
-  date: {vi: "Công bố MSRC 10/12/2026 · Guardio SoftSeal 14/12/2026 · Đã vá OOB 06/12", ja: "MSRC 2026/12/10 公開 · Guardio 2026/12/14 詳報 · 12/6 OOB 修正済"}
+  date: {vi: "Công bố MSRC 10/12/2026 · Guardio SoftSeal 14/12/2026 · Đã vá OOB 06/12", ja: "MSRC 2026年12月10日 公開 · Guardio 2026年12月14日 詳報 · 12月6日 OOB 修正済"}
   link: {vi: "Xem phân tích & hướng dẫn phòng thủ →", ja: "分析・防御ガイドを見る →"}
   items:
     - sev: crit
@@ -21,10 +21,10 @@
       text: {vi: "<strong>Đã bị khai thác diện rộng</strong> từ tháng 10/2026 (<strong>101 thương hiệu</strong>: GitHub, Cisco, Accenture, Hilton, UBS..., ước tính <strong>10M+ người nhận</strong>). Lợi dụng On-Premises Inbound Connector + Enhanced Filtering để Microsoft ký ARC hợp lệ cho email spoof vượt <strong>SPF, DMARC, ARC</strong>.", ja: "2026年10月より<strong>大規模悪用</strong>（GitHub・Cisco・Accenture・Hilton・UBS 等 <strong>101 ブランド</strong>、推定 <strong>1,000万人超</strong>到達）。On-Premises Inbound Connector と Enhanced Filtering の連鎖悪用で Microsoft 正規 ARC 署名付きのまま <strong>SPF・DMARC・ARC</strong> を通過。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "対象"}
-      text: {vi: "Mọi domain có <code>include:spf.protection.outlook.com</code> trong SPF (~1/6 top 10.000 domain) trước ngày 06/12/2026; <strong>không xâm nhập</strong> tenant/hộp thư khách hàng.", ja: "12/6 以前に SPF へ <code>include:spf.protection.outlook.com</code> を含む domain（上位1万の約 1/6）。顧客 tenant・メールボックスへの<strong>侵入なし</strong>。"}
+      text: {vi: "Mọi domain có <code>include:spf.protection.outlook.com</code> trong SPF (~1/6 top 10.000 domain) trước ngày 06/12/2026; <strong>không xâm nhập</strong> tenant/hộp thư khách hàng.", ja: "12月6日 以前に SPF へ <code>include:spf.protection.outlook.com</code> を含む domain（上位1万の約 1/6）。顧客 tenant・メールボックスへの<strong>侵入なし</strong>。"}
     - sev: low
       label: {vi: "Khắc phục", ja: "対策"}
-      text: {vi: "Microsoft đã triển khai bản vá OOB trong <strong>Defender for Office 365</strong> ngày <strong>06/12</strong> (không cần thao tác vá, không tắt Enhanced Filtering); ký <strong>DKIM</strong>, siết <strong>DMARC</strong> <code>quarantine/reject</code> và rà RUA report.", ja: "Microsoft が <strong>12/6</strong> に <strong>Defender for Office 365</strong> へ OOB 封じ込め展開済み（顧客パッチ不要・Enhanced Filtering 維持）。<strong>DKIM</strong> 署名・<strong>DMARC</strong> <code>quarantine/reject</code> 強化と RUA 点検を実施。"}
+      text: {vi: "Microsoft đã triển khai bản vá OOB trong <strong>Defender for Office 365</strong> ngày <strong>06/12</strong> (không cần thao tác vá, không tắt Enhanced Filtering); ký <strong>DKIM</strong>, siết <strong>DMARC</strong> <code>quarantine/reject</code> và rà RUA report.", ja: "Microsoft が <strong>12月6日</strong> に <strong>Defender for Office 365</strong> へ OOB 封じ込め展開済み（顧客パッチ不要・Enhanced Filtering 維持）。<strong>DKIM</strong> 署名・<strong>DMARC</strong> <code>quarantine/reject</code> 強化と RUA 点検を実施。"}
 
 # disclosed: 2026-12-10
 - id: iis-cve-2026-105519
@@ -36,18 +36,18 @@
   badge: {sev: crit, text: "OOB · 8.1 · CISA KEV"}
   nav: {vi: "Microsoft IIS CVE-2026-105519", ja: "Microsoft IIS CVE-2026-105519"}
   title: {vi: "Microsoft IIS (CVE-2026-105519) - Lỗ hổng Path Equivalence vượt kiểm soát truy cập & RCE đang bị khai thác", ja: "Microsoft IIS（CVE-2026-105519）- 悪用確認済みのパス等価性バイパスおよび RCE 脆弱性"}
-  date: {vi: "Công bố 10/12/2026 · CISA KEV 10/12/2026 (hạn 13/12) · Microsoft OOB", ja: "2026/12/10公開 · CISA KEV 2026/12/10（期限 12/13） · Microsoft OOB"}
+  date: {vi: "Công bố 10/12/2026 · CISA KEV 10/12/2026 (hạn 13/12) · Microsoft OOB", ja: "2026年12月10日公開 · CISA KEV 2026年12月10日（期限 12月13日） · Microsoft OOB"}
   link: {vi: "Xem phân tích & danh sách KB →", ja: "分析・KB一覧を見る →"}
   items:
     - sev: crit
       label: {vi: "Trạng thái", ja: "状況"}
-      text: {vi: "<strong>Đang bị khai thác thực tế</strong> (vào <strong>CISA KEV 10/12</strong>); lỗi <code>CWE-41</code> trong IIS cho phép vượt ASP.NET Forms Auth / rule truy cập để lộ dữ liệu hoặc RCE (MSRC Critical, CVSS 8.1).", ja: "<strong>実環境で悪用中（12/10 CISA KEV 登録）</strong>。IIS の <code>CWE-41</code> により ASP.NET Forms 認証やアクセス制限を回避し情報漏えい・RCE の恐れ（MSRC 緊急、CVSS 8.1）。"}
+      text: {vi: "<strong>Đang bị khai thác thực tế</strong> (vào <strong>CISA KEV 10/12</strong>); lỗi <code>CWE-41</code> trong IIS cho phép vượt ASP.NET Forms Auth / rule truy cập để lộ dữ liệu hoặc RCE (MSRC Critical, CVSS 8.1).", ja: "<strong>実環境で悪用中（12月10日 CISA KEV 登録）</strong>。IIS の <code>CWE-41</code> により ASP.NET Forms 認証やアクセス制限を回避し情報漏えい・RCE の恐れ（MSRC 緊急、CVSS 8.1）。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "対象"}
-      text: {vi: "IIS 10.0 trên Windows Server 2016-2025 &amp; Windows 10/11 (Server 2012/2012 R2 đã EOL không có bản vá).", ja: "Windows Server 2016-2025 ＆ Windows 10/11 の IIS 10.0（Server 2012/2012 R2 は EOL でパッチなし）。"}
+      text: {vi: "IIS 10.0 trên Windows Server 2016-2025 &amp; Windows 10/11 (Server 2012/2012 R2 đã EOL không có bản vá).", ja: "Windows Server 2016-2025 ＆ Windows 10月11日 の IIS 10.0（Server 2012/2012 R2 は EOL でパッチなし）。"}
     - sev: low
       label: {vi: "Khắc phục", ja: "対策"}
-      text: {vi: "Cài ngay bản vá Windows OOB <strong><code>KB5143578..588</code></strong> (10/12) và <strong>reboot</strong> (kèm bản vá .NET 08/12 cho NemesIIS).", ja: "12/10 公開の Windows OOB <strong><code>KB5143578..588</code></strong> を適用して<strong>再起動</strong>（NemesIIS 向け 12/8 .NET 更新も併用）。"}
+      text: {vi: "Cài ngay bản vá Windows OOB <strong><code>KB5143578..588</code></strong> (10/12) và <strong>reboot</strong> (kèm bản vá .NET 08/12 cho NemesIIS).", ja: "12月10日 公開の Windows OOB <strong><code>KB5143578..588</code></strong> を適用して<strong>再起動</strong>（NemesIIS 向け 12月8日 .NET 更新も併用）。"}
 
 # disclosed: 2026-12-10
 - id: gitlab-ai-context-2026-12
@@ -59,7 +59,7 @@
   badge: {sev: med, text: "MEDIUM"}
   nav: {vi: "GitLab AI Context (MR !280416)", ja: "GitLab AI Context（MR !280416）"}
   title: {vi: "GitLab AI Context (MR !280416) - Chỉ thị ẩn trong HTML điều hướng AI coding agent", ja: "GitLab AI Context（MR !280416）- HTML 内の非表示指示による AI エージェント誘導リスク"}
-  date: {vi: "Công bố 10/12/2026 · MR !280416 merge master 11/12/2026 · GitLab 19.2+", ja: "2026/12/10公開 · MR !280416 master マージ 2026/12/11 · GitLab 19.2+"}
+  date: {vi: "Công bố 10/12/2026 · MR !280416 merge master 11/12/2026 · GitLab 19.2+", ja: "2026年12月10日公開 · MR !280416 master マージ 2026年12月11日 · GitLab 19.2+"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: med
@@ -70,7 +70,7 @@
       text: {vi: "GitLab <strong>19.2+</strong> (Free, Premium, Ultimate; cả <code>gitlab.com</code> và self-managed, không phụ thuộc cài đặt GitLab Duo); mở rộng ở 19.4.", ja: "GitLab <strong>19.2+</strong>（Free・Premium・Ultimate、<code>gitlab.com</code> ＆ Self-Managed 全般、GitLab Duo 設定不問）。19.4 で拡張。"}
     - sev: low
       label: {vi: "Khắc phục", ja: "対策"}
-      text: {vi: "MR <strong><code>!280416</code></strong> (<code>master</code> 11/12) đổi sang văn phong khuyến nghị &amp; URL docs; nâng cấp khi có bản vá và tạm dùng Nginx <code>sub_filter</code> trên self-managed để lọc khối này.", ja: "MR <strong><code>!280416</code></strong>（12/11 <code>master</code>）で推奨表現・docs URL へ変更済み。修正版公開後に更新し、Self-Managed は Nginx <code>sub_filter</code> で暫定除去。"}
+      text: {vi: "MR <strong><code>!280416</code></strong> (<code>master</code> 11/12) đổi sang văn phong khuyến nghị &amp; URL docs; nâng cấp khi có bản vá và tạm dùng Nginx <code>sub_filter</code> trên self-managed để lọc khối này.", ja: "MR <strong><code>!280416</code></strong>（12月11日 <code>master</code>）で推奨表現・docs URL へ変更済み。修正版公開後に更新し、Self-Managed は Nginx <code>sub_filter</code> で暫定除去。"}
 
 # disclosed: 2026-12-09
 - id: nodejs-security-release-2026-12-09
@@ -80,9 +80,9 @@
   icon: "⬢"
   accent: true
   badge: {sev: high, text: "HIGH · 17 CVE · v22.24.0 / v24.24.0 / v26.15.0"}
-  nav: {vi: "Node.js bản vá 09/12", ja: "Node.js 修正版 12/9"}
-  title: {vi: "Node.js bản vá bảo mật 09/12/2026: vá 17 CVE (4 High) + llhttp/openssl/undici/zstd", ja: "Node.js セキュリティリリース（12/9）：17件の CVE（High 4件）＋ llhttp/openssl/undici/zstd 修正"}
-  date: {vi: "Công bố 09/12/2026 · Đã phát hành · v22.24.0 / v24.24.0 / v26.15.0", ja: "2026/12/09公開 · 公開済み · v22.24.0 / v24.24.0 / v26.15.0"}
+  nav: {vi: "Node.js bản vá 09/12", ja: "Node.js 修正版 12月9日"}
+  title: {vi: "Node.js bản vá bảo mật 09/12/2026: vá 17 CVE (4 High) + llhttp/openssl/undici/zstd", ja: "Node.js セキュリティリリース（12月9日）：17件の CVE（High 4件）＋ llhttp/openssl/undici/zstd 修正"}
+  date: {vi: "Công bố 09/12/2026 · Đã phát hành · v22.24.0 / v24.24.0 / v26.15.0", ja: "2026年12月9日公開 · 公開済み · v22.24.0 / v24.24.0 / v26.15.0"}
   link: {vi: "Xem danh sách 17 CVE & hướng dẫn vá →", ja: "17件の CVE 一覧と修正手順を見る →"}
   items:
     - sev: high
@@ -105,7 +105,7 @@
   badge: {sev: crit, text: "LPE ROOT · CISA KEV"}
   nav: {vi: "Linux BPF CVE-2026-52910", ja: "Linux BPF CVE-2026-52910"}
   title: {vi: "Linux Kernel (CVE-2026-52910) - Lỗ hổng BPF Reuseport leo thang đặc quyền root đang bị khai thác (CISA KEV)", ja: "Linux Kernel（CVE-2026-52910）- 実悪用確認済みの BPF Reuseport root 権限昇格（CISA KEV）"}
-  date: {vi: "Công bố 09/12/2026 · CISA KEV 09/12/2026 · Đang bị khai thác thực tế", ja: "2026/12/09公開 · CISA KEV 2026/12/09 · 実悪用確認済み"}
+  date: {vi: "Công bố 09/12/2026 · CISA KEV 09/12/2026 · Đang bị khai thác thực tế", ja: "2026年12月9日公開 · CISA KEV 2026年12月9日 · 実悪用確認済み"}
   link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
@@ -128,7 +128,7 @@
   badge: {sev: crit, text: "CRITICAL · 9.8 · 14 CVE"}
   nav: {vi: "Apache HTTP Server 2.4.72", ja: "Apache HTTP Server 2.4.72"}
   title: {vi: "Apache HTTP Server 2.4.72 - Bản vá 14 CVE gồm mod_http2 RCE/Heap Corruption (CVSS 9.8) & mod_ssl UAF", ja: "Apache HTTP Server 2.4.72 - mod_http2 RCE/ヒープ破壊（CVSS 9.8）および mod_ssl UAF 等 14件修正"}
-  date: {vi: "Công bố 09/12/2026 · Apache httpd 2.4.72 · 14 CVE", ja: "2026/12/09公開 · Apache httpd 2.4.72 · 14件の CVE"}
+  date: {vi: "Công bố 09/12/2026 · Apache httpd 2.4.72 · 14 CVE", ja: "2026年12月9日公開 · Apache httpd 2.4.72 · 14件の CVE"}
   link: {vi: "Xem tổng hợp 14 CVE & cách vá →", ja: "14件の CVE 一覧と修正手順を見る →"}
   items:
     - sev: crit
@@ -149,9 +149,9 @@
   icon: "🦊"
   accent: true
   badge: {sev: high, text: "HIGH · 8.5 · 5 CVE"}
-  nav: {vi: "GitLab Patch 19.6.3 (09/12)", ja: "GitLab 修正版 19.6.3（12/9）"}
+  nav: {vi: "GitLab Patch 19.6.3 (09/12)", ja: "GitLab 修正版 19.6.3（12月9日）"}
   title: {vi: "GitLab Patch Release 19.6.3 / 19.5.10 / 19.4.12 - Vá 5 CVE gồm bypass MR pipeline lộ secret & composite identity", ja: "GitLab パッチリリース 19.6.3 / 19.5.10 / 19.4.12 - MR パイプライン権限回避・シークレット窃取等 5件修正"}
-  date: {vi: "Công bố 09/12/2026 · GitLab CE/EE 19.6.3 / 19.5.10 / 19.4.12", ja: "2026/12/09公開 · GitLab CE/EE 19.6.3 / 19.5.10 / 19.4.12"}
+  date: {vi: "Công bố 09/12/2026 · GitLab CE/EE 19.6.3 / 19.5.10 / 19.4.12", ja: "2026年12月9日公開 · GitLab CE/EE 19.6.3 / 19.5.10 / 19.4.12"}
   link: {vi: "Xem chi tiết 5 CVE & hướng dẫn vá →", ja: "5件の CVE 詳細と更新手順を見る →"}
   items:
     - sev: high
@@ -174,18 +174,18 @@
   badge: {sev: crit, text: "9.8 · CISA KEV"}
   nav: {vi: "NemesIIS & IIS2Bleed", ja: "NemesIIS ＆ IIS2Bleed"}
   title: {vi: "Microsoft .NET / IIS NemesIIS (CVE-2026-142748) & IIS2Bleed (CVE-2026-145705) - RCE không cần xác thực & Rò rỉ bộ nhớ HTTP.sys", ja: "Microsoft .NET / IIS NemesIIS（CVE-2026-142748）＆ IIS2Bleed（CVE-2026-145705）- 認証不要 RCE および HTTP.sys メモリ漏えい"}
-  date: {vi: "Công bố 08/12/2026 · CISA KEV 09/12/2026 (hạn 12/12) · Microsoft Patch Tuesday", ja: "2026/12/08公開 · CISA KEV 2026/12/09（期限 12/12） · Microsoft 月例更新"}
+  date: {vi: "Công bố 08/12/2026 · CISA KEV 09/12/2026 (hạn 12/12) · Microsoft Patch Tuesday", ja: "2026年12月8日公開 · CISA KEV 2026年12月9日（期限 12月12日） · Microsoft 月例更新"}
   link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
       label: {vi: "Nguy cơ", ja: "リスク"}
-      text: {vi: "<strong>NemesIIS</strong> (<code>CVE-2026-142748</code>, CVSS 9.8, <strong>CISA KEV 09/12</strong>): Code injection <code>CWE-94</code> trong biên dịch động ASP.NET cho phép RCE không cần xác thực ngay trên IIS mặc định; <strong>IIS2Bleed</strong> (<code>CVE-2026-145705</code>, CVSS 7.5 / chuỗi 9.8) đọc tràn <code>HTTP.sys</code> qua HTTP/2-3 làm lộ <code>machineKey</code>.", ja: "<strong>NemesIIS</strong>（<code>CVE-2026-142748</code>、CVSS 9.8、<strong>12/9 CISA KEV</strong>）：ASP.NET 動的コンパイルの <code>CWE-94</code> により標準 IIS でも認証不要 RCE。<strong>IIS2Bleed</strong>（<code>CVE-2026-145705</code>、CVSS 7.5 / 連鎖 9.8）は HTTP/2・3 経由で <code>machineKey</code> を漏えい。"}
+      text: {vi: "<strong>NemesIIS</strong> (<code>CVE-2026-142748</code>, CVSS 9.8, <strong>CISA KEV 09/12</strong>): Code injection <code>CWE-94</code> trong biên dịch động ASP.NET cho phép RCE không cần xác thực ngay trên IIS mặc định; <strong>IIS2Bleed</strong> (<code>CVE-2026-145705</code>, CVSS 7.5 / chuỗi 9.8) đọc tràn <code>HTTP.sys</code> qua HTTP/2-3 làm lộ <code>machineKey</code>.", ja: "<strong>NemesIIS</strong>（<code>CVE-2026-142748</code>、CVSS 9.8、<strong>12月9日 CISA KEV</strong>）：ASP.NET 動的コンパイルの <code>CWE-94</code> により標準 IIS でも認証不要 RCE。<strong>IIS2Bleed</strong>（<code>CVE-2026-145705</code>、CVSS 7.5 / 連鎖 9.8）は HTTP/2・3 経由で <code>machineKey</code> を漏えい。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "対象"}
-      text: {vi: "IIS + .NET Framework <strong>3.5 / 4.6.2 - 4.8.1</strong> (NemesIIS) và Windows Server 2016-2025 / Win 10-11 bật HTTP/2-3 (IIS2Bleed); .NET hiện đại không bị NemesIIS.", ja: "IIS ＋ .NET Framework <strong>3.5 / 4.6.2 - 4.8.1</strong>（NemesIIS）、および HTTP/2・3 有効の Windows Server 2016-2025 / Win 10/11（IIS2Bleed）。モダン .NET は NemesIIS 非該当。"}
+      text: {vi: "IIS + .NET Framework <strong>3.5 / 4.6.2 - 4.8.1</strong> (NemesIIS) và Windows Server 2016-2025 / Win 10-11 bật HTTP/2-3 (IIS2Bleed); .NET hiện đại không bị NemesIIS.", ja: "IIS ＋ .NET Framework <strong>3.5 / 4.6.2 - 4.8.1</strong>（NemesIIS）、および HTTP/2・3 有効の Windows Server 2016-2025 / Win 10月11日（IIS2Bleed）。モダン .NET は NemesIIS 非該当。"}
     - sev: low
       label: {vi: "Khắc phục", ja: "対策"}
-      text: {vi: "Cài cả <strong>bản vá .NET Framework (08/12)</strong> và <strong>Windows OS (08/12 hoặc OOB 10/12)</strong> + <strong>reboot</strong>; kiểm tra webshell và xoay <code>machineKey</code>.", ja: "<strong>12/8 .NET Framework 更新</strong>と <strong>Windows OS 更新（12/8 または 12/10 OOB）</strong>を双方適用して<strong>再起動</strong>。Web シェル点検と <code>machineKey</code> ローテーションを実施。"}
+      text: {vi: "Cài cả <strong>bản vá .NET Framework (08/12)</strong> và <strong>Windows OS (08/12 hoặc OOB 10/12)</strong> + <strong>reboot</strong>; kiểm tra webshell và xoay <code>machineKey</code>.", ja: "<strong>12月8日 .NET Framework 更新</strong>と <strong>Windows OS 更新（12月8日 または 12月10日 OOB）</strong>を双方適用して<strong>再起動</strong>。Web シェル点検と <code>machineKey</code> ローテーションを実施。"}
 
 # disclosed: 2026-12-08
 - id: k8s-gcp-cve-2026-124275-126533
@@ -197,7 +197,7 @@
   badge: {sev: crit, text: "CRITICAL · 8.8 · K8S/GKE"}
   nav: {vi: "Kubernetes & GKE (094/095)", ja: "Kubernetes ＆ GKE（094/095）"}
   title: {vi: "Kubernetes & GKE (GCP-2026-094/095) - Lỗi kube-apiserver RCE/DoS (CVE-2026-124275) & Rò rỉ Token GC (CVE-2026-126533)", ja: "Kubernetes ＆ GKE（GCP-2026-094/095）- kube-apiserver RCE/DoS（CVE-2026-124275）＆ GC トークン漏えい（CVE-2026-126533）"}
-  date: {vi: "Công bố 08/12/2026 (GCP-094) · 10/12/2026 (GCP-095) · K8s v1.37.4 / v1.36.8 / v1.35.12", ja: "2026/12/08公開（GCP-094）· 12/10（GCP-095）· K8s v1.37.4 / v1.36.8 / v1.35.12"}
+  date: {vi: "Công bố 08/12/2026 (GCP-094) · 10/12/2026 (GCP-095) · K8s v1.37.4 / v1.36.8 / v1.35.12", ja: "2026年12月8日公開（GCP-094）· 12月10日（GCP-095）· K8s v1.37.4 / v1.36.8 / v1.35.12"}
   link: {vi: "Xem phân tích & lệnh nâng cấp GKE →", ja: "分析・GKE アップグレード手順を見る →"}
   items:
     - sev: crit
@@ -220,7 +220,7 @@
   badge: {sev: crit, text: "CRITICAL · 273 FIXES"}
   nav: {vi: "Chrome 159 Stable (273 bản vá)", ja: "Chrome 159 Stable（273件修正）"}
   title: {vi: "Google Chrome 159 Stable - Vá 273 lỗ hổng bảo mật gồm 6 lỗi Critical (ANGLE, Dawn/WebGPU, WebAudio, ShapeDetection)", ja: "Google Chrome 159 Stable - 6件の Critical（ANGLE・Dawn/WebGPU・WebAudio・ShapeDetection）を含む 273件の脆弱性を修正"}
-  date: {vi: "Công bố 08/12/2026 · Chrome 159.0.8154.58/.59 · Extended 156.0.8078.149", ja: "2026/12/08公開 · Chrome 159.0.8154.58/.59 · Extended 156.0.8078.149"}
+  date: {vi: "Công bố 08/12/2026 · Chrome 159.0.8154.58/.59 · Extended 156.0.8078.149", ja: "2026年12月8日公開 · Chrome 159.0.8154.58/.59 · Extended 156.0.8078.149"}
   link: {vi: "Xem danh sách bản vá & hướng dẫn →", ja: "修正一覧と更新ガイドを見る →"}
   items:
     - sev: crit
@@ -243,7 +243,7 @@
   badge: {sev: high, text: "HIGH · 8.8 · UAF"}
   nav: {vi: "Chrome CVE-2026-141683", ja: "Chrome CVE-2026-141683"}
   title: {vi: "Google Chrome CVE-2026-141683 - Use-after-free trong Canvas cho phép thực thi mã trong sandbox (CVSS 8.8)", ja: "Google Chrome CVE-2026-141683 - Canvas の Use-after-free によりサンドボックス内でコード実行の恐れ（CVSS 8.8）"}
-  date: {vi: "Công bố 08/12/2026 · CISA-ADP CVSS 8.8 · Ảnh hưởng Chrome < 158.0.8127.107", ja: "2026/12/08公開 · CISA-ADP CVSS 8.8 · Chrome 158.0.8127.107 未満が対象"}
+  date: {vi: "Công bố 08/12/2026 · CISA-ADP CVSS 8.8 · Ảnh hưởng Chrome < 158.0.8127.107", ja: "2026年12月8日公開 · CISA-ADP CVSS 8.8 · Chrome 158.0.8127.107 未満が対象"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: high
@@ -266,15 +266,15 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Sự cố HashiCorp (HCSEC-2026-64)", ja: "HashiCorp インシデント"}
   title: {vi: "HashiCorp (HCSEC-2026-64) - Xâm nhập CI/CD trên 12 repo GitHub & tạm ngưng HCP Terraform", ja: "HashiCorp（HCSEC-2026-64）- GitHub 12リポジトリ CI/CD 侵害と HCP Terraform 停止"}
-  date: {vi: "Công bố 07/12/2026 (CI 05/12) · Cập nhật 11/12/2026 · HCP Terraform tiếp tục tạm ngưng", ja: "2026/12/07公開（CI侵入12/5）· 12/11更新 · HCP Terraform 停止継続"}
+  date: {vi: "Công bố 07/12/2026 (CI 05/12) · Cập nhật 11/12/2026 · HCP Terraform tiếp tục tạm ngưng", ja: "2026年12月7日公開（CI侵入12月5日）· 12月11日更新 · HCP Terraform 停止継続"}
   link: {vi: "Xem báo cáo sự cố & IoC →", ja: "インシデント詳細・IoC を見る →"}
   items:
     - sev: crit
-      label: {vi: "Cập nhật (09-11/12)", ja: "更新（12/9-11）"}
-      text: {vi: "HashiCorp xác nhận <strong>truy cập trái phép trong HCP Terraform</strong>, tạm ngưng dịch vụ (kèm <strong>HCP Waypoint</strong>) từ 09/12 (<code>01M9DS6RZCX399J3JDHHHVJ65W</code>). Cập nhật 11/12: <strong>một nhóm nhỏ khách hàng bị ảnh hưởng đã được thông báo trực tiếp</strong>; dịch vụ vẫn đóng để tăng cường bảo mật chuẩn bị khôi phục.", ja: "<strong>HCP Terraform 環境内の不正アクセス</strong>を確認し 12/9 より停止（<code>HCP Waypoint</code> 含む・<code>01M9DS6RZCX399J3JDHHHVJ65W</code>）。12/11 更新で<strong>影響を受けた少数の顧客へ通知済み</strong>と公表、復旧に向け停止継続。"}
+      label: {vi: "Cập nhật (09-11/12)", ja: "更新（12月9日-11日）"}
+      text: {vi: "HashiCorp xác nhận <strong>truy cập trái phép trong HCP Terraform</strong>, tạm ngưng dịch vụ (kèm <strong>HCP Waypoint</strong>) từ 09/12 (<code>01M9DS6RZCX399J3JDHHHVJ65W</code>). Cập nhật 11/12: <strong>một nhóm nhỏ khách hàng bị ảnh hưởng đã được thông báo trực tiếp</strong>; dịch vụ vẫn đóng để tăng cường bảo mật chuẩn bị khôi phục.", ja: "<strong>HCP Terraform 環境内の不正アクセス</strong>を確認し 12月9日 より停止（<code>HCP Waypoint</code> 含む・<code>01M9DS6RZCX399J3JDHHHVJ65W</code>）。12月11日 更新で<strong>影響を受けた少数の顧客へ通知済み</strong>と公表、復旧に向け停止継続。"}
     - sev: high
       label: {vi: "Nguồn gốc CI", ja: "CI 侵害"}
-      text: {vi: "2 bot GitHub (<code>hc-github-team-secure-vault-core</code>, <code>hashibot-web</code>) bị chiếm quyền ngày 05/12, đẩy 7 đợt workflow/PR lấy secret trên <strong>12 repo công khai</strong>.", ja: "12/5 に GitHub ボット2件が侵害され、<strong>公開12リポジトリ</strong>で計7波のシークレット窃取を実施。"}
+      text: {vi: "2 bot GitHub (<code>hc-github-team-secure-vault-core</code>, <code>hashibot-web</code>) bị chiếm quyền ngày 05/12, đẩy 7 đợt workflow/PR lấy secret trên <strong>12 repo công khai</strong>.", ja: "12月5日 に GitHub ボット2件が侵害され、<strong>公開12リポジトリ</strong>で計7波のシークレット窃取を実施。"}
     - sev: low
       label: {vi: "Toàn vẹn &amp; Ứng phó", ja: "完全性・対策"}
       text: {vi: "Bản phát hành chính thức, khóa <code>Signore1</code> và sản phẩm <strong>Self-Hosted</strong> xác minh nguyên vẹn. Tạm dừng auto-upgrade, ghim <code>-lockfile=readonly</code> &amp; SHA, quét 5 IoC.", ja: "公式バイナリ・<code>Signore1</code> 鍵・<strong>Self-Hosted</strong> 製品は正常と確認。自動更新停止、<code>-lockfile=readonly</code> ＆ SHA 固定、公式 IoC 5件を監査。"}
@@ -289,7 +289,7 @@
   badge: {sev: high, text: "HIGH · 7.8 · PORT HIJACK"}
   nav: {vi: "Linux TCP CVE-2026-143532", ja: "Linux TCP CVE-2026-143532"}
   title: {vi: "Linux Kernel (CVE-2026-143532) - Chiếm quyền cổng TCP 0.0.0.0 bởi người dùng không đặc quyền (CVSS 7.8)", ja: "Linux Kernel（CVE-2026-143532）- 非特権ユーザーによる TCP ポートハイジャック（CVSS 7.8）"}
-  date: {vi: "Công bố 07/12/2026 · Openwall oss-security / Linux CNA", ja: "2026/12/07公開 · Openwall oss-security / Linux CNA"}
+  date: {vi: "Công bố 07/12/2026 · Openwall oss-security / Linux CNA", ja: "2026年12月7日公開 · Openwall oss-security / Linux CNA"}
   link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析と修正手順を見る →"}
   items:
     - sev: high
@@ -300,7 +300,7 @@
       text: {vi: "Linux kernel <code>4.11 - 7.4-rc3</code> (mọi cấu hình); có PoC công khai, chưa vào CISA KEV.", ja: "Linux カーネル <code>4.11〜7.4-rc3</code>（設定不問）。PoC 公開済み、CISA KEV 未登録。"}
     - sev: low
       label: {vi: "Khắc phục", ja: "対策"}
-      text: {vi: "Nâng cấp kernel lên <strong><code>6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8 / 7.4-rc4</code></strong> (Debian 12/13 đã có DLA/DSA) và reboot.", ja: "<strong><code>6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8 / 7.4-rc4</code></strong>（Debian 12/13 は修正済み）へ更新し再起動。"}
+      text: {vi: "Nâng cấp kernel lên <strong><code>6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8 / 7.4-rc4</code></strong> (Debian 12/13 đã có DLA/DSA) và reboot.", ja: "<strong><code>6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8 / 7.4-rc4</code></strong>（Debian 12月13日 は修正済み）へ更新し再起動。"}
 
 # disclosed: 2026-12-07
 - id: teamviewer-cve-2026-125690
@@ -312,7 +312,7 @@
   badge: {sev: crit, text: "CRITICAL · 10.0 · RCE"}
   nav: {vi: "TeamViewer CVE-2026-125690", ja: "TeamViewer CVE-2026-125690"}
   title: {vi: "TeamViewer (TV-2026-1017 / CVE-2026-125690) - Chuỗi lỗ hổng thực thi mã từ xa (RCE, CVSS 10.0)", ja: "TeamViewer（TV-2026-1017 / CVE-2026-125690）- 遠隔コード実行（RCE）脆弱性チェーン（CVSS 10.0）"}
-  date: {vi: "Công bố 07/12/2026 · TeamViewer Trust Center", ja: "2026/12/07公開 · TeamViewer Trust Center"}
+  date: {vi: "Công bố 07/12/2026 · TeamViewer Trust Center", ja: "2026年12月7日公開 · TeamViewer Trust Center"}
   link: {vi: "Xem chi tiết & hướng dẫn nâng cấp →", ja: "詳細とアップデート手順を見る →"}
   items:
     - sev: crit
@@ -335,7 +335,7 @@
   badge: {sev: crit, text: "CRITICAL · 9.8 · RCE"}
   nav: {vi: "Ruby mustache CVE-2026-130001", ja: "Ruby mustache CVE-2026-130001"}
   title: {vi: "Ruby mustache gem (CVE-2026-130001 / GHSA-5hrj-7fc3-cmx9) - RCE qua reflection trong template (CVSS 9.8)", ja: "Ruby mustache gem（CVE-2026-130001 / GHSA-5hrj-7fc3-cmx9）- テンプレート処理経由の RCE（CVSS 9.8）"}
-  date: {vi: "Công bố CVE/NVD 07/12/2026 · GHSA 18/11/2026 · RubyGems", ja: "CVE/NVD 2026/12/07公開 · GHSA 2026/11/18 · RubyGems"}
+  date: {vi: "Công bố CVE/NVD 07/12/2026 · GHSA 18/11/2026 · RubyGems", ja: "CVE/NVD 2026年12月7日公開 · GHSA 2026年11月18日 · RubyGems"}
   link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析と修正手順を見る →"}
   items:
     - sev: crit
@@ -358,12 +358,12 @@
   badge: {sev: crit, text: "0-DAY · 9.3 · CISA KEV"}
   nav: {vi: "Exchange OWA CVE-2026-145693", ja: "Exchange OWA CVE-2026-145693"}
   title: {vi: "Microsoft Exchange Server OWA (CVE-2026-145693) - Lỗ hổng Zero-Day XSS/Spoofing đang bị khai thác (CVSS 9.3)", ja: "Microsoft Exchange Server OWA（CVE-2026-145693）- 実環境で悪用中のゼロデイ脆弱性（CVSS 9.3）"}
-  date: {vi: "Công bố 06/12/2026 · CISA KEV 07/12/2026 · MSRC", ja: "2026/12/06公開 · CISA KEV 2026/12/07 · MSRC"}
+  date: {vi: "Công bố 06/12/2026 · CISA KEV 07/12/2026 · MSRC", ja: "2026年12月6日公開 · CISA KEV 2026年12月7日 · MSRC"}
   link: {vi: "Xem hướng dẫn EOMT/CSP & mitigation →", ja: "EOMT/CSP 緩和策を見る →"}
   items:
     - sev: crit
       label: {vi: "Trạng thái", ja: "状況"}
-      text: {vi: "<strong>Zero-day đang khai thác thực tế</strong> (vào <strong>CISA KEV 07/12</strong>); kích hoạt qua email độc hại mở trên OWA.", ja: "<strong>実環境で悪用中（12/7 CISA KEV 登録）</strong>。細工されたメールを OWA で閲覧すると発火。"}
+      text: {vi: "<strong>Zero-day đang khai thác thực tế</strong> (vào <strong>CISA KEV 07/12</strong>); kích hoạt qua email độc hại mở trên OWA.", ja: "<strong>実環境で悪用中（12月7日 CISA KEV 登録）</strong>。細工されたメールを OWA で閲覧すると発火。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "対象"}
       text: {vi: "Exchange Server on-premises (Subscription Edition RTM và cả 2016/2019 đã EOL); Exchange Online không bị ảnh hưởng.", ja: "オンプレミス Exchange Server（SE RTM および EOL の 2016/2019 含む）。Exchange Online は対象外。"}
@@ -381,7 +381,7 @@
   badge: {sev: crit, text: "CRITICAL · 10.0 · RCE"}
   nav: {vi: "pnpm CVE-2026-145650", ja: "pnpm CVE-2026-145650"}
   title: {vi: "pnpm (CVE-2026-145650 / GHSA-jg5c-8mvg-5wph) - Path Traversal qua git hook gây RCE (CVSS 10.0)", ja: "pnpm（CVE-2026-145650 / GHSA-jg5c-8mvg-5wph）- git hook 経由パストラバーサルによる RCE（CVSS 10.0）"}
-  date: {vi: "Công bố 06/12/2026 · GitHub Security Advisory", ja: "2026/12/06公開 · GitHub Security Advisory"}
+  date: {vi: "Công bố 06/12/2026 · GitHub Security Advisory", ja: "2026年12月6日公開 · GitHub Security Advisory"}
   link: {vi: "Xem chi tiết & hướng dẫn vá →", ja: "詳細と対策手順を見る →"}
   items:
     - sev: crit
@@ -404,7 +404,7 @@
   badge: {sev: high, text: "HIGH · 7.5 · 14 CVE"}
   nav: {vi: "Node.js undici (14 CVE)", ja: "Node.js undici (14件)"}
   title: {vi: "Node.js undici (14 CVE tháng 12/2026) - DoS HTTP/1.1/HTTP2, Bypass TLS & Cache Poisoning (CVSS 7.5)", ja: "Node.js undici（2026年12月 14件の CVE）- DoS・TLS 検証回避・cache poisoning（CVSS 7.5）"}
-  date: {vi: "Công bố 05/12/2026 · Tag vá 04/12/2026 · nodejs/undici", ja: "2026/12/05公開 · 修正リリース 2026/12/04 · nodejs/undici"}
+  date: {vi: "Công bố 05/12/2026 · Tag vá 04/12/2026 · nodejs/undici", ja: "2026年12月5日公開 · 修正リリース 2026年12月4日 · nodejs/undici"}
   link: {vi: "Xem danh sách 14 CVE & cách vá →", ja: "14件の CVE 一覧と対策を見る →"}
   items:
     - sev: high
@@ -415,7 +415,7 @@
       text: {vi: "<code>undici</code> <code>&lt; 6.29.2</code>, <code>&lt; 7.30.4</code>, <code>&lt; 8.14.1</code> (kèm <code>fetch</code> tích hợp trên Node.js).", ja: "<code>undici</code> <code>&lt; 6.29.2</code>・<code>&lt; 7.30.4</code>・<code>&lt; 8.14.1</code>（Node.js 内蔵 <code>fetch</code> 含む）。"}
     - sev: low
       label: {vi: "Khắc phục", ja: "対策"}
-      text: {vi: "Nâng lên <strong><code>6.29.2 / 7.30.4 / 8.14.1+</code></strong> và theo dõi bản vá Node.js ngày 09/12/2026.", ja: "<strong><code>6.29.2 / 7.30.4 / 8.14.1+</code></strong> へ更新し、12/9 公開の Node.js 本体パッチも適用。"}
+      text: {vi: "Nâng lên <strong><code>6.29.2 / 7.30.4 / 8.14.1+</code></strong> và theo dõi bản vá Node.js ngày 09/12/2026.", ja: "<strong><code>6.29.2 / 7.30.4 / 8.14.1+</code></strong> へ更新し、12月9日 公開の Node.js 本体パッチも適用。"}
 
 # disclosed: 2026-12-05
 - id: anthropic-openai-cryptography-statement-2026-12
@@ -427,14 +427,14 @@
   badge: {sev: high, text: "ADVISORY · PQC"}
   nav: {vi: "Anthropic & OpenAI PQC", ja: "Anthropic・OpenAI 暗号声明"}
   title: {vi: "Tuyên bố chung Anthropic & OpenAI (12/2026) - AI phát hiện điểm yếu toán học trong mật mã truyền thống & đẩy nhanh lộ trình Post-Quantum", ja: "Anthropic・OpenAI 共同声明（2026年12月）- AI が従来型暗号の数学的弱点を発見、PQC 移行を 2027年上半期へ前倒し"}
-  date: {vi: "Công bố 05/12/2026 · Cập nhật 09/12/2026 (AUP & rào chắn phân tích mã 08/12) · Anthropic & OpenAI", ja: "2026/12/05公開 · 12/09更新（12/8 利用規約・暗号解析対策） · Anthropic & OpenAI"}
+  date: {vi: "Công bố 05/12/2026 · Cập nhật 09/12/2026 (AUP & rào chắn phân tích mã 08/12) · Anthropic & OpenAI", ja: "2026年12月5日公開 · 12月9日更新（12月8日 利用規約・暗号解析対策） · Anthropic & OpenAI"}
   link: {vi: "Xem phân tích & lộ trình PQC →", ja: "分析・PQC移行指針を見る →"}
   items:
     - sev: high
       label: {vi: "Phát hiện", ja: "発見内容"}
       text: {vi: "Mô hình AI chưa phát hành của hai hãng độc lập tìm ra điểm yếu toán học có sẵn trong một số mật mã bảo vệ Internet; không phải mối đe dọa tức thời.", ja: "両社の未公開 AI モデルがインターネット保護暗号の既存の数学的弱点を独自に発見。差し迫った脅威ではない。"}
     - sev: high
-      label: {vi: "Rào chắn (08/12)", ja: "規制強化（12/8）"}
+      label: {vi: "Rào chắn (08/12)", ja: "規制強化（12月8日）"}
       text: {vi: "Anthropic cập nhật <strong>Usage Policy</strong> cấm dùng Claude phát triển tấn công mật mã và bật rào chắn thời gian thực trên <strong>Opus 5.5 / Fable 5.2 / Mythos 5.2</strong> (không miễn trừ <strong>CVP</strong>; lập trình/kiểm thử lỗi triển khai mật mã bình thường vẫn được phép).", ja: "Anthropic が<strong>利用規約</strong>を改定し新規暗号攻撃の開発を禁止、<strong>Opus 5.5 / Fable 5.2 / Mythos 5.2</strong> にリアルタイム保護を導入（<strong>CVP</strong> も例外なし。通常の暗号実装・監査は継続可能）。"}
     - sev: low
       label: {vi: "NIST PQC &amp; Lộ trình", ja: "NIST PQC・移行計画"}
@@ -449,16 +449,16 @@
   accent: true
   badge: {sev: crit, text: "CHROME · 2027-03-15"}
   nav: {vi: "Chrome CA P-256 & PQC", ja: "Chrome CA P-256 停止"}
-  title: {vi: "Google Chrome (12/2026) - Ngừng tin cậy CA ECDSA P-256 từ 15/03/2027, đẩy nhanh X25519MLKEM768 & Merkle Tree Certificates", ja: "Google Chrome（2026年12月）- 2027/03/15に ECDSA P-256 CA 鍵の信頼を停止、X25519MLKEM768・MTCs 移行を加速"}
-  date: {vi: "Công bố 03/12/2026 · Cập nhật đến 12/12/2026 · Chrome Security Team &amp; Root Program", ja: "2026/12/03公開 · 2026/12/12時点 · Chrome Security Team &amp; Root Program"}
-  link: {vi: "Xem chi tiết mốc 15/03/2027 & hướng dẫn →", ja: "2027/03/15期限と対策手順を見る →"}
+  title: {vi: "Google Chrome (12/2026) - Ngừng tin cậy CA ECDSA P-256 từ 15/03/2027, đẩy nhanh X25519MLKEM768 & Merkle Tree Certificates", ja: "Google Chrome（2026年12月）- 2027年3月15日に ECDSA P-256 CA 鍵の信頼を停止、X25519MLKEM768・MTCs 移行を加速"}
+  date: {vi: "Công bố 03/12/2026 · Cập nhật đến 12/12/2026 · Chrome Security Team &amp; Root Program", ja: "2026年12月3日公開 · 2026年12月12日時点 · Chrome Security Team &amp; Root Program"}
+  link: {vi: "Xem chi tiết mốc 15/03/2027 & hướng dẫn →", ja: "2027年3月15日期限と対策手順を見る →"}
   items:
     - sev: crit
       label: {vi: "Ngừng tin cậy", ja: "信頼停止"}
-      text: {vi: "Từ <strong>15/03/2027 00:00 UTC</strong> (Chrome 164+), Chrome ngừng tin cậy CA <strong>ECDSA P-256</strong> nối tới <strong>Chrome Root Store</strong> (không chặn private PKI nội bộ).", ja: "<strong>2027/03/15 00:00 UTC</strong>（Chrome 164+）より <strong>Chrome Root Store</strong> 連鎖の <strong>ECDSA P-256</strong> CA を信頼停止（プライベート PKI は対象外）。"}
+      text: {vi: "Từ <strong>15/03/2027 00:00 UTC</strong> (Chrome 164+), Chrome ngừng tin cậy CA <strong>ECDSA P-256</strong> nối tới <strong>Chrome Root Store</strong> (không chặn private PKI nội bộ).", ja: "<strong>2027年3月15日 00:00 UTC</strong>（Chrome 164+）より <strong>Chrome Root Store</strong> 連鎖の <strong>ECDSA P-256</strong> CA を信頼停止（プライベート PKI は対象外）。"}
     - sev: high
       label: {vi: "Khắc phục", ja: "必須対応"}
-      text: {vi: "Kiểm tra chuỗi TLS; cấp lại từ CA chuẩn <strong>CNSA 1.0</strong> (P-384 / RSA &ge; 3072-bit) trước 15/03/2027 (leaf P-256 chưa bị chặn nhưng nên chuyển sớm).", ja: "TLS チェーンを確認し、03/15までに <strong>CNSA 1.0</strong>（P-384 / RSA 3072-bit+）CA へ置換（リーフ P-256 は現時点で継続動作）。"}
+      text: {vi: "Kiểm tra chuỗi TLS; cấp lại từ CA chuẩn <strong>CNSA 1.0</strong> (P-384 / RSA &ge; 3072-bit) trước 15/03/2027 (leaf P-256 chưa bị chặn nhưng nên chuyển sớm).", ja: "TLS チェーンを確認し、3月15日までに <strong>CNSA 1.0</strong>（P-384 / RSA 3072-bit+）CA へ置換（リーフ P-256 は現時点で継続動作）。"}
     - sev: low
       label: {vi: "Web PQC", ja: "Web PQC"}
       text: {vi: "Khuyến cáo bật thỏa thuận khóa lai <code>X25519MLKEM768</code> và chuẩn bị cho <strong>Merkle Tree Certificates (MTCs)</strong> từ đầu năm 2027.", ja: "ハイブリッド鍵交換 <code>X25519MLKEM768</code> の有効化と 2027年初頭からの <strong>MTCs</strong> 対応を推奨。"}
@@ -473,23 +473,23 @@
   badge: {sev: high, text: "INCIDENTS · JAPAN"}
   nav: {vi: "Sự cố Nhật Bản 12/2026", ja: "国内インシデント 2026年12月"}
   title: {vi: "Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas, NTT DATA và Trung tâm Tín dụng Ngân hàng", ja: "2026年12月の国内ITインシデント - 109シネマズ・NTTデータ・全国銀行個人信用情報センター"}
-  date: {vi: "Công bố 02/12/2026 · Cập nhật đến 14/12/2026 · Tổng hợp nguồn chính thức", ja: "2026/12/02公表 · 12/14時点 · 公式発表まとめ"}
+  date: {vi: "Công bố 02/12/2026 · Cập nhật đến 14/12/2026 · Tổng hợp nguồn chính thức", ja: "2026年12月2日公表 · 12月14日時点 · 公式発表まとめ"}
   link: {vi: "Xem tổng hợp sự cố →", ja: "インシデント一覧を見る →"}
   items:
     - sev: crit
       label: {vi: "109 Cinemas", ja: "109シネマズ"}
-      text: {vi: "Nguy cơ lộ ~1,7 triệu hội viên, ~15.000 người đã hủy &amp; 91.364 hồ sơ chiến dịch (0 thẻ tín dụng); đã mở lại rạp &amp; bán vé online từ 11/12.", ja: "会員約170万件・退会者約1.5万件・応募91,364件が流出の恐れ（カード情報なし）。12/11に全19劇場・オンライン販売を再開。"}
+      text: {vi: "Nguy cơ lộ ~1,7 triệu hội viên, ~15.000 người đã hủy &amp; 91.364 hồ sơ chiến dịch (0 thẻ tín dụng); đã mở lại rạp &amp; bán vé online từ 11/12.", ja: "会員約170万件・退会者約1.5万件・応募91,364件が流出の恐れ（カード情報なし）。12月11日に全19劇場・オンライン販売を再開。"}
     - sev: high
-      label: {vi: "Zenginkyo (10/12)", ja: "全銀協 (12/10)"}
-      text: {vi: "Cổng web khai báo/công bố tín dụng tạm ngừng từ 09/12: ~124.000 người có nguy cơ ảnh hưởng (~8.000 báo cáo vay).", ja: "ネット本人申告・開示システムを12/09停止：約12万4,000人（開示報告書約8,000人）に流出の恐れ。"}
+      label: {vi: "Zenginkyo (10/12)", ja: "全銀協 (12月10日)"}
+      text: {vi: "Cổng web khai báo/công bố tín dụng tạm ngừng từ 09/12: ~124.000 người có nguy cơ ảnh hưởng (~8.000 báo cáo vay).", ja: "ネット本人申告・開示システムを12月9日停止：約12万4,000人（開示報告書約8,000人）に流出の恐れ。"}
     - sev: crit
       label: {vi: "NTT DATA", ja: "NTTデータ"}
       text: {vi: "Nền tảng vay của Kyoto Bank: 10.638 người và 26 ảnh giấy tờ KYC bị lộ; 7 ngân hàng khác tạm ngừng phòng ngừa.", ja: "京都銀行のローン申込基盤：10,638人の情報と26人の書類画像が流出。他7行も予防的停止継続。"}
     - sev: high
-      label: {vi: "Hatena Blog (11/12)", ja: "はてなブログ (12/11)"}
+      label: {vi: "Hatena Blog (11/12)", ja: "はてなブログ (12月11日)"}
       text: {vi: "Lỗ hổng tính năng tải URL ngoài: tối đa 18.835 người bị đọc dữ liệu liên lạc, 128 tài khoản bị mạo danh; không gồm mật khẩu/thẻ.", ja: "外部URL取得機能の脆弱性：最大18,835人の通信情報を閲覧、128アカウントがなりすまし。パスワード・カード情報は含まず。"}
     - sev: med
-      label: {vi: "Cục Thuế NTA (10/12)", ja: "国税庁 (12/10)"}
+      label: {vi: "Cục Thuế NTA (10/12)", ja: "国税庁 (12月10日)"}
       text: {vi: "Hệ thống đấu giá công khai: 232 người theo báo chí (chưa xác minh trực tiếp); e-Tax không bị ảnh hưởng.", ja: "公売システム：報道ベースで232人（一次情報未確認）。e-Taxは影響なし。"}
 
 # disclosed: 2026-12-02
@@ -502,7 +502,7 @@
   badge: {sev: high, text: "HIGH · 7.5 · 5 CVE"}
   nav: {vi: "Laravel 5 CVE (12/2026)", ja: "Laravel 5件の CVE (12/2026)"}
   title: {vi: "Laravel Framework (5 CVE 12/2026: CVE-2026-142610, 142612, 142634, 142636, 142650) - DoS, Sanctum AuthZ, PostgreSQL SQLi & Bypass $guarded", ja: "Laravel Framework（2026年12月 5件の CVE：CVE-2026-142610, 142612, 142634, 142636, 142650）- DoS・Sanctum・PostgreSQL SQLi・$guarded 回避"}
-  date: {vi: "Công bố 02/12/2026 · Cập nhật đến 03/12/2026 · laravel/framework · CVSS 3.1 tối đa 7.5", ja: "2026/12/02公開 · 12/03時点 · laravel/framework · CVSS 3.1 最大 7.5"}
+  date: {vi: "Công bố 02/12/2026 · Cập nhật đến 03/12/2026 · laravel/framework · CVSS 3.1 tối đa 7.5", ja: "2026年12月2日公開 · 12月3日時点 · laravel/framework · CVSS 3.1 最大 7.5"}
   link: {vi: "Xem tổng hợp 5 CVE & hướng dẫn vá →", ja: "5件の CVE まとめ・修正手順を見る →"}
   items:
     - sev: high
@@ -525,12 +525,12 @@
   badge: {sev: crit, text: "CRITICAL · 9.1 · CISA KEV"}
   nav: {vi: "Vite CVE-2026-140097", ja: "Vite CVE-2026-140097"}
   title: {vi: "Vite (CVE-2026-140097) - Lỗ hổng RCE & đọc file tùy ý qua virtual module đang bị khai thác (CISA KEV)", ja: "Vite（CVE-2026-140097）- 悪用確認済みの仮想モジュール経由 RCE・任意ファイル読取（CISA KEV）"}
-  date: {vi: "Công bố 30/11/2026 · CISA KEV 11/12/2026 (hạn 14/12) · Vite 4.0-8.x", ja: "2026/11/30公開 · CISA KEV 2026/12/11（期限 12/14） · Vite 4.0-8.x"}
+  date: {vi: "Công bố 30/11/2026 · CISA KEV 11/12/2026 (hạn 14/12) · Vite 4.0-8.x", ja: "2026年11月30日公開 · CISA KEV 2026年12月11日（期限 12月14日） · Vite 4.0-8.x"}
   link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・修正手順を見る →"}
   items:
     - sev: crit
       label: {vi: "Nguy cơ", ja: "リスク"}
-      text: {vi: "<strong>Đang bị khai thác thực tế</strong> (vào <strong>CISA KEV 11/12</strong>): lỗi escaping <code>CWE-116</code> trên virtual module cho phép đọc file tùy ý và RCE trên Vite dev server mở mạng (tải <code>cellbudget.exe</code> / Havoc Demon).", ja: "<strong>実環境で悪用中（12/11 CISA KEV 登録）</strong>。仮想モジュールの <code>CWE-116</code> 不備により公開 Vite 開発サーバーで任意ファイル読取・RCE（<code>cellbudget.exe</code> / Havoc 展開）。"}
+      text: {vi: "<strong>Đang bị khai thác thực tế</strong> (vào <strong>CISA KEV 11/12</strong>): lỗi escaping <code>CWE-116</code> trên virtual module cho phép đọc file tùy ý và RCE trên Vite dev server mở mạng (tải <code>cellbudget.exe</code> / Havoc Demon).", ja: "<strong>実環境で悪用中（12月11日 CISA KEV 登録）</strong>。仮想モジュールの <code>CWE-116</code> 不備により公開 Vite 開発サーバーで任意ファイル読取・RCE（<code>cellbudget.exe</code> / Havoc 展開）。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "対象"}
       text: {vi: "<code>vite 4.0.0..&lt;6.4.6 / &lt;7.3.8 / &lt;8.1.7 / &lt;8.2.5 / &lt;8.3.7</code> và <code>vite-plus &lt; 1.5.1</code> khi chạy dev server với <code>--host</code> / <code>0.0.0.0</code> (build tĩnh an toàn).", ja: "<code>--host</code> / <code>0.0.0.0</code> で公開中の <code>vite 4.0.0..&lt;6.4.6 / &lt;7.3.8 / &lt;8.1.7 / &lt;8.2.5 / &lt;8.3.7</code>・<code>vite-plus &lt; 1.5.1</code>（<code>vite build</code> は安全）。"}
@@ -548,7 +548,7 @@
   badge: {sev: crit, text: "CRITICAL · 9.1"}
   nav: {vi: "mysql2 CVE-2026-139877", ja: "mysql2 CVE-2026-139877"}
   title: {vi: "mysql2 (CVE-2026-139877) - SQL Injection qua placeholder khi bật NO_BACKSLASH_ESCAPES", ja: "mysql2（CVE-2026-139877）- NO_BACKSLASH_ESCAPES 有効時の SQL インジェクション"}
-  date: {vi: "Công bố 30/11/2026 · mysql2 (npm) · CVSS 4.0: 9.1 (CNA) / 3.1: 7.4 (GH)", ja: "2026/11/30公開 · mysql2 (npm) · CVSS 4.0: 9.1 (CNA) / 3.1: 7.4 (GH)"}
+  date: {vi: "Công bố 30/11/2026 · mysql2 (npm) · CVSS 4.0: 9.1 (CNA) / 3.1: 7.4 (GH)", ja: "2026年11月30日公開 · mysql2 (npm) · CVSS 4.0: 9.1 (CNA) / 3.1: 7.4 (GH)"}
   link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・修正手順を見る →"}
   items:
     - sev: crit
@@ -571,7 +571,7 @@
   badge: {sev: crit, text: "CRITICAL · 9.1"}
   nav: {vi: "RabbitMQ OAuth2", ja: "RabbitMQ OAuth2"}
   title: {vi: "RabbitMQ OAuth2 (GHSA-cfvg-5q96-8mhm) - Vượt xác thực giao diện quản trị", ja: "RabbitMQ OAuth2（GHSA-cfvg-5q96-8mhm）- 管理インターフェースの認証回避"}
-  date: {vi: "Công bố 27/11/2026 · RabbitMQ · CVSS 4.0: 9,1", ja: "2026/11/27公開 · RabbitMQ · CVSS 4.0: 9.1"}
+  date: {vi: "Công bố 27/11/2026 · RabbitMQ · CVSS 4.0: 9,1", ja: "2026年11月27日公開 · RabbitMQ · CVSS 4.0: 9.1"}
   link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・修正手順を見る →"}
   items:
     - sev: crit
@@ -594,7 +594,7 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "ZOZOTOWN (11/2026)", ja: "ZOZOTOWN (11/2026)"}
   title: {vi: "ZOZOTOWN / WEAR by ZOZO (11/2026) - Xâm nhập từ môi trường dev sang production, nguy cơ lộ ~5,94 triệu hồ sơ", ja: "ZOZOTOWN / WEAR by ZOZO（2026年11月）- 開発環境からの本番侵入、最大約594万人分流出の恐れ"}
-  date: {vi: "Công bố 27/11/2026 (xảy ra 21/10/2026) · Cập nhật 02/12/2026 · ZOZO / ITmedia", ja: "2026/11/27公表（10/21発生）· 12/02時点 · ZOZO / ITmedia"}
+  date: {vi: "Công bố 27/11/2026 (xảy ra 21/10/2026) · Cập nhật 02/12/2026 · ZOZO / ITmedia", ja: "2026年11月27日公表（10月21日発生）· 12月2日時点 · ZOZO / ITmedia"}
   link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
   items:
     - sev: crit
@@ -617,7 +617,7 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "GMO Pepabo / Lolipop!", ja: "GMOペパボ / ロリポップ！"}
   title: {vi: "GMO Pepabo / Lolipop! (11/2026) - Xâm nhập nền tảng phân tích dữ liệu, lộ 516.564 hồ sơ & 118.100 mật khẩu plaintext", ja: "GMOペパボ / ロリポップ！（2026年11月）- データ分析基盤経由で51万6,564件・平文PW 11万8,100件流出の恐れ"}
-  date: {vi: "Công bố 27/11/2026 (phát hiện 24/11/2026) · Cập nhật 02/12/2026 · GMO Pepabo / ITmedia", ja: "2026/11/27公表（11/24検知）· 12/02時点 · GMOペパボ / ITmedia"}
+  date: {vi: "Công bố 27/11/2026 (phát hiện 24/11/2026) · Cập nhật 02/12/2026 · GMO Pepabo / ITmedia", ja: "2026年11月27日公表（11月24日検知）· 12月2日時点 · GMOペパボ / ITmedia"}
   link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
   items:
     - sev: crit
@@ -625,7 +625,7 @@
       text: {vi: "<strong>516.564 hồ sơ</strong> (gồm cả user đã hủy) và <strong>118.100 mật khẩu plaintext</strong> (105.608 Basic Auth, 8.322 FTP/WebDAV, 4.170 trang user). Không lộ thẻ/tài khoản ngân hàng.", ja: "顧客情報 <strong>516,564件</strong>（退会者含む）と<strong>平文パスワード 118,100件</strong>（Basic 認証 105,608・FTP/WebDAV 8,322・初期 PW 4,170）。決済情報なし。"}
     - sev: high
       label: {vi: "Nguyên nhân", ja: "原因"}
-      text: {vi: "Xâm nhập hệ thống nội bộ và rút dữ liệu qua <strong>nền tảng phân tích dữ liệu</strong>; đã cưỡng chế reset toàn bộ 118.100 mật khẩu ngày 25/11.", ja: "社内システム侵入後、<strong>データ分析基盤</strong>経由で持ち出し。11/25までに 118,100件を強制リセット済み。"}
+      text: {vi: "Xâm nhập hệ thống nội bộ và rút dữ liệu qua <strong>nền tảng phân tích dữ liệu</strong>; đã cưỡng chế reset toàn bộ 118.100 mật khẩu ngày 25/11.", ja: "社内システム侵入後、<strong>データ分析基盤</strong>経由で持ち出し。11月25日までに 118,100件を強制リセット済み。"}
     - sev: low
       label: {vi: "Khuyến cáo", ja: "推奨事項"}
       text: {vi: "Kiểm tra dự án dùng Basic Auth/FTP trên Lolipop!; cấm lưu mật khẩu plaintext và lọc bỏ credential khỏi pipeline BI/DW.", ja: "ロリポップ！案件の Basic 認証/FTP 再設定を確認し、平文 PW 保存と分析基盤への連携を禁止。"}
@@ -640,7 +640,7 @@
   badge: {sev: high, text: "INCIDENT"}
   nav: {vi: "SAP GitHub (11/2026)", ja: "SAP GitHub (11/2026)"}
   title: {vi: "SAP GitHub \"Project Granite\" (11/2026) - Xâm nhập qua token nhân viên & xoay vòng khóa ký mã nguồn", ja: "SAP GitHub 侵害「Project Granite」（2026年11月）- 従業員トークン悪用とコード署名鍵ローテーション"}
-  date: {vi: "Công bố 26/11/2026 (Der Spiegel) · SAP xác nhận 27/11/2026 · Der Spiegel / BleepingComputer", ja: "2026/11/26報道 · 11/27 SAP 公式確認 · Der Spiegel / BleepingComputer"}
+  date: {vi: "Công bố 26/11/2026 (Der Spiegel) · SAP xác nhận 27/11/2026 · Der Spiegel / BleepingComputer", ja: "2026年11月26日報道 · 11月27日 SAP 公式確認 · Der Spiegel / BleepingComputer"}
   link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
   items:
     - sev: high
@@ -651,7 +651,7 @@
       text: {vi: "SAP kích hoạt chiến dịch \"Project Granite\", hạn chế truy cập GitHub, tạm dừng quy trình phát triển tự động và xoay vòng khóa ký mã nguồn.", ja: "SAP は「Project Granite」を発動し、GitHub 制限・自動開発ワークフロー停止・コード署名鍵ローテーションを実施。"}
     - sev: low
       label: {vi: "Dữ liệu KH", ja: "顧客データ"}
-      text: {vi: "SAP cho biết chưa có bằng chứng dữ liệu kinh doanh của khách hàng bị truy cập (tính đến 27/11/2026).", ja: "11/27時点で顧客の業務データへのアクセス証拠は確認されていないと表明。"}
+      text: {vi: "SAP cho biết chưa có bằng chứng dữ liệu kinh doanh của khách hàng bị truy cập (tính đến 27/11/2026).", ja: "11月27日時点で顧客の業務データへのアクセス証拠は確認されていないと表明。"}
 
 # disclosed: 2026-11-26
 - id: plaid-karte-2026-11
@@ -663,12 +663,12 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Chuỗi cung ứng PLAID KARTE", ja: "プレイド KARTE 流出"}
   title: {vi: "PLAID \"KARTE\" (11/2026) - Làn sóng rò rỉ >19 triệu bản ghi tại Peach (~9,44M), Nikkei (5,40M) & RIZAP (4,31M)", ja: "プレイド「KARTE」サプライチェーン流出 - ピーチ約944万件・日経540万件・RIZAP431万件が相次ぎ確定"}
-  date: {vi: "Công bố hàng loạt 26–27/11/2026 (PLAID phát hiện 13/11) · Cập nhật 02/12/2026 (KARTE vẫn Major Outage)", ja: "2026年11月26〜27日一斉公表（プレイド検知 11/13）· 12/02時点（KARTE 停止継続）"}
+  date: {vi: "Công bố hàng loạt 26–27/11/2026 (PLAID phát hiện 13/11) · Cập nhật 02/12/2026 (KARTE vẫn Major Outage)", ja: "2026年11月26〜27日一斉公表（プレイド検知 11月13日）· 12月2日時点（KARTE 停止継続）"}
   link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
   items:
     - sev: crit
       label: {vi: "Quy mô", ja: "規模"}
-      text: {vi: "Peach (~9,44M), Nikkei (5,40M), RIZAP (4,31M), Autobacs (~1,37M chốt 02/12), Shueisha (~700K), MUFG eSmart (~209K), Money Forward (84,8K + nhân viên), MUFG (+50K), Trial (~60K) &amp; Kobayashi (~60K).", ja: "ピーチ（約944万）、日経（540万）、RIZAP（431万）、オートバックス（約137万・12/2最終）、集英社（約70万）、MF（84,878件＋従業員）、三菱UFJ（+5万）、小林製薬（約6万）等。"}
+      text: {vi: "Peach (~9,44M), Nikkei (5,40M), RIZAP (4,31M), Autobacs (~1,37M chốt 02/12), Shueisha (~700K), MUFG eSmart (~209K), Money Forward (84,8K + nhân viên), MUFG (+50K), Trial (~60K) &amp; Kobayashi (~60K).", ja: "ピーチ（約944万）、日経（540万）、RIZAP（431万）、オートバックス（約137万・12月2日最終）、集英社（約70万）、MF（84,878件＋従業員）、三菱UFJ（+5万）、小林製薬（約6万）等。"}
     - sev: high
       label: {vi: "Lỗ hổng quản trị", ja: "運用上の問題"}
       text: {vi: "Cả Peach (hết HĐ 08/2025) và Kobayashi Pharmaceutical (hết HĐ 12/2025) đều bị rò rỉ dữ liệu do PLAID không xóa sau khi kết thúc hợp đồng.", ja: "ピーチ（2025/8解約）に続き小林製薬（2025/12解約）でも、解約後に残存していたデータが流出。"}
@@ -686,7 +686,7 @@
   badge: {sev: high, text: "INCIDENT"}
   nav: {vi: "1Password (11/2026)", ja: "1Password (11/2026)"}
   title: {vi: "Sự cố 1Password (11/2026) - Xâm nhập tài khoản GitHub nhân viên & đẩy mã độc vào backend", ja: "1Password セキュリティインシデント（2026年11月）- 従業員 GitHub 侵害とバックエンドへの悪性コード投入"}
-  date: {vi: "Công bố 25/11/2026 · Phát hiện 19/11/2026 · Cập nhật 01/12/2026 (đã hoàn tất thông báo KH)", ja: "2026/11/25公表 · 11/19検知 · 12/01更新（影響顧客への通知完了）"}
+  date: {vi: "Công bố 25/11/2026 · Phát hiện 19/11/2026 · Cập nhật 01/12/2026 (đã hoàn tất thông báo KH)", ja: "2026年11月25日公表 · 11月19日検知 · 12月1日更新（影響顧客への通知完了）"}
   link: {vi: "Xem báo cáo sự cố →", ja: "インシデント報告を見る →"}
   items:
     - sev: high
@@ -709,12 +709,12 @@
   badge: {sev: med, text: "SUPPLY CHAIN"}
   nav: {vi: "Java/Maven Supply Chain", ja: "Java/Maven サプライチェーン"}
   title: {vi: "Chuỗi cung ứng Java (Maven / Gradle) - Mã độc đánh cắp OAuth/GitHub token (MAL-2025-2552, MAL-2025-191470) & Rủi ro thực thi mã lúc build", ja: "Java（Maven / Gradle）サプライチェーン - OAuth/GitHub トークン窃取マルウェア（MAL-2025-2552・MAL-2025-191470）とビルド時コード実行リスク"}
-  date: {vi: "Công bố 25/11/2026 · Cập nhật 26/11/2026 · Safeguard.sh / OSV / GitHub Advisories · MAL-2025-2552 & MAL-2025-191470", ja: "2026/11/25公表 · 2026/11/26更新 · Safeguard.sh / OSV / GitHub Advisories · MAL-2025-2552 & MAL-2025-191470"}
+  date: {vi: "Công bố 25/11/2026 · Cập nhật 26/11/2026 · Safeguard.sh / OSV / GitHub Advisories · MAL-2025-2552 & MAL-2025-191470", ja: "2026年11月25日公表 · 2026年11月26日更新 · Safeguard.sh / OSV / GitHub Advisories · MAL-2025-2552 & MAL-2025-191470"}
   link: {vi: "Xem phân tích & lệnh kiểm tra →", ja: "分析・点検ガイドを見る →"}
   items:
     - sev: med
       label: {vi: "Hiện trạng", ja: "現状"}
-      text: {vi: "Tính đến 25/11/2026 (18:10 UTC), OSV/GitHub có 2 gói Maven độc hại (đều từ 2025): <code>io.github.leetcrunch:scribejava-core</code> (<code>MAL-2025-2552</code>, lấy OAuth ngày 15 hằng tháng) và <code>org.mvnpm:posthog-node</code> <code>4.18.1</code> (<code>MAL-2025-191470</code>, sâu Sha1-Hulud).", ja: "2026/11/25（18:10 UTC）時点で OSV/GitHub の悪性 Maven パッケージは2件（2025年発生）：<code>io.github.leetcrunch:scribejava-core</code>（<code>MAL-2025-2552</code>、毎月15日に OAuth 窃取）と <code>org.mvnpm:posthog-node</code> <code>4.18.1</code>（<code>MAL-2025-191470</code>、Sha1-Hulud）。"}
+      text: {vi: "Tính đến 25/11/2026 (18:10 UTC), OSV/GitHub có 2 gói Maven độc hại (đều từ 2025): <code>io.github.leetcrunch:scribejava-core</code> (<code>MAL-2025-2552</code>, lấy OAuth ngày 15 hằng tháng) và <code>org.mvnpm:posthog-node</code> <code>4.18.1</code> (<code>MAL-2025-191470</code>, sâu Sha1-Hulud).", ja: "2026年11月25日（18:10 UTC）時点で OSV/GitHub の悪性 Maven パッケージは2件（2025年発生）：<code>io.github.leetcrunch:scribejava-core</code>（<code>MAL-2025-2552</code>、毎月15日に OAuth 窃取）と <code>org.mvnpm:posthog-node</code> <code>4.18.1</code>（<code>MAL-2025-191470</code>、Sha1-Hulud）。"}
     - sev: high
       label: {vi: "Rủi ro thực tế", ja: "実リスク"}
       text: {vi: "Máy quét CVE bỏ sót gói <code>MAL-</code>; mã độc Java thường chạy lúc build qua Maven/Gradle plugin (<code>./gradlew help</code> đã chạy plugin), annotation processor (trước JDK 23), lookalike <code>io.github.&lt;user&gt;</code> và dependency confusion.", ja: "CVE スキャナは <code>MAL-</code> を見逃しやすく、Java では Maven/Gradle プラグイン（<code>./gradlew help</code> でも実行）・APT（JDK 23未満）・類似 <code>io.github.&lt;user&gt;</code>・依存関係混乱が主な攻撃面。"}
@@ -732,7 +732,7 @@
   badge: {sev: high, text: "HIGH · DoS"}
   nav: {vi: "Laravel GHSA-8h64-cpq2-9h2g", ja: "Laravel GHSA-8h64-cpq2-9h2g"}
   title: {vi: "Laravel Framework (GHSA-8h64-cpq2-9h2g) - DoS cạn kiệt CPU/RAM trong TransformsRequest qua JSON (CVSS 7.5)", ja: "Laravel Framework（GHSA-8h64-cpq2-9h2g）- TransformsRequest の JSON 処理による CPU/メモリ枯渇 DoS（CVSS 7.5）"}
-  date: {vi: "Công bố 23/11/2026 · CVSS 3.1 7.5 · Vá ở 12.74.0+ / 13.38.0+ (khuyến nghị 13.39.0+) · 11.x EOL", ja: "2026/11/23公表 · CVSS 3.1 7.5 · 12.74.0+ / 13.38.0+（推奨 13.39.0+）で修正済み · 11.x EOL"}
+  date: {vi: "Công bố 23/11/2026 · CVSS 3.1 7.5 · Vá ở 12.74.0+ / 13.38.0+ (khuyến nghị 13.39.0+) · 11.x EOL", ja: "2026年11月23日公表 · CVSS 3.1 7.5 · 12.74.0+ / 13.38.0+（推奨 13.39.0+）で修正済み · 11.x EOL"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: high
@@ -755,7 +755,7 @@
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: "Chrome CVE-2026-134401", ja: "Chrome CVE-2026-134401"}
   title: {vi: "Google Chrome CVE-2026-134401 - Lỗ hổng Critical trong Variations cho phép thực thi mã ngoài sandbox (CVSS 9.6)", ja: "Google Chrome CVE-2026-134401 - Variations の重大な入力検証不備によりサンドボックス外でコード実行の恐れ（CVSS 9.6）"}
-  date: {vi: "Công bố 23/11/2026 · Cập nhật đến 25/11/2026 · CVSS 9.6 (CISA-ADP) · Ảnh hưởng Chrome < 158.0.8127.88 · Đã vá ở 158.0.8127.88/.89 / Ext 156.0.8078.114", ja: "2026/11/23公表 · 2026/11/25時点 · CVSS 9.6（CISA-ADP）· Chrome 158.0.8127.88 未満が対象 · 158.0.8127.88/.89・Ext 156.0.8078.114 で修正済み"}
+  date: {vi: "Công bố 23/11/2026 · Cập nhật đến 25/11/2026 · CVSS 9.6 (CISA-ADP) · Ảnh hưởng Chrome < 158.0.8127.88 · Đã vá ở 158.0.8127.88/.89 / Ext 156.0.8078.114", ja: "2026年11月23日公表 · 2026年11月25日時点 · CVSS 9.6（CISA-ADP）· Chrome 158.0.8127.88 未満が対象 · 158.0.8127.88/.89・Ext 156.0.8078.114 で修正済み"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
@@ -769,7 +769,7 @@
       text: {vi: "Bản cập nhật tải ngầm chưa bảo vệ phiên trình duyệt đang mở - bắt buộc nhấn <strong>Relaunch</strong> và xác minh lại số build trong <code>chrome://settings/help</code>.", ja: "バックグラウンドで取得された更新はブラウザを再起動するまで有効になりません。必ず <strong>Relaunch</strong> し、<code>chrome://settings/help</code> でビルド番号を確認してください。"}
     - sev: low
       label: {vi: "Triệt để", ja: "恒久対策"}
-      text: {vi: "Cập nhật lên Chrome <code>158.0.8127.88/.89</code> (Linux <code>158.0.8127.88</code>, Ext <code>156.0.8078.114</code>, Android <code>158.0.8127.92</code>). Chưa ghi nhận khai thác thực tế, chưa có PoC công khai và chưa có trong CISA KEV (25/11/2026).", ja: "Chrome <code>158.0.8127.88/.89</code>（Linux <code>158.0.8127.88</code>、Ext <code>156.0.8078.114</code>、Android <code>158.0.8127.92</code>）へ更新。悪用報告・公開 PoC なし、CISA KEV 未掲載（2026/11/25 確認）。"}
+      text: {vi: "Cập nhật lên Chrome <code>158.0.8127.88/.89</code> (Linux <code>158.0.8127.88</code>, Ext <code>156.0.8078.114</code>, Android <code>158.0.8127.92</code>). Chưa ghi nhận khai thác thực tế, chưa có PoC công khai và chưa có trong CISA KEV (25/11/2026).", ja: "Chrome <code>158.0.8127.88/.89</code>（Linux <code>158.0.8127.88</code>、Ext <code>156.0.8078.114</code>、Android <code>158.0.8127.92</code>）へ更新。悪用報告・公開 PoC なし、CISA KEV 未掲載（2026年11月25日 確認）。"}
 
 # disclosed: 2026-11-20
 - id: japan-data-breaches-2026-11
@@ -781,18 +781,18 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Rò rỉ Tower / Peach / Payどん", ja: "タワレコ・ピーチ・Payどん 流出"}
   title: {vi: "Làn sóng rò rỉ dữ liệu tại Nhật - Tower Records (~11 triệu), Peach Aviation qua Ymirlink (~9 triệu) & Infcurion Wallet Station / Payどん (~251 nghìn)", ja: "国内相次ぐ情報流出 - タワーレコード（約1,100万件）、ピーチ（ユミルリンク経由 約900万件）、インフキュリオン Wallet Station / Payどん（約25万件）"}
-  date: {vi: "Công bố 20–21/11/2026 · Cập nhật đến 28/11/2026 · Payどん đã mở lại 26/11 (HAPPAY 27/11) · Tower online vẫn đóng", ja: "2026年11月20〜21日公表 · 11/28時点 · Payどん 11/26再開済み（HAPPAY 11/27）· タワー通販は停止継続"}
+  date: {vi: "Công bố 20–21/11/2026 · Cập nhật đến 28/11/2026 · Payどん đã mở lại 26/11 (HAPPAY 27/11) · Tower online vẫn đóng", ja: "2026年11月20〜21日公表 · 11月28日時点 · Payどん 11月26日再開済み（HAPPAY 11月27日）· タワー通販は停止継続"}
   link: {vi: "Xem báo cáo sự cố chi tiết →", ja: "インシデント詳細レポートを見る →"}
   items:
     - sev: crit
       label: {vi: "Quy mô", ja: "規模"}
-      text: {vi: "Tower Records Online (21/11): tối đa ~11 triệu bản ghi (10,21M đăng nhập gồm hash mật khẩu, 2,78M hồ sơ thành viên, ~777K địa chỉ/SĐT giao hàng; không gồm thẻ tín dụng). Peach Aviation (20/11): 8.997.106 bản ghi (họ tên, ngày sinh, địa chỉ, SĐT, email, lịch trình bay).", ja: "タワーレコード オンライン（11/21）：最大約1,100万件（ログイン情報1,021万・会員情報278万・配送先約77.7万、カード情報なし）。ピーチ（11/20）：8,997,106件（氏名・生年月日・住所・電話・メール・旅程）。"}
+      text: {vi: "Tower Records Online (21/11): tối đa ~11 triệu bản ghi (10,21M đăng nhập gồm hash mật khẩu, 2,78M hồ sơ thành viên, ~777K địa chỉ/SĐT giao hàng; không gồm thẻ tín dụng). Peach Aviation (20/11): 8.997.106 bản ghi (họ tên, ngày sinh, địa chỉ, SĐT, email, lịch trình bay).", ja: "タワーレコード オンライン（11月21日）：最大約1,100万件（ログイン情報1,021万・会員情報278万・配送先約77.7万、カード情報なし）。ピーチ（11月20日）：8,997,106件（氏名・生年月日・住所・電話・メール・旅程）。"}
     - sev: high
       label: {vi: "Nguyên nhân", ja: "原因"}
       text: {vi: "Peach: lộ qua nhà cung cấp email Ymirlink Cuenote FC (lỗ hổng chương trình, đánh cắp thông tin đăng nhập nhân viên/session, không phải ransomware; tổng ảnh hưởng Cuenote FC ~47,9 triệu bản ghi). Tower và Infcurion: truy cập trái phép, vector chưa công bố.", ja: "ピーチ：メール配信事業者ユミルリンク Cuenote FC 経由（プログラム脆弱性、担当者認証情報・セッション窃取、ランサムウェアではない。Cuenote FC 全体で約4,786万件）。タワー、インフキュリオン：不正アクセス、侵入経路は未公表。"}
     - sev: crit
       label: {vi: "Infcurion / Payどん", ja: "インフキュリオン / Payどん"}
-      text: {vi: "Nguy cơ lộ 251.172 bản ghi (mật khẩu đã chuyển sang chuỗi khó khôi phục); ngừng từ 20/11 06:20 và mở lại từ chiều 26/11 (bắt buộc reset mật khẩu &amp; tài khoản ngân hàng). FamiPay, AEON Pay, Kumamon!Pay đã mở lại không rò rỉ.", ja: "251,172件が流出の恐れ（パスワードは復元困難な文字列に変換済み）。Payどんは11/20 6:20停止後、11/26午後より順次再開（初回PW・口座再設定必須）。ファミペイ・AEON Pay 等は流出なしを確認し再開。"}
+      text: {vi: "Nguy cơ lộ 251.172 bản ghi (mật khẩu đã chuyển sang chuỗi khó khôi phục); ngừng từ 20/11 06:20 và mở lại từ chiều 26/11 (bắt buộc reset mật khẩu &amp; tài khoản ngân hàng). FamiPay, AEON Pay, Kumamon!Pay đã mở lại không rò rỉ.", ja: "251,172件が流出の恐れ（パスワードは復元困難な文字列に変換済み）。Payどんは11月20日 6:20停止後、11月26日午後より順次再開（初回PW・口座再設定必須）。ファミペイ・AEON Pay 等は流出なしを確認し再開。"}
     - sev: low
       label: {vi: "Khuyến cáo", ja: "対策"}
       text: {vi: "Cảnh giác email/SMS/cuộc gọi mạo danh, không nhập mật khẩu/mã xác thực; đổi mật khẩu dùng chung; rà soát vendor email/thanh toán và tối thiểu hóa dữ liệu gửi cho bên thứ ba.", ja: "なりすましメール・SMS・電話に注意し、パスワード・認証コードを入力しない。使い回しパスワードを変更。メール配信・決済委託先を棚卸しし、外部連携データを最小化。"}
@@ -807,7 +807,7 @@
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: 'Linux Net CVE-2026-99676', ja: 'Linux Net CVE-2026-99676'}
   title: {vi: 'Linux Kernel Net CVE-2026-99676 - Use-After-Free trong lockless socket lookup trên ARM64/POWER (CVSS 9.8 / 5.9)', ja: 'Linux Kernel Net CVE-2026-99676 - ARM64/POWER 環境のロックレスソケット検索における Use-After-Free（CVSS 9.8 / 5.9）'}
-  date: {vi: 'Cập nhật đến 25/11/2026 · CVSS 9.8 (CNA) / 5.9 (RH/AWS) · Ảnh hưởng Linux ≥ 5.5 / 5.4.208+ (ARM64/POWER) · Đã vá ở 6.12.118+ / 6.18.64+ / 7.3.5+ / 7.4-rc2', ja: '2026/11/25 時点 · CVSS 9.8 (CNA) / 5.9 (RH/AWS) · Linux 5.5 以降 / 5.4.208+（ARM64/POWER）が対象 · 6.12.118+ / 6.18.64+ / 7.3.5+ / 7.4-rc2 で修正済み'}
+  date: {vi: 'Cập nhật đến 25/11/2026 · CVSS 9.8 (CNA) / 5.9 (RH/AWS) · Ảnh hưởng Linux ≥ 5.5 / 5.4.208+ (ARM64/POWER) · Đã vá ở 6.12.118+ / 6.18.64+ / 7.3.5+ / 7.4-rc2', ja: '2026年11月25日 時点 · CVSS 9.8 (CNA) / 5.9 (RH/AWS) · Linux 5.5 以降 / 5.4.208+（ARM64/POWER）が対象 · 6.12.118+ / 6.18.64+ / 7.3.5+ / 7.4-rc2 で修正済み'}
   link: {vi: 'Xem phân tích & hướng dẫn →', ja: '分析・対策ガイドを見る →'}
   items:
     - sev: crit
@@ -821,7 +821,7 @@
       text: {vi: 'Linux CNA chấm CVSS 9.8 (Critical), trong khi Red Hat, Amazon Linux và SUSE chấm 5.9 (Medium/Moderate) do đòi hỏi race timing chặt trên nhiều CPU; không có <code>sysctl</code> tắt lỗi ngoài siết cổng TCP.', ja: 'Linux CNA は CVSS 9.8（Critical）、Red Hat・Amazon Linux・SUSE は厳密な競合タイミングを要するため 5.9（Medium/Moderate）と評価。<code>sysctl</code> 回避策はなく公開 TCP 制限で緩和。'}
     - sev: low
       label: {vi: 'Triệt để', ja: '恒久対策'}
-      text: {vi: 'Cập nhật kernel ARM64/POWER lên bản đã vá (<code>6.12.118+ / 6.18.64+ / 7.3.5+ / 7.4-rc2</code> hoặc Debian <code>DSA-6652-1</code>) và reboot. Chưa ghi nhận khai thác, chưa có PoC công khai và chưa có trong CISA KEV (25/11/2026).', ja: 'ARM64/POWER サーバを修正済みカーネル（<code>6.12.118+ / 6.18.64+ / 7.3.5+ / 7.4-rc2</code> または Debian <code>DSA-6652-1</code>）へ更新し再起動。悪用報告・公開 PoC なし、CISA KEV 未掲載（2026/11/25 確認）。'}
+      text: {vi: 'Cập nhật kernel ARM64/POWER lên bản đã vá (<code>6.12.118+ / 6.18.64+ / 7.3.5+ / 7.4-rc2</code> hoặc Debian <code>DSA-6652-1</code>) và reboot. Chưa ghi nhận khai thác, chưa có PoC công khai và chưa có trong CISA KEV (25/11/2026).', ja: 'ARM64/POWER サーバを修正済みカーネル（<code>6.12.118+ / 6.18.64+ / 7.3.5+ / 7.4-rc2</code> または Debian <code>DSA-6652-1</code>）へ更新し再起動。悪用報告・公開 PoC なし、CISA KEV 未掲載（2026年11月25日 確認）。'}
 
 # disclosed: 2026-11-19
 - id: linux-cve-2026-99362
@@ -833,7 +833,7 @@
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: 'Linux NFSD CVE-2026-99362', ja: 'Linux NFSD CVE-2026-99362'}
   title: {vi: 'Linux Kernel NFSD CVE-2026-99362 - Buffer overflow (slab-out-of-bounds) trong NFSv4.1+ SEQUENCE (CVSS 9.8)', ja: 'Linux Kernel NFSD CVE-2026-99362 - NFSv4.1+ SEQUENCE における slab-out-of-bounds（CVSS 9.8）'}
-  date: {vi: 'Cập nhật đến 23/11/2026 · CVSS 9.8 · Ảnh hưởng Linux ≥ 3.16 (nfsd NFSv4.1+) · Đã vá ở 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1', ja: '2026/11/23 時点 · CVSS 9.8 · Linux 3.16以降（nfsd NFSv4.1+）が対象 · 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1 で修正済み'}
+  date: {vi: 'Cập nhật đến 23/11/2026 · CVSS 9.8 · Ảnh hưởng Linux ≥ 3.16 (nfsd NFSv4.1+) · Đã vá ở 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1', ja: '2026年11月23日 時点 · CVSS 9.8 · Linux 3.16以降（nfsd NFSv4.1+）が対象 · 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1 で修正済み'}
   link: {vi: 'Xem phân tích & hướng dẫn →', ja: '分析・対策ガイドを見る →'}
   items:
     - sev: crit
@@ -847,7 +847,7 @@
       text: {vi: 'Giới hạn cổng NFS (TCP/UDP 2049) bằng firewall/security group chỉ cho các client tin cậy; tắt NFSv4.1/4.2 (hoặc dừng nfs-server nếu không dùng) trong lúc chờ bản vá kernel.', ja: 'ファイアウォール／セキュリティグループで NFS ポート（TCP/UDP 2049）を信頼済みクライアントのみに制限。カーネル更新まで NFSv4.1/4.2 を無効化（または不要なら nfs-server を停止）。'}
     - sev: low
       label: {vi: 'Triệt để', ja: '恒久対策'}
-      text: {vi: 'Cập nhật kernel máy chủ NFS lên bản đã vá upstream 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1 (hoặc bản distro như Debian DLA-4927-1) và reboot. Chưa có PoC công khai và chưa có trong CISA KEV (23/11/2026).', ja: 'NFS サーバーのカーネルを 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1（または Debian DLA-4927-1 等のディストリ修正版）へ更新し再起動。公開 PoC なし、CISA KEV 未掲載（2026/11/23 確認）。'}
+      text: {vi: 'Cập nhật kernel máy chủ NFS lên bản đã vá upstream 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1 (hoặc bản distro như Debian DLA-4927-1) và reboot. Chưa có PoC công khai và chưa có trong CISA KEV (23/11/2026).', ja: 'NFS サーバーのカーネルを 6.12.117 / 6.18.61 / 7.3.2 / 7.4-rc1（または Debian DLA-4927-1 等のディストリ修正版）へ更新し再起動。公開 PoC なし、CISA KEV 未掲載（2026年11月23日 確認）。'}
 
 # disclosed: 2026-11-19
 - id: spring-boot-cve-2026-59414
@@ -859,7 +859,7 @@
   badge: {sev: crit, text: "CRITICAL · 9.1"}
   nav: {vi: "Spring Boot CVE-2026-59414", ja: "Spring Boot CVE-2026-59414"}
   title: {vi: "Spring Boot CVE-2026-59414 - Bypass phân quyền nghiêm trọng (CVSS 9.1) qua EndpointRequest & PathRequest", ja: "Spring Boot CVE-2026-59414 - EndpointRequest・PathRequest 経由の重大な認可バイパス（CVSS 9.1）"}
-  date: {vi: "Công bố 19/11/2026 · Cập nhật đến 03/12/2026 · Ảnh hưởng 4.1.0–4.1.2, 4.0.0–4.0.9, 3.x / ≤2.7.35 · Đã vá 4.1.3 / 4.0.10 / 4.2.0", ja: "2026/11/19公開 · 12/03時点 · 4.1.0〜4.1.2・4.0.0〜4.0.9・3.x/2.7.35以前が対象 · 4.1.3 / 4.0.10 / 4.2.0 で修正済み"}
+  date: {vi: "Công bố 19/11/2026 · Cập nhật đến 03/12/2026 · Ảnh hưởng 4.1.0–4.1.2, 4.0.0–4.0.9, 3.x / ≤2.7.35 · Đã vá 4.1.3 / 4.0.10 / 4.2.0", ja: "2026年11月19日公開 · 12月3日時点 · 4.1.0〜4.1.2・4.0.0〜4.0.9・3.x/2.7.35以前が対象 · 4.1.3 / 4.0.10 / 4.2.0 で修正済み"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
@@ -873,7 +873,7 @@
       text: {vi: "Xóa dấu <code>/</code> cuối khỏi <code>base-path</code> / <code>path-mapping</code> / <code>h2.console.path</code>, đặt fallback <code>authenticated()</code> hoặc <code>denyAll()</code> và tắt H2 Console trên production.", ja: "<code>base-path</code> / <code>path-mapping</code> / <code>h2.console.path</code> の末尾 <code>/</code> を削除し、フォールバックを <code>authenticated()</code> / <code>denyAll()</code> に設定、本番の H2 Console を無効化。"}
     - sev: low
       label: {vi: "Triệt để", ja: "恒久対策"}
-      text: {vi: "Nâng cấp Spring Boot lên <strong>4.1.3 / 4.0.10 / 4.2.0</strong> (OSS); nhánh 3.5/3.4/2.7 cần Enterprise Support (<code>3.5.18</code> / <code>3.4.19</code> / <code>2.7.36</code>). Chưa có PoC công khai và chưa có trong CISA KEV (03/12/2026).", ja: "Spring Boot を <strong>4.1.3 / 4.0.10 / 4.2.0</strong>（OSS）へ更新。3.5/3.4/2.7 系は Enterprise Support（<code>3.5.18</code> / <code>3.4.19</code> / <code>2.7.36</code>）が必要。公開 PoC なし・CISA KEV 未掲載（2026/12/03）。"}
+      text: {vi: "Nâng cấp Spring Boot lên <strong>4.1.3 / 4.0.10 / 4.2.0</strong> (OSS); nhánh 3.5/3.4/2.7 cần Enterprise Support (<code>3.5.18</code> / <code>3.4.19</code> / <code>2.7.36</code>). Chưa có PoC công khai và chưa có trong CISA KEV (03/12/2026).", ja: "Spring Boot を <strong>4.1.3 / 4.0.10 / 4.2.0</strong>（OSS）へ更新。3.5/3.4/2.7 系は Enterprise Support（<code>3.5.18</code> / <code>3.4.19</code> / <code>2.7.36</code>）が必要。公開 PoC なし・CISA KEV 未掲載（2026年12月3日）。"}
 
 # disclosed: 2026-11-19
 - id: spring-security-cve-2026-59273
@@ -885,7 +885,7 @@
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: "Spring Security CVE-2026-59273", ja: "Spring Security CVE-2026-59273"}
   title: {vi: "Spring Security CVE-2026-59273 - RCE nghiêm trọng (CVSS 9.8) qua ELRequestMatcher (SpEL)", ja: "Spring Security CVE-2026-59273 - ELRequestMatcher（SpEL）経由の重大な RCE（CVSS 9.8）"}
-  date: {vi: "Cập nhật đến 20/11/2026 · Ảnh hưởng 7.1.0–7.1.2, 7.0.0–7.0.8 và nhánh cũ · Đã vá ở 7.1.3 / 7.0.9", ja: "2026/11/20 時点 · 7.1.0〜7.1.2、7.0.0〜7.0.8 と旧系統が対象 · 7.1.3 / 7.0.9 で修正済み"}
+  date: {vi: "Cập nhật đến 20/11/2026 · Ảnh hưởng 7.1.0–7.1.2, 7.0.0–7.0.8 và nhánh cũ · Đã vá ở 7.1.3 / 7.0.9", ja: "2026年11月20日 時点 · 7.1.0〜7.1.2、7.0.0〜7.0.8 と旧系統が対象 · 7.1.3 / 7.0.9 で修正済み"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
@@ -899,7 +899,7 @@
       text: {vi: "Advisory không nêu mitigation khác ngoài nâng cấp; trong lúc chờ, rà soát để không bind input ngoài vào ELRequestMatcher.", ja: "アドバイザリは更新以外の緩和策を示していない。更新までは外部入力が ELRequestMatcher にバインドされないか点検。"}
     - sev: low
       label: {vi: "Triệt để", ja: "恒久対策"}
-      text: {vi: "Nâng cấp Spring Security lên 7.1.3 / 7.0.9 / 7.2.0 (hoặc Spring Boot 4.1.3 / 4.0.10 / 4.2.0); 6.5/6.4/5.8/5.7 chỉ có bản vá qua Enterprise Support. Chưa có trong CISA KEV (kiểm tra 20/11/2026).", ja: "Spring Security を 7.1.3 / 7.0.9 / 7.2.0（または Spring Boot 4.1.3 / 4.0.10 / 4.2.0）へ更新。6.5/6.4/5.8/5.7 は Enterprise Support のみ。CISA KEV 未掲載（2026/11/20 確認）。"}
+      text: {vi: "Nâng cấp Spring Security lên 7.1.3 / 7.0.9 / 7.2.0 (hoặc Spring Boot 4.1.3 / 4.0.10 / 4.2.0); 6.5/6.4/5.8/5.7 chỉ có bản vá qua Enterprise Support. Chưa có trong CISA KEV (kiểm tra 20/11/2026).", ja: "Spring Security を 7.1.3 / 7.0.9 / 7.2.0（または Spring Boot 4.1.3 / 4.0.10 / 4.2.0）へ更新。6.5/6.4/5.8/5.7 は Enterprise Support のみ。CISA KEV 未掲載（2026年11月20日 確認）。"}
 
 # disclosed: 2026-11-19
 - id: php-security-release-2026-11-19
@@ -910,9 +910,9 @@
   icon: "🐘"
   accent: true
   badge: {sev: crit, text: "CRITICAL · 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36"}
-  nav: {vi: "PHP bản vá 19/11", ja: "PHP 修正版 11/19"}
-  title: {vi: "PHP bản vá bảo mật CRITICAL 19-11: vá 17 CVE (gồm CVE-2026-115560), 7 lỗi CVSS 9.2", ja: "PHP の CRITICAL 級セキュリティ修正版（11/19）：17 件の CVE を修正（CVE-2026-115560 含む、CVSS 9.2 が 7 件）"}
-  date: {vi: "Cập nhật 19/11/2026 22:30 ICT (UTC+7) · Đã phát hành · 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 + 8.6.0 GA", ja: "2026/11/20 00:30（JST）更新 · 公開済み · 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 ＋ 8.6.0 GA"}
+  nav: {vi: "PHP bản vá 19/11", ja: "PHP 修正版 11月19日"}
+  title: {vi: "PHP bản vá bảo mật CRITICAL 19-11: vá 17 CVE (gồm CVE-2026-115560), 7 lỗi CVSS 9.2", ja: "PHP の CRITICAL 級セキュリティ修正版（11月19日）：17 件の CVE を修正（CVE-2026-115560 含む、CVSS 9.2 が 7 件）"}
+  date: {vi: "Cập nhật 19/11/2026 22:30 ICT (UTC+7) · Đã phát hành · 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 + 8.6.0 GA", ja: "2026年11月20日 00:30（JST）更新 · 公開済み · 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 ＋ 8.6.0 GA"}
   link: {vi: "Xem danh sách CVE & việc cần làm →", ja: "CVE 一覧・対応事項を見る →"}
   items:
     - sev: crit
@@ -935,7 +935,7 @@
   badge: {sev: high, text: "HIGH"}
   nav: {vi: "Linux KVM CVE-2026-99312", ja: "Linux KVM CVE-2026-99312"}
   title: {vi: "Linux Kernel KVM (AMD) CVE-2026-99312 - Page-Table UAF cho phép thoát VM đọc/ghi RAM máy chủ", ja: "Linux Kernel KVM（AMD）CVE-2026-99312 - VM 脱出でホスト RAM を読み書き可能なページテーブル UAF"}
-  date: {vi: "Cập nhật đến 21/11/2026 · CVSS 8.8 · Ảnh hưởng AMD KVM bật nested (≥5.15.81) · Đã vá ở 6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2", ja: "2026/11/21 時点 · CVSS 8.8 · nested 有効な AMD KVM（5.15.81以降）が対象 · 6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2 で修正済み"}
+  date: {vi: "Cập nhật đến 21/11/2026 · CVSS 8.8 · Ảnh hưởng AMD KVM bật nested (≥5.15.81) · Đã vá ở 6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2", ja: "2026年11月21日 時点 · CVSS 8.8 · nested 有効な AMD KVM（5.15.81以降）が対象 · 6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2 で修正済み"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: high
@@ -943,13 +943,13 @@
       text: {vi: "Không reset ngữ cảnh MMU khi mô phỏng INIT ở trạng thái CR0.PG=0 trên AMD SVM → Page-Table UAF (CWE-825), cho phép guest thoát VM đọc/ghi RAM vật lý của host (đã chứng minh đọc ~127 GB RAM trên DigitalOcean Droplet).", ja: "AMD SVM で CR0.PG=0 のまま INIT エミュレーション時に MMU を初期化せず、ページテーブル UAF（CWE-825）。ゲストからホスト物理 RAM の読み書きに至る恐れ（DigitalOcean Droplet で約127GB読取実証）。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "影響範囲"}
-      text: {vi: "Chỉ ảnh hưởng host KVM dùng CPU AMD và bật nested virtualization (kvm_amd.nested=1), kernel ≥ 5.15.81 (trừ 5.10.y, 5.4.y, Intel VMX). RHEL 9/10, Ubuntu 22.04/24.04, Debian 12/13 chờ bản vá; SUSE SP7/16.x, Debian sid, DigitalOcean đã vá.", ja: "AMD CPU かつ nested 有効（kvm_amd.nested=1）な Linux KVM ホスト（カーネル 5.15.81 以降）のみ対象（Intel VMX・5.10.y は対象外）。RHEL 9/10・Ubuntu・Debian 12/13 は修正待ち、SUSE SP7/16.x・Debian sid・DigitalOcean は対応済み。"}
+      text: {vi: "Chỉ ảnh hưởng host KVM dùng CPU AMD và bật nested virtualization (kvm_amd.nested=1), kernel ≥ 5.15.81 (trừ 5.10.y, 5.4.y, Intel VMX). RHEL 9/10, Ubuntu 22.04/24.04, Debian 12/13 chờ bản vá; SUSE SP7/16.x, Debian sid, DigitalOcean đã vá.", ja: "AMD CPU かつ nested 有効（kvm_amd.nested=1）な Linux KVM ホスト（カーネル 5.15.81 以降）のみ対象（Intel VMX・5.10.y は対象外）。RHEL 9月10日・Ubuntu・Debian 12月13日 は修正待ち、SUSE SP7/16.x・Debian sid・DigitalOcean は対応済み。"}
     - sev: med
       label: {vi: "Tạm thời", ja: "暫定対策"}
       text: {vi: "Tắt nested virtualization trên host AMD KVM (modprobe -r kvm_amd && modprobe kvm_amd nested=0 và lưu vào /etc/modprobe.d/) nếu không cần chạy VM lồng nhau.", ja: "L2 仮想化が不要なら AMD KVM ホストで nested virtualization を無効化（modprobe -r kvm_amd && modprobe kvm_amd nested=0、/etc/modprobe.d/ へ永続化）。"}
     - sev: low
       label: {vi: "Triệt để", ja: "恒久対策"}
-      text: {vi: "Cập nhật kernel host lên 6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2 (hoặc bản backport từ distro khi có) và reboot. Chưa có PoC công khai hay khai thác thực tế; chưa có trong CISA KEV (21/11/2026).", ja: "ホストカーネルを 6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2（またはディストリの修正版）へ更新して再起動。公開 PoC や実環境での悪用未確認、CISA KEV 未掲載（2026/11/21 時点）。"}
+      text: {vi: "Cập nhật kernel host lên 6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2 (hoặc bản backport từ distro khi có) và reboot. Chưa có PoC công khai hay khai thác thực tế; chưa có trong CISA KEV (21/11/2026).", ja: "ホストカーネルを 6.12.118 / 6.18.64 / 7.3.5 / 7.4-rc2（またはディストリの修正版）へ更新して再起動。公開 PoC や実環境での悪用未確認、CISA KEV 未掲載（2026年11月21日 時点）。"}
 
 # disclosed: 2026-11-18
 - id: database-rce-narrow-grants
@@ -961,7 +961,7 @@
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: "RCE database (PG/MySQL/Oracle)", ja: "DB の RCE（PG/MySQL/Oracle）"}
   title: {vi: "Lỗ hổng database cho phép chiếm máy chủ chỉ với tài khoản quyền thấp - PostgreSQL, MySQL, Oracle, ClickHouse", ja: "権限の低い DB アカウントだけでサーバー乗っ取りが可能に - PostgreSQL・MySQL・Oracle・ClickHouse の脆弱性"}
-  date: {vi: "Cập nhật đến 19/11/2026 · PostgreSQL CVE-2026-116331 · MySQL CVE-2026-101786 · Oracle CVE-2026-114819 + ORDS CVE-2026-91609 · ClickHouse chưa có CVE", ja: "2026/11/19 時点 · PostgreSQL CVE-2026-116331 · MySQL CVE-2026-101786 · Oracle CVE-2026-114819 ＋ ORDS CVE-2026-91609 · ClickHouse は CVE なし"}
+  date: {vi: "Cập nhật đến 19/11/2026 · PostgreSQL CVE-2026-116331 · MySQL CVE-2026-101786 · Oracle CVE-2026-114819 + ORDS CVE-2026-91609 · ClickHouse chưa có CVE", ja: "2026年11月19日 時点 · PostgreSQL CVE-2026-116331 · MySQL CVE-2026-101786 · Oracle CVE-2026-114819 ＋ ORDS CVE-2026-91609 · ClickHouse は CVE なし"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
@@ -972,7 +972,7 @@
       text: {vi: "PostgreSQL 14–18 trước 18.7/17.12/16.16/15.20/14.25; MySQL Server/Cluster 26.7.0–26.7.1 (đánh số theo lịch YY.M.P từ 7/2026, không phải 8.x); Oracle DB 19.3–19.32, 21.3–21.24, 23.4.0–23.26.3; ORDS 24.2.0–26.2.1; ClickHouse (thử trên 26.7.5.10).", ja: "18.7/17.12/16.16/15.20/14.25 未満の PostgreSQL 14〜18、MySQL Server/Cluster 26.7.0〜26.7.1（2026年7月からのカレンダー方式 YY.M.P、8.x ではない）、Oracle DB 19.3〜19.32・21.3〜21.24・23.4.0〜23.26.3、ORDS 24.2.0〜26.2.1、ClickHouse（26.7.5.10 で検証）。"}
     - sev: med
       label: {vi: "Triệt để", ja: "恒久対策"}
-      text: {vi: "Áp Oracle CSPU 11/2026 + ORDS CPU 10/2026, MySQL bản sau 26.7.1, PostgreSQL bản 12/11; ClickHouse khóa format_binary_max_string_size bằng constraints. Thu hồi TEMPORARY / CREATE TEMPORARY TABLES không cần thiết.", ja: "Oracle 2026年11月 CSPU ＋ ORDS 2026年10月 CPU、MySQL は 26.7.1 より新しい版、PostgreSQL は 11/12 リリースを適用。ClickHouse は constraints で format_binary_max_string_size を固定。不要な TEMPORARY / CREATE TEMPORARY TABLES を剥奪。"}
+      text: {vi: "Áp Oracle CSPU 11/2026 + ORDS CPU 10/2026, MySQL bản sau 26.7.1, PostgreSQL bản 12/11; ClickHouse khóa format_binary_max_string_size bằng constraints. Thu hồi TEMPORARY / CREATE TEMPORARY TABLES không cần thiết.", ja: "Oracle 2026年11月 CSPU ＋ ORDS 2026年10月 CPU、MySQL は 26.7.1 より新しい版、PostgreSQL は 11月12日 リリースを適用。ClickHouse は constraints で format_binary_max_string_size を固定。不要な TEMPORARY / CREATE TEMPORARY TABLES を剥奪。"}
     - sev: low
       label: {vi: "Lưu ý", ja: "注意"}
       text: {vi: "Chưa ghi nhận khai thác ngoài thực tế, chưa có PoC đầy đủ công khai. Mức quyền theo nhà cung cấp và nhà nghiên cứu khác nhau; ClickHouse chưa có CVE và bản sửa xác nhận.", ja: "実環境での悪用は未確認、完全な PoC は未公開。ベンダーと研究者で必要権限の評価が異なる。ClickHouse は CVE・修正版とも未確認。"}
@@ -988,7 +988,7 @@
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: "Ruby ruby2ßhell", ja: "Ruby ruby2ßhell"}
   title: {vi: "Ruby \"ruby2ßhell\" (CVE-2026-132825 / GHSA-34m4-m9fh-gqp5) - Heap overflow khi upcase ký tự ß, có thể dẫn đến RCE", ja: "Ruby「ruby2ßhell」（CVE-2026-132825 / GHSA-34m4-m9fh-gqp5）- ß の大文字化でヒープオーバーフロー、RCE の恐れ"}
-  date: {vi: "Cập nhật đến 25/11/2026 · CVSS 9.8 (RH) / 8.1 (AL) / 7.4 (MITRE) · Đã vá Ruby 3.3.14 / 3.4.13 / 4.0.10 · GitLab/GHES/distro đã vá", ja: "2026/11/25 時点 · CVSS 9.8 (RH) / 8.1 (AL) / 7.4 (MITRE) · Ruby 3.3.14 / 3.4.13 / 4.0.10・GitLab/GHES/各ディストリ修正済み"}
+  date: {vi: "Cập nhật đến 25/11/2026 · CVSS 9.8 (RH) / 8.1 (AL) / 7.4 (MITRE) · Đã vá Ruby 3.3.14 / 3.4.13 / 4.0.10 · GitLab/GHES/distro đã vá", ja: "2026年11月25日 時点 · CVSS 9.8 (RH) / 8.1 (AL) / 7.4 (MITRE) · Ruby 3.3.14 / 3.4.13 / 4.0.10・GitLab/GHES/各ディストリ修正済み"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
@@ -996,13 +996,13 @@
       text: {vi: "Heap overflow 1 byte (CWE-193) trên 14 bảng mã 1 byte cũ (ISO-8859 / Windows-125x); Rails và Sinatra classic bị ảnh hưởng mặc định qua Rack MethodOverride; Ruby xác nhận có PoC RCE riêng tư.", ja: "14 種の旧 1 バイト文字コード（ISO-8859 / Windows-125x）で 1 バイトのヒープ溢れ（CWE-193）。Rails と Sinatra classic は Rack MethodOverride 経由で既定影響、Ruby 側は非公開 RCE PoC を確認。"}
     - sev: high
       label: {vi: "Phạm vi & Bản vá", ja: "影響範囲・修正状況"}
-      text: {vi: "Ruby 2.4.0–4.0.9 (≤3.2 EOL). Vendor & distro lớn đã vá: GitLab (19.6.1/19.5.8/19.4.10), GHES (3.22.6+), Mastodon, OpenProject, Discourse, Chatwoot, Docker Hub, Debian/Ubuntu/RHEL/Alpine/AL2023, Heroku, AWS EB/Lambda (ZIP rollout đến 01/12).", ja: "Ruby 2.4.0〜4.0.9（3.2 以下 EOL）。主要製品・ディストリは修正済み：GitLab (19.6.1/19.5.8/19.4.10)、GHES (3.22.6+)、Mastodon、OpenProject、Discourse、Chatwoot、Docker Hub、Debian/Ubuntu/RHEL/Alpine/AL2023、Heroku、AWS EB/Lambda（ZIP は 12/1 までに展開完了）。"}
+      text: {vi: "Ruby 2.4.0–4.0.9 (≤3.2 EOL). Vendor & distro lớn đã vá: GitLab (19.6.1/19.5.8/19.4.10), GHES (3.22.6+), Mastodon, OpenProject, Discourse, Chatwoot, Docker Hub, Debian/Ubuntu/RHEL/Alpine/AL2023, Heroku, AWS EB/Lambda (ZIP rollout đến 01/12).", ja: "Ruby 2.4.0〜4.0.9（3.2 以下 EOL）。主要製品・ディストリは修正済み：GitLab (19.6.1/19.5.8/19.4.10)、GHES (3.22.6+)、Mastodon、OpenProject、Discourse、Chatwoot、Docker Hub、Debian/Ubuntu/RHEL/Alpine/AL2023、Heroku、AWS EB/Lambda（ZIP は 12月1日 までに展開完了）。"}
     - sev: med
       label: {vi: "Triệt để & WAF", ja: "対策・WAF"}
       text: {vi: "Nâng Ruby lên 3.3.14 / 3.4.13 / 4.0.10, rebuild image & restart (Discourse cần CLI rebuild). Cloudflare (Free & Managed) và CrowdSec đã bật rule WAF chặn tạm thời nhưng không thay thế nâng cấp.", ja: "Ruby を 3.3.14 / 3.4.13 / 4.0.10 へ更新し、イメージ再ビルド・再起動（Discourse は CLI 再ビルド必須）。Cloudflare（Free/Managed）と CrowdSec が暫定 WAF ルールを提供中（更新の代替不可）。"}
     - sev: low
       label: {vi: "Trạng thái PoC", ja: "PoC・悪用状況"}
-      text: {vi: "Chưa ghi nhận khai thác thực tế; chưa có trong CISA KEV. PoC crash tối thiểu đã công khai (durendal.sh); PoC RCE trên Rails của Veria Labs dự kiến từ 25/11/2026+ (chưa công bố tính đến sáng 25/11) sau khi GHES đã vá.", ja: "実環境での悪用未確認、CISA KEV 未掲載。最小クラッシュ再現（durendal.sh）は公開済み。GHES 修正完了に伴い Veria Labs の Rails RCE PoC は 2026/11/25 以降公開予定（11/25 朝時点では未公開）。"}
+      text: {vi: "Chưa ghi nhận khai thác thực tế; chưa có trong CISA KEV. PoC crash tối thiểu đã công khai (durendal.sh); PoC RCE trên Rails của Veria Labs dự kiến từ 25/11/2026+ (chưa công bố tính đến sáng 25/11) sau khi GHES đã vá.", ja: "実環境での悪用未確認、CISA KEV 未掲載。最小クラッシュ再現（durendal.sh）は公開済み。GHES 修正完了に伴い Veria Labs の Rails RCE PoC は 2026年11月25日 以降公開予定（11月25日 朝時点では未公開）。"}
 
 # disclosed: 2026-11-18
 - id: nginx-cve-2026-123007
@@ -1015,7 +1015,7 @@
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: "nginx CVE-2026-123007", ja: "nginx CVE-2026-123007"}
   title: {vi: "nginx HTTP/2 RCE \"nginx2root\" (CVE-2026-123007) - Lỗi hỏng bộ nhớ trong flow control tồn tại 10 năm", ja: "nginx HTTP/2 RCE「nginx2root」（CVE-2026-123007）- 約10年存在したフロー制御のメモリ破壊"}
-  date: {vi: "Cập nhật đến 19/11/2026 · Ảnh hưởng 1.9.5–1.31.8 · Đã vá ở 1.30.7 / 1.31.9", ja: "2026/11/19 時点 · 1.9.5〜1.31.8 が対象 · 1.30.7 / 1.31.9 で修正済み"}
+  date: {vi: "Cập nhật đến 19/11/2026 · Ảnh hưởng 1.9.5–1.31.8 · Đã vá ở 1.30.7 / 1.31.9", ja: "2026年11月19日 時点 · 1.9.5〜1.31.8 が対象 · 1.30.7 / 1.31.9 で修正済み"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
@@ -1042,7 +1042,7 @@
   badge: {sev: high, text: "HIGH"}
   nav: {vi: "Java4Shell CVE-2026-114938", ja: "Java4Shell CVE-2026-114938"}
   title: {vi: "Java4Shell (CVE-2026-114938) - Heap overflow ở Base64 decoder của Java 17+ (x86-64 AVX-512), nguy cơ RCE", ja: "Java4Shell（CVE-2026-114938）- Java 17+ Base64 デコーダーのヒープ破壊（x86-64 AVX-512）、RCE の恐れ"}
-  date: {vi: "Cập nhật 18/11/2026 · CVSS 8.1 · Bản vá 17.0.21.1 / 21.0.13.1 / 25.0.5.1 / 27.0.1.1 · Chưa thấy khai thác thực tế", ja: "2026/11/18更新 · CVSS 8.1 · 17.0.21.1 / 21.0.13.1 / 25.0.5.1 / 27.0.1.1 で修正 · 実環境での悪用は未確認"}
+  date: {vi: "Cập nhật 18/11/2026 · CVSS 8.1 · Bản vá 17.0.21.1 / 21.0.13.1 / 25.0.5.1 / 27.0.1.1 · Chưa thấy khai thác thực tế", ja: "2026年11月18日更新 · CVSS 8.1 · 17.0.21.1 / 21.0.13.1 / 25.0.5.1 / 27.0.1.1 で修正 · 実環境での悪用は未確認"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: high
@@ -1050,7 +1050,7 @@
       text: {vi: "Ghi lạm heap trong intrinsic AVX-512 của java.util.Base64; Calif trình diễn RCE trên Keycloak, Jira, Confluence, Jenkins... Wiz tạo PoC trong ~2 giờ.", ja: "java.util.Base64 の AVX-512 イントリンシックでヒープ範囲外書き込み。Calif が Keycloak、Jira、Confluence、Jenkins 等で RCE を実証、Wiz は約2時間で PoC 作成と報道。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "影響範囲"}
-      text: {vi: "Java 17.0.6+, 21, 25, 27 trên CPU x86-64 có AVX-512 VBMI. ARM64, Java 8/11 chuẩn không bị.", ja: "AVX-512 VBMI 対応 x86-64 上の Java 17.0.6+、21、25、27。ARM64 と標準 Java 8/11 は対象外。"}
+      text: {vi: "Java 17.0.6+, 21, 25, 27 trên CPU x86-64 có AVX-512 VBMI. ARM64, Java 8/11 chuẩn không bị.", ja: "AVX-512 VBMI 対応 x86-64 上の Java 17.0.6+、21、25、27。ARM64 と標準 Java 8月11日 は対象外。"}
     - sev: med
       label: {vi: "Tạm thời", ja: "暫定対策"}
       text: {vi: "Không chính thức: -XX:-UseBASE64Intrinsics hoặc -XX:UseAVX=2 (x86-64) rồi restart JVM; Oracle chưa công bố workaround.", ja: "非公式：-XX:-UseBASE64Intrinsics または -XX:UseAVX=2（x86-64のみ）と JVM 再起動。Oracle は回避策未公表。"}
@@ -1068,21 +1068,21 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Sự cố Rakuten Securities", ja: "楽天証券 インシデント"}
   title: {vi: "楽天証券 (Rakuten Securities) - Xác nhận lộ ~11,98M ID & ~4,41M hồ sơ từ môi trường test", ja: "楽天証券 - テスト環境から約1,198万口座・個人情報約441万件の流出を確認"}
-  date: {vi: "Cập nhật 28/11/2026 · Hoãn cổ phiếu Mỹ 23h & Đài Loan (27/11) · Kiện tập thể >70K người (26/11)", ja: "2026/11/28更新 · 米国株23時間・台湾株取引を延期（11/27）· 集団訴訟登録7万人超（11/26）"}
+  date: {vi: "Cập nhật 28/11/2026 · Hoãn cổ phiếu Mỹ 23h & Đài Loan (27/11) · Kiện tập thể >70K người (26/11)", ja: "2026年11月28日更新 · 米国株23時間・台湾株取引を延期（11月27日）· 集団訴訟登録7万人超（11月26日）"}
   link: {vi: "Xem báo cáo sự cố chi tiết →", ja: "インシデント詳細レポートを見る →"}
   items:
     - sev: crit
       label: {vi: "Quy mô", ja: "規模"}
-      text: {vi: "Báo cáo 2 (24/11) xác nhận rò rỉ ~11,98 triệu tài khoản (mã chi nhánh, mã KH, ID đăng nhập) và ~4,41 triệu hồ sơ cá nhân (3,22M tài khoản + 1,19M chưa mở tài khoản) kèm ~1,68M bản ghi tài sản theo sản phẩm.", ja: "第2報（11/24）でログインID等約1,198万口座と個人情報約441万件（口座保有322万＋未開設119万）、商品別資産情報約168万件の流出を確定。"}
+      text: {vi: "Báo cáo 2 (24/11) xác nhận rò rỉ ~11,98 triệu tài khoản (mã chi nhánh, mã KH, ID đăng nhập) và ~4,41 triệu hồ sơ cá nhân (3,22M tài khoản + 1,19M chưa mở tài khoản) kèm ~1,68M bản ghi tài sản theo sản phẩm.", ja: "第2報（11月24日）でログインID等約1,198万口座と個人情報約441万件（口座保有322万＋未開設119万）、商品別資産情報約168万件の流出を確定。"}
     - sev: high
       label: {vi: "Nguyên nhân &amp; Quản lý", ja: "原因・監督"}
-      text: {vi: "Đưa dữ liệu thật không che (unmasked) vào môi trường test để nâng cấp (báo chí); bị truy cập trái phép từ 11/11. FSA ban hành lệnh yêu cầu báo cáo ngày 19/11.", ja: "検証用に本番データを非マスクでテスト環境へ配置（報道）し、11/11に流出のおそれ。11/19に金融庁が報告徴求命令を発出。"}
+      text: {vi: "Đưa dữ liệu thật không che (unmasked) vào môi trường test để nâng cấp (báo chí); bị truy cập trái phép từ 11/11. FSA ban hành lệnh yêu cầu báo cáo ngày 19/11.", ja: "検証用に本番データを非マスクでテスト環境へ配置（報道）し、11月11日に流出のおそれ。11月19日に金融庁が報告徴求命令を発出。"}
     - sev: med
       label: {vi: "Chưa xác nhận lộ", ja: "未確認事項"}
       text: {vi: "Mật khẩu đăng nhập, mã PIN và thông tin giao dịch chưa xác nhận bị lộ; chưa ghi nhận giao dịch trái phép liên quan.", ja: "パスワード・暗証番号など取引に必要な情報の漏えいは未確認。本件起因の不正取引も確認されていません。"}
     - sev: low
       label: {vi: "Ứng phó", ja: "対応"}
-      text: {vi: "Miễn phí chuyển quỹ từ 18/11, hoãn mở cửa hàng Shibuya & hủy 5 hội thảo (20/11); >20.000 người đăng ký chuẩn bị khởi kiện tập thể; Bộ trưởng Katayama yêu cầu ứng phó tối đa; khuyến nghị passkey.", ja: "11/18より投信出庫無料化、渋谷店舗延期・セミナー5件中止（11/20）。集団訴訟準備サイトの登録2万人超。片山金融相が徹底対応を要請。パスキー推奨。"}
+      text: {vi: "Miễn phí chuyển quỹ từ 18/11, hoãn mở cửa hàng Shibuya & hủy 5 hội thảo (20/11); >20.000 người đăng ký chuẩn bị khởi kiện tập thể; Bộ trưởng Katayama yêu cầu ứng phó tối đa; khuyến nghị passkey.", ja: "11月18日より投信出庫無料化、渋谷店舗延期・セミナー5件中止（11月20日）。集団訴訟準備サイトの登録2万人超。片山金融相が徹底対応を要請。パスキー推奨。"}
 
 # disclosed: 2026-11-16
 - id: brotli-cve-2026-111497
@@ -1095,12 +1095,12 @@
   badge: {sev: high, text: "HIGH"}
   nav: {vi: "Brotli CVE-2026-111497", ja: "Brotli CVE-2026-111497"}
   title: {vi: "Brotli CVE-2026-111497 - Lỗi bộ nhớ khi giải nén dữ liệu không đáng tin cậy (Node2Shell)", ja: "Brotli CVE-2026-111497 - 信頼できないデータ展開時のメモリ破壊（Node2Shell）"}
-  date: {vi: "Cập nhật đến 25/11/2026 · CISA KEV (khai thác thực tế) · CVSS 9.8 (NVD) / 8.1 (RH)", ja: "2026/11/25 時点 · CISA KEV（悪用確認済み）· CVSS 9.8 (NVD) / 8.1 (RH)"}
+  date: {vi: "Cập nhật đến 25/11/2026 · CISA KEV (khai thác thực tế) · CVSS 9.8 (NVD) / 8.1 (RH)", ja: "2026年11月25日 時点 · CISA KEV（悪用確認済み）· CVSS 9.8 (NVD) / 8.1 (RH)"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: high
       label: {vi: "Nguy cơ", ja: "リスク"}
-      text: {vi: "Ghi ngoài vùng nhớ trong c/dec/decode.c gây DoS, rò rỉ dữ liệu hoặc RCE (đã có PoC & khai thác thực tế theo CISA KEV 27/10).", ja: "c/dec/decode.c の領域外書き込みにより DoS・情報漏えい・RCE の恐れ（PoC 公開・CISA KEV 10/27 登録済み）。"}
+      text: {vi: "Ghi ngoài vùng nhớ trong c/dec/decode.c gây DoS, rò rỉ dữ liệu hoặc RCE (đã có PoC & khai thác thực tế theo CISA KEV 27/10).", ja: "c/dec/decode.c の領域外書き込みにより DoS・情報漏えい・RCE の恐れ（PoC 公開・CISA KEV 10月27日 登録済み）。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "影響範囲"}
       text: {vi: "Brotli 1.0.3–1.2.0 và bản nhúng trong Node.js, .NET, Bun, Python, Envoy, PAN-OS, Ubuntu, AL2023, RHEL.", ja: "Brotli 1.0.3–1.2.0 および Node.js、.NET、Bun、Python、Envoy、PAN-OS、Ubuntu、AL2023、RHEL 同梱版。"}
@@ -1119,7 +1119,7 @@
   badge: {sev: high, text: "HIGH"}
   nav: {vi: "PostgreSQL 52 CVEs", ja: "PostgreSQL 52件のCVE"}
   title: {vi: "PostgreSQL vá 52 CVEs (CVSS 8.8) - RCE qua Type Confusion DDL (CVE-2026-6460) & PostgreSQL 14 EOL", ja: "PostgreSQL 52件のCVE修正（CVSS 8.8）- Type Confusion DDL RCE（CVE-2026-6460）および PostgreSQL 14 EOL"}
-  date: {vi: "Cập nhật đến 13/11/2026 · 52 CVEs · Bản vá 18.7/17.12/16.16/15.20/14.25 · PostgreSQL 14 chính thức EOL", ja: "2026/11/13 時点 · 52件のCVE · 18.7/17.12/16.16/15.20/14.25 リリース · PostgreSQL 14 公式 EOL"}
+  date: {vi: "Cập nhật đến 13/11/2026 · 52 CVEs · Bản vá 18.7/17.12/16.16/15.20/14.25 · PostgreSQL 14 chính thức EOL", ja: "2026年11月13日 時点 · 52件のCVE · 18.7/17.12/16.16/15.20/14.25 リリース · PostgreSQL 14 公式 EOL"}
   link: {vi: "Xem phân tích & hướng dẫn REINDEX/Backup →", ja: "分析・REINDEX/バックアップ対策ガイドを見る →"}
   items:
     - sev: high
@@ -1133,7 +1133,7 @@
       text: {vi: "Bắt buộc REINDEX các chỉ mục GIN, GiST (pg_trgm) và bpchar bị nghi ngờ lỗi; chụp ngay bản Full Backup mới nếu đang dùng incremental backup.", ja: "破損が疑われる GIN、GiST（pg_trgm）、bpchar インデックスの REINDEX が必須。増分バックアップ運用時は直ちに新規フルバックアップを取得。"}
     - sev: low
       label: {vi: "PG14 EOL", ja: "PG14 EOL"}
-      text: {vi: "PostgreSQL 14 chính thức hết hạn hỗ trợ (EOL) từ 12/11/2026 (bản 14.25 là cuối cùng); cần khẩn trương lập lộ trình nâng cấp lên PostgreSQL 15–18.", ja: "PostgreSQL 14 は 2026/11/12をもって公式サポート終了（14.25 が最終版）。PostgreSQL 15〜18 への移行計画を至急策定。"}
+      text: {vi: "PostgreSQL 14 chính thức hết hạn hỗ trợ (EOL) từ 12/11/2026 (bản 14.25 là cuối cùng); cần khẩn trương lập lộ trình nâng cấp lên PostgreSQL 15–18.", ja: "PostgreSQL 14 は 2026年11月12日をもって公式サポート終了（14.25 が最終版）。PostgreSQL 15〜18 への移行計画を至急策定。"}
 
 # disclosed: 2026-11-12
 - id: microsoft-365-outage-2026-11
@@ -1145,12 +1145,12 @@
   badge: {sev: high, text: "OPERATIONAL INCIDENT"}
   nav: {vi: "Sự cố Microsoft 365", ja: "Microsoft 365 障害"}
   title: {vi: "Microsoft 365 (12–14/11/2026) - Gián đoạn toàn cầu ~24–30h do \"triple failure\" tại gateway mạng", ja: "Microsoft 365（2026年11月12〜14日）- ゲートウェイの「三重障害」による約24〜30時間の大規模障害"}
-  date: {vi: "Cập nhật 25/11/2026 · Final PIR + Memo \"Code Red\" (24/11) · Hạn SLA credit 31/12/2026", ja: "2026/11/25更新 · 最終PIR＋社内「Code Red」報道（11/24） · SLA申請期限12/31"}
+  date: {vi: "Cập nhật 25/11/2026 · Final PIR + Memo \"Code Red\" (24/11) · Hạn SLA credit 31/12/2026", ja: "2026年11月25日更新 · 最終PIR＋社内「Code Red」報道（11月24日） · SLA申請期限12月31日"}
   link: {vi: "Xem phân tích sự cố chi tiết →", ja: "障害詳細レポートを見る →"}
   items:
     - sev: high
       label: {vi: "Phạm vi", ja: "影響範囲"}
-      text: {vi: "Exchange Online/Outlook, Teams, SharePoint, OneDrive, Copilot &amp; Defender XDR gián đoạn tại 74+ quốc gia (~24–30h đến khi xác nhận ổn định 14/11); &gt;80% gateway mất phản hồi ở đỉnh.", ja: "Exchange Online/Outlook・Teams・SharePoint・OneDrive・Copilot・Defender XDR が74カ国以上で停止（11/14の安定確認まで約24〜30時間）。ピーク時に80%超のゲートウェイが応答不能。"}
+      text: {vi: "Exchange Online/Outlook, Teams, SharePoint, OneDrive, Copilot &amp; Defender XDR gián đoạn tại 74+ quốc gia (~24–30h đến khi xác nhận ổn định 14/11); &gt;80% gateway mất phản hồi ở đỉnh.", ja: "Exchange Online/Outlook・Teams・SharePoint・OneDrive・Copilot・Defender XDR が74カ国以上で停止（11月14日の安定確認まで約24〜30時間）。ピーク時に80%超のゲートウェイが応答不能。"}
     - sev: crit
       label: {vi: "Nguyên nhân", ja: "原因"}
       text: {vi: "Triple failure nội bộ (không phải cyberattack): bug lock contention từ bản vá 07/2026 trên phần cứng nhiều nhân + mất -14% dung lượng gateway + Teams tự động failover sang gateway chính.", ja: "内部起因の三重障害（攻撃ではない）：2026年7月修正の多コア向けロック競合バグ＋前日からの容量14%減＋Teamsのプライマリゲートウェイへの自動フェイルオーバー。"}
@@ -1159,7 +1159,7 @@
       text: {vi: "Microsoft Threat Intelligence cảnh báo phishing quy mô lớn giả mạo Service Health (dẫn mã EX1550543, dọa xóa email sau 24h) qua SendGrid chuyển hướng ra ngoài.", ja: "Microsoft Threat Intelligence が障害番号 EX1550543 を悪用し「24時間以内にメール削除」と偽る大規模フィッシング（SendGrid 経由の外部誘導）を警告。"}
     - sev: low
       label: {vi: "Khuyến cáo", ja: "対策"}
-      text: {vi: "Săn tìm email \"Outage -\" / EX1550543; nộp yêu cầu SLA credit trước 31/12/2026 (không tự động cấp); load test sát production nhiều nhân &amp; tách blast radius khi failover.", ja: "件名 \"Outage -\" / EX1550543 の不審メールを調査；SLAクレジットは12/31までに要申請（自動適用なし）；本番同等多コア検証とフェイルオーバー分離を実施。"}
+      text: {vi: "Săn tìm email \"Outage -\" / EX1550543; nộp yêu cầu SLA credit trước 31/12/2026 (không tự động cấp); load test sát production nhiều nhân &amp; tách blast radius khi failover.", ja: "件名 \"Outage -\" / EX1550543 の不審メールを調査；SLAクレジットは12月31日までに要申請（自動適用なし）；本番同等多コア検証とフェイルオーバー分離を実施。"}
 
 # disclosed: 2026-11-11
 - id: apache-cve-2026-119618
@@ -1172,7 +1172,7 @@
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: "Apache CVE-2026-119618", ja: "Apache CVE-2026-119618"}
   title: {vi: "Apache HTTP Server mod_http2 RCE (CVE-2026-119618) - Race condition HTTP/2 gây chiếm quyền máy chủ", ja: "Apache HTTP Server mod_http2 RCE（CVE-2026-119618）- HTTP/2 同期不備によるサーバー乗っ取りの恐れ"}
-  date: {vi: "Cập nhật đến 12/11/2026 · Race Condition trong assign_headers() · Đã vá ở 2.4.71", ja: "2026/11/12 時点 · assign_headers() の競合状態 · 2.4.71 で修正済み"}
+  date: {vi: "Cập nhật đến 12/11/2026 · Race Condition trong assign_headers() · Đã vá ở 2.4.71", ja: "2026年11月12日 時点 · assign_headers() の競合状態 · 2.4.71 で修正済み"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
@@ -1186,7 +1186,7 @@
       text: {vi: "Vô hiệu hóa mod_http2 (a2dismod http2 / bỏ LoadModule http2_module) hoặc đặt Protocols http/1.1 nếu chưa thể nâng cấp ngay.", ja: "即時更新が困難な場合は mod_http2 を無効化（a2dismod http2 等）、または Protocols http/1.1 を設定。"}
     - sev: low
       label: {vi: "Triệt để", ja: "恒久対策"}
-      text: {vi: "Nâng cấp Apache HTTP Server lên 2.4.71 trở lên (phát hành 11/11/2026), kiểm tra cấu hình và restart dịch vụ / rebuild image.", ja: "Apache HTTP Server を 2.4.71 以上（11/11リリース）へ更新し、サービス再起動・コンテナ再ビルドを実施。"}
+      text: {vi: "Nâng cấp Apache HTTP Server lên 2.4.71 trở lên (phát hành 11/11/2026), kiểm tra cấu hình và restart dịch vụ / rebuild image.", ja: "Apache HTTP Server を 2.4.71 以上（11月11日リリース）へ更新し、サービス再起動・コンテナ再ビルドを実施。"}
 
 # disclosed: 2026-11-05
 - id: linux-cve-2026-98432
@@ -1199,7 +1199,7 @@
   badge: {sev: high, text: "HIGH"}
   nav: {vi: "Linux kernel CVE-2026-98432", ja: "Linux カーネル CVE-2026-98432"}
   title: {vi: "Linux kernel TCP IPv4 UAF (CVE-2026-98432) - Nguy cơ RCE/rò rỉ qua MPTCP", ja: "Linux カーネル TCP IPv4 UAF（CVE-2026-98432）- MPTCP 経由の RCE・情報漏えいリスク"}
-  date: {vi: "Cập nhật đến 05/11/2026 · Bản tin AWS 2026-160-AWS xác nhận nguy cơ MPTCP · CVSS 9.8", ja: "2026/11/05 時点 · AWS速報 2026-160-AWS で MPTCP リスク公式確認 · CVSS 9.8"}
+  date: {vi: "Cập nhật đến 05/11/2026 · Bản tin AWS 2026-160-AWS xác nhận nguy cơ MPTCP · CVSS 9.8", ja: "2026年11月5日 時点 · AWS速報 2026-160-AWS で MPTCP リスク公式確認 · CVSS 9.8"}
   link: {vi: "Xem phân tích chi tiết →", ja: "詳細分析を見る →"}
   items:
     - sev: crit
@@ -1207,7 +1207,7 @@
       text: {vi: "Bản tin AWS 2026-160-AWS xác nhận bắt tay MPTCP nhận gói IPv4 TCP chứa IP options có thể dẫn tới rò rỉ dữ liệu hoặc thực thi mã. Chưa thấy khai thác thực tế diện rộng; một số repo GitHub tự nhận PoC chưa kiểm chứng.", ja: "AWS速報 2026-160-AWS により、IPオプション付きIPv4 TCPパケットによるMPTCPハンドシェイクで潜在的なコード実行やデータ漏えいが発生し得ることが公式確認。実際の悪用は未確認。"}
     - sev: high
       label: {vi: "Dễ bị tấn công", ja: "狙われやすい対象"}
-      text: {vi: "Máy mở cổng TCP internet trực tiếp, dịch vụ bật MPTCP (Go 1.24+ bật mặc định trên Linux), host sau NLB TCP pass-through, node Kubernetes chưa vá, máy Ubuntu (chưa có USN, gói vá vẫn ở -proposed ngày 5/11).", ja: "TCPポート直接公開ホスト、MPTCP有効環境（Go 1.24+ でLinux上デフォルト有効）、NLB TCPパススルー配下、未修正Kubernetesノード、Ubuntu（11/05時点でもUSN未公開、-proposed継続）。"}
+      text: {vi: "Máy mở cổng TCP internet trực tiếp, dịch vụ bật MPTCP (Go 1.24+ bật mặc định trên Linux), host sau NLB TCP pass-through, node Kubernetes chưa vá, máy Ubuntu (chưa có USN, gói vá vẫn ở -proposed ngày 5/11).", ja: "TCPポート直接公開ホスト、MPTCP有効環境（Go 1.24+ でLinux上デフォルト有効）、NLB TCPパススルー配下、未修正Kubernetesノード、Ubuntu（11月5日時点でもUSN未公開、-proposed継続）。"}
     - sev: med
       label: {vi: "Hạ tầng Cloud & Edge", ja: "クラウド & エッジ"}
       text: {vi: "Hạ tầng AWS & Cloudflare: Edge/Ingress (ALB, CloudFront, Cloudflare Proxy/Tunnel) kết thúc TCP ở biên, che chắn backend (cần khóa Security Group về IP Cloudflare); Global Accelerator drop gói IP options ở data plane; DBs (RDS, Aurora) đã vá tầng host. AL2/AL2023 đã có bản vá, Ubuntu vẫn ở -proposed.", ja: "AWS & Cloudflare インフラ: Edge/Ingress（ALB、CloudFront、Cloudflare Proxy/Tunnel）はエッジでTCP終端しバックエンドを保護（Security Group制限必須）。Global Acceleratorはデータプレーンで破棄、マネージドDBはホスト層パッチ適用済み。AL2/AL2023修正済み、Ubuntuは -proposed。"}
@@ -1225,7 +1225,7 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Sự cố MUJI", ja: "無印良品 インシデント"}
   title: {vi: "無印良品 (MUJI / Ryohin Keikaku) - Rò rỉ tối đa 27,26 triệu tài khoản & 1,09 triệu số thẻ MUJI Card", ja: "無印良品（良品計画）- 最大2,726万件の会員情報 & MUJI Card 約109万件流出の恐れ"}
-  date: {vi: "Cập nhật 25/11/2026 · Net Store vẫn ngừng · Ưu đãi cổ đông đổi sang thẻ giấy (11/12)", ja: "2026/11/25更新 · ネットストア停止継続 · 株主優待を紙カードへ切替（12/11）"}
+  date: {vi: "Cập nhật 25/11/2026 · Net Store vẫn ngừng · Ưu đãi cổ đông đổi sang thẻ giấy (11/12)", ja: "2026年11月25日更新 · ネットストア停止継続 · 株主優待を紙カードへ切替（12月11日）"}
   link: {vi: "Xem báo cáo sự cố chi tiết →", ja: "インシデント詳細レポートを見る →"}
   items:
     - sev: crit
@@ -1239,7 +1239,7 @@
       text: {vi: "Credit Saison siết chặt giám sát gian lận dải BIN và miễn phí đổi thẻ; PPC yêu cầu nộp báo cáo giải trình chính thức (確報); METI điều tra tuân thủ Credit Card Security Guidelines.", ja: "クレディセゾンがBIN監視強化と無料再発行対応。PPCが正式確報を要求、経産省がセキュリティガイドライン違反を調査。"}
     - sev: low
       label: {vi: "Ứng phó & Bồi thường", ja: "対応・補償"}
-      text: {vi: "Đến 25/11, Net Store vẫn ngừng (chưa có Báo cáo 5 hay lịch mở lại); ưu đãi cổ đông chuyển sang thẻ giấy (lùi gửi sang 11/12); Credit Saison đổi thẻ miễn phí.", ja: "11/25時点もネットストアは停止継続（第5報・再開時期未定）。株主優待は電子クーポンを中止し紙カード（12/11発送）へ切替。クレディセゾンは無料再発行。"}
+      text: {vi: "Đến 25/11, Net Store vẫn ngừng (chưa có Báo cáo 5 hay lịch mở lại); ưu đãi cổ đông chuyển sang thẻ giấy (lùi gửi sang 11/12); Credit Saison đổi thẻ miễn phí.", ja: "11月25日時点もネットストアは停止継続（第5報・再開時期未定）。株主優待は電子クーポンを中止し紙カード（12月11日発送）へ切替。クレディセゾンは無料再発行。"}
 
 # disclosed: 2026-10-30
 - id: php2shell
@@ -1279,7 +1279,7 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Sự cố Binance", ja: "Binance インシデント"}
   title: {vi: "Binance (~6,3 tỷ USD) - Chuỗi xâm nhập phỏng vấn giả từ laptop DevOps vào dịch vụ ký ví", ja: "Binance（約63億米ドル流出）- DevOps 端末・偽装面接経由の多段階侵害"}
-  date: {vi: "Cập nhật 28/11/2026 · Gỡ hoàn toàn tạm ngừng rút tiền (26/11) · 6.330 BTC Coinjoin · ADGM 01/12", ja: "2026/11/28更新 · 出金停止を全面解除（11/26）· 6,330 BTC CoinJoin · ADGM 12/1"}
+  date: {vi: "Cập nhật 28/11/2026 · Gỡ hoàn toàn tạm ngừng rút tiền (26/11) · 6.330 BTC Coinjoin · ADGM 01/12", ja: "2026年11月28日更新 · 出金停止を全面解除（11月26日）· 6,330 BTC CoinJoin · ADGM 12月1日"}
   link: {vi: "Xem báo cáo sự cố chi tiết →", ja: "インシデント詳細レポートを見る →"}
   items:
     - sev: crit
@@ -1287,13 +1287,13 @@
       text: {vi: "~6,34 tỷ USD rút trái phép từ ví nóng (29/10); lớn nhất lịch sử crypto (~4x Bybit 2025). Binance Japan không bị ảnh hưởng (ví lạnh riêng).", ja: "約63.4億ドル（Binance Japan はコールドウォレット分離管理により直接被害なし）。"}
     - sev: high
       label: {vi: "Nguyên nhân &amp; Quy kết", ja: "原因・特定"}
-      text: {vi: "DOJ Mỹ (12/11) xác nhận FBI quy kết TraderTraitor (Triều Tiên) &amp; ngày 23/11 kiện tịch thu &gt;1,1 tỷ USD USDC (tổng &gt;2,9 tỷ USD phong tỏa/thu giữ); Elliptic (23/11) ghi nhận nối lại THORChain &amp; 3.930 BTC ($247M) qua Coinjoin.", ja: "米司法省（11/12）が FBI による北朝鮮 TraderTraitor 特定を確認し、11/23に11億ドル超 USDC 没収訴訟を提起（押収・凍結計29億ドル超）；Elliptic（11/23）は THORChain 再開と 3,930 BTC（2.47億ドル）の Coinjoin 洗浄を報告。"}
+      text: {vi: "DOJ Mỹ (12/11) xác nhận FBI quy kết TraderTraitor (Triều Tiên) &amp; ngày 23/11 kiện tịch thu &gt;1,1 tỷ USD USDC (tổng &gt;2,9 tỷ USD phong tỏa/thu giữ); Elliptic (23/11) ghi nhận nối lại THORChain &amp; 3.930 BTC ($247M) qua Coinjoin.", ja: "米司法省（11月12日）が FBI による北朝鮮 TraderTraitor 特定を確認し、11月23日に11億ドル超 USDC 没収訴訟を提起（押収・凍結計29億ドル超）；Elliptic（11月23日）は THORChain 再開と 3,930 BTC（2.47億ドル）の Coinjoin 洗浄を報告。"}
     - sev: med
       label: {vi: "Pháp lý &amp; Thu hồi", ja: "法的回収"}
-      text: {vi: "Tòa ADGM ra lệnh phong tỏa 6,5 tỷ USD (tống đạt on-chain ~26.000 ví, ràng buộc 18 tổ chức), hạn kê khai 30/11 &amp; xét xử 01/12; 2,82 tỷ USD đã phong tỏa nhưng mới thu hồi 32 triệu USD.", ja: "ADGM が約26,000ウォレット送達・18社拘束の65億ドル凍結命令（11/30開示期限・12/1審理）。凍結28.2億ドルに対し実回収は3,200万ドル。"}
+      text: {vi: "Tòa ADGM ra lệnh phong tỏa 6,5 tỷ USD (tống đạt on-chain ~26.000 ví, ràng buộc 18 tổ chức), hạn kê khai 30/11 &amp; xét xử 01/12; 2,82 tỷ USD đã phong tỏa nhưng mới thu hồi 32 triệu USD.", ja: "ADGM が約26,000ウォレット送達・18社拘束の65億ドル凍結命令（11月30日開示期限・12月1日審理）。凍結28.2億ドルに対し実回収は3,200万ドル。"}
     - sev: low
       label: {vi: "Khôi phục", ja: "復旧"}
-      text: {vi: "Đã mở lại rút tiền theo đợt từ 01/11, hoàn tất bù đắp 100% tài sản và công bố ZK Proof of Reserves cho 198 token (12–14/11).", ja: "11/1より出金を段階再開、100%資産補填完了し198トークンの ZK Proof of Reserves（11/12〜14）を公開。"}
+      text: {vi: "Đã mở lại rút tiền theo đợt từ 01/11, hoàn tất bù đắp 100% tài sản và công bố ZK Proof of Reserves cho 198 token (12–14/11).", ja: "11月1日より出金を段階再開、100%資産補填完了し198トークンの ZK Proof of Reserves（11月12日〜14日）を公開。"}
 
 # disclosed: 2026-10-21
 - id: gmo
@@ -1306,7 +1306,7 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Sự cố GMO Onamae", ja: "GMOお名前.com インシデント"}
   title: {vi: "GMO Onamae Desktop Cloud - Chiếm quyền 26.739 VPS Windows, rò rỉ MT4/MT5", ja: "GMO お名前.com デスクトップクラウド - Windows VPS 26,739台乗っ取り・MT4/MT5情報漏えい"}
-  date: {vi: "Cập nhật 28/11/2026 · Lập Task Force Quản trị & thay CISO (27/11) · 1.219 tin Bounty", ja: "2026/11/28更新 · ガバナンスTF設置・CISO交代（11/27）· 情報提供1,219件"}
+  date: {vi: "Cập nhật 28/11/2026 · Lập Task Force Quản trị & thay CISO (27/11) · 1.219 tin Bounty", ja: "2026年11月28日更新 · ガバナンスTF設置・CISO交代（11月27日）· 情報提供1,219件"}
   link: {vi: "Xem báo cáo sự cố chi tiết →", ja: "インシデント詳細レポートを見る →"}
   items:
     - sev: crit
@@ -1314,13 +1314,13 @@
       text: {vi: "Chiếm quyền 26.739 máy chủ VPS Windows, rò rỉ thông tin đăng nhập MT4/MT5 tác động hơn 70 sàn chứng khoán & FX.", ja: "Windows VPSサーバー26,739台が乗っ取られ、MT4/MT5のログイン情報が漏えい。70以上の証券・FX会社に影響。"}
     - sev: high
       label: {vi: "Tống tiền", ja: "恐喝"}
-      text: {vi: "GMO từ chối yêu cầu 50 triệu USD và lập Quỹ Bounty tối đa 1 triệu USD; ghi nhận 1.207 tin báo đến 18:00 ngày 25/11 (từ 01/12 chuyển sang cập nhật thứ Sáu hằng tuần), chưa đồng nghĩa manh mối xác minh.", ja: "GMOは5,000万米ドルの要求を拒否し、最大100万米ドルの懸賞金基金を設立。11/2518時時点で情報提供は1,207件（12/1より毎週金曜更新へ移行、確定数ではない）。"}
+      text: {vi: "GMO từ chối yêu cầu 50 triệu USD và lập Quỹ Bounty tối đa 1 triệu USD; ghi nhận 1.207 tin báo đến 18:00 ngày 25/11 (từ 01/12 chuyển sang cập nhật thứ Sáu hằng tuần), chưa đồng nghĩa manh mối xác minh.", ja: "GMOは5,000万米ドルの要求を拒否し、最大100万米ドルの懸賞金基金を設立。11/2518時時点で情報提供は1,207件（12月1日より毎週金曜更新へ移行、確定数ではない）。"}
     - sev: med
       label: {vi: "Điều tra & Phòng thủ", ja: "捜査・防御"}
-      text: {vi: "Takedown tên miền rò rỉ sau 15,5 giờ; ngày 06/11 Tổng cục trưởng Cảnh sát Quốc gia Nhật Bản (NPA) chỉ thị lập Tổ điều tra liên ngành tại Sở Cảnh sát Tokyo.", ja: "流出ドメインを15.5時間でテイクダウン。11/06、警察庁長官が警察法第61条の3に基づき警視庁への合同捜査本部設置を指示。"}
+      text: {vi: "Takedown tên miền rò rỉ sau 15,5 giờ; ngày 06/11 Tổng cục trưởng Cảnh sát Quốc gia Nhật Bản (NPA) chỉ thị lập Tổ điều tra liên ngành tại Sở Cảnh sát Tokyo.", ja: "流出ドメインを15.5時間でテイクダウン。11月6日、警察庁長官が警察法第61条の3に基づき警視庁への合同捜査本部設置を指示。"}
     - sev: low
       label: {vi: "Bồi thường", ja: "補償"}
-      text: {vi: "Đến 12/11, 2.943 tài khoản yêu cầu bồi thường khoảng 2,998 tỷ JPY; chi phí trực tiếp dự kiến 3,05 tỷ JPY, chưa phải số tiền chi trả đã xác nhận.", ja: "11/12時点の損失補償申請は2,943口座・約29.98億円。直接費用は約30.5億円を見込むが、確定した支払額ではない。"}
+      text: {vi: "Đến 12/11, 2.943 tài khoản yêu cầu bồi thường khoảng 2,998 tỷ JPY; chi phí trực tiếp dự kiến 3,05 tỷ JPY, chưa phải số tiền chi trả đã xác nhận.", ja: "11月12日時点の損失補償申請は2,943口座・約29.98億円。直接費用は約30.5億円を見込むが、確定した支払額ではない。"}
 
 # disclosed: 2026-10-19
 - id: laravel-cve-2026-114509
@@ -1332,7 +1332,7 @@
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: "Laravel CVE-2026-114509", ja: "Laravel CVE-2026-114509"}
   title: {vi: "Laravel Framework CVE-2026-114509 - Vượt xác thực TokenGuard trên MySQL/MariaDB (CVSS 9.2)", ja: "Laravel Framework CVE-2026-114509 - MySQL/MariaDB 環境における TokenGuard 認証バイパス（CVSS 9.2）"}
-  date: {vi: "Công bố 19/10/2026 · GHSA-f9x3-7vq9-cph6 · CVSS 4.0 9.2 · Vá ở 10.50.4 / 11.56.1 / 12.68.0 / 13.29.0+", ja: "2026/10/19公表 · GHSA-f9x3-7vq9-cph6 · CVSS 4.0 9.2 · 10.50.4 / 11.56.1 / 12.68.0 / 13.29.0+ で修正済み"}
+  date: {vi: "Công bố 19/10/2026 · GHSA-f9x3-7vq9-cph6 · CVSS 4.0 9.2 · Vá ở 10.50.4 / 11.56.1 / 12.68.0 / 13.29.0+", ja: "2026年10月19日公表 · GHSA-f9x3-7vq9-cph6 · CVSS 4.0 9.2 · 10.50.4 / 11.56.1 / 12.68.0 / 13.29.0+ で修正済み"}
   link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
@@ -1355,7 +1355,7 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Sự cố Keio Group", ja: "京王電鉄グループ インシデント"}
   title: {vi: "Keio Group (京王電鉄) - Ransomware Qilin làm lộ/nguy cơ lộ ~10,63 triệu dữ liệu từ 46 công ty", ja: "京王電鉄グループ - ランサムウェア（Qilin）で約1,063万人超に流出の恐れ"}
-  date: {vi: "Công bố 26/09/2026 · Báo cáo 確報 24/11/2026 · 46 công ty thành viên · Hụt ~1,8 tỷ JPY tại Presso Inn", ja: "2026/09/26公表 · 11/24確報 · グループ46社対象 · プレッソイン約18億円減収見込み"}
+  date: {vi: "Công bố 26/09/2026 · Báo cáo 確報 24/11/2026 · 46 công ty thành viên · Hụt ~1,8 tỷ JPY tại Presso Inn", ja: "2026年9月26日公表 · 11月24日確報 · グループ46社対象 · プレッソイン約18億円減収見込み"}
   link: {vi: "Xem báo cáo sự cố chi tiết →", ja: "インシデント詳細レポートを見る →"}
   items:
     - sev: crit
@@ -1366,7 +1366,7 @@
       text: {vi: "Tấn công ransomware (Qilin nhận trách nhiệm tháng 10/2026, đường xâm nhập chưa công bố) vào mạng IT 46 công ty. Hệ thống chạy tàu điện &amp; PASMO tách mạng hoàn toàn nên không bị ảnh hưởng.", ja: "グループ46社の IT 網へのランサムウェア攻撃（10月に Qilin が犯行主張、侵入経路は非公表）。鉄道運行・PASMO は別系統ネットワークのため影響なし。"}
     - sev: med
       label: {vi: "Tác động", ja: "影響"}
-      text: {vi: "Keio Presso Inn ngừng nhận đặt phòng mới (ước hụt ~1,8 tỷ JPY, dự kiến mở lại tháng 12); hoãn công bố BCTC quý 2 sang 04/12/2026; đã nộp 確報 cho PPC (24/11).", ja: "京王プレッソインの新規予約停止で約18億円の減収見込み（12月再開見込み）。第2四半期決算発表を12/04へ延期、11/24に PPC へ確報提出。"}
+      text: {vi: "Keio Presso Inn ngừng nhận đặt phòng mới (ước hụt ~1,8 tỷ JPY, dự kiến mở lại tháng 12); hoãn công bố BCTC quý 2 sang 04/12/2026; đã nộp 確報 cho PPC (24/11).", ja: "京王プレッソインの新規予約停止で約18億円の減収見込み（12月再開見込み）。第2四半期決算発表を12月4日へ延期、11月24日に PPC へ確報提出。"}
     - sev: low
       label: {vi: "Ứng phó", ja: "対応"}
       text: {vi: "Chưa ghi nhận gian lận thứ cấp; tổng đài hỗ trợ 0120-089-925 (10:00–17:00 T2–T6). Cảnh giác email/SMS/cuộc gọi mạo danh và kiểm tra sao kê thẻ.", ja: "二次被害は未確認。専用窓口 0120-089-925（平日10:00〜17:00）。なりすましメール・SMSに注意しカード明細を確認。"}

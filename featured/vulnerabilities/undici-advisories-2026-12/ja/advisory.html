@@ -2,14 +2,14 @@
 layout: default
 lang: ja
 title: "Node.js undici（2026年12月公開 14件の CVE）- プロセス停止 DoS、TLS 検証回避、キャッシュポイズニング"
-description: "2026/12/05に公開された Node.js undici の 14件の CVE（最大 CVSS 7.5 High）のまとめ。HTTP/1.1・HTTP/2・retry によるプロセス停止 DoS、リダイレクト/プロキシ経由の TLS 検証回避、共有キャッシュ汚染の影響範囲と 6.29.2 / 7.30.4 / 8.14.1 への更新手順。"
+description: "2026年12月5日に公開された Node.js undici の 14件の CVE（最大 CVSS 7.5 High）のまとめ。HTTP/1.1・HTTP/2・retry によるプロセス停止 DoS、リダイレクト/プロキシ経由の TLS 検証回避、共有キャッシュ汚染の影響範囲と 6.29.2 / 7.30.4 / 8.14.1 への更新手順。"
 image: "/featured/vulnerabilities/undici-advisories-2026-12/undici-advisories-2026-12-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/undici-advisories-2026-12/advisory/
 ---
 <div class="report-header">
   <h1>Node.js <code>undici</code> - 2026年12月公開 14件の CVE まとめ：プロセス停止 DoS、TLS 検証回避、キャッシュポイズニング</h1>
-  <p class="sub">公開日：<strong>2026/12/05</strong>（OpenJS / Node.js Security・CVE.org / NVD）· <strong>2026/12/08</strong>時点 · 一覧：<a href="{{ '/ja/vulnerabilities/' | relative_url }}">脆弱性アーカイブ</a>。重大度：<span class="badge high">高（High）</span>（CVSS v3.1 最大 <strong>7.5</strong>）。</p>
+  <p class="sub">公開日：<strong>2026年12月5日</strong>（OpenJS / Node.js Security・CVE.org / NVD）· <strong>2026年12月8日</strong>時点 · 一覧：<a href="{{ '/ja/vulnerabilities/' | relative_url }}">脆弱性アーカイブ</a>。重大度：<span class="badge high">高（High）</span>（CVSS v3.1 最大 <strong>7.5</strong>）。</p>
 </div>
 
 <blockquote class="callout">
@@ -52,7 +52,7 @@ permalink: /ja/featured/vulnerabilities/undici-advisories-2026-12/advisory/
 <section class="an-sec">
 <h2 id="tldr">TL;DR（かんたん解説）</h2>
 <ul>
-  <li><strong>何が起きた？</strong> 2026/12/05、Node.js / OpenJS セキュリティチームが HTTP クライアントライブラリ <code>undici</code>（Node.js 標準 <code>fetch()</code> の基盤）の <strong>14件の脆弱性</strong> を一斉公開しました。</li>
+  <li><strong>何が起きた？</strong> 2026年12月5日、Node.js / OpenJS セキュリティチームが HTTP クライアントライブラリ <code>undici</code>（Node.js 標準 <code>fetch()</code> の基盤）の <strong>14件の脆弱性</strong> を一斉公開しました。</li>
   <li><strong>どれくらい危険？</strong> High クラス（CVSS 7.4〜7.5）の脆弱性により、悪意ある外部サーバーとの通信時に Node.js プロセスが異常終了（DoS）したり、リダイレクトやプロキシ経由で TLS 証明書検証が弱まり盗聴（MitM）リスクが生じたり、共有キャッシュ汚染で別ユーザーの応答が漏洩したりする恐れがあります。</li>
   <li><strong>影響を受けるプロジェクトは？</strong> 直接または間接的に <code>undici</code> の <code>6.x</code>（6.29.1 以下）、<code>7.x</code>（7.30.3 以下）、<code>8.x</code>（8.14.0 以下）を含む Node.js プロジェクトが、利用機能（HTTP/2、リダイレクト、キャッシュ、プロキシエージェント等）に応じて影響を受けます。</li>
   <li><strong>PM / リードは何をすべき？</strong> <code>npm ls undici</code>（または <code>pnpm</code> / <code>yarn</code>）でロックファイル内のバージョンを確認し、<strong><code>6.29.2+</code></strong>、<strong><code>7.30.4+</code></strong>、<strong><code>8.14.1+</code></strong> へ更新（推移的依存は <code>overrides</code> / <code>resolutions</code> を活用）して再ビルド・再起動を手配してください。</li>
@@ -97,7 +97,7 @@ permalink: /ja/featured/vulnerabilities/undici-advisories-2026-12/advisory/
   <text x="370" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">1回のアップデートで 14件の CVE をまとめて修正</text>
   <text x="370" y="190" text-anchor="middle" font-size="11.5" class="mut">undici 6.x → 6.29.2+ · undici 7.x → 7.30.4+ · undici 8.x → 8.14.1+</text>
 </svg>
-<figcaption>2026/12/05に公開された <code>undici</code> 14件の CVE の攻撃面別分類と一括修正版。</figcaption>
+<figcaption>2026年12月5日に公開された <code>undici</code> 14件の CVE の攻撃面別分類と一括修正版。</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -386,7 +386,7 @@ npm audit</code></pre>
 <section class="an-sec">
 <h2 id="confidence">5. 情報の信頼性と悪用状況</h2>
 <ul>
-  <li><strong>一次ソース照合：</strong>CVE 番号、影響範囲、修正バージョン <code>6.29.2</code> / <code>7.30.4</code> / <code>8.14.1</code> は 2026/12/05公開の <code>nodejs/undici</code> 公式 GitHub Security Advisories、CVE.org および NVD レコードと照合済みです。</li>
+  <li><strong>一次ソース照合：</strong>CVE 番号、影響範囲、修正バージョン <code>6.29.2</code> / <code>7.30.4</code> / <code>8.14.1</code> は 2026年12月5日公開の <code>nodejs/undici</code> 公式 GitHub Security Advisories、CVE.org および NVD レコードと照合済みです。</li>
   <li><strong>網羅範囲：</strong>High 8件および Medium/Low 6件の主要 CVE（<code>139839</code>, <code>139823</code>, <code>135194</code>, <code>129981</code>, <code>144348</code>）の機構と影響範囲を直接確認済みであり、14件すべてが上記3バージョンで一括修正されています。</li>
   <li><strong>悪用状況：</strong>本件の 14 CVE はいずれも <strong>CISA KEV</strong> への登録はなく、現時点で公的な実環境悪用キャンペーンは確認されていません。</li>
 </ul>

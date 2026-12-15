@@ -3,19 +3,19 @@ layout: default
 lang: ja
 image: "/featured/incidents/1password-nov-2026/1password-nov-2026-og.png"
 title: "1Password セキュリティインシデント（2026年11月）- 従業員 GitHub 侵害とバックエンドへの悪性コード投入"
-description: "2026/11/25公表（11/19検知）の 1Password インシデント分析：従業員の企業 GitHub 侵害から CI/CD・バックエンドに悪性コードが投入され一部顧客の管理レコードが流出。Vault・マスターパスワード・Secret Key は安全。"
+description: "2026年11月25日公表（11月19日検知）の 1Password インシデント分析：従業員の企業 GitHub 侵害から CI/CD・バックエンドに悪性コードが投入され一部顧客の管理レコードが流出。Vault・マスターパスワード・Secret Key は安全。"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/1password-nov-2026/incident_report/
 ---
 <div class="report-header">
   <h1>1Password セキュリティインシデント（2026年11月）- 従業員 GitHub 侵害とバックエンドへの悪性コード投入</h1>
-  <p class="sub">発生・公開日：<strong>2026/11/25</strong>（検知・調査開始 <strong>2026/11/19</strong>） · <strong>2026/12/01</strong> 時点 · 出典：1Password 公式ブログ、TechCrunch、The Hacker News、BleepingComputer · 状況：<strong>影響顧客への通知完了（12/1）、詳細 RCA 公開待ち・顧客 Vault 影響なし</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。</p>
+  <p class="sub">発生・公開日：<strong>2026年11月25日</strong>（検知・調査開始 <strong>2026年11月19日</strong>） · <strong>2026年12月1日</strong> 時点 · 出典：1Password 公式ブログ、TechCrunch、The Hacker News、BleepingComputer · 状況：<strong>影響顧客への通知完了（12月1日）、詳細 RCA 公開待ち・顧客 Vault 影響なし</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。</p>
 </div>
 
 <blockquote class="callout">
   <p><strong>TL;DR（エンジニア・PM向け要約）：</strong></p>
   <ul>
-    <li><strong>何が起きたか：</strong>2026/11/19、1Password は攻撃者が<strong>従業員の企業 GitHub アカウント</strong>に侵入し、非公開リポジトリ・CI/CD にアクセスして<strong>バックエンドへ悪性コードを投入</strong>し、一部顧客の管理レコードを取得した事案を検知しました（11/25公表）。</li>
+    <li><strong>何が起きたか：</strong>2026年11月19日、1Password は攻撃者が<strong>従業員の企業 GitHub アカウント</strong>に侵入し、非公開リポジトリ・CI/CD にアクセスして<strong>バックエンドへ悪性コードを投入</strong>し、一部顧客の管理レコードを取得した事案を検知しました（11月25日公表）。</li>
     <li><strong>流出した情報（一部顧客のみ）：</strong>氏名、ログイン用メールアドレス、アカウント/ユーザー ID、作成日時・最終ログイン日時、公開鍵、SRP パラメータ、招待・プロビジョニング（SCIM）・アカウント復旧メール内のトークン、非機密の内部メタデータ。また非公開ソースコードおよび CI/CD インフラ関連の内部シークレットもアクセスを受けました。</li>
     <li><strong>安全だった情報：</strong>顧客の <strong>Vault・保存されたパスワード/アイテム・Vault 暗号鍵・マスターパスワード・Secret Key・復旧鍵</strong> は<strong>一切アクセスされていません</strong>（クライアント側暗号化・ゼロ知識設計）。露出したトークンによるアカウント乗っ取りも確認されていません。</li>
     <li><strong>利用者がすべきこと：</strong><strong>マスターパスワードや Secret Key の変更は不要</strong>です。1Password からの公式通知の有無を確認し、<strong>標的型フィッシング</strong>（偽の招待・復旧メールや SMS・電話）に警戒してください。</li>
@@ -24,8 +24,8 @@ permalink: /ja/featured/incidents/1password-nov-2026/incident_report/
 
 <div class="kpi-grid">
   <div class="kpi-card">
-    <div class="kpi-num high">11/19 → 11/25</div>
-    <div class="kpi-label">2026/11/19 検知・調査開始 · 2026/11/25 公式公表</div>
+    <div class="kpi-num high">11月19日 → 11月25日</div>
+    <div class="kpi-label">2026年11月19日 検知・調査開始 · 2026年11月25日 公式公表</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num crit">GitHub 1件</div>
@@ -51,7 +51,7 @@ permalink: /ja/featured/incidents/1password-nov-2026/incident_report/
 
 <section class="an-sec">
 <h2 id="attack-chain">1. 攻撃チェーン（Attack Chain）</h2>
-<p>2026/11/25の公式発表によると、攻撃者は Vault の暗号機構を破ったのではなく、開発基盤（従業員 GitHub アカウント → CI/CD → バックエンド）を経由して管理レコードへ到達しました。</p>
+<p>2026年11月25日の公式発表によると、攻撃者は Vault の暗号機構を破ったのではなく、開発基盤（従業員 GitHub アカウント → CI/CD → バックエンド）を経由して管理レコードへ到達しました。</p>
 
 <figure class="fig">
 <svg viewBox="0 0 740 165" role="img" aria-label="1Password 2026年11月インシデントの攻撃チェーン">
@@ -151,9 +151,9 @@ permalink: /ja/featured/incidents/1password-nov-2026/incident_report/
 <section class="an-sec">
 <h2 id="timeline">3. 経緯と 1Password の対処</h2>
 <ul>
-  <li><strong>2026/11/19 以前：</strong>従業員の企業 GitHub アカウントが侵害された正確な日時・手法は非公開。</li>
-  <li><strong>2026/11/19：</strong>1Password が異常を検知し、従業員 GitHub アカウントへの不正アクセス調査を開始。</li>
-  <li><strong>2026/11/25：</strong>公式ブログで事案を公表し、以下の封じ込め・再発防止策を完了したことを報告：
+  <li><strong>2026年11月19日 以前：</strong>従業員の企業 GitHub アカウントが侵害された正確な日時・手法は非公開。</li>
+  <li><strong>2026年11月19日：</strong>1Password が異常を検知し、従業員 GitHub アカウントへの不正アクセス調査を開始。</li>
+  <li><strong>2026年11月25日：</strong>公式ブログで事案を公表し、以下の封じ込め・再発防止策を完了したことを報告：
     <ul>
       <li>侵害された GitHub アカウントの無効化、盗難トークンの失効、攻撃者作成アクセスの削除。</li>
       <li>影響を受けたバックエンドサービスのクリーンなバージョンへの復旧。</li>
@@ -162,7 +162,7 @@ permalink: /ja/featured/incidents/1password-nov-2026/incident_report/
       <li>GitHub・CI/CD・エンドポイントの制御強化と検知ルール追加、外部セキュリティ専門家による検証実施。</li>
     </ul>
   </li>
-  <li><strong>2026/12/01：</strong>影響を受けた全顧客への<strong>通知を完了</strong>したと公式更新で報告。詳細な根本原因分析（RCA）は調査完了後に公開予定。</li>
+  <li><strong>2026年12月1日：</strong>影響を受けた全顧客への<strong>通知を完了</strong>したと公式更新で報告。詳細な根本原因分析（RCA）は調査完了後に公開予定。</li>
 </ul>
 </section>
 
@@ -188,8 +188,8 @@ permalink: /ja/featured/incidents/1password-nov-2026/incident_report/
 <section class="an-sec">
 <h2 id="sources">5. 参考情報</h2>
 <ul>
-  <li>1Password 公式ブログ（2026/11/25）：<a href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" rel="noopener noreferrer">Update on Nov 2026 Security Incident</a></li>
-  <li>TechCrunch（2026/11/25）：<a href="https://techcrunch.com/2026/11/25/1password-said-hackers-broke-into-its-internal-systems-but-customer-passwords-are-safe/" target="_blank" rel="noopener noreferrer">1Password said hackers broke into its internal systems, but customer passwords are safe</a></li>
+  <li>1Password 公式ブログ（2026年11月25日）：<a href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" rel="noopener noreferrer">Update on Nov 2026 Security Incident</a></li>
+  <li>TechCrunch（2026年11月25日）：<a href="https://techcrunch.com/2026/11/25/1password-said-hackers-broke-into-its-internal-systems-but-customer-passwords-are-safe/" target="_blank" rel="noopener noreferrer">1Password said hackers broke into its internal systems, but customer passwords are safe</a></li>
   <li>The Hacker News：<a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html" target="_blank" rel="noopener noreferrer">1Password Hacked: Customer Data and Internal Code Accessed via Compromised Employee GitHub</a></li>
   <li>BleepingComputer：<a href="https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/" target="_blank" rel="noopener noreferrer">1Password customer data stolen after employee GitHub account breach</a></li>
 </ul>

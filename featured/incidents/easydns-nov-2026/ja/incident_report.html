@@ -2,18 +2,18 @@
 layout: default
 lang: ja
 title: "easyDNS（2026年11月）- 監視システム侵害で約10万人・顧客 AWS キー約600件悪用・easyMail ハッシュ流出"
-description: "2026/11/27公表：DNS 大手 easyDNS の内部監視システムが侵害され、約10万人の顧客情報、easyRoute53 用顧客 AWS キー約600件（約550社で悪用）、easyMail 28,941件のソルトなし SHA-256 ハッシュ等が流出。"
+description: "2026年11月27日公表：DNS 大手 easyDNS の内部監視システムが侵害され、約10万人の顧客情報、easyRoute53 用顧客 AWS キー約600件（約550社で悪用）、easyMail 28,941件のソルトなし SHA-256 ハッシュ等が流出。"
 image: "/featured/incidents/easydns-nov-2026/easydns-nov-2026-og.png"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/easydns-nov-2026/incident_report/
 ---
 <div class="report-header">
   <h1>easyDNS - 監視システム侵害による顧客 AWS キー約600件・約10万人流出</h1>
-  <p class="sub">発生・公開日：<strong>2026/11/27</strong>（11/25侵入・11/26検知） · <strong>2026/12/03</strong> 時点 · 出典: easyDNS CEO 声明、BleepingComputer、SecurityWeek · 状況: <strong>easyRoute53 停止済み・管理画面 PW 強制リセット実施</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">発生・公開日：<strong>2026年11月27日</strong>（11月25日侵入・11月26日検知） · <strong>2026年12月3日</strong> 時点 · 出典: easyDNS CEO 声明、BleepingComputer、SecurityWeek · 状況: <strong>easyRoute53 停止済み・管理画面 PW 強制リセット実施</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026/11/27</strong>、<strong>easyDNS Technologies</strong> の CEO（Mark E. Jeftovic 氏）は、11/25の内部システム侵害により顧客情報と数百件の AWS キーが流出したと公表しました。</p>
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月27日</strong>、<strong>easyDNS Technologies</strong> の CEO（Mark E. Jeftovic 氏）は、11月25日の内部システム侵害により顧客情報と数百件の AWS キーが流出したと公表しました。</p>
   <ul>
     <li><strong>原因：</strong> 複数サーバーでコマンド実行可能な<strong>内部監視システム</strong>が侵害され、DB テーブル複製と API 認証情報の窃取に発展。</li>
     <li><strong>AWS ＆ 顧客影響：</strong> <strong>約10万人</strong>の顧客情報（カード全桁は非保持）、および <code>easyRoute53</code> 用の<strong>顧客所有 AWS キー（BYOK）約600件</strong>＋サブキー150件（約550社で実際に不正利用が発生）。</li>
@@ -105,9 +105,9 @@ permalink: /ja/featured/incidents/easydns-nov-2026/incident_report/
 <table>
   <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
   <tbody>
-    <tr><td><strong>2026/11/25</strong></td><td>easyDNS の内部監視システムへの侵入が開始。</td></tr>
-    <tr><td><strong>2026/11/26 朝</strong></td><td>顧客から AWS キー不正利用の報告を受け異常を検知、約550社へ緊急警告。</td></tr>
-    <tr><td><strong>2026/11/27</strong></td><td>公式公表。easyRoute53 を停止し管理パネルの強制 PW リセットを実施。</td></tr>
+    <tr><td><strong>2026年11月25日</strong></td><td>easyDNS の内部監視システムへの侵入が開始。</td></tr>
+    <tr><td><strong>2026年11月26日 朝</strong></td><td>顧客から AWS キー不正利用の報告を受け異常を検知、約550社へ緊急警告。</td></tr>
+    <tr><td><strong>2026年11月27日</strong></td><td>公式公表。easyRoute53 を停止し管理パネルの強制 PW リセットを実施。</td></tr>
   </tbody>
 </table>
 </div>
@@ -116,7 +116,7 @@ permalink: /ja/featured/incidents/easydns-nov-2026/incident_report/
 <section class="an-sec">
 <h2 id="recommendations">4. 推奨事項</h2>
 <ol>
-  <li><strong>預託済み AWS キーの即時ローテーションと CloudTrail 監査：</strong> 11/25 以降の不審な IAM ユーザー作成・EC2 起動を確認する。</li>
+  <li><strong>預託済み AWS キーの即時ローテーションと CloudTrail 監査：</strong> 11月25日 以降の不審な IAM ユーザー作成・EC2 起動を確認する。</li>
   <li><strong>静的 BYOK キーから IAM クロスアカウントロールへの移行。</strong></li>
   <li><strong>easyMail パスワードの即時変更：</strong> ソルトなし SHA-256 は高速に解読される恐れがあります。</li>
 </ol>
@@ -125,8 +125,8 @@ permalink: /ja/featured/incidents/easydns-nov-2026/incident_report/
 <section class="an-sec">
 <h2 id="sources">5. 参考情報</h2>
 <ul>
-  <li><a href="https://easydns.com/blog/2026/11/27/easydns-data-breach/" target="_blank" rel="noopener noreferrer">easyDNS公式発表：データ侵害について（2026/11/27）</a></li>
-  <li><a href="https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/" target="_blank" rel="noopener noreferrer">easyDNS公式案内：AWSキーの緊急ローテーション（2026/11/26）</a></li>
+  <li><a href="https://easydns.com/blog/2026/11/27/easydns-data-breach/" target="_blank" rel="noopener noreferrer">easyDNS公式発表：データ侵害について（2026年11月27日）</a></li>
+  <li><a href="https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/" target="_blank" rel="noopener noreferrer">easyDNS公式案内：AWSキーの緊急ローテーション（2026年11月26日）</a></li>
   <li><a href="https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/" target="_blank" rel="noopener noreferrer">BleepingComputer - easyDNSの顧客情報とAWSキーに関する報道</a></li>
 </ul>
 </section>

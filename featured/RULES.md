@@ -66,8 +66,8 @@ Mọi trang trong `featured/` đều tuân theo thứ tự các khối sau:
 
 1. **Header báo cáo (`.report-header`)**:
    - `<h1>`: Tiêu đề đầy đủ của bài viết.
-   - `<p class="sub">`: **Bắt buộc ghi rõ ngày công bố/xảy ra ban đầu** (`Công bố: <strong>DD/MM/YYYY</strong> · ` hoặc `Xảy ra / Công bố: <strong>DD/MM/YYYY</strong> · ` ở đầu dòng; bản `ja`: `公開日：<strong>YYYY/MM/DD</strong> · ` / `発生・公開日：<strong>YYYY/MM/DD</strong> · `), kèm ngày cập nhật (`Cập nhật đến <strong>DD/MM/YYYY</strong>` / `<strong>YYYY/MM/DD</strong> 時点`), tóm tắt nguồn chính, link tới bản tin tháng tương ứng (`<a href="{{ '/monthly/YYYY-mm/' | relative_url }}">...</a>` hoặc `/ja/monthly/YYYY-mm/`), và badge mức độ `<span class="badge crit|high|med|low">...</span>` + điểm CVSS (nếu có).
-   - **Định dạng ngày tháng bắt buộc:** Toàn bộ nội dung hiển thị (header, văn bản, bảng, KPI, sơ đồ SVG) phải dùng **`DD/MM/YYYY`** (rút gọn `DD/MM`) cho tiếng Việt (`vi`) và **`YYYY/MM/DD`** (rút gọn `MM/DD`) cho tiếng Nhật (`ja`). Chỉ giữ `YYYY-MM-DD` / `YYYY-MM` cho slug, URL, metadata nội bộ (`# disclosed: YYYY-MM-DD`, `month: "YYYY-MM"`) và lệnh CLI trong `<pre>`/`<code>`.
+   - `<p class="sub">`: **Bắt buộc ghi rõ ngày công bố/xảy ra ban đầu** (`Công bố: <strong>DD/MM/YYYY</strong> · ` hoặc `Xảy ra / Công bố: <strong>DD/MM/YYYY</strong> · ` ở đầu dòng; bản `ja`: `公開日：<strong>YYYY年M月D日</strong> · ` / `発生・公開日：<strong>YYYY年M月D日</strong> · `), kèm ngày cập nhật (`Cập nhật đến <strong>DD/MM/YYYY</strong>` / `<strong>YYYY年M月D日</strong> 時点`), tóm tắt nguồn chính, link tới bản tin tháng tương ứng (`<a href="{{ '/monthly/YYYY-mm/' | relative_url }}">...</a>` hoặc `/ja/monthly/YYYY-mm/`), và badge mức độ `<span class="badge crit|high|med|low">...</span>` + điểm CVSS (nếu có).
+   - **Định dạng ngày tháng bắt buộc:** Toàn bộ nội dung hiển thị tiếng Việt (`vi`) dùng **`DD/MM/YYYY`** (rút gọn `DD/MM`). Tiếng Nhật (`ja`) dùng phong cách Nhật có chữ kanji **`YYYY年M月D日`** (rút gọn `M月D日`, ví dụ `2026年12月5日`, `12月5日`) cho header, card, mô tả, văn bản và bảng (`<table>`); chỉ các sơ đồ SVG hoặc badge siêu hẹp mới dùng **`YYYY/MM/DD`** (`MM/DD` hoặc `M/D`) nếu cần tiết kiệm chỗ. Chỉ giữ `YYYY-MM-DD` / `YYYY-MM` cho slug, URL, metadata nội bộ (`# disclosed: YYYY-MM-DD`, `month: "YYYY-MM"`) và lệnh CLI trong `<pre>`/`<code>`.
 2. **Hộp tóm tắt hành động / Đọc trước (`blockquote.callout`)**:
    - Với **Lỗ hổng**: `<strong>Đọc trước:</strong>` nêu bản vá triệt để, workaround tạm thời (nếu có), và lưu ý *"Trang này không chứa mã khai thác."* (`本ページには攻撃コードは含まれません。`).
    - Với **Sự cố**: `<strong>TL;DR (dễ hiểu):</strong>` tóm tắt ngắn gọn chuyện gì đã xảy ra, quy mô, nguyên nhân gốc và trạng thái hiện tại. **Viết phù hợp cho cả người non-tech** (PM, quản lý, nhân sự không chuyên kỹ thuật): giải thích dễ hiểu bằng ngôn ngữ phổ thông, tránh thuật ngữ chuyên sâu chưa được diễn giải, nêu rõ tác động thực tế và việc cần làm.
@@ -167,7 +167,7 @@ Thêm entry mới vào `_data/featured.yml` để trang tự động hiển th�
     badge: {sev: crit, text: "CRITICAL"}   # crit | high | med | low
     nav: {vi: "<Tên ngắn>", ja: "<Tên ngắn JA>"}
     title: {vi: "<Tiêu đề thẻ>", ja: "<Tiêu đề thẻ JA>"}
-    date: {vi: "Cập nhật đến DD/MM/YYYY · ...", ja: "YYYY/MM/DD 時点 · ..."}
+    date: {vi: "Cập nhật đến DD/MM/YYYY · ...", ja: "YYYY年M月D日 時点 · ..."}
     link: {vi: "Xem phân tích & hướng dẫn →", ja: "分析・対策ガイドを見る →"}
     items:
       - sev: crit

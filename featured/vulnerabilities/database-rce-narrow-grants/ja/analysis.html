@@ -11,11 +11,11 @@ redirect_from:
 ---
 <div class="report-header">
   <h1>権限の低い DB アカウントだけでサーバー乗っ取りが可能に - PostgreSQL・MySQL・Oracle・ClickHouse の脆弱性</h1>
-  <p class="sub">公開日：<strong>2026/11/18</strong> · <strong>2026/11/19</strong> 時点（Zheng Yu／Depthfirst の研究「Narrow Grants, Wide Engines」11/18公開、The Hacker News 11/19、PostgreSQL・MySQL・Oracle の advisory に基づく）。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>（Oracle Text の CVSS 9.9、および研究者が認証不要と説明する ORDS 経由の連鎖による）。</p>
+  <p class="sub">公開日：<strong>2026年11月18日</strong> · <strong>2026年11月19日</strong> 時点（Zheng Yu／Depthfirst の研究「Narrow Grants, Wide Engines」11月18日公開、The Hacker News 11月19日、PostgreSQL・MySQL・Oracle の advisory に基づく）。月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>（Oracle Text の CVSS 9.9、および研究者が認証不要と説明する ORDS 経由の連鎖による）。</p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>最初に：</strong>(1) <strong>ORDS をインターネットに公開しない</strong>、Oracle の 2026年10〜11月の更新を適用；(2) <strong>PostgreSQL 18.7 / 17.12 / 16.16 / 15.20 / 14.25</strong>（本サイトで既に取り上げた 2026/11/12 の同じリリース）および MySQL 26.7.x を 26.7.1 より後の版へ更新；(3) 不要なアカウントから一時テーブル作成権限を剥奪。実環境での悪用は未確認です。本ページに攻撃コードは含みません。</p>
+  <p><strong>最初に：</strong>(1) <strong>ORDS をインターネットに公開しない</strong>、Oracle の 2026年10〜11月の更新を適用；(2) <strong>PostgreSQL 18.7 / 17.12 / 16.16 / 15.20 / 14.25</strong>（本サイトで既に取り上げた 2026年11月12日 の同じリリース）および MySQL 26.7.x を 26.7.1 より後の版へ更新；(3) 不要なアカウントから一時テーブル作成権限を剥奪。実環境での悪用は未確認です。本ページに攻撃コードは含みません。</p>
 </blockquote>
 
 <blockquote class="callout">
@@ -37,7 +37,7 @@ redirect_from:
 <ul>
   <li><strong>何が起きた？</strong> 研究者 Zheng Yu（Depthfirst）が、<strong>ごく狭い権限しかない</strong>データベースアカウント（アプリのテーブルを一切読めない）でも、データベース製品自体のメモリバグを突いてサーバー上でコマンドを実行できることを実証しました。PostgreSQL、MySQL、Oracle、ClickHouse で確認されています。</li>
   <li><strong>なぜ問題？</strong> 「一時テーブルを作れるだけのアカウントなら無害」と考えがちですが、SQL の権限が決めるのは<em>どのテーブル</em>を読めるかだけで、クエリを処理するコード内のバグは防げません。Oracle については、ORDS（REST／GraphQL）経由で<strong>ログイン前</strong>に到達できる連鎖を研究者が説明しています。</li>
-  <li><strong>対象は？</strong> 2026/11/12 版に未更新の PostgreSQL、MySQL 26.7.0〜26.7.1、2026年11月の更新未適用の Oracle Database 19c/21c/23ai、ORDS 24.2.0〜26.2.1、ClickHouse（確認済みの修正なし）。</li>
+  <li><strong>対象は？</strong> 2026年11月12日 版に未更新の PostgreSQL、MySQL 26.7.0〜26.7.1、2026年11月の更新未適用の Oracle Database 19c/21c/23ai、ORDS 24.2.0〜26.2.1、ClickHouse（確認済みの修正なし）。</li>
   <li><strong>PM／管理者がすべきこと：</strong> データベースとバージョンの棚卸し、インターネット公開された ORDS を持つ Oracle を最優先に、更新と再起動の計画、共有アカウントやサードパーティ（BI、レポート、連携）のアカウントが一時テーブル権限を持っていないかの確認をエンジニアに依頼してください。</li>
 </ul>
 </section>
@@ -72,15 +72,15 @@ redirect_from:
 <table>
   <thead><tr><th>製品</th><th>CVE</th><th>影響範囲</th><th>修正</th><th>CVSS（ベンダー）</th><th>ベンダー評価の権限</th><th>Depthfirst の権限</th></tr></thead>
   <tbody>
-    <tr><td>PostgreSQL</td><td><code>CVE-2026-116331</code></td><td>14〜18 系で <code>18.7</code> / <code>17.12</code> / <code>16.16</code> / <code>15.20</code> / <code>14.25</code> より前</td><td><strong>2026/11/12</strong></td><td><span class="badge high">8.8</span></td><td>オブジェクト作成者（PR:L）</td><td>既定の <code>CONNECT</code> ＋ <code>TEMPORARY</code> を持つログインロール</td></tr>
-    <tr><td>MySQL Server / Cluster</td><td><code>CVE-2026-101786</code></td><td><code>26.7.0</code> – <code>26.7.1</code>（8.4 LTS / 9.7 は記載なし）</td><td><strong>2026/10/20</strong> CPU（26.7.1 より後の版、リリースノート参照）</td><td><span class="badge high">7.2</span></td><td>PR:High</td><td><code>CREATE TEMPORARY TABLES ON *.*</code> のみ</td></tr>
-    <tr><td>Oracle Database（Oracle Text）</td><td><code>CVE-2026-114819</code></td><td><code>19.3</code>–<code>19.32</code>、<code>21.3</code>–<code>21.24</code>、<code>23.4.0</code>–<code>23.26.3</code></td><td>2026年11月の更新（THN：11/17）</td><td><span class="badge crit">9.9</span></td><td>Create Session</td><td>不要（ORDS と連鎖時）</td></tr>
-    <tr><td>Oracle REST Data Services（GraphQL）</td><td><code>CVE-2026-91609</code></td><td><code>24.2.0</code> – <code>26.2.1</code></td><td><strong>2026/10/20</strong> CPU（26.2.1 より後の最新版）</td><td><span class="badge med">6.5</span></td><td>PR:L</td><td>不要（Oracle Text と連鎖時）</td></tr>
+    <tr><td>PostgreSQL</td><td><code>CVE-2026-116331</code></td><td>14〜18 系で <code>18.7</code> / <code>17.12</code> / <code>16.16</code> / <code>15.20</code> / <code>14.25</code> より前</td><td><strong>2026年11月12日</strong></td><td><span class="badge high">8.8</span></td><td>オブジェクト作成者（PR:L）</td><td>既定の <code>CONNECT</code> ＋ <code>TEMPORARY</code> を持つログインロール</td></tr>
+    <tr><td>MySQL Server / Cluster</td><td><code>CVE-2026-101786</code></td><td><code>26.7.0</code> – <code>26.7.1</code>（8.4 LTS / 9.7 は記載なし）</td><td><strong>2026年10月20日</strong> CPU（26.7.1 より後の版、リリースノート参照）</td><td><span class="badge high">7.2</span></td><td>PR:High</td><td><code>CREATE TEMPORARY TABLES ON *.*</code> のみ</td></tr>
+    <tr><td>Oracle Database（Oracle Text）</td><td><code>CVE-2026-114819</code></td><td><code>19.3</code>–<code>19.32</code>、<code>21.3</code>–<code>21.24</code>、<code>23.4.0</code>–<code>23.26.3</code></td><td>2026年11月の更新（THN：11月17日）</td><td><span class="badge crit">9.9</span></td><td>Create Session</td><td>不要（ORDS と連鎖時）</td></tr>
+    <tr><td>Oracle REST Data Services（GraphQL）</td><td><code>CVE-2026-91609</code></td><td><code>24.2.0</code> – <code>26.2.1</code></td><td><strong>2026年10月20日</strong> CPU（26.2.1 より後の最新版）</td><td><span class="badge med">6.5</span></td><td>PR:L</td><td>不要（Oracle Text と連鎖時）</td></tr>
     <tr><td>ClickHouse</td><td>なし</td><td><code>26.7.5.10</code> で検証</td><td>確認済みの修正なし</td><td>-</td><td>-</td><td><code>CREATE TEMPORARY TABLE</code> ＋ <code>format_binary_max_string_size = 0</code> の設定</td></tr>
   </tbody>
 </table>
 </div>
-<p><strong>PostgreSQL：</strong> CVE-2026-116331 の修正は、<a href="{{ '/ja/featured/vulnerabilities/postgresql-cve-2026-6460/analysis/' | relative_url }}">PostgreSQL CVE-2026-6460</a> で取り上げた <strong>2026/11/12 の同じリリース</strong>（52 件の CVE）に含まれます。同ページに従って更新済みであれば、本件も修正済みです。なお CVE-2026-116331 と CVE-2026-6460 は<strong>別の</strong>型混乱の脆弱性です。</p>
+<p><strong>PostgreSQL：</strong> CVE-2026-116331 の修正は、<a href="{{ '/ja/featured/vulnerabilities/postgresql-cve-2026-6460/analysis/' | relative_url }}">PostgreSQL CVE-2026-6460</a> で取り上げた <strong>2026年11月12日 の同じリリース</strong>（52 件の CVE）に含まれます。同ページに従って更新済みであれば、本件も修正済みです。なお CVE-2026-116331 と CVE-2026-6460 は<strong>別の</strong>型混乱の脆弱性です。</p>
 </section>
 
 <section class="an-sec">
@@ -128,7 +128,7 @@ SELECT name, value, changed FROM system.settings
 
 <h3>方法 1：修正の適用（推奨）</h3>
 <ol>
-  <li><strong>Oracle Database：</strong> 19c / 21c / 23ai に 2026年11月の更新（CSPU）を適用。<strong>ORDS：</strong> 26.2.1 より後の最新版へ更新（2026/10/20 CPU）。ORDS ＋ Oracle Text の連鎖はログイン不要と説明されているため、ORDS が外部から到達可能なら最優先です。</li>
+  <li><strong>Oracle Database：</strong> 19c / 21c / 23ai に 2026年11月の更新（CSPU）を適用。<strong>ORDS：</strong> 26.2.1 より後の最新版へ更新（2026年10月20日 CPU）。ORDS ＋ Oracle Text の連鎖はログイン不要と説明されているため、ORDS が外部から到達可能なら最優先です。</li>
   <li><strong>PostgreSQL：</strong> マイナーバージョンを <strong>18.7 / 17.12 / 16.16 / 15.20 / 14.25</strong> に更新し、サーバーを<strong>再起動</strong>。PostgreSQL 14 は EOL のため、ブランチ移行を計画してください。詳細手順（バックアップ、REINDEX など）は <a href="{{ '/ja/featured/vulnerabilities/postgresql-cve-2026-6460/analysis/' | relative_url }}">PostgreSQL 2026年11月アップデートのページ</a>を参照。</li>
   <li><strong>MySQL Server / Cluster 26.7.0〜26.7.1：</strong> 2026年10月 CPU の 26.7.1 より後のリリースへ更新し再起動（advisory に具体的なバージョン番号の記載はないため、リリースノートで確認。Oracle の案内では Innovation 系の特別パッチは <code>26.7.0.x</code> 形式になり得るため、「26.7.1」という文字列だけで判定しないこと）。8.0 / 8.4 LTS / 9.7 を使用している場合は本 CVE の対象外です。</li>
   <li><strong>ClickHouse：</strong> 確認済みの修正はありません。方法 2 の緩和策を適用し、ClickHouse の changelog／GitHub Security Advisories を注視してください。</li>
@@ -170,7 +170,7 @@ GRANT TEMPORARY ON DATABASE &lt;db&gt; TO &lt;app_role&gt;;  -- 必要なロー�
   <li><strong>MySQL - ベンダーと研究者の見解が異なる：</strong> Oracle の評価は PR:High（7.2）ですが、Depthfirst によれば <code>CREATE TEMPORARY TABLES ON *.*</code> のみで足り、ベンダー評価よりはるかに狭い権限です。</li>
   <li><strong>悪用状況：</strong> 実環境での悪用は未確認、完全な PoC は非公開。The Hacker News は完全な攻撃チェーンを独自に再現していません。</li>
   <li><strong>未確認：</strong> MySQL と ORDS の具体的な修正バージョン番号（advisory に記載なし。26.7 系のパッチ番号が <code>26.7.1</code> か <code>26.7.0.x</code> かは Oracle の資料間で不一致）、ClickHouse の修正／advisory、各マネージドサービスの対応状況。</li>
-  <li><strong>混同注意：</strong> CVE-2026-6460 は同じ 2026/11/12 のリリースで修正された PostgreSQL の<strong>別の</strong>型混乱の脆弱性です。</li>
+  <li><strong>混同注意：</strong> CVE-2026-6460 は同じ 2026年11月12日 のリリースで修正された PostgreSQL の<strong>別の</strong>型混乱の脆弱性です。</li>
 </ul>
 </section>
 
@@ -180,7 +180,7 @@ GRANT TEMPORARY ON DATABASE &lt;db&gt; TO &lt;app_role&gt;;  -- 必要なロー�
   <li><a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" target="_blank" rel="noopener noreferrer">The Hacker News - Researcher Demonstrates Database RCE Exploits Affecting PostgreSQL, MySQL and Oracle</a></li>
   <li><a href="https://depthfirst.com/research/narrow-grants-wide-engines" target="_blank" rel="noopener noreferrer">Depthfirst - Narrow Grants, Wide Engines</a></li>
   <li><a href="https://www.postgresql.org/support/security/CVE-2026-116331/" target="_blank" rel="noopener noreferrer">PostgreSQL - CVE-2026-116331</a></li>
-  <li><a href="https://dev.mysql.com/community/security/advisories/2026-10-20/" target="_blank" rel="noopener noreferrer">MySQL Security Advisory 2026/10/20</a></li>
+  <li><a href="https://dev.mysql.com/community/security/advisories/2026-10-20/" target="_blank" rel="noopener noreferrer">MySQL Security Advisory 2026年10月20日</a></li>
   <li><a href="https://www.oracle.com/security-alerts/cspunov2026.html" target="_blank" rel="noopener noreferrer">Oracle Critical Security Patch Update - November 2026</a></li>
   <li><a href="https://www.oracle.com/security-alerts/cpuoct2026.html" target="_blank" rel="noopener noreferrer">Oracle Critical Patch Update - October 2026</a></li>
   <li><a href="{{ '/ja/featured/vulnerabilities/postgresql-cve-2026-6460/analysis/' | relative_url }}">PiraGo - PostgreSQL 2026年11月セキュリティアップデート</a></li>

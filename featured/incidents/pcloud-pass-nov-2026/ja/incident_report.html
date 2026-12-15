@@ -2,22 +2,22 @@
 layout: default
 lang: ja
 title: "pCloud Pass（2026年11〜12月）- 暗号化済み Vault コピーとメールへの不正アクセス（マスター PW は安全）"
-description: "2026/11/27公表（11/30〜12/2 続報）：パスワード管理サービス pCloud Pass が侵害され、メールアドレスと暗号化済み Vault コピーにアクセスされたことが判明。マスターパスワードは非流出。"
+description: "2026年11月27日公表（11月30日〜12月2日 続報）：パスワード管理サービス pCloud Pass が侵害され、メールアドレスと暗号化済み Vault コピーにアクセスされたことが判明。マスターパスワードは非流出。"
 image: "/featured/incidents/pcloud-pass-nov-2026/pcloud-pass-nov-2026-og.png"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/pcloud-pass-nov-2026/incident_report/
 ---
 <div class="report-header">
   <h1>pCloud Pass - メールおよび暗号化済み Vault コピーへの不正アクセス</h1>
-  <p class="sub">発生・公開日：<strong>2026/11/27</strong>（11/30〜12/2 続報） · <strong>2026/12/03</strong> 時点 · 出典: pCloud、BleepingComputer、SecurityWeek · 状況: <strong>数時間以内に封じ込め・修正済み、全セッション強制サインアウト実施</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge high">INCIDENT</span></p>
+  <p class="sub">発生・公開日：<strong>2026年11月27日</strong>（11月30日〜12月2日 続報） · <strong>2026年12月3日</strong> 時点 · 出典: pCloud、BleepingComputer、SecurityWeek · 状況: <strong>数時間以内に封じ込め・修正済み、全セッション強制サインアウト実施</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a>. <span class="badge high">INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026/11/27</strong>（11/30〜12/2 続報）、パスワード管理サービス <strong>pCloud Pass</strong> は、メールアドレスおよび<strong>暗号化済み Vault データのコピー</strong>への不正アクセスを確認しました。</p>
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年11月27日</strong>（11月30日〜12月2日 続報）、パスワード管理サービス <strong>pCloud Pass</strong> は、メールアドレスおよび<strong>暗号化済み Vault データのコピー</strong>への不正アクセスを確認しました。</p>
   <ul>
     <li><strong>影響範囲：</strong> ユーザーのメールアドレス（平文）とクライアント側暗号化済み Vault コピー（一般の pCloud クラウドストレージは無影響）。</li>
     <li><strong>マスターパスワードは安全：</strong> サーバーに保存されていないため直接復号は不可。ただし<strong>脆弱・使い回しマスター PW</strong> の場合はオフライン解読リスクがあります。</li>
-    <li><strong>対応：</strong> 11/27 当日に数時間以内で封じ込め・修正し、全世界で強制ログアウトを実施しました。</li>
+    <li><strong>対応：</strong> 11月27日 当日に数時間以内で封じ込め・修正し、全世界で強制ログアウトを実施しました。</li>
   </ul>
 </blockquote>
 
@@ -103,8 +103,8 @@ permalink: /ja/featured/incidents/pcloud-pass-nov-2026/incident_report/
 <table>
   <thead><tr><th>日時</th><th>主な経緯</th></tr></thead>
   <tbody>
-    <tr><td><strong>2026/11/27</strong></td><td>数時間以内に攻撃を検知・遮断し全セッションを強制終了。初期公表。</td></tr>
-    <tr><td><strong>2026/11/30〜12/02</strong></td><td>暗号化済み Vault コピーへのアクセスを認める続報・ユーザー通知。</td></tr>
+    <tr><td><strong>2026年11月27日</strong></td><td>数時間以内に攻撃を検知・遮断し全セッションを強制終了。初期公表。</td></tr>
+    <tr><td><strong>2026年11月30日〜12月2日</strong></td><td>暗号化済み Vault コピーへのアクセスを認める続報・ユーザー通知。</td></tr>
   </tbody>
 </table>
 </div>
@@ -120,6 +120,6 @@ permalink: /ja/featured/incidents/pcloud-pass-nov-2026/incident_report/
 <section class="an-sec">
 <h2 id="sources">5. 参考情報</h2>
 <ul>
-  <li><a href="https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/" target="_blank" rel="noopener noreferrer">BleepingComputer - pCloud Passの暗号化保管庫への不正アクセス報道（2026/12/02）</a></li>
+  <li><a href="https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/" target="_blank" rel="noopener noreferrer">BleepingComputer - pCloud Passの暗号化保管庫への不正アクセス報道（2026年12月2日）</a></li>
 </ul>
 </section>

@@ -2,18 +2,18 @@
 layout: default
 lang: ja
 title: "GitLab パッチリリース 19.6.3 / 19.5.10 / 19.4.12（5件の CVE）：MR パイプライン権限回避・Composite Identity Token 悪用・Slack コマンドなりすまし"
-description: "2026/12/09に公開された GitLab CE/EE パッチリリース 19.6.3 / 19.5.10 / 19.4.12 の解説。5件の CVE（CVE-2026-109113 CVSS 8.5・CVE-2026-137111 CVSS 7.6 など）の影響範囲、確認コマンド、Self-Managed 環境の更新手順。"
+description: "2026年12月9日に公開された GitLab CE/EE パッチリリース 19.6.3 / 19.5.10 / 19.4.12 の解説。5件の CVE（CVE-2026-109113 CVSS 8.5・CVE-2026-137111 CVSS 7.6 など）の影響範囲、確認コマンド、Self-Managed 環境の更新手順。"
 image: "/featured/vulnerabilities/gitlab-security-release-2026-12-09/gitlab-19-6-3-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/
 ---
 <div class="report-header">
   <h1>GitLab パッチリリース 19.6.3 / 19.5.10 / 19.4.12（5件の CVE）：MR パイプライン権限回避・Composite Identity Token</h1>
-  <p class="sub">公開日：<strong>2026/12/09</strong> · <strong>2026/12/11</strong>時点（GitLab Security Patch Release に基づく）。GitLab CE/EE における認可および認証に関する 5件の脆弱性を修正。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge high">高（High）</span>（最大 CVSS <strong>8.5</strong>）。</p>
+  <p class="sub">公開日：<strong>2026年12月9日</strong> · <strong>2026年12月11日</strong>時点（GitLab Security Patch Release に基づく）。GitLab CE/EE における認可および認証に関する 5件の脆弱性を修正。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge high">高（High）</span>（最大 CVSS <strong>8.5</strong>）。</p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>最初にお読みください：</strong>GitLab はすべての <strong>GitLab Self-Managed</strong> 環境に対し、5件の CVE（<code>CVE-2026-109113</code>・<code>CVE-2026-137111</code>・<code>CVE-2026-110942</code>・<code>CVE-2026-102494</code>・<code>CVE-2026-104903</code>）を修正した <strong><code>19.6.3</code></strong>、<strong><code>19.5.10</code></strong>、または <strong><code>19.4.12</code></strong> への即時アップグレードを強く推奨しています。<strong>GitLab.com</strong> および <strong>GitLab Dedicated</strong> は自動的に適用済みです。なお、Issue ページの <em>AI Context</em> 隠し要素の問題（<code>MR !280416</code>、12/10〜11公開）は<a href="{{ '/ja/featured/vulnerabilities/gitlab-ai-context-2026-12/analysis/' | relative_url }}">別個の分析ページ</a>をご参照ください。本ページには攻撃コードは含まれません。</p>
+  <p><strong>最初にお読みください：</strong>GitLab はすべての <strong>GitLab Self-Managed</strong> 環境に対し、5件の CVE（<code>CVE-2026-109113</code>・<code>CVE-2026-137111</code>・<code>CVE-2026-110942</code>・<code>CVE-2026-102494</code>・<code>CVE-2026-104903</code>）を修正した <strong><code>19.6.3</code></strong>、<strong><code>19.5.10</code></strong>、または <strong><code>19.4.12</code></strong> への即時アップグレードを強く推奨しています。<strong>GitLab.com</strong> および <strong>GitLab Dedicated</strong> は自動的に適用済みです。なお、Issue ページの <em>AI Context</em> 隠し要素の問題（<code>MR !280416</code>、12月10日〜11日公開）は<a href="{{ '/ja/featured/vulnerabilities/gitlab-ai-context-2026-12/analysis/' | relative_url }}">別個の分析ページ</a>をご参照ください。本ページには攻撃コードは含まれません。</p>
 </blockquote>
 
 <div class="kpi-grid">
@@ -30,7 +30,7 @@ permalink: /ja/featured/vulnerabilities/gitlab-security-release-2026-12-09/advis
     <div class="kpi-label">CE / EE 修正版公開済み · GitLab.com/Dedicated は対応不要</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num med">5件の CVE（12/09）</div>
+    <div class="kpi-num med">5件の CVE（12月9日）</div>
     <div class="kpi-label">High 2件 · Medium 2件（4.8 / 4.3）· Low 1件（3.7）</div>
   </div>
 </div>
@@ -48,7 +48,7 @@ permalink: /ja/featured/vulnerabilities/gitlab-security-release-2026-12-09/advis
 <section class="an-sec">
 <h2 id="tldr">TL;DR（かんたん解説）</h2>
 <ul>
-  <li><strong>何が起きた？</strong> 2026/12/09、GitLab がセキュリティパッチリリース（<code>19.6.3</code>・<code>19.5.10</code>・<code>19.4.12</code>）を公開し、アクセス制御や本人確認に関する 5件の脆弱性を修正しました。</li>
+  <li><strong>何が起きた？</strong> 2026年12月9日、GitLab がセキュリティパッチリリース（<code>19.6.3</code>・<code>19.5.10</code>・<code>19.4.12</code>）を公開し、アクセス制御や本人確認に関する 5件の脆弱性を修正しました。</li>
   <li><strong>どれくらい危険？</strong> 最も深刻な 2件の脆弱性では、ログイン済みユーザーが Merge Request パイプライン上で保護ブランチ専用の機密変数（シークレット）や Runner を悪用したり、Composite Identity Token を使って権限のない保護ブランチ/タグのパイプラインを起動したりする恐れがあります。Slack 連携コマンドのなりすましやコンプライアンス設定の変更も対象です。</li>
   <li><strong>自プロジェクトは対象？</strong> 自社やクラウド上に <strong>GitLab Self-Managed（CE または EE）</strong> を構築し、<code>19.4.12</code>・<code>19.5.10</code>・<code>19.6.3</code> 未満のバージョンを運用している場合に対象となります。<code>gitlab.com</code> や <code>GitLab Dedicated</code> を利用している場合はすでに対策済みです。</li>
   <li><strong>PM / 管理者は何をすべき？</strong> 運用担当に社内 GitLab サーバーのバージョン確認とパッチ適用を依頼してください。特にデプロイ用シークレットを CI/CD に保持している環境や、外部コントリビューターからの Merge Request を受け付ける環境は最優先で更新してください。</li>
@@ -127,7 +127,7 @@ permalink: /ja/featured/vulnerabilities/gitlab-security-release-2026-12-09/advis
   <text x="370" y="171" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">1回のパッチ適用で 5件すべての CVE を一括修正</text>
   <text x="370" y="190" text-anchor="middle" font-size="11.5" class="mut">GitLab CE / EE 19.6.3 · 19.5.10 · 19.4.12</text>
 </svg>
-<figcaption>2026/12/09公開の GitLab セキュリティリリースに含まれる 5件の CVE の分類。</figcaption>
+<figcaption>2026年12月9日公開の GitLab セキュリティリリースに含まれる 5件の CVE の分類。</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -402,7 +402,7 @@ cat /opt/gitlab/version-manifest.txt | head -n 3</code></pre>
     <ul>
       <li><strong>CI/CD シークレットと Runner の分離：</strong><em>Merged results pipelines</em> や外部からの Merge Request を有効にしているプロジェクトでは、機密変数（デプロイ鍵・クラウド認証情報）に <code>Protected</code> および <code>Masked</code> を設定し、保護ブランチ用 Runner を非保護ブランチや MR 用 Runner と分離してください。</li>
       <li><strong>Composite Identity Token と Slack 連携の点検：</strong>サービスアカウント／Composite Identity Token による保護ブランチ・タグ上のパイプライン実行履歴を確認し、不要なプロジェクトでは <strong>GitLab for Slack</strong> 連携を一時停止してください。</li>
-      <li><strong>Compliance Framework と監査ログ：</strong>EE 環境では Compliance Framework の変更履歴を確認し、2026/12/09以前に不審な MR パイプラインが保護 Runner 上で実行されていた疑いがある場合は、関連シークレットをローテーションしてください。</li>
+      <li><strong>Compliance Framework と監査ログ：</strong>EE 環境では Compliance Framework の変更履歴を確認し、2026年12月9日以前に不審な MR パイプラインが保護 Runner 上で実行されていた疑いがある場合は、関連シークレットをローテーションしてください。</li>
     </ul>
   </li>
 </ol>
@@ -411,16 +411,16 @@ cat /opt/gitlab/version-manifest.txt | head -n 3</code></pre>
 <section class="an-sec">
 <h2 id="confidence">5. 情報の信頼性と悪用状況</h2>
 <ul>
-  <li><strong>GitLab 公式情報との照合：</strong>修正バージョン（<code>19.6.3</code>・<code>19.5.10</code>・<code>19.4.12</code>）、影響範囲、および 5件の CVE の技術概要は、2026/12/09公開の GitLab 公式パッチリリース発表および CVE.org の公開レコードに基づいています。</li>
-  <li><strong>実環境での悪用状況：</strong>2026/12/11時点で、これら 5件の CVE に対する広範な実環境での悪用や CISA KEV 登録は確認されていません。ただし <code>CVE-2026-109113</code>（CVSS 8.5）は一般の認証済みユーザー権限から保護ブランチの機密情報へ到達し得るため、共有 CI/CD 環境では優先度の高い対応が必要です。</li>
-  <li><strong>AI Context 問題との切り分け：</strong>Issue ページの隠し要素 <code>data-testid="ai-context"</code> に関する問題（<code>MR !280416</code>）は 12/10〜11に別途表面化した事象であり、12/09の <code>19.6.3</code> リリースには含まれていません。</li>
+  <li><strong>GitLab 公式情報との照合：</strong>修正バージョン（<code>19.6.3</code>・<code>19.5.10</code>・<code>19.4.12</code>）、影響範囲、および 5件の CVE の技術概要は、2026年12月9日公開の GitLab 公式パッチリリース発表および CVE.org の公開レコードに基づいています。</li>
+  <li><strong>実環境での悪用状況：</strong>2026年12月11日時点で、これら 5件の CVE に対する広範な実環境での悪用や CISA KEV 登録は確認されていません。ただし <code>CVE-2026-109113</code>（CVSS 8.5）は一般の認証済みユーザー権限から保護ブランチの機密情報へ到達し得るため、共有 CI/CD 環境では優先度の高い対応が必要です。</li>
+  <li><strong>AI Context 問題との切り分け：</strong>Issue ページの隠し要素 <code>data-testid="ai-context"</code> に関する問題（<code>MR !280416</code>）は 12月10日〜11日に別途表面化した事象であり、12月9日の <code>19.6.3</code> リリースには含まれていません。</li>
 </ul>
 </section>
 
 <section class="an-sec">
 <h2 id="sources">6. 参考情報</h2>
 <ul>
-  <li><a href="https://about.gitlab.com/releases/2026/12/09/patch-release-gitlab-19-6-3-released/" target="_blank" rel="noopener noreferrer">GitLab Releases - GitLab Patch Release: 19.6.3, 19.5.10, 19.4.12（2026/12/09）</a></li>
+  <li><a href="https://about.gitlab.com/releases/2026/12/09/patch-release-gitlab-19-6-3-released/" target="_blank" rel="noopener noreferrer">GitLab Releases - GitLab Patch Release: 19.6.3, 19.5.10, 19.4.12（2026年12月9日）</a></li>
   <li><a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/" target="_blank" rel="noopener noreferrer">GitLab Docs - Patch Release 19.6.3 Notes</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-109113" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-109113（Merge Request Pipelines 認可不備）</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-137111" target="_blank" rel="noopener noreferrer">CVE.org - CVE-2026-137111（Composite Identity Tokens 認可不備）</a></li>

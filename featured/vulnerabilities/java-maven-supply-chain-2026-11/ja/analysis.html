@@ -2,24 +2,24 @@
 layout: default
 lang: ja
 title: "Java（Maven / Gradle）サプライチェーン - OAuth/GitHub トークン窃取マルウェア（MAL-2025-2552・MAL-2025-191470）とビルド時コード実行リスク"
-description: "2026/11/25時点の Java/Maven/Gradle サプライチェーン脅威分析：OSV/GitHub の悪性パッケージ2件（OAuth 窃取の scribejava-core 偽装、Sha1-Hulud 感染の org.mvnpm:posthog-node）、ビルド時コード実行面（プラグイン・APT・依存関係混乱）と点検手順。"
+description: "2026年11月25日時点の Java/Maven/Gradle サプライチェーン脅威分析：OSV/GitHub の悪性パッケージ2件（OAuth 窃取の scribejava-core 偽装、Sha1-Hulud 感染の org.mvnpm:posthog-node）、ビルド時コード実行面（プラグイン・APT・依存関係混乱）と点検手順。"
 image: "/featured/vulnerabilities/java-maven-supply-chain-2026-11/java-maven-supply-chain-og.png"
 category: "脆弱性分析"
 permalink: /ja/featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis/
 ---
 <div class="report-header">
   <h1>Java（Maven / Gradle）サプライチェーン - OAuth/GitHub トークン窃取マルウェア（MAL-2025-2552・MAL-2025-191470）とビルド時コード実行リスク</h1>
-  <p class="sub">公開日：<strong>2026/11/25</strong> · 更新：<strong>2026/11/26</strong> · 月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a> · 重大度：<span class="badge med">中（Supply Chain）</span>（出典：Safeguard.sh、GitHub Advisories、OSV、OpenSSF）。</p>
+  <p class="sub">公開日：<strong>2026年11月25日</strong> · 更新：<strong>2026年11月26日</strong> · 月次レポート：<a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月レポート</a> · 重大度：<span class="badge med">中（Supply Chain）</span>（出典：Safeguard.sh、GitHub Advisories、OSV、OpenSSF）。</p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>先にお読みください：</strong> <strong>2026/11/25（18:10 UTC）</strong>時点で、公開フィード（GitHub Advisory Database、OSV、OpenSSF）に登録されている悪性 Maven パッケージは<strong>2件のみ</strong>（いずれも2025年発生）です。しかし、<strong>件数が少ない＝安全ではありません</strong>。実際の脅威は Gradle/Maven プラグイン、アノテーションプロセッサ、依存関係混乱（Dependency Confusion）に潜みます。<code>osv-scanner scan source -r .</code> の実行、依存木・キャッシュ点検、チェックサム／署名検証を有効化してください。本ページには攻撃コードは含まれません。</p>
+  <p><strong>先にお読みください：</strong> <strong>2026年11月25日（18:10 UTC）</strong>時点で、公開フィード（GitHub Advisory Database、OSV、OpenSSF）に登録されている悪性 Maven パッケージは<strong>2件のみ</strong>（いずれも2025年発生）です。しかし、<strong>件数が少ない＝安全ではありません</strong>。実際の脅威は Gradle/Maven プラグイン、アノテーションプロセッサ、依存関係混乱（Dependency Confusion）に潜みます。<code>osv-scanner scan source -r .</code> の実行、依存木・キャッシュ点検、チェックサム／署名検証を有効化してください。本ページには攻撃コードは含まれません。</p>
 </blockquote>
 
 <div class="kpi-grid">
   <div class="kpi-card">
     <div class="kpi-num" style="color: var(--med);">2</div>
-    <div class="kpi-label">公開悪性 Maven パッケージ（2026/11/25 時点）</div>
+    <div class="kpi-label">公開悪性 Maven パッケージ（2026年11月25日 時点）</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num">2025</div>
@@ -48,7 +48,7 @@ permalink: /ja/featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis
 <section class="an-sec">
 <h2 id="tldr">TL;DR（かんたん解説）</h2>
 <ul>
-  <li><strong>何か？</strong> Safeguard.sh（2026/11/25）による、Java（Maven Central / Gradle）エコシステム向けの公開マルウェアフィード調査と実践的なビルド点検ガイドです。</li>
+  <li><strong>何か？</strong> Safeguard.sh（2026年11月25日）による、Java（Maven Central / Gradle）エコシステム向けの公開マルウェアフィード調査と実践的なビルド点検ガイドです。</li>
   <li><strong>何が危険か？</strong> 公開リスト上の悪性 Maven パッケージは2件ですが、従来の CVE スキャナは <code>MAL-</code> ID を持つ<strong>悪性パッケージを見逃します</strong>。また Gradle プラグインは <code>./gradlew help</code> を実行しただけで設定フェーズにコードが動きます。</li>
   <li><strong>影響を受けるか？</strong> Maven / Gradle を使う Java / Spring Boot プロジェクトは、タイポスクワット（<code>io.github.leetcrunch:scribejava-core</code>）や <code>mvnpm</code> 経由の Sha1-Hulud ワーム感染版（<code>org.mvnpm:posthog-node</code> 4.18.1）が紛れ込んでいないか、また内部リポジトリ設定を確認する必要があります。</li>
   <li><strong>PM・リーダーがすべきこと：</strong> Java 開発チームにセクション3の点検コマンドを全リポジトリと CI ランナーで実行させ、依存ロック（<code>gradle.lockfile</code>）と単一リポジトリマネージャ経由への統一を指示してください。</li>
@@ -78,7 +78,7 @@ permalink: /ja/featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis
 <h2 id="scope">2. 公開悪性 Maven パッケージ2件とリスク一覧</h2>
 <figure class="fig">
 <svg viewBox="0 0 740 202" role="img" aria-label="2件の悪性 Maven パッケージと関連リスク"><text x="0" y="14" font-size="11" font-weight="700" class="mut">対象 / 攻撃面</text><text x="275" y="14" font-size="11" font-weight="700" class="mut">識別子 / 版</text><text x="500" y="14" font-size="11" font-weight="700" class="mut">主な挙動・リスク</text><rect class="box" x="0" y="24" width="740" height="36" rx="6"/><rect x="0" y="24" width="6" height="36" rx="3" fill="var(--crit)"/><text x="16" y="47" font-size="12" font-weight="700" fill="currentColor">io.github.leetcrunch:scribejava-core</text><text x="275" y="47" font-size="11.5" class="mut">MAL-2025-2552 (v8.3.5)</text><text x="500" y="47" font-size="11.5" font-weight="700" fill="var(--crit)">毎月15日に OAuth 認証情報を窃取</text><rect class="box" x="0" y="68" width="740" height="36" rx="6"/><rect x="0" y="68" width="6" height="36" rx="3" fill="var(--crit)"/><text x="16" y="91" font-size="12" font-weight="700" fill="currentColor">org.mvnpm:posthog-node</text><text x="275" y="91" font-size="11.5" class="mut">MAL-2025-191470 (4.18.1)</text><text x="500" y="91" font-size="11.5" font-weight="700" fill="var(--crit)">Sha1-Hulud：鍵窃取＋GH Action 永続化</text><rect class="box" x="0" y="112" width="740" height="36" rx="6"/><rect x="0" y="112" width="6" height="36" rx="3" fill="var(--high)"/><text x="16" y="135" font-size="12" font-weight="700" fill="currentColor">Gradle / Maven プラグイン</text><text x="275" y="135" font-size="11.5" class="mut">build.gradle / pom.xml</text><text x="500" y="135" font-size="11.5" font-weight="700" fill="var(--high)">設定フェーズで実行・更新版は審査薄</text><rect class="box" x="0" y="156" width="740" height="36" rx="6"/><rect x="0" y="156" width="6" height="36" rx="3" fill="var(--med)"/><text x="16" y="179" font-size="12" font-weight="700" fill="currentColor">内部 groupId と解決順序</text><text x="275" y="179" font-size="11.5" class="mut">internal.* / 未登録領域</text><text x="500" y="179" font-size="11.5" font-weight="700" fill="var(--med)">公開側からの依存関係混乱リスク</text></svg>
-<figcaption>2026/11/25 18:10 UTC 時点の GitHub Advisories・OSV 集計（2件の MAL- はいずれも 2025年3月・11月登録）。</figcaption>
+<figcaption>2026年11月25日 18:10 UTC 時点の GitHub Advisories・OSV 集計（2件の MAL- はいずれも 2025年3月・11月登録）。</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -225,7 +225,7 @@ dependencyResolutionManagement {
 <section class="an-sec">
 <h2 id="confidence">5. 情報の信頼性と注意点</h2>
 <ul>
-  <li><strong>一次情報との照合：</strong> Safeguard.sh（2026/11/25 18:10 UTC の API 集計）の記述を、OSV（<code>MAL-2025-2552</code>：2025/03/19 初出、<code>MAL-2025-191470</code>：2025/11/26 初出）および GitHub Advisory Database（2026/07/13 取込）と照合しました。</li>
+  <li><strong>一次情報との照合：</strong> Safeguard.sh（2026年11月25日 18:10 UTC の API 集計）の記述を、OSV（<code>MAL-2025-2552</code>：2025年3月19日 初出、<code>MAL-2025-191470</code>：2025年11月26日 初出）および GitHub Advisory Database（2026年7月13日 取込）と照合しました。</li>
   <li><strong>範囲の制約：</strong> 調査時点で2026年新規の公開 Maven マルウェア記録はありませんが、非公開リポジトリや未報告のプラグイン侵害はフィードに現れないため、上記の予防策と組み合わせた運用が必要です。</li>
 </ul>
 </section>
