@@ -4,6 +4,29 @@
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
 # disclosed: 2026-12-10
+- id: m365-softseal-adv260002
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/m365-softseal-adv260002/analysis/"
+  icon: "✉️"
+  accent: true
+  badge: {sev: crit, text: "OOB FIXED · ADV260002 · SOFTSEAL"}
+  nav: {vi: "Microsoft 365 SoftSeal (ADV260002)", ja: "Microsoft 365 SoftSeal（ADV260002）"}
+  title: {vi: "Microsoft 365 SoftSeal (ADV260002) - Lỗ hổng Exchange Online cho phép spoof hơn 100 thương hiệu vượt SPF, DMARC & ARC", ja: "Microsoft 365 SoftSeal（ADV260002）- Exchange Online の欠陥により 100 超のブランドになりすまし SPF・DMARC・ARC を回避"}
+  date: {vi: "Công bố MSRC 2026-12-10 · Guardio SoftSeal 2026-12-14 · Đã vá OOB 06-12", ja: "MSRC 2026-12-10 公開 · Guardio 2026-12-14 詳報 · 12/6 OOB 修正済"}
+  link: {vi: "Xem phân tích & hướng dẫn phòng thủ →", ja: "分析・防御ガイドを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Trạng thái", ja: "状況"}
+      text: {vi: "<strong>Đã bị khai thác diện rộng</strong> từ tháng 10/2026 (<strong>101 thương hiệu</strong>: GitHub, Cisco, Accenture, Hilton, UBS..., ước tính <strong>10M+ người nhận</strong>). Lợi dụng On-Premises Inbound Connector + Enhanced Filtering để Microsoft ký ARC hợp lệ cho email spoof vượt <strong>SPF, DMARC, ARC</strong>.", ja: "2026年10月より<strong>大規模悪用</strong>（GitHub・Cisco・Accenture・Hilton・UBS 等 <strong>101 ブランド</strong>、推定 <strong>1,000万人超</strong>到達）。On-Premises Inbound Connector と Enhanced Filtering の連鎖悪用で Microsoft 正規 ARC 署名付きのまま <strong>SPF・DMARC・ARC</strong> を通過。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Mọi domain có <code>include:spf.protection.outlook.com</code> trong SPF (~1/6 top 10.000 domain) trước ngày 06-12-2026; <strong>không xâm nhập</strong> tenant/hộp thư khách hàng.", ja: "12/6 以前に SPF へ <code>include:spf.protection.outlook.com</code> を含む domain（上位1万の約 1/6）。顧客 tenant・メールボックスへの<strong>侵入なし</strong>。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Microsoft đã triển khai bản vá OOB trong <strong>Defender for Office 365</strong> ngày <strong>06-12</strong> (không cần thao tác vá, không tắt Enhanced Filtering); ký <strong>DKIM</strong>, siết <strong>DMARC</strong> <code>quarantine/reject</code> và rà RUA report.", ja: "Microsoft が <strong>12/6</strong> に <strong>Defender for Office 365</strong> へ OOB 封じ込め展開済み（顧客パッチ不要・Enhanced Filtering 維持）。<strong>DKIM</strong> 署名・<strong>DMARC</strong> <code>quarantine/reject</code> 強化と RUA 点検を実施。"}
+
+# disclosed: 2026-12-10
 - id: iis-cve-2026-105519
   category: vulnerability
   month: "2026-12"

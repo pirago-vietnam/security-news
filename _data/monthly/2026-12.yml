@@ -2,8 +2,8 @@ title:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 description:
-  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 2026-12-12) theo nhóm công nghệ trọng tâm: Vite RCE (CVE-2026-140097, CISA KEV), Microsoft IIS OOB &amp; NemesIIS (CVE-2026-105519, CVE-2026-142748, CISA KEV), pnpm RCE (CVE-2026-145650, CVSS 10.0), undici 14 CVE, Node.js (17 CVE 09-12), Chrome 159 (273 bản vá) &amp; lộ trình ngừng tin cậy CA P-256, Laravel (9 CVE) &amp; Carbon, mustache Ruby RCE (CVE-2026-130001), Spring Tools &amp; Apache 2.4.72, AWS (2026-204..211-AWS), GCP (GCP-2026-092..095 Kubernetes), GitLab (19.6.3 &amp; AI Context), Linux (CVE-2026-52910 KEV &amp; 143532), Cisco/Fortinet/Exchange 0-day &amp; HashiCorp CI, cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu (Suntory, Montbell, WADAX byGMO, Gakken, PAL CLOSET, NHN Techorus/Cygames, PLAID KARTE, Australia Post, Changi Airport, Nestlé, Woolworths).'
-  ja: '2026年12月 セキュリティレポート（2026年12月12日時点）：Vite RCE（CVE-2026-140097、CISA KEV）、Microsoft IIS OOB・NemesIIS（CVE-2026-105519/142748、CISA KEV）、pnpm RCE（10.0）、undici 14件、Node.js（12/9 17件）、Chrome 159（273件修正）＆ P-256 CA信頼停止、Laravel（9件）＆ Carbon、Ruby mustache RCE、Spring Tools・Apache 2.4.72、AWS（2026-204〜211-AWS）、GCP（GCP-2026-092〜095 Kubernetes）、GitLab（19.6.3 ＆ AI Context）、Linux（CVE-2026-52910 KEV ＆ 143532）、Cisco/Fortinet/Exchange ゼロデイ＆ HashiCorp CI、および国内・海外インシデント（サントリー、モンベル、WADAX byGMO、学研、PAL CLOSET、NHNテコラス/Cygames、KARTE、Australia Post、チャンギ空港、Nestlé、Woolworths）を網羅。'
+  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 2026-12-15) theo nhóm công nghệ trọng tâm: Microsoft 365 SoftSeal (ADV260002, spoof 101 thương hiệu), Vite RCE (CVE-2026-140097, CISA KEV), Microsoft IIS OOB &amp; NemesIIS (CVE-2026-105519, CVE-2026-142748, CISA KEV), pnpm RCE (CVE-2026-145650, CVSS 10.0), undici 14 CVE, Node.js (17 CVE 09-12), Chrome 159 (273 bản vá) &amp; lộ trình ngừng tin cậy CA P-256, Laravel (9 CVE) &amp; Carbon, mustache Ruby RCE (CVE-2026-130001), Spring Tools &amp; Apache 2.4.72, AWS (2026-204..211-AWS), GCP (GCP-2026-092..095 Kubernetes), GitLab (19.6.3 &amp; AI Context), Linux (CVE-2026-52910 KEV &amp; 143532), Cisco/Fortinet/Exchange 0-day &amp; HashiCorp CI, cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu (Suntory, Montbell, WADAX byGMO, Gakken, PAL CLOSET, NHN Techorus/Cygames, PLAID KARTE, Australia Post, Changi Airport, Nestlé, Woolworths).'
+  ja: '2026年12月 セキュリティレポート（2026年12月15日時点）：Microsoft 365 SoftSeal（ADV260002、101ブランド詐称）、Vite RCE（CVE-2026-140097、CISA KEV）、Microsoft IIS OOB・NemesIIS（CVE-2026-105519/142748、CISA KEV）、pnpm RCE（10.0）、undici 14件、Node.js（12/9 17件）、Chrome 159（273件修正）＆ P-256 CA信頼停止、Laravel（9件）＆ Carbon、Ruby mustache RCE、Spring Tools・Apache 2.4.72、AWS（2026-204〜211-AWS）、GCP（GCP-2026-092〜095 Kubernetes）、GitLab（19.6.3 ＆ AI Context）、Linux（CVE-2026-52910 KEV ＆ 143532）、Cisco/Fortinet/Exchange ゼロデイ＆ HashiCorp CI、および国内・海外インシデント（サントリー、モンベル、WADAX byGMO、学研、PAL CLOSET、NHNテコラス/Cygames、KARTE、Australia Post、チャンギ空港、Nestlé、Woolworths）を網羅。'
 nav:
   vi: Tháng 12/2026
   ja: 2026年12月
@@ -14,22 +14,22 @@ h1:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 sub:
-  vi: 'Số liệu tính đến <strong>2026-12-12</strong> - Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30-11 đến 12-12-2026.'
-  ja: '<strong>2026年12月12日</strong>時点の情報です - 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月12日の国内・海外インシデントを統合。'
+  vi: 'Số liệu tính đến <strong>2026-12-15</strong> - Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30-11 đến 15-12-2026.'
+  ja: '<strong>2026年12月15日</strong>時点の情報です - 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月15日の国内・海外インシデントを統合。'
 placeholder:
-  vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET, NHN)...'
-  ja: '🔍 CVE、フレームワーク、インシデントで検索（例: Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET, NHN）...'
+  vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: SoftSeal, Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET, NHN)...'
+  ja: '🔍 CVE、フレームワーク、インシデントで検索（例: SoftSeal, Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET, NHN）...'
 scope:
   vi: '<strong>Phạm vi rà soát:</strong> Hạ tầng (AWS, GCP) · Ngôn ngữ &amp; Runtime (NodeJS, PHP, Java, Ruby, JavaScript) · Frameworks (Next.js, Nuxt, Quasar, Laravel, Spring Boot) · Trình duyệt &amp; Package (Chrome/V8, npm, Composer, Maven).'
   ja: '<strong>調査範囲:</strong> インフラ（AWS, GCP） · 言語・ランタイム（NodeJS, PHP, Java, Ruby, JavaScript） · フレームワーク（Next.js, Nuxt, Quasar, Laravel, Spring Boot） · ブラウザ・パッケージ（Chrome/V8, npm, Composer, Maven）。'
 
 tldr:
   title:
-    vi: 'TL;DR - Đánh giá chung tháng 12/2026 (cập nhật 12-12)'
-    ja: 'TL;DR - 2026年12月 総括評価（12/12更新）'
+    vi: 'TL;DR - Đánh giá chung tháng 12/2026 (cập nhật 15-12)'
+    ja: 'TL;DR - 2026年12月 総括評価（12/15更新）'
   summary:
-    vi: 'Nửa đầu tháng 12/2026 (30-11..12-12) ở mức <strong>rủi ro rất cao</strong>: bùng phát lỗ hổng zero-day bị khai thác thực tế (Vite, IIS, Exchange OWA, Linux BPF, Cisco, Fortinet), đợt vá lớn trên Chrome 159, Node.js, Apache, GitLab, Kubernetes/GCP và làn sóng sự cố chuỗi cung ứng - rò rỉ dữ liệu tại Nhật Bản &amp; Toàn cầu. Các team kỹ thuật &amp; PM cần ưu tiên 4 nhóm hành động:'
-    ja: '2026年12月前半（11/30-12/12）は<strong>極めて高いリスク水準</strong>です。実悪用中のゼロデイ（Vite・IIS・Exchange OWA・Linux BPF・Cisco・Fortinet）、Chrome 159・Node.js・Apache・GitLab・K8s/GCP の大規模修正、さらに国内外のサプライチェーン・情報漏えい事案が集中しました。以下4領域を優先対応してください：'
+    vi: 'Nửa đầu tháng 12/2026 (30-11..15-12) ở mức <strong>rủi ro rất cao</strong>: bùng phát lỗ hổng zero-day &amp; spoofing bị khai thác thực tế (M365 SoftSeal, Vite, IIS, Exchange OWA, Linux BPF, Cisco, Fortinet), đợt vá lớn trên Chrome 159, Node.js, Apache, GitLab, Kubernetes/GCP và làn sóng sự cố chuỗi cung ứng - rò rỉ dữ liệu tại Nhật Bản &amp; Toàn cầu. Các team kỹ thuật &amp; PM cần ưu tiên 4 nhóm hành động:'
+    ja: '2026年12月前半（11/30-12/15）は<strong>極めて高いリスク水準</strong>です。実悪用中のゼロデイ・なりすまし（M365 SoftSeal・Vite・IIS・Exchange OWA・Linux BPF・Cisco・Fortinet）、Chrome 159・Node.js・Apache・GitLab・K8s/GCP の大規模修正、さらに国内外のサプライチェーン・情報漏えい事案が集中しました。以下4領域を優先対応してください：'
   points:
   - vi: '<strong>Trình duyệt &amp; Package:</strong> Cập nhật khẩn <strong>Vite</strong> (<code>CVE-2026-140097</code> KEV), <strong>Chrome 159</strong>, <strong>pnpm</strong> (CVSS 10.0), <strong>undici</strong> (14 CVE), <strong>mysql2</strong>, <strong>cross-spawn</strong> và <strong>Ruby mustache</strong> (9.8).'
     ja: '<strong>ブラウザ・パッケージ：</strong> <strong>Vite</strong>（<code>CVE-2026-140097</code> KEV）、<strong>Chrome 159</strong>、<strong>pnpm</strong>（10.0）、<strong>undici</strong>（14件）、<strong>mysql2</strong>、<strong>cross-spawn</strong>、<strong>Ruby mustache</strong>（9.8）を即時更新。'
@@ -45,8 +45,8 @@ card:
     vi: Báo cáo tháng 12/2026
     ja: 2026年12月レポート
   date:
-    vi: Cập nhật đến 2026-12-12 · Định kỳ hàng tháng
-    ja: 2026年12月12日 時点 · 月次定期レポート
+    vi: Cập nhật đến 2026-12-15 · Định kỳ hàng tháng
+    ja: 2026年12月15日 時点 · 月次定期レポート
   items:
   - sev: crit
     label: Vite (CVE-2026-140097 KEV)
@@ -69,10 +69,10 @@ card:
       vi: '<strong>Ruby mustache</strong> (<code>CVE-2026-130001</code>, CVSS <strong>9.8</strong>, 07-12) RCE qua template → <code>1.1.3+</code> (<a href="@home@featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/">phân tích</a>). <strong>Laravel</strong> 9 CVE (02-12) → <code>12.74.0+ / 13.44.1+</code> kèm <code>nesbot/carbon 3.15.2+</code> (<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">tổng hợp</a>).'
       ja: '<strong>Ruby mustache</strong>（<code>CVE-2026-130001</code>、CVSS <strong>9.8</strong>、12/7）テンプレート経由 RCE → <code>1.1.3+</code>（<a href="@home@featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/">分析</a>）。<strong>Laravel</strong> 9件（12/2）→ <code>12.74.0+ / 13.44.1+</code> および <code>nesbot/carbon 3.15.2+</code>（<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">まとめ</a>）。'
   - sev: high
-    label: AWS, GCP &amp; Infra/CI (05–11/12)
+    label: AWS, GCP &amp; Infra/CI (05-14/12)
     text:
-      vi: '<strong>Microsoft IIS</strong> (<a href="@home@featured/vulnerabilities/iis-cve-2026-105519/analysis/">OOB 10-12</a> &amp; <a href="@home@featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/">NemesIIS <code>CVE-2026-142748</code></a> 08-12, CISA KEV). <a href="@home@featured/vulnerabilities/k8s-gcp-cve-2026-124275-126533/analysis/"><strong>GCP</strong></a> (<code>GCP-2026-092..095</code> K8s/Istio) &amp; <strong>AWS</strong> (<code>2026-204..211-AWS</code>). <a href="@home@featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/"><strong>GitLab</strong></a> (19.6.3 &amp; AI Context), <a href="@home@featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisory/"><strong>Apache</strong></a> (<code>2.4.72</code>), <strong>Linux</strong> (<a href="@home@featured/vulnerabilities/linux-bpf-cve-2026-52910/analysis/"><code>CVE-2026-52910</code></a> KEV &amp; <code>143532</code>), <strong>Cisco SEG / Fortinet / Exchange OWA</strong> (KEV), <strong>TeamViewer</strong> (10.0) &amp; <strong>HashiCorp</strong> (<a href="@home@featured/incidents/hashicorp-hcsec-2026-64/incident_report/">HCSEC-2026-64</a>, HCP Terraform vẫn ngưng 09–11/12).'
-      ja: '<strong>Microsoft IIS</strong>（<a href="@home@featured/vulnerabilities/iis-cve-2026-105519/analysis/">12/10 OOB</a> ＆ <a href="@home@featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/">NemesIIS <code>CVE-2026-142748</code></a> 12/8、CISA KEV）。<a href="@home@featured/vulnerabilities/k8s-gcp-cve-2026-124275-126533/analysis/"><strong>GCP</strong></a>（<code>GCP-2026-092〜095</code> K8s/Istio）＆ <strong>AWS</strong>（<code>2026-204〜211-AWS</code>）。<a href="@home@featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/"><strong>GitLab</strong></a>（19.6.3 ＆ AI Context）、<a href="@home@featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisory/"><strong>Apache</strong></a>（<code>2.4.72</code>）、<strong>Linux</strong>（<a href="@home@featured/vulnerabilities/linux-bpf-cve-2026-52910/analysis/"><code>CVE-2026-52910</code></a> KEV ＆ <code>143532</code>）、<strong>Cisco SEG / Fortinet / Exchange OWA</strong>（KEV）、<strong>TeamViewer</strong>（10.0）、<strong>HashiCorp</strong>（<a href="@home@featured/incidents/hashicorp-hcsec-2026-64/incident_report/">HCSEC-2026-64</a>、12/9〜11 停止継続）。'
+      vi: '<strong>M365 SoftSeal</strong> (<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/"><code>ADV260002</code></a>, spoof 101 thương hiệu vượt SPF/DMARC/ARC, OOB 06-12) &amp; <strong>Microsoft IIS</strong> (<a href="@home@featured/vulnerabilities/iis-cve-2026-105519/analysis/">OOB 10-12</a> &amp; <a href="@home@featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/">NemesIIS <code>CVE-2026-142748</code></a>, KEV). <a href="@home@featured/vulnerabilities/k8s-gcp-cve-2026-124275-126533/analysis/"><strong>GCP</strong></a> (<code>GCP-2026-092..095</code>) &amp; <strong>AWS</strong> (<code>2026-204..211-AWS</code>). <a href="@home@featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/"><strong>GitLab</strong></a> (19.6.3), <a href="@home@featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisory/"><strong>Apache</strong></a> (<code>2.4.72</code>), <strong>Linux</strong> (<a href="@home@featured/vulnerabilities/linux-bpf-cve-2026-52910/analysis/"><code>52910</code></a> KEV), <strong>Cisco/Fortinet/Exchange OWA</strong>, <strong>TeamViewer</strong> &amp; <strong>HashiCorp</strong> (<a href="@home@featured/incidents/hashicorp-hcsec-2026-64/incident_report/">HCSEC-2026-64</a>).'
+      ja: '<strong>M365 SoftSeal</strong>（<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/"><code>ADV260002</code></a>、101ブランド詐称・12/6 OOB修正）＆ <strong>Microsoft IIS</strong>（<a href="@home@featured/vulnerabilities/iis-cve-2026-105519/analysis/">12/10 OOB</a>・<a href="@home@featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/">NemesIIS</a>、KEV）。<a href="@home@featured/vulnerabilities/k8s-gcp-cve-2026-124275-126533/analysis/"><strong>GCP</strong></a>（<code>092〜095</code>）＆ <strong>AWS</strong>（<code>204〜211-AWS</code>）。<a href="@home@featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/"><strong>GitLab</strong></a>（19.6.3）、<a href="@home@featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisory/"><strong>Apache</strong></a>（<code>2.4.72</code>）、<strong>Linux</strong>（<code>52910</code> KEV）、<strong>Cisco/Fortinet/Exchange OWA</strong>、<strong>TeamViewer</strong>、<strong>HashiCorp</strong>（<a href="@home@featured/incidents/hashicorp-hcsec-2026-64/incident_report/">HCSEC-2026-64</a>）。'
   - sev: high
     label: Node.js (09-12) &amp; Next.js (15-12)
     text:
@@ -139,6 +139,13 @@ sections:
     due:
       vi: Trước 15-12-2026
       ja: 2026-12-15 まで
+  - task:
+      vi: 'Rà DMARC RUA report, bật <strong>DKIM</strong> &amp; siết <strong>DMARC</strong> (<code>quarantine/reject</code>) sau chiến dịch <strong>M365 SoftSeal</strong> (<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/"><code>ADV260002</code></a>, giữ nguyên Enhanced Filtering hợp pháp).'
+      ja: '<strong>M365 SoftSeal</strong>（<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/"><code>ADV260002</code></a>）を受け DMARC RUA 点検・<strong>DKIM</strong> 署名有効化・<strong>DMARC</strong> 厳格化（正規 Enhanced Filtering は維持）を実施。'
+    sev: high
+    due:
+      vi: Trước 18-12-2026
+      ja: 2026-12-18 まで
   - task:
       vi: 'Cấm dữ liệu thật ở staging (bài học <strong>Rakuten Sec</strong>), chuyển khỏi <strong>PHP 8.2</strong> (EOL 31-12) &amp; nộp SLA credit <strong>M365 (EX1550543)</strong>.'
       ja: '検証環境での本番データ禁止を徹底し、<strong>PHP 8.2</strong>（12/31 EOL）移行と <strong>M365（EX1550543）SLA</strong> 申請を実施。'
@@ -375,6 +382,17 @@ sections:
     fix:
       vi: 'Nâng lên <code>13.7.4+</code>, RES <code>2026.09+</code>, Q/LSP <code>0.0.130+</code>, Kiro <code>0.9.0+</code>, MCP <code>0.1.10+</code>.'
       ja: '<code>13.7.4+</code>・RES <code>2026.09+</code>・Q/LSP <code>0.0.130+</code>・Kiro <code>0.9.0+</code> へ更新。'
+  - name: 'Microsoft 365 / Exchange Online (SoftSeal, ADV260002)'
+    sev: crit
+    summary:
+      vi: '<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/"><strong>SoftSeal</strong></a> (<code>ADV260002</code>, MSRC 10-12 / Guardio 14-12): lợi dụng On-Premises Inbound Connector + Enhanced Filtering để Microsoft ký ARC cho email spoof <strong>101 thương hiệu</strong> vượt SPF/DMARC/ARC (~10M+ người nhận).'
+      ja: '<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/"><strong>SoftSeal</strong></a>（<code>ADV260002</code>、12/10 MSRC・12/14 Guardio）：On-Premises Inbound Connector と Enhanced Filtering 悪用で <strong>101 ブランド</strong>を詐称し SPF/DMARC/ARC を通過（推定 1,000万人超）。'
+    impact:
+      vi: 'Domain có <code>include:spf.protection.outlook.com</code> (~1/6 top 10K) trước 06-12; không xâm nhập tenant.'
+      ja: '12/6 以前に SPF へ <code>spf.protection.outlook.com</code> を含む domain（約1/6）。tenant 侵入なし。'
+    fix:
+      vi: 'Microsoft đã vá OOB <strong>06-12</strong> (không tắt Enhanced Filtering); bật <strong>DKIM</strong>, siết <strong>DMARC</strong> &amp; rà RUA.'
+      ja: '<strong>12/6</strong> OOB 修正済（Enhanced Filtering 維持）。<strong>DKIM</strong> 署名・<strong>DMARC</strong> 強化と RUA 点検を実施。'
   - name: 'Microsoft IIS, Exchange &amp; CISA KEV mới'
     sev: crit
     summary:

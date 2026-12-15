@@ -1,0 +1,314 @@
+---
+layout: default
+title: "Microsoft 365 SoftSeal (ADV260002) - Lỗ hổng Exchange Online cho phép spoof hơn 100 thương hiệu vượt SPF, DMARC & ARC"
+description: "Phân tích kỹ thuật lỗ hổng SoftSeal (Microsoft ADV260002, công bố MSRC 2026-12-10, Guardio Labs 2026-12-14) trên Exchange Online Enhanced Filtering cho phép spoof email hơn 100 thương hiệu vượt SPF/DMARC/ARC, cách kiểm tra domain và biện pháp phòng thủ."
+image: "/featured/vulnerabilities/m365-softseal-adv260002/m365-softseal-adv260002-og.png"
+category: "Phân tích lỗ hổng"
+---
+<div class="report-header">
+  <h1>Microsoft 365 SoftSeal (ADV260002) - Lỗ hổng Exchange Online cho phép spoof hơn 100 thương hiệu vượt SPF, DMARC &amp; ARC</h1>
+  <p class="sub">Công bố: <strong>2026-12-10</strong> (Microsoft MSRC <code>ADV260002</code>) · Báo cáo chi tiết Guardio Labs: <strong>2026-12-14</strong> · Cập nhật đến <strong>2026-12-15</strong>. Lỗi chuỗi tin cậy giữa On-Premises Inbound Connector, Enhanced Filtering và ARC trong Exchange Online Protection. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span> (đã bị khai thác diện rộng trước bản vá 06-12).</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>Đọc trước:</strong> Microsoft đã triển khai bản vá khẩn cấp ngoài chu kỳ (<strong>Out-of-Band</strong>) trên toàn cầu trong <strong>Microsoft Defender for Office 365</strong> vào ngày <strong>06-12-2026</strong> và vô hiệu hóa các tenant tấn công (<code>ADV260002</code>). Khách hàng <strong>không cần thao tác để nhận bản vá phía dịch vụ</strong> và <strong>không cần tắt</strong> tính năng Enhanced Filtering for Connectors nếu đang dùng hợp pháp với gateway bên thứ ba. Tuy nhiên, mọi tổ chức nên kiểm tra DMARC aggregate report, ký <strong>DKIM</strong> đầy đủ, siết <strong>DMARC</strong> sang <code>quarantine</code>/<code>reject</code> và săn dấu hiệu header bất thường trong log email giai đoạn tháng 10 - 12/2026. Trang này không chứa mã khai thác.</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">ADV260002</div>
+    <div class="kpi-label">MSRC Security Advisory · SoftSeal · Exchange Online</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">101 thương hiệu</div>
+    <div class="kpi-label">~10M+ người nhận · 1/6 top 10K domain bị phơi nhiễm</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">Đã vá OOB 06-12</div>
+    <div class="kpi-label">Defender for Office 365 · Không cần thao tác vá</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">SPF + DMARC + ARC</div>
+    <div class="kpi-label">Vượt xác thực khi SPF có protection.outlook.com</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#summary">Tóm tắt kỹ thuật</a>
+  <a href="#scope">Phạm vi ảnh hưởng</a>
+  <a href="#check">Kiểm tra nhanh</a>
+  <a href="#remediation">Khắc phục &amp; Phòng thủ</a>
+  <a href="#confidence">Độ tin cậy thông tin</a>
+  <a href="#sources">Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR (dễ hiểu)</h2>
+<ul>
+  <li><strong>SoftSeal là gì?</strong> Là tên chiến dịch và kỹ thuật tấn công do Guardio Labs phát hiện (Microsoft định danh <code>ADV260002</code>), lợi dụng cách <strong>Microsoft 365 / Exchange Online</strong> xử lý inbound connector và Enhanced Filtering để gửi email giả mạo (spoof) từ địa chỉ thật của các thương hiệu lớn mà vẫn vượt qua toàn bộ kiểm tra <strong>SPF, DMARC và ARC</strong>.</li>
+  <li><strong>Nguy hiểm thế nào?</strong> Kẻ tấn công không cần xâm nhập hệ thống của nạn nhân; chỉ cần một tenant Microsoft 365 miễn phí để khiến máy chủ Microsoft tự ký chứng thực (ARC seal) cho email giả và chuyển tiếp qua hạ tầng gửi mail dùng chung. Hơn <strong>101 thương hiệu</strong> (GitHub, Cisco, Accenture, Hilton, American Airlines, UBS...) đã bị giả mạo từ tháng 10/2026, ước tính tiếp cận <strong>hơn 10 triệu người dùng</strong> ngay trong hộp thư chính (inbox) mà không có cảnh báo.</li>
+  <li><strong>Dự án / Doanh nghiệp có bị ảnh hưởng không?</strong> Có hai góc độ: (1) bất kỳ domain nào có <code>include:spf.protection.outlook.com</code> trong bản ghi SPF (~1/6 top 10.000 domain toàn cầu) đều có thể bị mạo danh trước ngày 06-12-2026 mà không xuất hiện trong log gửi mail của chính doanh nghiệp; (2) nhân sự, kỹ sư (vd: nhận email giả <code>noreply@github.com</code>) là mục tiêu trực tiếp của phishing độ tin cậy cực cao.</li>
+  <li><strong>PM / Quản lý cần làm gì?</strong> Microsoft đã triển khai quy tắc chặn toàn cầu ngày <strong>06-12-2026</strong> và khẳng định <strong>không có dấu hiệu xâm nhập tenant hay hộp thư khách hàng</strong>. Đội vận hành cần rà soát bản ghi <strong>DKIM/DMARC</strong> (hướng tới <code>p=quarantine</code> hoặc <code>p=reject</code>), kiểm tra DMARC aggregate report để phát hiện mạo danh trong giai đoạn 10 - 12/2026 và nhắc nhân sự cảnh giác với email yêu cầu đăng nhập gấp.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt kỹ thuật</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 182" role="img" aria-label="Chuỗi tấn công 4 bước SoftSeal trên Exchange Online">
+  <defs>
+    <marker id="ms1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="14" width="167" height="84" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="83.5" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">1. Tenant &amp; Connector</text>
+  <text x="83.5" y="56" text-anchor="middle" font-size="10" class="mut">Tenant M365 miễn phí</text>
+  <text x="83.5" y="71" text-anchor="middle" font-size="10" class="mut">nối VPS qua OnPremises</text>
+  <text x="83.5" y="86" text-anchor="middle" font-size="9.5" class="mut">TLS → HybridOnPrem</text>
+  <line x1="167" y1="56" x2="189" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms1)"/>
+
+  <rect class="box" x="191" y="14" width="167" height="84" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="274.5" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">2. Giả mạo Header IP</text>
+  <text x="274.5" y="56" text-anchor="middle" font-size="10" class="mut">Chèn IP thuộc SPF hãng</text>
+  <text x="274.5" y="71" text-anchor="middle" font-size="10" class="mut">vào Received: header;</text>
+  <text x="274.5" y="86" text-anchor="middle" font-size="9.5" class="mut">EFSkipLastIP → spf=pass</text>
+  <line x1="358" y1="56" x2="380" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms1)"/>
+
+  <rect class="box" x="382" y="14" width="167" height="84" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="465.5" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">3. Microsoft ký ARC</text>
+  <text x="465.5" y="56" text-anchor="middle" font-size="10" class="mut">Ký kết quả spf/dmarc</text>
+  <text x="465.5" y="71" text-anchor="middle" font-size="10" class="mut">giữ nguyên Return-Path</text>
+  <text x="465.5" y="86" text-anchor="middle" font-size="9.5" class="mut">ra outbound pool (1501)</text>
+  <line x1="549" y1="56" x2="571" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms1)"/>
+
+  <rect class="box" x="573" y="14" width="167" height="84" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="656.5" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--crit)">4. Vào Inbox nạn nhân</text>
+  <text x="656.5" y="56" text-anchor="middle" font-size="10" class="mut">Gmail/MTA thấy IP M365</text>
+  <text x="656.5" y="71" text-anchor="middle" font-size="10" class="mut">khớp SPF + ARC hợp lệ</text>
+  <text x="656.5" y="86" text-anchor="middle" font-size="9.5" class="mut">→ dmarc=pass, không cảnh báo</text>
+
+  <rect x="0" y="116" width="740" height="50" rx="8" fill="none" stroke="var(--low)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="138" font-size="11.5" font-weight="700" fill="var(--low)">Bản vá OOB Microsoft (06-12-2026):</text>
+  <text x="16" y="155" font-size="10.5" class="mut">Quy tắc chặn toàn cầu trong Defender for Office 365 khiến các email khớp mẫu này trượt xác thực tại hệ thống nhận, chấm dứt chiến dịch.</text>
+</svg>
+<figcaption>Chuỗi khai thác 4 bước của SoftSeal (ADV260002): mỗi lớp Exchange Online tin tưởng lớp trước mà không xác minh quyền sở hữu domain.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Gắn nhãn nội bộ (<code>HybridOnPrem</code>) không kiểm tra chủ sở hữu domain:</strong> Kẻ tấn công tạo một tenant Microsoft 365 miễn phí và kết nối VPS riêng thông qua On-Premises Inbound Connector xác thực bằng chứng chỉ TLS. Exchange Online gắn nhãn <code>FromEntityHeader: HybridOnPrem</code> và đối xử lưu lượng như nội bộ, cho phép giữ nguyên domain bị mạo danh trong <code>MAIL FROM</code> (envelope sender) mà không viết lại bằng Sender Rewriting Scheme (SRS).</li>
+  <li><strong>Đánh lừa Enhanced Filtering for Connectors:</strong> Tính năng Enhanced Filtering (<code>EFSkipLastIP</code>) vốn dành cho tổ chức đặt gateway chống spam bên thứ ba trước Microsoft 365, khiến Exchange bỏ qua IP kết nối thực (<code>CIP:</code>) và kiểm tra SPF trên một IP trước đó trong header <code>Received:</code>. Kẻ tấn công chèn một IP uy tín sạch nằm trong bản ghi SPF của thương hiệu mục tiêu, khiến Exchange đánh dấu <code>spf=pass</code> và <code>dmarc=pass</code> (ghi vào trường <code>H:</code> trong <code>X-Forefront-Antispam-Report</code>).</li>
+  <li><strong>Ký ARC hợp lệ và xóa dấu vết trung gian:</strong> Exchange Online ký mật mã kết quả giả mạo này bằng chữ ký <strong>ARC</strong> của <code>mx.microsoft.com</code> rồi chuyển tiếp qua cụm outbound dùng chung của Microsoft (gắn thẻ <code>SFP:1501</code>). Đồng thời, kẻ tấn công dùng mail flow rule để xóa các header <code>Received:</code> trung gian. Khi email đến Gmail hoặc máy chủ nhận khác, IP gửi thuộc <code>spf.protection.outlook.com</code> - vốn được chính thương hiệu mục tiêu ủy quyền trong SPF - nên toàn bộ <strong>SPF, DMARC và ARC đều đạt</strong>.</li>
+  <li><strong>Không xâm nhập tenant khách hàng:</strong> Cả Microsoft và Guardio Labs xác nhận kỹ thuật này hoàn toàn xuất phát từ tenant do kẻ tấn công kiểm soát; không có sự xâm nhập vào tenant, hộp thư hay dữ liệu của các thương hiệu bị mạo danh. Do đó, các email giả này <strong>không xuất hiện</strong> trong log gửi mail Microsoft 365 của thương hiệu bị giả mạo.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">2. Phạm vi ảnh hưởng &amp; Trạng thái bản vá</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 198" role="img" aria-label="Phạm vi phơi nhiễm và trạng thái bản vá SoftSeal ADV260002">
+  <rect class="box" x="0" y="10" width="740" height="52" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <rect x="12" y="23" width="116" height="26" rx="5" fill="var(--crit)"/>
+  <text x="70" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PHƠI NHIỄM CAO</text>
+  <text x="144" y="33" font-size="12" font-weight="700" fill="currentColor">Domain có include:spf.protection.outlook.com (trước 06-12-2026)</text>
+  <text x="144" y="50" font-size="10" class="mut">Ước tính ~1/6 top 10.000 domain toàn cầu; 101 thương hiệu lớn đã bị mạo danh (GitHub, Cisco, Hilton, UBS...).</text>
+
+  <rect class="box" x="0" y="72" width="740" height="52" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <rect x="12" y="85" width="116" height="26" rx="5" fill="var(--high)"/>
+  <text x="70" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">RỦI RO CÒN LẠI</text>
+  <text x="144" y="95" font-size="12" font-weight="700" fill="currentColor">Tổ chức chưa ký DKIM đầy đủ hoặc DMARC đang ở p=none</text>
+  <text x="144" y="112" font-size="10" class="mut">Khó chặn biến thể spoofing khác; cần rà DMARC aggregate report &amp; log email giai đoạn 10 - 12/2026.</text>
+
+  <rect class="box" x="0" y="134" width="740" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <rect x="12" y="147" width="116" height="26" rx="5" fill="var(--low)"/>
+  <text x="70" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">ĐÃ CHẶN OOB</text>
+  <text x="144" y="157" font-size="12" font-weight="700" fill="var(--low)">Microsoft Defender for Office 365 (từ 06-12-2026) &amp; Enhanced Filtering hợp pháp</text>
+  <text x="144" y="174" font-size="10" class="mut">Quy tắc chặn toàn cầu tự động phía dịch vụ (không cần thao tác); Microsoft đang thử bảo vệ dài hạn (monitoring).</text>
+</svg>
+<figcaption>Phân loại mức độ ảnh hưởng của SoftSeal (ADV260002) đối với domain gửi mail, hệ thống nhận mail và dịch vụ Exchange Online.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Đối tượng / Thành phần</th><th>Trạng thái ảnh hưởng</th><th>Hành động khuyến nghị</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Domain có <code>include:spf.protection.outlook.com</code> trong SPF</td><td>Có thể bị mạo danh trước <strong>06-12-2026</strong> (~1/6 top 10K domain)</td><td>Kiểm tra DMARC RUA report tháng 10 - 12/2026; ký DKIM và bật DMARC <code>quarantine</code>/<code>reject</code></td></tr>
+    <tr><td>Người dùng / Kỹ sư nhận email từ thương hiệu lớn (GitHub, ngân hàng...)</td><td>Mục tiêu của hơn <strong>50.000+</strong> email quan sát (ước tính 10M+ toàn cầu)</td><td>Săn header SoftSeal trong mail log; cảnh báo phishing dù email không hiện cảnh báo đỏ</td></tr>
+    <tr><td>Microsoft Defender for Office 365 / Exchange Online Protection</td><td><strong>Đã vá OOB ngày 06-12-2026</strong> (tự động toàn cầu)</td><td>Không cần thao tác từ khách hàng; theo dõi Message Center cho lớp bảo vệ dài hạn</td></tr>
+    <tr><td>Khách hàng dùng Enhanced Filtering với gateway bên thứ ba / Exchange on-prem</td><td>Không bị yêu cầu tắt tính năng</td><td><strong>Giữ nguyên cấu hình</strong> theo khuyến nghị chính thức của Microsoft <code>ADV260002</code></td></tr>
+    <tr><td>Tenant khách hàng, hộp thư và dữ liệu nội bộ M365</td><td><strong>Không bị xâm nhập</strong> (theo MSRC)</td><td>Không cần reset hàng loạt trừ khi phát hiện nhân sự đã nhập mật khẩu vào link phishing</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="check">3. Kiểm tra nhanh cấu hình domain &amp; log email</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 228" role="img" aria-label="Cây quyết định kiểm tra nhanh SoftSeal ADV260002">
+  <defs>
+    <marker id="ms3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="75" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">SPF domain có</text>
+  <text x="75" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">outlook.com?</text>
+  <text x="75" y="79" text-anchor="middle" font-size="9.5" class="mut">(spf.protection...)</text>
+
+  <line x1="150" y1="55" x2="188" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms3)"/>
+  <text x="169" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">Có</text>
+
+  <line x1="75" y1="86" x2="75" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms3)"/>
+  <text x="96" y="120" font-size="10" font-weight="700" fill="var(--high)">Không</text>
+
+  <rect class="box" x="0" y="148" width="150" height="58" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="75" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">Không bị spoof SPF</text>
+  <text x="75" y="190" text-anchor="middle" font-size="9.5" class="mut">Vẫn săn mail phishing đến</text>
+
+  <rect class="box" x="190" y="24" width="170" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="275" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Đã bật DKIM +</text>
+  <text x="275" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">DMARC reject?</text>
+  <text x="275" y="79" text-anchor="middle" font-size="9.5" class="mut">(hoặc p=quarantine)</text>
+
+  <line x1="360" y1="55" x2="398" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms3)"/>
+  <text x="379" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--low)">Có</text>
+
+  <line x1="275" y1="86" x2="275" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms3)"/>
+  <text x="296" y="120" font-size="10" font-weight="700" fill="var(--crit)">Chưa</text>
+
+  <rect class="box" x="190" y="148" width="170" height="58" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="275" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crit)">Siết DKIM &amp; DMARC</text>
+  <text x="275" y="190" text-anchor="middle" font-size="9.5" class="mut">Ký DKIM + lên quarantine/reject</text>
+
+  <rect class="box" x="400" y="24" width="150" height="62" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="475" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Đã rà DMARC RUA</text>
+  <text x="475" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">&amp; header log?</text>
+
+  <line x1="550" y1="55" x2="588" y2="55" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms3)"/>
+  <text x="569" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crit)">Chưa</text>
+
+  <line x1="475" y1="86" x2="475" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms3)"/>
+  <text x="496" y="120" font-size="10" font-weight="700" fill="var(--low)">Rồi</text>
+
+  <rect class="box" x="400" y="148" width="150" height="58" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="475" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--low)">Cấu hình tốt</text>
+  <text x="475" y="190" text-anchor="middle" font-size="9.5" class="mut">Duy trì giám sát RUA</text>
+
+  <rect class="box" x="590" y="24" width="150" height="62" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="665" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crit)">Rà soát ngay</text>
+  <text x="665" y="64" text-anchor="middle" font-size="9.5" class="mut">Tìm HybridOnPrem +</text>
+  <text x="665" y="79" text-anchor="middle" font-size="9.5" class="mut">SFP:1501 &amp; Org lệch</text>
+</svg>
+<figcaption>Cây quyết định đánh giá mức độ phơi nhiễm SoftSeal cho domain doanh nghiệp và hộp thư nội bộ.</figcaption>
+</figure>
+
+<p>Chạy các lệnh kiểm tra bản ghi DNS công khai (SPF, DMARC, DKIM) cho domain của tổ chức và rà soát trạng thái DKIM trong Exchange Online PowerShell:</p>
+<pre><code class="language-bash"># 1. Kiểm tra bản ghi SPF xem có ủy quyền spf.protection.outlook.com không
+dig +short TXT example.com | rg -i "v=spf1"
+
+# 2. Kiểm tra chính sách DMARC (p=none / quarantine / reject) và địa chỉ nhận báo cáo RUA
+dig +short TXT _dmarc.example.com
+
+# 3. Kiểm tra bản ghi CNAME DKIM mặc định của Microsoft 365 (selector1 / selector2)
+dig +short CNAME selector1._domainkey.example.com
+dig +short CNAME selector2._domainkey.example.com</code></pre>
+
+<pre><code class="language-powershell"># Kiểm tra trạng thái ký DKIM cho mọi domain trong Exchange Online (yêu cầu ExchangeOnlineManagement)
+Connect-ExchangeOnline
+Get-DkimSigningConfig | Select-Object Domain, Enabled, Status, Selector1CNAME, Selector2CNAME
+
+# Rà soát danh sách Inbound Connector hiện có trong tenant (chỉ để kiểm kê hợp pháp)
+Get-InboundConnector | Select-Object Name, ConnectorType, Enabled, EFSkipLastIP, TlsSenderCertificateName</code></pre>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">4. Khắc phục triệt để &amp; Biện pháp phòng thủ</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 212" role="img" aria-label="Quy trình phòng thủ 4 bước ứng phó SoftSeal ADV260002">
+  <defs>
+    <marker id="ms4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="24" cy="38" r="11" fill="var(--high)"/><text x="24" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+  <text x="42" y="42" font-size="11.5" font-weight="700" fill="currentColor">Rà DMARC RUA</text>
+  <text x="14" y="64" font-size="10" class="mut">Kiểm tra nguồn gửi lạ</text>
+  <text x="14" y="80" font-size="10" class="mut">giai đoạn 10 - 12/2026</text>
+  <line x1="167" y1="54" x2="189" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms4)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="215" cy="38" r="11" fill="var(--high)"/><text x="215" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+  <text x="233" y="42" font-size="11.5" font-weight="700" fill="currentColor">Bật DKIM toàn bộ</text>
+  <text x="205" y="64" font-size="10" class="mut">Ký DKIM mọi domain,</text>
+  <text x="205" y="80" font-size="10" class="mut">subdomain &amp; bên thứ 3</text>
+  <line x1="358" y1="54" x2="380" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms4)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="406" cy="38" r="11" fill="var(--high)"/><text x="406" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+  <text x="424" y="42" font-size="11.5" font-weight="700" fill="currentColor">Siết DMARC</text>
+  <text x="396" y="64" font-size="10" class="mut">Chuyển p=quarantine</text>
+  <text x="396" y="80" font-size="10" class="mut">rồi p=reject khi ổn định</text>
+  <line x1="549" y1="54" x2="571" y2="54" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#ms4)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="76" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <circle cx="597" cy="38" r="11" fill="var(--low)"/><text x="597" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+  <text x="615" y="42" font-size="11.5" font-weight="700" fill="var(--low)">Săn log &amp; Cảnh báo</text>
+  <text x="587" y="64" font-size="10" class="mut">Tìm H!=CIP, SFP:1501,</text>
+  <text x="587" y="80" font-size="10" class="mut">X-OriginatorOrg lệch</text>
+
+  <rect x="0" y="114" width="740" height="80" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="138" font-size="11.5" font-weight="700" fill="var(--high)">Lưu ý vận hành &amp; Phòng thủ chiều sâu (khuyến nghị bổ sung PiraGo):</text>
+  <text x="16" y="158" font-size="10.5" fill="currentColor">• KHÔNG tắt Enhanced Filtering for Connectors nếu đang dùng hợp pháp với SEG/gateway bên thứ ba (theo MSRC ADV260002).</text>
+  <text x="16" y="176" font-size="10.5" class="mut">• Bật phishing-resistant MFA (FIDO2/Passkey) cho GitHub, cloud, M365 để giảm thiệt hại nếu nhân sự lỡ bấm link email giả mạo.</text>
+</svg>
+<figcaption>Quy trình 4 bước củng cố xác thực email và săn dấu hiệu SoftSeal kết hợp lưu ý vận hành từ MSRC.</figcaption>
+</figure>
+
+<blockquote class="callout">
+  <p><strong>Phân biệt hướng dẫn chính thức của Microsoft và khuyến nghị bổ sung của PiraGo:</strong> Phần bản vá dịch vụ, giữ nguyên Enhanced Filtering, ký <strong>DKIM</strong>, siết <strong>DMARC</strong> và rà <strong>DMARC aggregate report</strong> là khuyến nghị chính thức trong <code>ADV260002</code>. Các bước săn dấu hiệu header (<code>H:</code>, <code>CIP:</code>, <code>SFP:1501</code>, <code>HybridOnPrem</code>, <code>X-OriginatorOrg</code>) và siết MFA/FIDO2 là khuyến nghị phòng thủ chiều sâu (defense-in-depth) bổ sung dựa trên báo cáo kỹ thuật của Guardio Labs.</p>
+</blockquote>
+
+<ol>
+  <li><strong>Rà soát DMARC aggregate report (RUA) để phát hiện mạo danh:</strong> Vì lưu lượng SoftSeal đi ra từ tenant của kẻ tấn công và <strong>không hiển thị trong log gửi mail Microsoft 365 của doanh nghiệp</strong>, báo cáo tổng hợp DMARC (RUA) từ các hệ thống nhận (Gmail, Yahoo, đối tác) là nguồn chính để kiểm tra xem domain của bạn có bị mạo danh qua cụm IP Microsoft trong giai đoạn tháng 10 - 12/2026 hay không.</li>
+  <li><strong>Bật ký DKIM cho mọi domain và subdomain gửi mail:</strong> Cấu hình DKIM trên Exchange Online, máy chủ mail on-premises và mọi dịch vụ gửi mail bên thứ ba (SendGrid, SES, marketing/ticketing). Sau khi tạo bản ghi CNAME <code>selector1._domainkey</code> và <code>selector2._domainkey</code> trên DNS, kích hoạt bằng Exchange Online PowerShell:
+<pre><code class="language-powershell"># Tạo cấu hình DKIM (nếu chưa có) và bật ký cho domain
+New-DkimSigningConfig -DomainName example.com -Enabled $false
+# Sau khi đã trỏ 2 bản ghi CNAME selector1 &amp; selector2 và DNS đã cập nhật:
+Set-DkimSigningConfig -Identity example.com -Enabled $true
+# Xác minh lại trạng thái
+Get-DkimSigningConfig -Identity example.com | Select-Object Domain, Enabled, Status</code></pre>
+  </li>
+  <li><strong>Triển khai và nâng mức DMARC lên <code>quarantine</code> hoặc <code>reject</code>:</strong> Xuất bản bản ghi <code>_dmarc.&lt;domain&gt;</code> với <code>rua=mailto:...</code> để thu thập báo cáo. Khi mọi nguồn gửi hợp pháp đã đạt SPF/DKIM, nâng dần từ <code>p=none</code> sang <code>p=quarantine</code> rồi <code>p=reject</code>:
+<pre><code class="language-text"># Ví dụ bản ghi TXT cho _dmarc.example.com sau khi đã xác minh đủ nguồn gửi hợp pháp
+v=DMARC1; p=quarantine; sp=quarantine; adkim=r; aspf=r; pct=100; rua=mailto:dmarc-reports@example.com</code></pre>
+    Xác minh lại qua <code>dig +short TXT _dmarc.example.com</code> và theo dõi tỷ lệ pass/fail 7 - 14 ngày trước khi chuyển hẳn sang <code>p=reject</code>.
+  </li>
+  <li><strong>Săn dấu hiệu header SoftSeal trong log email đến &amp; củng cố bảo vệ người dùng:</strong> Rà soát mail gateway, SIEM hoặc email nghi ngờ nhận trong giai đoạn tháng 10 - 12/2026 (đặc biệt email mạo danh GitHub, Cisco, ngân hàng, đặt phòng/hàng không) dựa trên bộ chỉ dấu phát hiện của Guardio Labs:
+    <ul>
+      <li><strong>Bộ 5 chỉ dấu header kết hợp:</strong> Trong <code>X-Forefront-Antispam-Report</code> có IP tại trường <code>H:</code> <strong>khác</strong> IP kết nối thực <code>CIP:</code>; xuất hiện mã <code>SFP:1501</code>; có <code>FromEntityHeader: HybridOnPrem</code>; <code>Return-Path</code> trùng domain với <code>From:</code>; nhưng <code>X-OriginatorOrg</code> là một tenant <code>*.onmicrosoft.com</code> <strong>không liên quan</strong> đến thương hiệu trong <code>From:</code>.</li>
+      <li><strong>Không tắt Enhanced Filtering hợp pháp:</strong> Microsoft xác nhận tổ chức đang dùng Enhanced Filtering for Connectors với gateway bảo mật bên thứ ba, dịch vụ lưu trữ hoặc Exchange on-premises <strong>không cần tắt</strong> tính năng này; theo dõi Microsoft 365 Message Center để cập nhật khi Microsoft triển khai lớp bảo vệ dài hạn (hiện đang ở monitoring mode).</li>
+      <li><strong>Phòng thủ phía tài khoản:</strong> Bắt buộc phishing-resistant MFA (Passkey / FIDO2 hardware key) cho GitHub, AWS/GCP, Microsoft 365 và hệ thống tài chính; nhắc kỹ sư kiểm tra trực tiếp trên trang web thay vì đăng nhập qua link trong email thông báo merge conflict hay bảo mật tài khoản.</li>
+    </ul>
+  </li>
+</ol>
+</section>
+
+<section class="an-sec">
+<h2 id="confidence">5. Độ tin cậy thông tin &amp; Mốc thời gian</h2>
+<ul>
+  <li><strong>Xác nhận song song từ Microsoft (MSRC) và Guardio Labs:</strong> Microsoft đã công bố Security Advisory chính thức <code>ADV260002</code> ngày <strong>10-12-2026</strong>, xác nhận kỹ thuật khai thác Enhanced Filtering for Connectors trên Exchange Online, xác nhận có hành vi lợi dụng trong thực tế và ghi nhận công lao báo cáo cho Shaked Biner và Yuval Barkan (Guardio).</li>
+  <li><strong>Mốc thời gian xác minh:</strong> Chiến dịch bắt đầu từ <strong>tháng 10/2026</strong>; Guardio báo cáo cho MSRC ngày <strong>09-11-2026</strong> (case <code>179287</code>); Microsoft xác nhận ngày <strong>05-12-2026</strong> và đẩy bản vá OOB ngày <strong>06-12-2026</strong> (chiến dịch dừng hẳn cùng ngày); MSRC phát hành <code>ADV260002</code> ngày <strong>10-12-2026</strong>; Guardio công bố báo cáo kỹ thuật SoftSeal ngày <strong>14-12-2026</strong>.</li>
+  <li><strong>Về giới hạn tạo Inbound Connector:</strong> Tài liệu FAQ của Microsoft nêu việc tạo On-Premises Inbound Connector cần xét duyệt qua Microsoft Support, tuy nhiên Phó chủ tịch nghiên cứu Guardio (Yuval Barkan) cho biết nhóm đã tái hiện thành công trên tenant dùng thử miễn phí mà không gặp rào cản này. Bản vá OOB ngày 06-12 là lớp chặn chính thức tại thời điểm hiện tại.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260002" target="_blank" rel="noopener noreferrer">Microsoft MSRC Security Advisory - ADV260002: Microsoft guidance on email spoofing through Exchange Online inbound connector configurations (2026-12-10)</a></li>
+  <li><a href="https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands" target="_blank" rel="noopener noreferrer">Guardio Labs - "SoftSeal": Microsoft 365 flaw let phishers forge brands (2026-12-14)</a></li>
+  <li><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" target="_blank" rel="noopener noreferrer">The Hacker News - Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication (2026-12-14)</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure" target="_blank" rel="noopener noreferrer">Microsoft Learn - Configure DKIM for Microsoft 365</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" target="_blank" rel="noopener noreferrer">Microsoft Learn - Configure DMARC for Microsoft 365</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-connectors-to-configure-mail-flow/inbound-connector-faq" target="_blank" rel="noopener noreferrer">Microsoft Learn - Inbound Connector FAQ</a></li>
+</ul>
+</section>
