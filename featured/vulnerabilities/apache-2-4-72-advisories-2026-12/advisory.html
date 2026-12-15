@@ -7,7 +7,7 @@ category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
   <h1>Apache HTTP Server 2.4.72 (14 CVE) - Vá lỗi RCE <code>mod_http2</code>, UAF <code>mod_ssl</code> &amp; Vượt xác thực mTLS</h1>
-  <p class="sub">Công bố: <strong>09/12/2026</strong> · Cập nhật đến <strong>11/12/2026</strong> (theo Apache HTTP Server Project &amp; oss-security). Bản phát hành khắc phục 14 lỗ hổng trên <code>mod_http2</code>, <code>mod_ssl</code>, Event MPM và các module xác thực. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span> (CVSS tối đa <strong>9.8</strong>).</p>
+  <p class="sub">Công bố: <strong>09/12/2026</strong> · Cập nhật đến <strong>15/12/2026</strong> (theo Apache HTTP Server Project, CVE.org &amp; striga.ai / H2Oodwink). Bản phát hành khắc phục 14 lỗ hổng trên <code>mod_http2</code>, <code>mod_ssl</code>, Event MPM và các module xác thực. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span> (CVSS tối đa <strong>9.8</strong>).</p>
 </div>
 
 <blockquote class="callout">
@@ -89,11 +89,11 @@ category: "Phân tích lỗ hổng"
 <figure class="fig">
 <svg viewBox="0 0 740 162" role="img" aria-label="So sánh CVE-2026-137827 và CVE-2026-130807">
   <rect class="box" x="0" y="12" width="358" height="132" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
-  <text x="16" y="38" font-size="13" font-weight="700" fill="var(--crit)">CVE-2026-137827 (Apache: Critical)</text>
-  <text x="16" y="60" font-size="11.5" fill="currentColor">Module: mod_http2 (CWE-362 Race Condition)</text>
+  <text x="16" y="38" font-size="13" font-weight="700" fill="var(--crit)">CVE-2026-137827 - H2Oodwink (Critical)</text>
+  <text x="16" y="60" font-size="11.5" fill="currentColor">Module: mod_http2 (CWE-820 Missing Sync / Race)</text>
   <text x="16" y="80" font-size="11.5" class="mut">Điều kiện: Bật HTTP/2 + tra cứu reverse DNS</text>
-  <text x="16" y="100" font-size="11.5" class="mut">(Require host / HostnameLookups On|Double)</text>
-  <text x="16" y="122" font-size="11.5" font-weight="700" fill="var(--crit)">CVSS 9.8 · Hỏng heap, crash worker / RCE</text>
+  <text x="16" y="100" font-size="11.5" class="mut">(Require host / Allow from / UseCanonicalName DNS)</text>
+  <text x="16" y="122" font-size="11.5" font-weight="700" fill="var(--crit)">CVSS 9.8 · Hỏng heap, crash / RCE (có PoC)</text>
 
   <rect class="box" x="382" y="12" width="358" height="132" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
   <text x="398" y="38" font-size="13" font-weight="700" fill="var(--high)">CVE-2026-130807 (Apache: Important)</text>
@@ -106,7 +106,7 @@ category: "Phân tích lỗ hổng"
 </figure>
 
 <ul>
-  <li><strong>Điểm nóng Critical (<code>CVE-2026-137827</code>):</strong> Thiếu đồng bộ hóa (<code>CWE-362</code>) trong <code>mod_http2</code> (<code>2.4.17 - 2.4.71</code>) khi xử lý request HTTP/2 đồng thời có kích hoạt reverse DNS client IP, gây hỏng bộ nhớ heap, sập tiến trình con hoặc tiềm ẩn RCE.</li>
+  <li><strong>Điểm nóng Critical (<code>CVE-2026-137827</code> - <em>H2Oodwink</em>):</strong> Thiếu đồng bộ hóa (<code>CWE-820</code>) trong <code>mod_http2</code> (<code>2.4.17 - 2.4.71</code> và mọi bản phát hành <code>mod_http2</code> độc lập trên GitHub): các worker thread xử lý stream HTTP/2 dùng chung memory pool chưa khóa của kết nối chính khi thực hiện reverse DNS qua các directive như <code>Require host</code>, <code>Allow/Deny from</code> (gồm cả <code>.htaccess</code>), <code>HostnameLookups On|Double</code> (kết hợp <code>%{REMOTE_HOST}</code>/CGI/SSI/FastCGI) hoặc <code>UseCanonicalName DNS</code>. Kẻ tấn công có thể cung cấp bản ghi PTR dài/tùy biến để gây hỏng heap, làm sập child process hoặc đạt RCE (nhà nghiên cứu <code>striga.ai</code> đã chứng minh RCE vượt cả ASLR trên cấu hình multi-process mặc định của <code>httpd:2.4.71</code>).</li>
   <li><strong>Nhóm Important (4 CVE):</strong> Gồm <code>CVE-2026-130807</code> (UAF trong <code>mod_ssl</code> khi ngắt kết nối HTTP/2, CVSS 9.8), <code>CVE-2026-121991</code> (UAF ở <code>ssl_callback_SSLVerify</code> khi cấu hình <code>SSLVerifyClient</code> theo thư mục, vượt xác thực mTLS), <code>CVE-2026-138782</code> (NULL pointer dereference ở <code>:method</code> vượt <code>LimitRequestLine</code>) và <code>CVE-2026-141404</code> (assertion abort trong setup stream HTTP/2 sau frame <code>GOAWAY</code>).</li>
   <li><strong>Nhóm Moderate &amp; Low (9 CVE):</strong> Bao gồm vượt xác thực mTLS trên HTTP/2 TLS 1.2 (<code>CVE-2026-106165</code>), race condition trong <code>mod_authn_socache</code> (<code>CVE-2026-128881</code>), UAF trong Event MPM và <code>mmap()</code> của <code>mod_http2</code>, cùng 5 lỗi mức Thấp (<code>htcacheclean</code> LPE cục bộ, <code>mod_authnz_ldap</code>, <code>SSLVerifyDepth</code> bypass và <code>mod_http2</code> allocator/nghttp2).</li>
 </ul>
@@ -383,7 +383,7 @@ httpd -v 2&gt;/dev/null || apache2 -v</code></pre>
 <pre><code class="language-apache"># Đặt trong httpd.conf / apache2.conf hoặc VirtualHost
 Protocols http/1.1</code></pre>
       </li>
-      <li><strong>Chặn riêng <code>CVE-2026-137827</code> nếu bắt buộc giữ HTTP/2:</strong> Đặt <code>HostnameLookups Off</code> và thay các rule <code>Require host ...</code> bằng <code>Require ip ...</code> để tránh Apache thực hiện reverse DNS trong luồng xử lý HTTP/2.</li>
+      <li><strong>Chặn riêng <code>CVE-2026-137827</code> nếu bắt buộc giữ HTTP/2:</strong> Đặt <code>HostnameLookups Off</code>, tắt <code>UseCanonicalName DNS</code> và thay toàn bộ rule <code>Require host ...</code> / <code>Allow from</code> / <code>Deny from</code> theo tên miền (kể cả trong <code>.htaccess</code>) bằng IP allowlist (<code>Require ip ...</code>). Lưu ý WAF hoặc reverse proxy phía trước chỉ giảm thiểu được nếu nó terminate HTTP/2 và giao tiếp với Apache hoàn toàn qua HTTP/1.1.</li>
       <li><strong>Giảm thiểu rủi ro <code>mod_ssl</code>, <code>htcacheclean</code> &amp; <code>mod_authn_socache</code>:</strong> Tránh dùng <code>SSLVerifyClient</code> ở cấp <code>&lt;Directory&gt;</code>/<code>&lt;Location&gt;</code> (di chuyển lên <code>&lt;VirtualHost&gt;</code>), không chạy <code>htcacheclean</code> bằng quyền <code>root</code> trên thư mục có người dùng không tin cậy ghi được, và theo dõi <code>error_log</code> tìm thông báo <code>AH00052: child pid ... exit signal Segmentation fault</code>.</li>
     </ul>
   </li>
@@ -395,7 +395,7 @@ Protocols http/1.1</code></pre>
 <ul>
   <li><strong>Nguồn công bố chính thức:</strong> Cả 14 CVE đều được công bố đồng bộ trong thông báo phát hành Apache HTTP Server <code>2.4.72</code> ngày 09/12/2026 trên kênh chính thức của ASF và danh sách thư <code>oss-security</code>.</li>
   <li><strong>Chênh lệch đánh giá CVSS vs. mức Apache:</strong> Apache xếp <code>CVE-2026-137827</code> là <em>Critical</em> (CVSS 9.8) và <code>CVE-2026-130807</code> là <em>Important</em>, nhưng một số cơ sở dữ liệu NVD/vendor chấm cả <code>CVE-2026-130807</code> ở mức <strong>CVSS 9.8 Critical</strong> do có thể kích hoạt UAF từ xa không cần xác thực và không phụ thuộc vào cấu hình reverse DNS.</li>
-  <li><strong>Trạng thái khai thác thực tế:</strong> Tính đến 11/12/2026, chưa ghi nhận báo cáo chính thức về việc khai thác hàng loạt ngoài thực tế hay việc đưa vào danh mục CISA KEV; tuy nhiên do mô tả kỹ thuật của các lỗi <code>mod_http2</code> và <code>mod_ssl</code> đã công khai, cần vá sớm trước khi PoC xuất hiện rộng rãi.</li>
+  <li><strong>Trạng thái khai thác &amp; PoC (cập nhật 15/12/2026):</strong> Tính đến giữa tháng 12/2026, chưa ghi nhận báo cáo khai thác hàng loạt ngoài thực tế hay việc đưa vào danh mục CISA KEV. Tuy nhiên, tác giả phát hiện (<code>striga.ai</code>) đã công bố bài phân tích kỹ thuật chi tiết <em>H2Oodwink</em> và <strong>PoC gây crash công khai</strong> trên GitHub cho image Docker <code>httpd:2.4.71</code> (giữ lại phần mã RCE không công bố). Do đó rủi ro bị vũ khí hóa đối với các máy chủ HTTP/2 mở Internet là rất cao và cần vá ngay.</li>
 </ul>
 </section>
 
@@ -403,6 +403,8 @@ Protocols http/1.1</code></pre>
 <h2 id="sources">6. Nguồn tham khảo</h2>
 <ul>
   <li><a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">Apache HTTP Server Project - 2.4 Vulnerabilities Registry</a></li>
+  <li><a href="https://github.com/apache/httpd/commit/2bdd1d8a4be2c35a35a0d4267e545e21c10e4571" target="_blank" rel="noopener noreferrer">Apache httpd GitHub Commit 2bdd1d8 - Fix for CVE-2026-137827 (PR #1188)</a></li>
+  <li><a href="https://h2oodwink.com/" target="_blank" rel="noopener noreferrer">striga.ai - H2Oodwink (CVE-2026-137827) Technical Write-up &amp; Disclosure</a></li>
   <li><a href="https://seclists.org/oss-sec/2026/q4/146" target="_blank" rel="noopener noreferrer">oss-security - Apache HTTP Server 2.4.72 Security Release Advisory (09/12/2026)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-137827" target="_blank" rel="noopener noreferrer">CVE Record - CVE-2026-137827 (mod_http2 reverse DNS race condition)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-130807" target="_blank" rel="noopener noreferrer">CVE Record - CVE-2026-130807 (mod_ssl HTTP/2 shutdown UAF)</a></li>

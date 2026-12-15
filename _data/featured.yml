@@ -128,15 +128,15 @@
   badge: {sev: crit, text: "CRITICAL · 9.8 · 14 CVE"}
   nav: {vi: "Apache HTTP Server 2.4.72", ja: "Apache HTTP Server 2.4.72"}
   title: {vi: "Apache HTTP Server 2.4.72 - Bản vá 14 CVE gồm mod_http2 RCE/Heap Corruption (CVSS 9.8) & mod_ssl UAF", ja: "Apache HTTP Server 2.4.72 - mod_http2 RCE/ヒープ破壊（CVSS 9.8）および mod_ssl UAF 等 14件修正"}
-  date: {vi: "Công bố 09/12/2026 · Apache httpd 2.4.72 · 14 CVE", ja: "2026年12月9日公開 · Apache httpd 2.4.72 · 14件の CVE"}
+  date: {vi: "Công bố 09/12/2026 · Cập nhật 15/12/2026 · Apache httpd 2.4.72 · 14 CVE", ja: "2026年12月9日公開 · 2026年12月15日更新 · Apache httpd 2.4.72 · 14件の CVE"}
   link: {vi: "Xem tổng hợp 14 CVE & cách vá →", ja: "14件の CVE 一覧と修正手順を見る →"}
   items:
     - sev: crit
       label: {vi: "Nổi bật", ja: "主要脆弱性"}
-      text: {vi: "<code>CVE-2026-137827</code> (Critical <strong>9.8</strong>): thiếu đồng bộ trong <code>mod_http2</code> khi bật reverse DNS gây hỏng heap/RCE; <code>CVE-2026-130807</code>: UAF trong <code>mod_ssl</code>.", ja: "<code>CVE-2026-137827</code>（Critical <strong>9.8</strong>）：<code>mod_http2</code> と逆引き DNS 併用時のヒープ破壊/RCE、および <code>mod_ssl</code> UAF（<code>130807</code>）。"}
+      text: {vi: "<code>CVE-2026-137827</code> (<strong>H2Oodwink</strong>, Critical <strong>9.8</strong>, <code>CWE-820</code>): thiếu đồng bộ trong <code>mod_http2</code> khi bật reverse DNS gây hỏng heap/RCE (đã có crash PoC công khai); <code>CVE-2026-130807</code>: UAF trong <code>mod_ssl</code>.", ja: "<code>CVE-2026-137827</code>（<strong>H2Oodwink</strong>・Critical <strong>9.8</strong>・<code>CWE-820</code>）：<code>mod_http2</code> と逆引き DNS 併用時のヒープ破壊/RCE（クラッシュ PoC 公開済み）、および <code>mod_ssl</code> UAF（<code>130807</code>）。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "対象"}
-      text: {vi: "Apache HTTP Server <code>2.4.17 - 2.4.71</code> (đặc biệt khi bật HTTP/2 <code>h2/h2c</code>, <code>HostnameLookups</code>/<code>Require host</code> hoặc <code>SSLVerifyClient</code> theo thư mục).", ja: "Apache HTTP Server <code>2.4.17 - 2.4.71</code>（HTTP/2・逆引き DNS・ディレクトリ単位のクライアント証明書検証併用時）。"}
+      text: {vi: "Apache HTTP Server <code>2.4.17 - 2.4.71</code> &amp; bản <code>mod_http2</code> độc lập (bật HTTP/2 <code>h2/h2c</code> + <code>Require host</code>, <code>Allow/Deny from</code>, <code>HostnameLookups</code>, <code>UseCanonicalName DNS</code> hoặc <code>SSLVerifyClient</code>).", ja: "Apache HTTP Server <code>2.4.17 - 2.4.71</code>・独立版 <code>mod_http2</code>（HTTP/2 <code>h2/h2c</code> ＋ <code>Require host</code>・<code>Allow/Deny from</code>・<code>HostnameLookups</code>・<code>UseCanonicalName DNS</code>・<code>SSLVerifyClient</code> 併用時）。"}
     - sev: low
       label: {vi: "Khắc phục", ja: "対策"}
       text: {vi: "Nâng cấp lên <strong><code>2.4.72</code></strong> (hoặc bản vá distro) và reload/restart dịch vụ; tạm tắt <code>h2</code> hoặc <code>HostnameLookups</code> nếu chưa vá kịp.", ja: "<strong><code>2.4.72</code></strong>（またはディストリ修正版）へ更新し再起動。暫定策として <code>h2</code> や <code>HostnameLookups</code> を無効化。"}

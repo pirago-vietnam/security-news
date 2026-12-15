@@ -9,7 +9,7 @@ permalink: /ja/featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisor
 ---
 <div class="report-header">
   <h1>Apache HTTP Server 2.4.72（14件の CVE）- <code>mod_http2</code> RCE、<code>mod_ssl</code> UAF および mTLS 回避の修正</h1>
-  <p class="sub">公開日：<strong>2026年12月9日</strong> · <strong>2026年12月11日</strong> 時点（Apache HTTP Server Project および oss-security に基づく）。<code>mod_http2</code>、<code>mod_ssl</code>、Event MPM、認証モジュール等における計 14 件の脆弱性を修正。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>（最大 CVSS <strong>9.8</strong>）。</p>
+  <p class="sub">公開日：<strong>2026年12月9日</strong> · <strong>2026年12月15日</strong> 時点（Apache HTTP Server Project・CVE.org・striga.ai / H2Oodwink に基づく）。<code>mod_http2</code>、<code>mod_ssl</code>、Event MPM、認証モジュール等における計 14 件の脆弱性を修正。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。重大度：<span class="badge crit">緊急（Critical）</span>（最大 CVSS <strong>9.8</strong>）。</p>
 </div>
 
 <blockquote class="callout">
@@ -91,11 +91,11 @@ permalink: /ja/featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisor
 <figure class="fig">
 <svg viewBox="0 0 740 162" role="img" aria-label="CVE-2026-137827 と CVE-2026-130807 の比較">
   <rect class="box" x="0" y="12" width="358" height="132" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
-  <text x="16" y="38" font-size="13" font-weight="700" fill="var(--crit)">CVE-2026-137827（Apache：Critical）</text>
-  <text x="16" y="60" font-size="11.5" fill="currentColor">対象：mod_http2（CWE-362 競合状態）</text>
+  <text x="16" y="38" font-size="13" font-weight="700" fill="var(--crit)">CVE-2026-137827 - H2Oodwink（Critical）</text>
+  <text x="16" y="60" font-size="11.5" fill="currentColor">対象：mod_http2（CWE-820 同期欠如・競合）</text>
   <text x="16" y="80" font-size="11.5" class="mut">条件：HTTP/2 有効 ＋ 逆引き DNS 構成</text>
-  <text x="16" y="100" font-size="11.5" class="mut">（Require host / HostnameLookups On|Double）</text>
-  <text x="16" y="122" font-size="11.5" font-weight="700" fill="var(--crit)">CVSS 9.8 · ヒープ破壊・DoS・RCE の可能性</text>
+  <text x="16" y="100" font-size="11.5" class="mut">（Require host / Allow from / UseCanonicalName）</text>
+  <text x="16" y="122" font-size="11.5" font-weight="700" fill="var(--crit)">CVSS 9.8 · ヒープ破壊・DoS・RCE（PoC 公開）</text>
 
   <rect class="box" x="382" y="12" width="358" height="132" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
   <text x="398" y="38" font-size="13" font-weight="700" fill="var(--high)">CVE-2026-130807（Apache：Important）</text>
@@ -108,7 +108,7 @@ permalink: /ja/featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisor
 </figure>
 
 <ul>
-  <li><strong>最重大 Critical（<code>CVE-2026-137827</code>）：</strong><code>mod_http2</code>（<code>2.4.17 - 2.4.71</code>）の同期欠如（<code>CWE-362</code>）により、HTTP/2 有効かつクライアント IP の逆引き DNS を伴う構成で並行リクエストを受けた際にヒープ破壊・クラッシュや RCE に至る恐れがあります。</li>
+  <li><strong>最重大 Critical（<code>CVE-2026-137827</code> - <em>H2Oodwink</em>）：</strong><code>mod_http2</code>（<code>2.4.17 - 2.4.71</code> および GitHub の全独立版）の同期欠如（<code>CWE-820</code>）により、HTTP/2 ストリーム処理の worker thread がプライマリ接続のロックなしメモリプールを共有した状態で逆引き DNS を実行すると競合が発生します。対象ディレクティブは <code>Require host</code>、<code>Allow/Deny from</code>（<code>.htaccess</code> 含む）、<code>HostnameLookups On|Double</code>（<code>%{REMOTE_HOST}</code>・CGI/SSI/FastCGI 併用）、および <code>UseCanonicalName DNS</code> です。細工された PTR レコード等によりヒープ破壊・クラッシュや RCE に至り、発見者（<code>striga.ai</code>）は ASLR 有効な <code>httpd:2.4.71</code> 既定構成での RCE を実証済みです。</li>
   <li><strong>Important（4件）：</strong>HTTP/2 切断時の <code>mod_ssl</code> UAF（<code>CVE-2026-130807</code>、CVSS 9.8）、ディレクトリ別 <code>SSLVerifyClient</code> 使用時の <code>ssl_callback_SSLVerify</code> UAF（<code>CVE-2026-121991</code>、未検証クライアント証明書の誤許可）、<code>:method</code> 疑似ヘッダ長超過による NULL ポインタ参照（<code>CVE-2026-138782</code>）、および <code>GOAWAY</code> 後のストリームアサーション（<code>CVE-2026-141404</code>）が含まれます。</li>
   <li><strong>Moderate・Low（9件）：</strong>HTTP/2 TLS 1.2 での mTLS バイパス（<code>CVE-2026-106165</code>）、<code>mod_authn_socache</code> の競合状態（<code>CVE-2026-128881</code>）、Event MPM や <code>mod_http2</code> <code>mmap()</code> の UAF に加え、<code>htcacheclean</code> のローカル権限昇格・LDAP 認可不備・<code>SSLVerifyDepth</code> 回避など 5 件の Low 脆弱性が修正されました。</li>
 </ul>
@@ -385,7 +385,7 @@ httpd -v 2&gt;/dev/null || apache2 -v</code></pre>
 <pre><code class="language-apache"># httpd.conf / apache2.conf または VirtualHost 内に記述
 Protocols http/1.1</code></pre>
       </li>
-      <li><strong>HTTP/2 を維持しつつ <code>CVE-2026-137827</code> のみ回避する場合：</strong><code>HostnameLookups Off</code> を設定し、<code>Require host ...</code> を <code>Require ip ...</code> へ変更して逆引き DNS を排除します。</li>
+      <li><strong>HTTP/2 を維持しつつ <code>CVE-2026-137827</code> のみ回避する場合：</strong><code>HostnameLookups Off</code> とし、<code>UseCanonicalName DNS</code> を無効化したうえで、<code>Require host</code> やホスト名指定の <code>Allow/Deny from</code>（<code>.htaccess</code> 内も含む）をすべて <code>Require ip ...</code> に置き換えます。なお、前段の WAF やリバースプロキシが HTTP/2 を終端しバックエンドの Apache へ HTTP/1.1 のみで中継している場合も回避可能です。</li>
       <li><strong><code>mod_ssl</code>・<code>htcacheclean</code>・監視の強化：</strong><code>SSLVerifyClient</code> は <code>&lt;Directory&gt;</code>/<code>&lt;Location&gt;</code> ではなく <code>&lt;VirtualHost&gt;</code> レベルに配置し、<code>htcacheclean</code> を一般ユーザー書き込み可能なキャッシュ配下で <code>root</code> 実行しないでください。併せて <code>error_log</code> の <code>AH00052: child pid ... exit signal Segmentation fault</code> を監視します。</li>
     </ul>
   </li>
@@ -397,7 +397,7 @@ Protocols http/1.1</code></pre>
 <ul>
   <li><strong>一次情報による裏付け：</strong>14 件すべての CVE は、2026年12月9日の Apache HTTP Server <code>2.4.72</code> リリース告知および <code>oss-security</code> メーリングリストで公式に開示されています。</li>
   <li><strong>重大度表記の差異：</strong>ASF の分類では <code>CVE-2026-137827</code> が <em>Critical</em>（CVSS 9.8）、<code>CVE-2026-130807</code> が <em>Important</em> ですが、NVD・一部セキュリティベンダーは <code>CVE-2026-130807</code> についても逆引き DNS 不要でリモートから UAF を誘発し得るため <strong>CVSS 9.8 Critical</strong> と評価しています。</li>
-  <li><strong>実環境での悪用状況：</strong>2026年12月11日時点で広範な実環境悪用や CISA KEV 登録の公式報告は確認されていません。ただし <code>mod_http2</code> と <code>mod_ssl</code> の詳細なトリガー条件が公開済みであるため、公開 PoC の流通前に計画的なパッチ適用を推奨します。</li>
+  <li><strong>実環境での悪用・PoC 状況（2026年12月15日時点）：</strong>2026年12月中旬時点で広範な実環境悪用や CISA KEV 登録の公式報告は確認されていません。一方で、発見者（<code>striga.ai</code>）が <em>H2Oodwink</em> の詳細な技術解説と <code>httpd:2.4.71</code> Docker 向けの<strong>クラッシュ PoC を GitHub 上に公開</strong>済みです（RCE コードは非公開）。攻撃手法の武器化リスクが高いため、公開サーバーは速やかに更新してください。</li>
 </ul>
 </section>
 
@@ -405,6 +405,8 @@ Protocols http/1.1</code></pre>
 <h2 id="sources">6. 参考情報</h2>
 <ul>
   <li><a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">Apache HTTP Server Project - 2.4 Vulnerabilities Registry</a></li>
+  <li><a href="https://github.com/apache/httpd/commit/2bdd1d8a4be2c35a35a0d4267e545e21c10e4571" target="_blank" rel="noopener noreferrer">Apache httpd GitHub Commit 2bdd1d8 - Fix for CVE-2026-137827 (PR #1188)</a></li>
+  <li><a href="https://h2oodwink.com/" target="_blank" rel="noopener noreferrer">striga.ai - H2Oodwink (CVE-2026-137827) Technical Write-up &amp; Disclosure</a></li>
   <li><a href="https://seclists.org/oss-sec/2026/q4/146" target="_blank" rel="noopener noreferrer">oss-security - Apache HTTP Server 2.4.72 Security Release Advisory (2026年12月9日)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-137827" target="_blank" rel="noopener noreferrer">CVE Record - CVE-2026-137827 (mod_http2 reverse DNS race condition)</a></li>
   <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-130807" target="_blank" rel="noopener noreferrer">CVE Record - CVE-2026-130807 (mod_ssl HTTP/2 shutdown UAF)</a></li>
