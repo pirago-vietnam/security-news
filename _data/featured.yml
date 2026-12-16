@@ -3,6 +3,29 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-12-15
+- id: oracle24shell-cve-2026-127507
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"
+  icon: "🗄️"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 9.8 · ORACLE24SHELL"}
+  nav: {vi: "Oracle24Shell (CVE-2026-127507)", ja: "Oracle24Shell（CVE-2026-127507）"}
+  title: {vi: "Oracle24Shell (CVE-2026-127507) - Lỗ hổng pre-auth RCE tồn tại 24 năm trong Oracle XML DB", ja: "Oracle24Shell（CVE-2026-127507）- Oracle XML DB に 24年間存在した認証前 RCE 脆弱性"}
+  date: {vi: "Công bố 15/12/2026 · Cập nhật 16/12/2026 · Oracle CPU / ZDI-26-1268", ja: "2026年12月15日公開 · 2026年12月16日時点 · Oracle CPU / ZDI-26-1268"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・対策ガイドを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<strong>Pre-auth RCE (CVSS 9.8)</strong> trong Oracle XML DB (<code>qmhParseAuth</code>): integer underflow cho phép chạy lệnh OS dưới quyền <code>oracle</code> qua HTTPS hoặc listener <strong>TCP 1521</strong>. Chưa ghi nhận khai thác thực tế.", ja: "Oracle XML DB（<code>qmhParseAuth</code>）の<strong>認証前 RCE（CVSS 9.8）</strong>。整数アンダーフローにより HTTPS または <strong>TCP 1521</strong> listener 経由で <code>oracle</code> 権限の OS コマンド実行が可能。実悪用は未確認。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Oracle Database <strong>19c</strong> (<code>19.3-19.32</code>), <strong>21c</strong> (<code>21.3-21.24</code>), <strong>23ai/23c</strong> (<code>23.4.0-23.26.3</code>); lỗi tồn tại từ bản 9.2.0.1 (2002).", ja: "Oracle Database <strong>19c</strong>（<code>19.3〜19.32</code>）・<strong>21c</strong>（<code>21.3〜21.24</code>）・<strong>23ai/23c</strong>（<code>23.4.0〜23.26.3</code>）。9.2.0.1（2002年）以来 24年間潜伏。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Áp dụng bản vá CPU tháng 12/2026: <strong>19.33+</strong> (19c), <strong>CPU465</strong> (21c), <strong>23.26.4+</strong> (23ai); tạm thời chặn <strong>TCP 1521</strong> ngoài vùng tin cậy &amp; tắt XML DB HTTP nếu không dùng.", ja: "2026年12月 CPU を適用：<strong>19.33+</strong>（19c）・<strong>CPU465</strong>（21c）・<strong>23.26.4+</strong>（23ai）。暫定策として信頼元以外の <strong>TCP 1521</strong> 制限と未使用 XML DB HTTP 無効化を実施。"}
+
 # disclosed: 2026-12-10
 - id: m365-softseal-adv260002
   category: vulnerability
@@ -266,18 +289,18 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Sự cố HashiCorp (HCSEC-2026-64)", ja: "HashiCorp インシデント"}
   title: {vi: "HashiCorp (HCSEC-2026-64) - Xâm nhập CI/CD trên 12 repo GitHub & tạm ngưng HCP Terraform", ja: "HashiCorp（HCSEC-2026-64）- GitHub 12リポジトリ CI/CD 侵害と HCP Terraform 停止"}
-  date: {vi: "Công bố 07/12/2026 (CI 05/12) · Cập nhật 14/12/2026 · Chuẩn bị khôi phục HCP Terraform", ja: "2026年12月7日公開（CI侵入12月5日）· 12月14日更新 · HCP Terraform 復旧準備中"}
+  date: {vi: "Công bố 07/12/2026 (CI 05/12) · Cập nhật 15/12/2026 (05:33 UTC) · HCP Terraform đã khôi phục", ja: "2026年12月7日公開（CI侵入12月5日）· 12月15日（05:33 UTC）更新 · HCP Terraform 完全復旧"}
   link: {vi: "Xem báo cáo sự cố & IoC →", ja: "インシデント詳細・IoC を見る →"}
   items:
-    - sev: crit
-      label: {vi: "Cập nhật (09-15/12)", ja: "更新（12月9日-15日）"}
-      text: {vi: "Tạm ngưng HCP Terraform &amp; HCP Waypoint từ 09/12 (<code>01M9DS6RZCX399J3JDHHHVJ65W</code>); 11/12 thông báo nhóm nhỏ khách hàng bị ảnh hưởng. Cập nhật <strong>14/12 (19:31 UTC)</strong>: chuẩn bị khôi phục (mục tiêu 01:00 UTC 15/12) kèm cơ chế khách hàng tự <strong>re-enable tenant</strong>; Status sáng 15/12 vẫn Full Outage.", ja: "12月9日より HCP Terraform・HCP Waypoint 停止（<code>01M9DS6RZCX399J3JDHHHVJ65W</code>）、12月11日に一部顧客へ通知済み。<strong>12月14日（19:31 UTC）</strong>更新で復旧準備中（12月15日 01:00 UTC 目標）とし顧客による <strong>tenant re-enable</strong> 制御を導入予定（12月15日 時点 Status は Full Outage）。"}
+    - sev: low
+      label: {vi: "Khôi phục (15/12)", ja: "復旧状況（12月15日）"}
+      text: {vi: "<strong>HCP Terraform &amp; HCP Waypoint đã khôi phục hoàn toàn</strong> lúc <strong>05:33 UTC 15/12</strong> (<code>Resolved</code>, kết thúc tạm ngưng từ 09/12). HashiCorp đã dựng lại hạ tầng, xoay toàn bộ khóa nội bộ, <strong>gỡ bỏ toàn bộ bot khỏi GitHub org</strong>, tự tắt <code>auto-apply</code> toàn bộ run/workspace và mở rộng Audit Log từ <strong>26/11 đến 28/12</strong>.", ja: "<strong>12月15日 05:33 UTC に HCP Terraform・HCP Waypoint が完全復旧</strong>（<code>Resolved</code>）。基盤再構築・内部鍵ローテーション・<strong>GitHub 組織の全ボット削除</strong>を実施し、全 run/workspace の <code>auto-apply</code> を無効化、Audit Log を <strong>11月26日〜12月28日</strong> へ延長。"}
     - sev: high
       label: {vi: "Nguồn gốc CI", ja: "CI 侵害"}
-      text: {vi: "2 bot GitHub (<code>hc-github-team-secure-vault-core</code>, <code>hashibot-web</code>) bị chiếm quyền ngày 05/12, đẩy 7 đợt workflow/PR lấy secret trên <strong>12 repo công khai</strong>.", ja: "12月5日 に GitHub ボット2件が侵害され、<strong>公開12リポジトリ</strong>で計7波のシークレット窃取を実施。"}
+      text: {vi: "2 bot GitHub (<code>hc-github-team-secure-vault-core</code>, <code>hashibot-web</code>) bị chiếm quyền ngày 05/12, đẩy 7 đợt workflow/PR lấy secret trên <strong>12 repo công khai</strong>; 11/12 thông báo nhóm nhỏ khách hàng HCP bị ảnh hưởng.", ja: "12月5日 に GitHub ボット2件が侵害され、<strong>公開12リポジトリ</strong>で計7波のシークレット窃取を実施。12月11日に一部 HCP 顧客へ通知済み。"}
     - sev: low
       label: {vi: "Toàn vẹn &amp; Ứng phó", ja: "完全性・対策"}
-      text: {vi: "Bản phát hành chính thức, khóa <code>Signore1</code> và sản phẩm <strong>Self-Hosted</strong> xác minh nguyên vẹn. Tạm dừng auto-upgrade, ghim <code>-lockfile=readonly</code> &amp; SHA, quét 5 IoC.", ja: "公式バイナリ・<code>Signore1</code> 鍵・<strong>Self-Hosted</strong> 製品は正常と確認。自動更新停止、<code>-lockfile=readonly</code> ＆ SHA 固定、公式 IoC 5件を監査。"}
+      text: {vi: "Hoàn tất xác minh khóa <code>Signore1</code>, nhật ký ký <strong>04-12/12</strong> và <strong>16 kênh phát hành</strong> đều nguyên vẹn; sản phẩm <strong>Self-Hosted</strong> ngoài phạm vi. Rà Audit Log, giữ <code>-lockfile=readonly</code> &amp; SHA, quét 5 IoC.", ja: "<code>Signore1</code> 鍵・<strong>12月4日-12日</strong>の署名ログ・<strong>16公式チャネル</strong>の完全性を検証完了（<strong>Self-Hosted</strong> は対象外）。Audit Log 監査、<code>-lockfile=readonly</code>・SHA 固定、IoC 5件監査を実施。"}
 
 # disclosed: 2026-12-07
 - id: linux-cve-2026-143532
