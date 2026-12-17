@@ -99,8 +99,8 @@ Tham khảo chuẩn: `featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis
 | 0 | `#tldr` | **TL;DR (dễ hiểu)** | **Viết cho cả người non-tech** (PM, quản lý, khách hàng): giải thích công nghệ là gì bằng ngôn ngữ đời thường, nguy hiểm ra sao, dự án có bị ảnh hưởng không, PM/Quản lý cần làm gì (tránh thuật ngữ kỹ thuật nặng). **Định dạng: `<ul>` 3–5 gạch đầu dòng ngắn, mỗi ý mở đầu bằng nhãn in đậm** (*Là gì? / Nguy hiểm thế nào? / Dự án có bị ảnh hưởng không? / PM cần làm gì?*), không viết đoạn văn dài. Tiêu đề mục cố định `TL;DR (dễ hiểu)` / `TL;DR（かんたん解説）`. |
 | 1 | `#summary` | **1. Tóm tắt kỹ thuật** | SVG chuỗi tấn công + (nếu có) SVG cơ chế lỗi/bản vá; bản chất lỗ hổng (CVE/GHSA/CWE), điều kiện khai thác, CVSS theo các nguồn, commit/phiên bản vá. |
 | 2 | `#scope` | **2. Phạm vi ảnh hưởng & Trạng thái bản vá** | SVG biểu đồ phạm vi phiên bản hoặc ma trận trạng thái theo distro/vendor + bảng chi tiết (`Thành phần`, `Phạm vi bị ảnh hưởng`, `Phiên bản đã vá`, `Ghi chú triển khai`). |
-| 3 | `#check` | **3. Kiểm tra nhanh trên máy chủ** | SVG cây quyết định nhanh + các lệnh CLI kiểm tra phiên bản/cấu hình (VM, Docker/K8s nếu áp dụng). |
-| 4 | `#remediation` | **4. Khắc phục triệt để & Biện pháp tạm thời** | SVG quy trình xử lý 4 bước + Cách 1 (Nâng cấp/Vá & Restart) + Cách 2 (Workaround tạm thời khi chưa vá được). |
+| 3 | `#check` | **3. Kiểm tra nhanh trên máy chủ** | SVG cây quyết định nhanh + các lệnh CLI kiểm tra phiên bản/cấu hình (VM/bare-metal và container: Docker, K8s, ECS nếu áp dụng). |
+| 4 | `#remediation` | **4. Khắc phục triệt để & Biện pháp tạm thời** | SVG quy trình xử lý 4 bước + Cách 1 (Nâng cấp/Vá, rebuild image & rolling update/restart) + Cách 2 (Workaround tạm thời khi chưa vá được). |
 | 5 | `#confidence` | **5. Độ tin cậy thông tin & Trạng thái khai thác** | Trạng thái PoC / khai thác thực tế, CISA KEV, chênh lệch CVSS hoặc thông tin chưa xác minh giữa các nguồn. |
 | 6 | `#sources` | **6. Nguồn tham khảo** | Danh sách link chính thức (advisory vendor, CVE/NVD, commit, tracker distro, bài phân tích uy tín) với `target="_blank" rel="noopener noreferrer"`. |
 
@@ -116,6 +116,26 @@ Tham khảo chuẩn: `featured/microsoft-365-outage-2026-11/incident_report.html
 | 4 | `#impact` / `#secondary-risk` | **4. Tác động / Rủi ro thứ cấp** *(tùy sự cố)* | Thiệt hại tài chính, lệnh cơ quan quản lý (FSA, PPC, tòa án...), hoặc rủi ro ăn theo (ví dụ: chiến dịch phishing giả mạo sự cố, IoCs). |
 | 5 | `#recommendations` | **5. Khuyến nghị** | SVG tóm tắt các trụ cột phòng ngừa/ứng phó + checklist hành động cụ thể cho đội ngũ kỹ thuật, vận hành và người dùng. |
 | 6 | `#sources` | **6. Nguồn tham khảo** | Tổng hợp nguồn chính thức (PIR, thông cáo báo chí, cơ quan quản lý) và nguồn thứ cấp; ghi chú rõ độ tin cậy bằng badge (`<span class="badge low|med|high">`) khi cần. |
+
+### C. Hướng dẫn xử lý cho hệ thống dùng container (Docker, Kubernetes, Amazon ECS, ...)
+
+Khi lỗ hổng hoặc sự cố liên quan đến runtime, library, OS package, web server, database hoặc kernel trên môi trường chạy `container`, bắt buộc bổ sung hướng dẫn kiểm tra và xử lý riêng cho hệ thống `container` (thay vì chỉ ghi lệnh cho VM/bare-metal):
+
+1. **Trong mục `#check` (Kiểm tra nhanh):**
+   - **Docker / Docker Compose:** liệt kê `container` và `image` đang chạy (`docker ps --format ...`), kiểm tra phiên bản bên trong `container` (`docker exec <container> ...`) hoặc quét `image` (`trivy image` / `grype`).
+   - **Kubernetes (K8s):** liệt kê `pod`/`image` đang chạy trên `cluster` (`kubectl get pods -A -o ...`), kiểm tra phiên bản trong `pod` (`kubectl exec ...`), hoặc kiểm tra phiên bản `kernel`/OS của `node` (`kubectl get nodes -o wide`) nếu là lỗ hổng tầng host.
+   - **Amazon ECS:** kiểm tra `service` và `task definition` đang active (`aws ecs list-services`, `aws ecs describe-services`, `aws ecs describe-task-definition`), hoặc kiểm tra qua ECS Exec (`aws ecs execute-command`) và kết quả scan trên ECR.
+
+2. **Trong mục `#remediation` (Khắc phục triệt để & Biện pháp tạm thời):**
+   - **Nguyên tắc bất biến (Immutable Image):** Không hướng dẫn SSH/`exec` vào `container` đang chạy để chạy `apt/apk/yum upgrade` hay vá thủ công (vì thay đổi sẽ mất khi `container` restart hoặc scale). Luôn yêu cầu cập nhật `Dockerfile`/dependency và build lại `image`.
+   - **Quy trình vá & triển khai theo nền tảng:**
+     - **Build & Push `image` mới:** cập nhật `base image` hoặc package lên `tag`/`digest` đã vá trong `Dockerfile`, build với `docker build --pull --no-cache` rồi push lên registry (ECR, GHCR, Docker Hub).
+     - **Docker / Docker Compose:** kéo `image` mới và tạo lại `container` (`docker compose pull && docker compose up -d --force-recreate`, hoặc `docker stop && docker rm && docker run` với `image` mới).
+     - **Kubernetes (K8s):** cập nhật `image` `tag`/`digest` trong Deployment/StatefulSet/DaemonSet (`kubectl set image ...` hoặc qua Helm/GitOps) và kiểm tra `kubectl rollout status ...`. Nếu lỗ hổng nằm ở **host/kernel**, phải `kubectl cordon` + `kubectl drain --ignore-daemonsets --delete-emptydir-data`, cập nhật AMI/kernel của `node` và reboot, rồi `kubectl uncordon`.
+     - **Amazon ECS:** đăng ký revision mới của `task definition` trỏ tới `image` đã vá và cập nhật service (`aws ecs update-service --cluster <cluster> --service <service> --task-definition <family>:<rev> --force-new-deployment`); với Fargate, dùng `--force-new-deployment` để kéo bản vá platform/runtime mới nhất; với ECS on EC2 bị lỗi tầng host/kernel, cập nhật ECS-optimized AMI trong Auto Scaling Group và thay thế instance.
+     - **Xác minh sau deploy:** kiểm tra `image` `digest`/phiên bản thực tế trên `container`/`pod`/`task` mới đang chạy.
+   - **Biện pháp tạm thời (Interim Mitigation) cho `container`:** khi chưa thể rebuild/redeploy ngay, ưu tiên chặn ở tầng ingress/WAF/ALB/Ingress Controller/Security Group, hoặc siết runtime `container` (chạy non-root, `readOnlyRootFilesystem: true`, `cap_drop: ALL`, `seccompProfile: RuntimeDefault`, tắt module/tính năng không dùng ở host/DaemonSet).
+   - **Quy chuẩn trình bày:** đặt các lệnh trong `<ol class="featured-steps">` theo đúng `<li>`, nhóm rõ `Docker` / `Kubernetes` / `Amazon ECS`, giữ nguyên thuật ngữ kỹ thuật tiếng Anh (`container`, `image`, `tag`, `digest`, `pod`, `node`, `cluster`, `task definition`, `rolling update`, `drain`, `cordon`, `base image`, `seccomp`) ở cả bản `vi` và `ja`, không dùng emdash (`—`).
 
 ---
 
