@@ -3,6 +3,29 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-12-16
+- id: linux-dirty-wrap-cve-2026-145930
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/"
+  icon: "🐧"
+  accent: true
+  badge: {sev: high, text: "HIGH · 7.8 · DIRTY WRAP"}
+  nav: {vi: "Linux Dirty Wrap (CVE-2026-145930)", ja: "Linux Dirty Wrap（CVE-2026-145930）"}
+  title: {vi: "Linux Kernel Dirty Wrap (CVE-2026-145930) - Lỗ hổng kTLS LPE root & container escape", ja: "Linux Kernel Dirty Wrap（CVE-2026-145930）- kTLS LPE root ＆ container escape 脆弱性"}
+  date: {vi: "Công bố 16/12/2026 · Public PoC · Linux kernel CNA / oss-sec", ja: "2026年12月16日公開 · Public PoC · Linux kernel CNA / oss-sec"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・対策ガイドを見る →"}
+  items:
+    - sev: high
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<strong>LPE root &amp; container escape (CVSS 7.8)</strong> trong kTLS (<code>net/tls</code>) do lỗi xử lý page cache (Dirty Wrap): user không đặc quyền có thể ghi đè read-only page cache để leo thang <code>root</code> hoặc thoát container. Đã có <strong>Public PoC</strong>.", ja: "kTLS（<code>net/tls</code>）の page cache 処理に起因する <strong>LPE root ＆ container escape（CVSS 7.8）</strong>。非特権ユーザーが read-only page cache を改ざんし <code>root</code> 昇格・container escape が可能。<strong>Public PoC</strong> 公開済み。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Máy chủ Linux, container host &amp; CI runner có nạp module <code>tls</code> trên kernel chưa vá (trước <strong>6.18.68 / 6.12.122 / 6.6.165 / 6.1.195</strong>).", ja: "<code>tls</code> モジュールが有効な Linux サーバー・コンテナホスト・CI ランナー（<strong>6.18.68 / 6.12.122 / 6.6.165 / 6.1.195</strong> 未満の未修正カーネル）。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Cập nhật kernel <strong>6.18.68 / 6.12.122 / 6.6.165 / 6.1.195</strong> (hoặc bản vá distro) và reboot; tạm thời chặn module <code>tls</code> (<code>install tls /bin/false</code>).", ja: "カーネル <strong>6.18.68 / 6.12.122 / 6.6.165 / 6.1.195</strong>（またはディストリ修正版）へ更新し再起動。暫定策として <code>tls</code> モジュールを無効化（<code>install tls /bin/false</code>）。"}
+
 # disclosed: 2026-12-15
 - id: oracle24shell-cve-2026-127507
   category: vulnerability
