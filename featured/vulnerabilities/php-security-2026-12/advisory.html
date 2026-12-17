@@ -1,0 +1,386 @@
+---
+layout: default
+title: "PHP Security Release 12/2026 (8.2.37 - 8.6.1) - Vá 15 lỗ hổng (5 Critical: SQLi, Command Injection, JIT/Apache RCE)"
+description: "Tổng hợp chi tiết đợt vá bảo mật PHP ngày 17/12/2026 (8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1): 15 lỗ hổng gồm 5 Critical (CVSS 9.2-9.3), 3 High, 7 Moderate, điều kiện kích hoạt và hướng dẫn nâng cấp."
+image: "/featured/vulnerabilities/php-security-2026-12/php-dec-2026-og.png"
+category: "Phân tích lỗ hổng"
+---
+<div class="report-header">
+  <h1>PHP Security Release 12/2026 (8.2.37 - 8.6.1) - Vá 15 lỗ hổng (5 Critical: SQLi, Command Injection, JIT/Apache RCE)</h1>
+  <p class="sub">Công bố: <strong>17/12/2026</strong> (thông báo trước ngày <strong>16/12/2026</strong>, theo PHP.net &amp; GitHub Security Advisories). Vá toàn bộ các nhánh đang hỗ trợ từ <code>8.2</code> đến <code>8.6</code>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. Mức độ: <span class="badge crit">Nghiêm trọng (Critical)</span> (CVSS 4.0 tối đa <strong>9.3</strong>).</p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>Đọc trước:</strong> Ngày 17/12/2026 (14:00 UTC), PHP Security Team phát hành <strong>PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 và 8.6.1</strong>, vá <strong>15 lỗ hổng</strong> (5 Critical, 3 High, 7 Moderate). Các lỗ hổng Critical đòi hỏi cấu hình không mặc định (<code>gb18030</code>, bật <code>opcache.jit</code>, dùng <code>mod_php</code>, hoặc charset legacy trong <code>escapeshellcmd()</code>/<code>escapeshellarg()</code>), nhưng nhiều lỗi High/Moderate ảnh hưởng cấu hình phổ biến (PHP-FPM, OPcache, <code>DateTimeZone</code>, SOAP). Hãy lên kế hoạch nâng cấp ngay; riêng nhánh <strong>PHP 8.2 sẽ hết hạn hỗ trợ (EOL) vào 31/12/2026</strong>. Trang này không chứa mã khai thác.</p>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">5 Critical</div>
+    <div class="kpi-label">CVSS 4.0 từ 9.2 - 9.3 (SQLi, Cmd Injection, JIT &amp; mod_php RCE)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">15 CVE</div>
+    <div class="kpi-label">5 Critical · 3 High · 7 Moderate trên 8 thành phần PHP</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">8.2.37 .. 8.6.1</div>
+    <div class="kpi-label">8.2.37 · 8.3.38 · 8.4.29 · 8.5.14 · 8.6.1</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">Non-default</div>
+    <div class="kpi-label">5 lỗi Critical cần cấu hình đặc thù (JIT, mod_php, gb18030)</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="nav">
+  <a href="#tldr">TL;DR</a>
+  <a href="#cves">Danh sách 15 CVE</a>
+  <a href="#scope">Phạm vi &amp; Điều kiện</a>
+  <a href="#remediation">Khắc phục &amp; Tạm thời</a>
+  <a href="#sources">Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="tldr">TL;DR (dễ hiểu)</h2>
+<ul>
+  <li><strong>Đợt vá này có gì mới?</strong> Đây là bản phát hành bảo mật định kỳ tháng 12/2026 của PHP (được cảnh báo trước một ngày ở mức Critical). Khác với đợt rò rỉ PHP2Shell hồi tháng 10, toàn bộ 15 CVE/GHSA được công bố đồng thời cùng bản vá lúc 14:00 UTC ngày 17/12/2026.</li>
+  <li><strong>5 lỗ hổng Critical nhắm vào đâu?</strong> Gồm: (1) bypass escape chuỗi <code>gb18030</code> trong <code>mysqlnd</code> gây SQL Injection (<strong>9.3</strong>), (2) hỏng bộ nhớ JIT khi worker bị kill giữa lúc compile (<strong>9.2</strong>), (3) hai lỗi Use-After-Free trong <code>mod_php</code> (<code>apache2handler</code>) khi <code>virtual()</code>/SSI bị hủy hoặc internal redirect qua <code>ErrorDocument</code> (<strong>9.2</strong>), và (4) bypass <code>escapeshellcmd()</code>/<code>escapeshellarg()</code>/<code>mail()</code> với charset legacy gây Command Injection (<strong>9.2</strong>).</li>
+  <li><strong>Nếu không dùng các cấu hình trên có cần vá gấp không?</strong> <strong>Có.</strong> Nhóm High &amp; Moderate vẫn ảnh hưởng hệ thống phổ thông: rò rỉ file tạm khi request FPM/CGI bị hủy làm đầy ổ đĩa (<code>CVE-2024-8928</code>, High 8.7), vòng lặp vô hạn trong <code>DateTimeZone::getTransitions()</code> gây treo CPU/RAM (<code>CVE-2026-150739</code>, High 8.2), race condition làm crash worker OPcache (<code>CVE-2026-150690</code>), và XSS trên file mẫu <code>status.html</code> của PHP-FPM.</li>
+  <li><strong>PM / Quản lý cần làm gì?</strong> Rà soát danh sách server/container đang chạy PHP 8.2-8.6, kiểm tra xem có dùng <code>mod_php</code>, <code>opcache.jit</code> hoặc charset legacy không để phân loại ưu tiên vá ngay, đồng thời lên kế hoạch nâng cấp khỏi PHP 8.2 trước mốc EOL 31/12/2026.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 740 198" role="img" aria-label="Phân nhóm 15 lỗ hổng trong đợt vá PHP ngày 17/12/2026">
+  <defs>
+    <marker id="php26-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="10" width="228" height="106" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="114" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">1. Charset &amp; Escaping Bypass</text>
+  <text x="114" y="54" text-anchor="middle" font-size="10.5" class="mut">CVE-2026-151070 (9.3): gb18030 SQLi</text>
+  <text x="114" y="71" text-anchor="middle" font-size="10.5" class="mut">CVE-2026-128988 (9.2): Shell Cmd Inj</text>
+  <text x="114" y="88" text-anchor="middle" font-size="10.5" class="mut">CVE-2026-150185 (8.7): ZTS Thread Hang</text>
+  <text x="114" y="105" text-anchor="middle" font-size="10" class="mut">Cần legacy charset / locale đa byte</text>
+
+  <rect class="box" x="256" y="10" width="228" height="106" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="370" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">2. Runtime &amp; mod_php UAF</text>
+  <text x="370" y="54" text-anchor="middle" font-size="10.5" class="mut">CVE-2026-150691 (9.2): JIT Memory Corr</text>
+  <text x="370" y="71" text-anchor="middle" font-size="10.5" class="mut">CVE-2026-150630 (9.2): virtual()/SSI UAF</text>
+  <text x="370" y="88" text-anchor="middle" font-size="10.5" class="mut">CVE-2026-151113 (9.2): Redirect UAF</text>
+  <text x="370" y="105" text-anchor="middle" font-size="10" class="mut">Cần bật JIT hoặc chạy apache2handler</text>
+
+  <rect class="box" x="512" y="10" width="228" height="106" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="626" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">3. DoS, Info Leak &amp; FPM XSS</text>
+  <text x="626" y="54" text-anchor="middle" font-size="10.5" class="mut">CVE-2024-8928 (8.7): Rò rỉ file tạm FPM</text>
+  <text x="626" y="71" text-anchor="middle" font-size="10.5" class="mut">CVE-2026-150739 (8.2): Date Loop DoS</text>
+  <text x="626" y="88" text-anchor="middle" font-size="10.5" class="mut">OPcache race · SOAP DoS · mysqlnd leak</text>
+  <text x="626" y="105" text-anchor="middle" font-size="10" class="mut">Ảnh hưởng nhiều cấu hình mặc định</text>
+
+  <rect x="0" y="138" width="740" height="44" rx="8" fill="var(--low)" opacity=".14"/>
+  <text x="370" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Khắc phục đồng bộ cho cả 3 nhóm: Nâng cấp PHP lên 8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1</text>
+</svg>
+<figcaption>Tổng quan 3 nhóm rủi ro chính trong đợt phát hành bảo mật PHP ngày 17/12/2026.</figcaption>
+</figure>
+</section>
+
+<section class="an-sec">
+<h2 id="cves">Danh sách đầy đủ 15 lỗ hổng (CVE / GHSA)</h2>
+<p>Tất cả 15 lỗ hổng dưới đây đều ảnh hưởng các phiên bản trước <strong>8.2.37, 8.3.38, 8.4.29, 8.5.14 và 8.6.1</strong> (trừ một số nhánh mới đã chặn sẵn một phần vòng lặp SOAP). Bảng được sắp xếp theo mức độ nghiêm trọng giảm dần:</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>CVE / GHSA</th>
+      <th>Thành phần</th>
+      <th>Mức độ</th>
+      <th>Cơ chế &amp; Điều kiện kích hoạt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>CVE-2026-151070</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph" target="_blank" rel="noopener">GHSA-2pc2-jj6q-5rph</a></td>
+      <td><code>ext-mysqlnd</code></td>
+      <td><span class="badge crit">Critical · 9.3</span></td>
+      <td>Thiếu dấu <code>\</code> trước byte đầu không hoàn chỉnh khi dùng charset <code>gb18030</code>, cho phép nuốt dấu thoát chuỗi và gây <strong>SQL Injection</strong> qua <code>mysqli_real_escape_string()</code>, <code>PDO::quote()</code> hoặc PDO emulated prepares.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-150691</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m" target="_blank" rel="noopener">GHSA-72xx-jh52-448m</a></td>
+      <td><code>ext-opcache</code> (JIT)</td>
+      <td><span class="badge crit">Critical · 9.2</span></td>
+      <td>Con trỏ phân tích JIT trỏ tới bộ nhớ riêng của process bị giữ lại trong shared memory nếu worker bị kill (OOM, <code>SIGTERM</code>, crash) giữa lúc compile. Worker sau dùng lại con trỏ treo gây crash hoặc <strong>RCE</strong>. Cần bật JIT.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-150630</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r" target="_blank" rel="noopener">GHSA-q3c8-9r63-7m6r</a></td>
+      <td><code>apache2handler</code> (<code>mod_php</code>)</td>
+      <td><span class="badge crit">Critical · 9.2</span></td>
+      <td>Subrequest PHP qua <code>virtual()</code> hoặc SSI output filter bị hủy giữa chừng (fatal error hoặc client ngắt kết nối) nhưng script cha vẫn chạy tiếp trên trạng thái bộ nhớ đã giải phóng (UAF) -&gt; crash hoặc <strong>RCE</strong>. Không ảnh hưởng FPM/CGI.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-151113</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q" target="_blank" rel="noopener">GHSA-6mvj-rw88-vq2q</a></td>
+      <td><code>apache2handler</code> (<code>mod_php</code>)</td>
+      <td><span class="badge crit">Critical · 9.2</span></td>
+      <td>Internal redirect của Apache giữa lúc thực thi (vd. upload chunked lỗi kích hoạt <code>ErrorDocument 400/500</code> trỏ tới PHP) giải phóng context SAPI dùng chung trong khi request ngoài vẫn chạy (UAF) -&gt; <strong>RCE</strong>. Không ảnh hưởng FPM/CGI.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-128988</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp" target="_blank" rel="noopener">GHSA-8w5p-3fr7-83xp</a></td>
+      <td><code>ext-standard</code></td>
+      <td><span class="badge crit">Critical · 9.2</span></td>
+      <td><code>escapeshellcmd()</code>, <code>escapeshellarg()</code> và tham số thứ 5 của <code>mail()</code> bỏ qua kiểm tra ký tự điều khiển shell bên trong chuỗi đa byte khi dùng charset legacy (GBK, GB18030, Big5, Shift_JIS, EUC-TW) hoặc lệch locale -&gt; <strong>Command Injection</strong>.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2024-8928</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-626f-5vcj-8h2p" target="_blank" rel="noopener">GHSA-626f-5vcj-8h2p</a></td>
+      <td><code>Core</code> (CGI / FPM / LiteSpeed)</td>
+      <td><span class="badge high">High · 8.7</span></td>
+      <td>Khi khởi tạo request thất bại hoặc ngắt kết nối sớm lúc upload/spilled body, worker không dọn file tạm (<code>tmpfile()</code>, <code>php://temp</code>, upload buffer), cho phép kẻ tấn công từ xa làm <strong>cạn ổ đĩa hoặc inode (DoS)</strong>.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-150185</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-m3cg-vcm6-v2vc" target="_blank" rel="noopener">GHSA-m3cg-vcm6-v2vc</a></td>
+      <td><code>ext-standard</code> (ZTS)</td>
+      <td><span class="badge high">High · 8.7</span></td>
+      <td>Trên bản build thread-safe (ZTS) dùng glibc và locale đa byte, trạng thái chuyển đổi trong <code>escapeshellarg()</code>/<code>escapeshellcmd()</code> không được reset sau chuỗi cắt cụt, làm kẹt <code>mbrlen()</code> và <strong>treo các worker thread (DoS)</strong>.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-150739</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-2cjx-4p9f-p5vq" target="_blank" rel="noopener">GHSA-2cjx-4p9f-p5vq</a></td>
+      <td><code>ext-date</code></td>
+      <td><span class="badge high">High · 8.2</span></td>
+      <td><code>DateTimeZone::getTransitions()</code> lặp từng năm không giới hạn số vòng khi nhận timestamp tương lai rất xa, gây <strong>cạn CPU 100% hoặc kill process vì vượt <code>memory_limit</code> (DoS)</strong>.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-151056</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-2j6r-mvv5-p6pf" target="_blank" rel="noopener">GHSA-2j6r-mvv5-p6pf</a></td>
+      <td><code>ext-soap</code></td>
+      <td><span class="badge med">Moderate · 6.9</span></td>
+      <td>Phân giải WSDL <code>xsd:group</code> / <code>xsd:attributeGroup</code> đệ quy không giới hạn độ sâu; chuỗi lồng sâu hoặc vòng lặp (trên 8.2/8.3) làm tràn stack và <strong>crash PHP (DoS)</strong>. Bản vá giới hạn tối đa 2048 cấp.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-151055</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-m3cq-rxj5-32q9" target="_blank" rel="noopener">GHSA-m3cq-rxj5-32q9</a></td>
+      <td><code>ext-soap</code></td>
+      <td><span class="badge med">Moderate · 6.9</span></td>
+      <td>Khai báo <code>attribute</code> top-level trong WSDL tự tham chiếu chính mình qua <code>ref</code> gây đệ quy vô hạn và <code>SIGSEGV</code> ngay khi khởi tạo <code>SoapClient</code>/<code>SoapServer</code>.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-151083</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-588p-2r25-9crr" target="_blank" rel="noopener">GHSA-588p-2r25-9crr</a></td>
+      <td><code>ext-mysqlnd</code></td>
+      <td><span class="badge med">Moderate · 6.9</span></td>
+      <td>Đọc quá biên (out-of-bounds read) trong gói greeting scramble (lộ 1-11 byte bộ nhớ stack/heap cho MySQL server độc hại) và gói column definition (suy đoán byte <code>0xFB</code>).</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-151112</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-jh9v-8282-q3w8" target="_blank" rel="noopener">GHSA-jh9v-8282-q3w8</a></td>
+      <td><code>ext-pdo_firebird</code></td>
+      <td><span class="badge med">Moderate · 6.9</span></td>
+      <td>Đọc trường BLOB cấp phát buffer chưa xóa 0 theo độ dài server khai báo; nếu server trả ít dữ liệu hơn, phần dư chứa <strong>dữ liệu heap cũ của PHP</strong> bị trả về cho ứng dụng.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-150690</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-846w-7xwm-8x7c" target="_blank" rel="noopener">GHSA-846w-7xwm-8x7c</a></td>
+      <td><code>ext-opcache</code></td>
+      <td><span class="badge med">Moderate · 6.3</span></td>
+      <td>Race condition khi đọc/ghi đồng thời vào OPcache shared script cache (cập nhật con trỏ tách rời type flag hoặc alias chain) gây type confusion và <strong>crash worker</strong> lúc deploy hoặc nạp script mới.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-150728</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-8mvj-9vcm-2r68" target="_blank" rel="noopener">GHSA-8mvj-9vcm-2r68</a></td>
+      <td><code>ext-session</code></td>
+      <td><span class="badge med">Moderate · 6.3</span></td>
+      <td>Khi bật <code>session.use_strict_mode</code> với handler <code>files</code>, PHP kiểm tra tồn tại file trước khi validate ký tự session ID, cho phép dò sự tồn tại file trên hệ thống qua path traversal nếu có thư mục <code>sess_*</code>.</td>
+    </tr>
+    <tr>
+      <td><code>CVE-2026-150387</code><br><a href="https://github.com/php/php-src/security/advisories/GHSA-q8fm-p8fx-h6r6" target="_blank" rel="noopener">GHSA-q8fm-p8fx-h6r6</a></td>
+      <td><code>FPM</code></td>
+      <td><span class="badge med">Moderate · 5.3</span></td>
+      <td>Trang mẫu giám sát <code>status.html</code> của PHP-FPM gán giá trị từ <code>/status?json&amp;full</code> (query string, method, script name) vào DOM bằng <code>innerHTML</code>, dẫn tới <strong>XSS</strong> khi quản trị viên mở trang này.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p><em>Lưu ý:</em> Các bản phát hành <code>8.5.14</code> và <code>8.6.1</code> còn kèm một số bản sửa an toàn bộ nhớ không gắn CVE (như sửa tham số <code>#</code> trong <code>tcadb</code> của <code>ext-dba</code> và một số lỗi integer/buffer overflow trong FPM, MBString, FFI, PDO_Firebird).</p>
+</section>
+
+<section class="an-sec">
+<h2 id="scope">Phạm vi phiên bản &amp; Cây quyết định ưu tiên</h2>
+<p>Toàn bộ các nhánh PHP đang được hỗ trợ chính thức đều bị ảnh hưởng nếu chưa lên bản vá phát hành ngày 17/12/2026. Các nhánh cũ từ <code>8.1</code> trở về trước đã hết vòng đời (EOL) và không còn nhận bản vá chính thức.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 740 226" role="img" aria-label="Bảng trạng thái phiên bản PHP bị ảnh hưởng và phiên bản đã vá">
+  <rect x="0" y="6" width="740" height="32" rx="6" fill="var(--bg-subtle)" stroke="var(--line)"/>
+  <rect x="0" y="6" width="6" height="32" rx="2" fill="var(--low)"/>
+  <text x="20" y="27" font-size="12" font-weight="700" fill="currentColor">PHP 8.6</text>
+  <text x="140" y="27" font-size="11.5" class="mut">Ảnh hưởng: 8.6.0  -&gt;  Đã vá: 8.6.1</text>
+  <rect x="618" y="12" width="110" height="20" rx="10" fill="var(--low)" opacity=".18"/>
+  <text x="673" y="26" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--low)">VÁ 8.6.1</text>
+
+  <rect x="0" y="44" width="740" height="32" rx="6" fill="var(--bg-subtle)" stroke="var(--line)"/>
+  <rect x="0" y="44" width="6" height="32" rx="2" fill="var(--low)"/>
+  <text x="20" y="65" font-size="12" font-weight="700" fill="currentColor">PHP 8.5</text>
+  <text x="140" y="65" font-size="11.5" class="mut">Ảnh hưởng: &lt; 8.5.14  -&gt;  Đã vá: 8.5.14</text>
+  <rect x="618" y="50" width="110" height="20" rx="10" fill="var(--low)" opacity=".18"/>
+  <text x="673" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--low)">VÁ 8.5.14</text>
+
+  <rect x="0" y="82" width="740" height="32" rx="6" fill="var(--bg-subtle)" stroke="var(--line)"/>
+  <rect x="0" y="82" width="6" height="32" rx="2" fill="var(--low)"/>
+  <text x="20" y="103" font-size="12" font-weight="700" fill="currentColor">PHP 8.4</text>
+  <text x="140" y="103" font-size="11.5" class="mut">Ảnh hưởng: &lt; 8.4.29  -&gt;  Đã vá: 8.4.29</text>
+  <rect x="618" y="88" width="110" height="20" rx="10" fill="var(--low)" opacity=".18"/>
+  <text x="673" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--low)">VÁ 8.4.29</text>
+
+  <rect x="0" y="120" width="740" height="32" rx="6" fill="var(--bg-subtle)" stroke="var(--line)"/>
+  <rect x="0" y="120" width="6" height="32" rx="2" fill="var(--low)"/>
+  <text x="20" y="141" font-size="12" font-weight="700" fill="currentColor">PHP 8.3</text>
+  <text x="140" y="141" font-size="11.5" class="mut">Ảnh hưởng: &lt; 8.3.38  -&gt;  Đã vá: 8.3.38</text>
+  <rect x="618" y="126" width="110" height="20" rx="10" fill="var(--low)" opacity=".18"/>
+  <text x="673" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--low)">VÁ 8.3.38</text>
+
+  <rect x="0" y="158" width="740" height="32" rx="6" fill="var(--bg-subtle)" stroke="var(--line)"/>
+  <rect x="0" y="158" width="6" height="32" rx="2" fill="var(--high)"/>
+  <text x="20" y="179" font-size="12" font-weight="700" fill="currentColor">PHP 8.2</text>
+  <text x="140" y="179" font-size="11.5" class="mut">Ảnh hưởng: &lt; 8.2.37  -&gt;  Đã vá: 8.2.37 (EOL vào 31/12/2026)</text>
+  <rect x="618" y="164" width="110" height="20" rx="10" fill="var(--high)" opacity=".18"/>
+  <text x="673" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--high)">VÁ &amp; SẮP EOL</text>
+
+  <rect x="0" y="196" width="740" height="26" rx="6" fill="var(--bg-subtle)" stroke="var(--line)"/>
+  <rect x="0" y="196" width="6" height="26" rx="2" fill="var(--crit)"/>
+  <text x="20" y="213" font-size="11.5" font-weight="700" fill="currentColor">PHP &lt;= 8.1</text>
+  <text x="140" y="213" font-size="11" class="mut">Đã hết vòng đời (EOL) - không có bản vá chính thức, cần nâng cấp nhánh mới</text>
+</svg>
+<figcaption>Phạm vi các nhánh PHP bị ảnh hưởng và phiên bản khắc phục tương ứng.</figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 740 228" role="img" aria-label="Cây quyết định đánh giá mức độ khẩn cấp khi ứng phó bản vá PHP 12/2026">
+  <defs>
+    <marker id="php26-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="12" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="80" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Chạy mod_php</text>
+  <text x="80" y="60" text-anchor="middle" font-size="10.5" class="mut">hoặc bật opcache.jit?</text>
+
+  <line x1="160" y1="50" x2="198" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#php26-3)"/>
+  <text x="179" y="40" text-anchor="middle" font-size="10" font-weight="700" class="mut">Không</text>
+
+  <rect class="box" x="200" y="12" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="280" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Dùng gb18030 hoặc</text>
+  <text x="280" y="60" text-anchor="middle" font-size="10.5" class="mut">charset legacy shell?</text>
+
+  <line x1="360" y1="50" x2="398" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#php26-3)"/>
+  <text x="379" y="40" text-anchor="middle" font-size="10" font-weight="700" class="mut">Không</text>
+
+  <rect class="box" x="400" y="12" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="480" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Dùng FPM / OPcache</text>
+  <text x="480" y="60" text-anchor="middle" font-size="10.5" class="mut">Date / SOAP / status.html?</text>
+
+  <line x1="560" y1="50" x2="598" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#php26-3)"/>
+  <text x="579" y="40" text-anchor="middle" font-size="10" font-weight="700" class="mut">Có</text>
+
+  <rect class="box" x="600" y="12" width="140" height="194" rx="8" style="stroke:var(--crit);stroke-width:1.8"/>
+  <text x="670" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--crit)">VÁ KHẨN</text>
+  <text x="670" y="88" text-anchor="middle" font-size="10.5" class="mut">Critical (RCE/SQLi)</text>
+  <text x="670" y="106" text-anchor="middle" font-size="10.5" class="mut">hoặc High DoS</text>
+  <text x="670" y="134" text-anchor="middle" font-size="10" class="mut">Áp dụng tạm thời</text>
+  <text x="670" y="150" text-anchor="middle" font-size="10" class="mut">+ nâng cấp ngay</text>
+
+  <!-- Nhánh Có từ ô 1 và ô 2 dẫn xuống thanh đỏ nối vào ô VÁ KHẨN -->
+  <line x1="80" y1="88" x2="80" y2="122" stroke="var(--crit)" stroke-width="1.8"/>
+  <text x="94" y="108" font-size="10" font-weight="700" fill="var(--crit)">Có</text>
+  <line x1="280" y1="88" x2="280" y2="122" stroke="var(--crit)" stroke-width="1.8"/>
+  <text x="294" y="108" font-size="10" font-weight="700" fill="var(--crit)">Có</text>
+  <line x1="80" y1="122" x2="598" y2="122" stroke="var(--crit)" stroke-width="1.8" marker-end="url(#php26-3)"/>
+
+  <!-- Nhánh Không từ ô 3 xuống vùng Low -->
+  <line x1="480" y1="88" x2="480" y2="152" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#php26-3)"/>
+  <text x="498" y="142" font-size="10" font-weight="700" class="mut">Không</text>
+  <rect class="box" x="400" y="154" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <text x="480" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Vá theo chu kỳ</text>
+  <text x="480" y="194" text-anchor="middle" font-size="10" class="mut">kiểm tra &amp; nâng cấp 12/2026</text>
+</svg>
+<figcaption>Cây quyết định phân loại mức độ ưu tiên vá dựa trên cấu hình thực tế của dự án.</figcaption>
+</figure>
+</section>
+
+<section class="an-sec">
+<h2 id="remediation">Khắc phục &amp; Biện pháp tạm thời</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 740 200" role="img" aria-label="Quy trình 4 bước khắc phục bản vá PHP 12/2026">
+  <defs>
+    <marker id="php26-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+  </defs>
+  <rect class="box" x="0" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="22" cy="36" r="11" fill="var(--high)"/><text x="22" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+  <text x="94" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Kiểm tra cấu hình</text>
+  <text x="83.5" y="64" text-anchor="middle" font-size="10" class="mut">version, SAPI, JIT, charset</text>
+  <line x1="167" y1="53" x2="189" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#php26-4)"/>
+
+  <rect class="box" x="191" y="16" width="167" height="74" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <circle cx="213" cy="36" r="11" fill="var(--low)"/><text x="213" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+  <text x="285" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Nâng cấp bản vá</text>
+  <text x="274.5" y="64" text-anchor="middle" font-size="10" class="mut">8.2.37 .. 8.6.1 / gói distro</text>
+  <line x1="358" y1="53" x2="380" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#php26-4)"/>
+
+  <rect class="box" x="382" y="16" width="167" height="74" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="404" cy="36" r="11" fill="var(--high)"/><text x="404" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+  <text x="476" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Restart &amp; Rebuild</text>
+  <text x="465.5" y="64" text-anchor="middle" font-size="10" class="mut">FPM / Apache / Docker image</text>
+  <line x1="549" y1="53" x2="571" y2="53" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#php26-4)"/>
+
+  <rect class="box" x="573" y="16" width="167" height="74" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+  <circle cx="595" cy="36" r="11" fill="var(--low)"/><text x="595" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+  <text x="667" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Xác minh &amp; Dọn dẹp</text>
+  <text x="656.5" y="64" text-anchor="middle" font-size="10" class="mut">php -v &amp; xóa status.html cũ</text>
+
+  <rect x="0" y="116" width="740" height="72" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="16" y="140" font-size="11.5" font-weight="700" fill="var(--high)">Biện pháp tạm thời khi chưa thể nâng cấp ngay:</text>
+  <text x="16" y="160" font-size="10.5" class="mut">Tắt JIT (opcache.jit=disable) · Chuyển mod_php -&gt; PHP-FPM · Bật PDO::ATTR_EMULATE_PREPARES=false</text>
+  <text x="16" y="177" font-size="10.5" class="mut">Tránh gb18030 / legacy charset trong shell · Chặn truy cập công khai tới file mẫu FPM status.html</text>
+</svg>
+<figcaption>Quy trình 4 bước xử lý triệt để và hộp biện pháp tạm thời cho đợt vá PHP 12/2026.</figcaption>
+</figure>
+
+<h3>Quy trình vá triệt để (4 bước)</h3>
+<ol class="featured-steps">
+  <li><strong>Kiểm tra phiên bản và cấu hình nhạy cảm:</strong> Xác định phiên bản PHP, SAPI đang dùng (<code>apache2handler</code> hay <code>fpm-fcgi</code>), trạng thái <code>opcache.jit</code> và charset kết nối MySQL.
+<pre><code class="language-bash">php -v
+php -r 'echo php_sapi_name() . "\n";'
+php -i | grep -E "opcache\.(enable|jit|jit_buffer_size)|default_charset"</code></pre>
+  </li>
+  <li><strong>Nâng cấp lên bản đã vá (<code>8.2.37</code>, <code>8.3.38</code>, <code>8.4.29</code>, <code>8.5.14</code> hoặc <code>8.6.1</code>):</strong>
+<pre><code class="language-bash"># Ubuntu / Debian (Ondrej PPA hoặc repo distro sau khi đồng bộ)
+sudo apt update &amp;&amp; sudo apt install --only-upgrade 'php8.*'
+
+# RHEL / Rocky / Alma (Remi repo)
+sudo dnf update php\*
+
+# Docker (build lại image với tag mới nhất của nhánh)
+# Ví dụ: FROM php:8.4.29-fpm-alpine hoặc php:8.5.14-fpm-bookworm
+docker compose build --pull --no-cache php</code></pre>
+  </li>
+  <li><strong>Khởi động lại dịch vụ và xóa OPcache / shared memory cũ:</strong> Bắt buộc restart hoàn toàn process PHP-FPM hoặc Apache để xóa trạng thái shared memory cũ (<code>opcache_reset()</code> không xóa được các bản ghi preloaded).
+<pre><code class="language-bash">sudo systemctl restart php8.4-fpm   # thay đúng phiên bản đang dùng
+# Hoặc nếu dùng Apache mod_php:
+sudo systemctl restart apache2      # hoặc httpd trên RHEL/Rocky</code></pre>
+  </li>
+  <li><strong>Xác minh sau nâng cấp và thay thế file tĩnh <code>status.html</code>:</strong> Lưu ý riêng cho <code>CVE-2026-150387</code> - nếu bạn từng copy file mẫu <code>status.html</code> của PHP-FPM ra thư mục webroot, nâng cấp binary PHP không tự ghi đè file đó; cần thay thế từ gói mới hoặc xóa khỏi webroot.
+<pre><code class="language-bash">php -v
+# Kiểm tra tiến trình FPM/Apache đang chạy đúng binary mới
+sudo systemctl status php8.4-fpm --no-pager</code></pre>
+  </li>
+</ol>
+
+<h3>Biện pháp tạm thời &amp; Giảm thiểu rủi ro</h3>
+<blockquote class="callout">
+  <p><strong>Phân biệt nguồn khuyến nghị:</strong> Các mục gắn nhãn <em>[Vendor]</em> là biện pháp tạm thời chính thức từ PHP Security Advisories; các mục gắn nhãn <em>[PiraGo Defense-in-Depth]</em> là lớp phòng thủ bổ sung khuyến nghị cho môi trường production.</p>
+</blockquote>
+<ul>
+  <li><strong>[Vendor] Tắt JIT (<code>CVE-2026-150691</code>):</strong> Đặt <code>opcache.jit=disable</code> và <code>opcache.jit_buffer_size=0</code> trong <code>php.ini</code> rồi restart PHP-FPM/Apache. Với lỗi race OPcache (<code>CVE-2026-150690</code>), có thể warm cache trước khi nhận traffic mới khi deploy hoặc tạm đặt <code>opcache.enable=0</code> nếu gặp crash liên tục (lưu ý giảm hiệu năng).</li>
+  <li><strong>[Vendor] Giảm rủi ro trên <code>mod_php</code> (<code>CVE-2026-150630</code>, <code>CVE-2026-151113</code>):</strong> Khuyến nghị chuyển sang <strong>PHP-FPM</strong>. Nếu phải giữ <code>mod_php</code>, không gọi subrequest PHP qua <code>virtual()</code> hoặc SSI trong script đang chạy, và không trỏ <code>ErrorDocument 400/500</code> tới script PHP.</li>
+  <li><strong>[Vendor] Ngăn SQLi qua <code>gb18030</code> (<code>CVE-2026-151070</code>):</strong> Sử dụng server-side prepared statements (<code>$pdo-&gt;setAttribute(PDO::ATTR_EMULATE_PREPARES, false)</code> hoặc <code>mysqli_prepare()</code>) thay vì escape thủ công, hoặc chuyển connection charset sang <code>utf8mb4</code>.</li>
+  <li><strong>[PiraGo Defense-in-Depth] Tránh shell string &amp; bảo vệ endpoint nội bộ:</strong> Thay <code>escapeshellcmd()</code>/<code>escapeshellarg()</code> bằng <code>proc_open()</code> truyền mảng tham số để loại bỏ hoàn toàn lớp lỗi command injection qua charset; chỉ nạp WSDL từ nguồn tin cậy qua HTTPS hoặc bản lưu cục bộ (<code>CVE-2026-151055</code>, <code>CVE-2026-151056</code>); kiểm tra giới hạn đầu vào trước khi gọi <code>DateTimeZone::getTransitions()</code> (<code>CVE-2026-150739</code>).</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://www.php.net/archive/2026.php#2026-12-17-1" target="_blank" rel="noopener">PHP.net News Archive - PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1 Released! (17/12/2026)</a></li>
+  <li><a href="https://www.php.net/archive/2026.php#2026-12-16-1" target="_blank" rel="noopener">PHP.net News Archive - Upcoming Critical PHP Security Release (16/12/2026)</a></li>
+  <li><a href="https://www.php.net/ChangeLog-8.php" target="_blank" rel="noopener">PHP 8 ChangeLog chính thức</a></li>
+  <li><a href="https://github.com/php/php-src/security/advisories" target="_blank" rel="noopener">GitHub php/php-src Security Advisories</a></li>
+</ul>
+</section>

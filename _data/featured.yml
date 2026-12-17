@@ -3,6 +3,29 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-12-17
+- id: php-security-2026-12
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/php-security-2026-12/advisory/"
+  icon: "🐘"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 9.3 · 15 CVEs"}
+  nav: {vi: "PHP Security 12/2026 (15 CVE)", ja: "PHP セキュリティ 2026年12月（15 CVE）"}
+  title: {vi: "PHP Security Release 12/2026 (8.2.37 - 8.6.1) - Vá 15 lỗ hổng (5 Critical: SQLi, Command Injection, JIT/Apache RCE)", ja: "PHP セキュリティリリース 2026年12月（8.2.37 - 8.6.1）- 15件の脆弱性を修正（Critical 5件）"}
+  date: {vi: "Công bố 17/12/2026 · PHP.net &amp; GitHub Advisories · 15 CVE (5 Critical)", ja: "2026年12月17日公開 · PHP.net &amp; GitHub Advisories · 15 CVE（Critical 5件）"}
+  link: {vi: "Xem chi tiết 15 CVE &amp; hướng dẫn vá →", ja: "15件のCVE詳細・対策ガイドを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<strong>5 Critical (CVSS 9.2-9.3)</strong>: <code>gb18030</code> SQLi (<code>CVE-2026-151070</code>), JIT memory corruption (<code>CVE-2026-150691</code>), <code>mod_php</code> UAF/RCE (<code>CVE-2026-150630</code>, <code>CVE-2026-151113</code>), shell escaping bypass (<code>CVE-2026-128988</code>). Kèm 3 High &amp; 7 Moderate.", ja: "<strong>Critical 5件（CVSS 9.2-9.3）</strong>：<code>gb18030</code> SQLi（<code>CVE-2026-151070</code>）、JIT メモリ破損（<code>CVE-2026-150691</code>）、<code>mod_php</code> UAF/RCE（<code>CVE-2026-150630</code>・<code>CVE-2026-151113</code>）、shell 回避（<code>CVE-2026-128988</code>）。他 High 3件・Moderate 7件。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Tất cả nhánh PHP hỗ trợ trước <strong>8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1</strong> (Critical cần cấu hình đặc thù; High/Moderate ảnh hưởng cả FPM, OPcache, Date, SOAP).", ja: "<strong>8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1</strong> 未満の全サポート中ブランチ（Critical は非デフォルト設定が前提、High/Moderate は FPM・OPcache・Date・SOAP 等に広く影響）。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng cấp lên <strong>8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1</strong> và restart FPM/Apache; tạm thời tắt JIT, tránh <code>mod_php</code>, dùng server prepared statements.", ja: "<strong>8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1</strong> へ更新し FPM/Apache を再起動。暫定策として JIT 無効化・<code>mod_php</code> 回避・プリペアドステートメント徹底。"}
+
 # disclosed: 2026-12-16
 - id: linux-dirty-wrap-cve-2026-145930
   category: vulnerability
@@ -519,24 +542,24 @@
   badge: {sev: high, text: "INCIDENTS · JAPAN"}
   nav: {vi: "Sự cố Nhật Bản 12/2026", ja: "国内インシデント 2026年12月"}
   title: {vi: "Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas, NTT DATA và Trung tâm Tín dụng Ngân hàng", ja: "2026年12月の国内ITインシデント - 109シネマズ・NTTデータ・全国銀行個人信用情報センター"}
-  date: {vi: "Công bố 02/12/2026 · Cập nhật đến 14/12/2026 · Tổng hợp nguồn chính thức", ja: "2026年12月2日公表 · 12月14日時点 · 公式発表まとめ"}
+  date: {vi: "Công bố 02/12/2026 · Cập nhật đến 17/12/2026 · Tổng hợp nguồn chính thức", ja: "2026年12月2日公表 · 12月17日時点 · 公式発表まとめ"}
   link: {vi: "Xem tổng hợp sự cố →", ja: "インシデント一覧を見る →"}
   items:
     - sev: crit
       label: {vi: "109 Cinemas", ja: "109シネマズ"}
-      text: {vi: "Nguy cơ lộ ~1,7 triệu hội viên, ~15.000 người đã hủy &amp; 91.364 hồ sơ chiến dịch (0 thẻ tín dụng); đã mở lại rạp &amp; bán vé online từ 11/12.", ja: "会員約170万件・退会者約1.5万件・応募91,364件が流出の恐れ（カード情報なし）。12月11日に全19劇場・オンライン販売を再開。"}
+      text: {vi: "Nguy cơ lộ ~1,7 triệu hội viên, ~15.000 người đã hủy &amp; 91.364 hồ sơ chiến dịch (0 thẻ tín dụng); đã mở lại rạp (11/12) &amp; lịch bán thường lệ từ 14/12.", ja: "会員約170万件・退会者約1.5万件・応募91,364件が流出の恐れ（カード情報なし）。12月11日に再開し、12月14日以降通常販売へ。"}
     - sev: high
       label: {vi: "Zenginkyo (10/12)", ja: "全銀協 (12月10日)"}
-      text: {vi: "Cổng web khai báo/công bố tín dụng tạm ngừng từ 09/12: ~124.000 người có nguy cơ ảnh hưởng (~8.000 báo cáo vay).", ja: "ネット本人申告・開示システムを12月9日停止：約12万4,000人（開示報告書約8,000人）に流出の恐れ。"}
+      text: {vi: "Cổng web khai báo/công bố tín dụng tạm ngừng từ 09/12 đến 17/12: ~124.000 người có nguy cơ ảnh hưởng (~8.000 báo cáo vay).", ja: "ネット本人申告・開示システムを12月9日停止（12月17日時点も継続）：約12万4,000人（開示報告書約8,000人）に流出の恐れ。"}
     - sev: crit
       label: {vi: "NTT DATA", ja: "NTTデータ"}
-      text: {vi: "Nền tảng vay của Kyoto Bank: 10.638 người và 26 ảnh giấy tờ KYC bị lộ; 7 ngân hàng khác tạm ngừng phòng ngừa.", ja: "京都銀行のローン申込基盤：10,638人の情報と26人の書類画像が流出。他7行も予防的停止継続。"}
+      text: {vi: "Nền tảng vay của Kyoto Bank: 10.638 người và 26 ảnh giấy tờ KYC bị lộ; 7 ngân hàng khác vẫn tạm ngừng phòng ngừa đến 17/12.", ja: "京都銀行のローン申込基盤：10,638人の情報と26人の書類画像が流出。他7行も12月17日時点で予防的停止継続。"}
     - sev: high
-      label: {vi: "Hatena Blog (11/12)", ja: "はてなブログ (12月11日)"}
-      text: {vi: "Lỗ hổng tính năng tải URL ngoài: tối đa 18.835 người bị đọc dữ liệu liên lạc, 128 tài khoản bị mạo danh; không gồm mật khẩu/thẻ.", ja: "外部URL取得機能の脆弱性：最大18,835人の通信情報を閲覧、128アカウントがなりすまし。パスワード・カード情報は含まず。"}
-    - sev: med
-      label: {vi: "Cục Thuế NTA (10/12)", ja: "国税庁 (12月10日)"}
-      text: {vi: "Hệ thống đấu giá công khai: 232 người theo báo chí (chưa xác minh trực tiếp); e-Tax không bị ảnh hưởng.", ja: "公売システム：報道ベースで232人（一次情報未確認）。e-Taxは影響なし。"}
+      label: {vi: "Hatena &amp; NTA", ja: "はてな・国税庁"}
+      text: {vi: "Hatena Blog vá 08/12 (tối đa 18.835 người). Văn bản NTA (12/12) xác nhận 6 web mở lại 12/12 nhưng đấu giá điện tử vẫn ngừng đến 17/12 (232 người theo báo chí).", ja: "はてなブログは12月8日修正済（最大18,835人）。国税庁公式通知で6サイト再開・電子入札は12月17日時点も停止継続（232人は報道ベース）。"}
+    - sev: crit
+      label: {vi: "Làn sóng 14 - 17/12", ja: "12月14日〜17日拡大"}
+      text: {vi: "Ehime Bank (17/12, qua SBI Neo Banking), Resona (~30K), Trend Micro &amp; Obayashi (NemesIIS), CTC StageCrew, Nippon RAD, Yodobashi (10,43M), Goldwin (7,44M), Pizza Hut (4,07M), Meitetsu Kanko (~4M), Sourcenext (22,52M), PPC Times Car &amp; thu hồi chứng chỉ SECOM 19/12.", ja: "愛媛銀行（12月17日・SBIネオバンキング経由）、りそな（約3万件）、トレンドマイクロ・大林組（NemesIIS）、CTC、日本ラッド、ヨドバシ（1,043万件）、ゴールドウイン（744万件）、ピザハット（407万件）、名鉄観光（約400万件）、ソースネクスト（2,252万件）、SECOM証明書12月19日失効。"}
 
 # disclosed: 2026-12-02
 - id: laravel-security-advisories-2026-12
