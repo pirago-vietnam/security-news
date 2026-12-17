@@ -617,6 +617,17 @@ sections:
     fix:
       vi: 'Nâng Laravel lên <strong>13.38.0+</strong> hoặc <strong>12.74.0+</strong> (11.x EOL). <a href="@home@featured/vulnerabilities/laravel-cve-2026-114509/analysis/">Phân tích</a>'
       ja: 'Laravel <strong>13.38.0+</strong> または <strong>12.74.0+</strong> へ更新（11.x EOL）。<a href="@home@featured/vulnerabilities/laravel-cve-2026-114509/analysis/">分析</a>'
+  - name: Symfony Mailer (CVE-2026-133755)
+    sev: med
+    summary:
+      vi: '<strong>CVE-2026-133755</strong> (25/11, CWE-924): <code>EsmtpTransport</code> không kiểm tra buffer sau <code>220 STARTTLS</code>, cho phép MITM chèn phản hồi bỏ qua <code>AUTH</code> hoặc báo gửi ảo.'
+      ja: '<strong>CVE-2026-133755</strong>（11月25日・CWE-924）：<code>EsmtpTransport</code> が <code>220 STARTTLS</code> 直後の未読データを確認せず、MITM による <code>AUTH</code> 回避・送信誤認の恐れ。'
+    impact:
+      vi: '<code>symfony/mailer</code> <code>&ge;7.3, &lt;7.4.24</code> &amp; <code>&ge;8.0, &lt;8.1.12</code> (gồm <code>ses+smtp://</code> từ 8.1).'
+      ja: '<code>symfony/mailer</code> <code>&ge;7.3, &lt;7.4.24</code>・<code>&ge;8.0, &lt;8.1.12</code>（8.1+ の <code>ses+smtp://</code> 含む）。'
+    fix:
+      vi: 'Nâng lên <strong><code>7.4.24 / 8.1.12+</code></strong> hoặc dùng <code>smtps://</code> (465). <a href="@home@featured/vulnerabilities/symfony-cve-2026-133755/analysis/">Phân tích</a>'
+      ja: '<strong><code>7.4.24 / 8.1.12+</code></strong> へ更新、または <code>smtps://</code>（465）へ切替。<a href="@home@featured/vulnerabilities/symfony-cve-2026-133755/analysis/">分析</a>'
   - name: Laravel (TransformsRequest - GHSA-8h64)
     sev: high
     summary:

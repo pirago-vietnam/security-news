@@ -746,6 +746,29 @@
       text: {vi: "Yêu cầu xóa sạch &amp; lấy xác nhận hủy dữ liệu khi kết thúc hợp đồng SaaS; không đồng bộ PII nhạy cảm vào công cụ analytics.", ja: "SaaS 解約時の完全消去と削除証明書の取得を徹底し、解析基盤への個人情報連携を最小化。"}
 
 # disclosed: 2026-11-25
+- id: symfony-cve-2026-133755
+  category: vulnerability
+  month: "2026-11"
+  path: "featured/vulnerabilities/symfony-cve-2026-133755/analysis/"
+  icon: "✉️"
+  accent: false
+  badge: {sev: med, text: "MEDIUM · CWE-924"}
+  nav: {vi: "Symfony Mailer (CVE-2026-133755)", ja: "Symfony Mailer (CVE-2026-133755)"}
+  title: {vi: "Symfony Mailer (CVE-2026-133755) - MITM chèn phản hồi sau STARTTLS trước khi bật TLS", ja: "Symfony Mailer (CVE-2026-133755) - STARTTLS 直後の MITM 注入応答を信頼する脆弱性"}
+  date: {vi: "Công bố 25/11/2026 · Cập nhật 17/12/2026 (đã vá ở 7.4.24 &amp; 8.1.12)", ja: "2026年11月25日公開 · 2026年12月17日更新（7.4.24・8.1.12 で修正済み）"}
+  link: {vi: "Xem phân tích &amp; hướng dẫn →", ja: "分析・対策ガイドを見る →"}
+  items:
+    - sev: med
+      label: {vi: "Nguyên nhân", ja: "原因"}
+      text: {vi: "<code>EsmtpTransport::doEhloCommand()</code> không kiểm tra dữ liệu đệm sau mã <code>220</code> của <code>STARTTLS</code> trước khi gọi <code>startTLS()</code>, cho phép MITM chèn phản hồi cleartext.", ja: "<code>EsmtpTransport::doEhloCommand()</code> が <code>STARTTLS</code> の <code>220</code> 応答直後に未読データを確認せず <code>startTLS()</code> を実行し、MITM の平文注入を許容。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "影響範囲"}
+      text: {vi: "<code>symfony/mailer</code> <code>&ge;7.3, &lt;7.4.24</code> và <code>&ge;8.0, &lt;8.1.12</code> (gồm <code>ses+smtp://</code> mặc định từ 8.1); <code>smtps://</code> (465) không bị ảnh hưởng.", ja: "<code>symfony/mailer</code> <code>&ge;7.3, &lt;7.4.24</code>・<code>&ge;8.0, &lt;8.1.12</code>（8.1+ の <code>ses+smtp://</code> 含む）。<code>smtps://</code>（465）は対象外。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng lên <strong><code>7.4.24+</code> / <code>8.1.12+</code></strong> (commit <code>426b0f4c90</code>) hoặc chuyển sang implicit TLS (<code>smtps://</code>, cổng <code>465</code>).", ja: "<strong><code>7.4.24+</code> / <code>8.1.12+</code></strong> へ更新（commit <code>426b0f4c90</code>）、または implicit TLS（<code>smtps://</code>・465）へ切替。"}
+
+# disclosed: 2026-11-25
 - id: 1password-nov-2026
   category: incident
   month: "2026-11"

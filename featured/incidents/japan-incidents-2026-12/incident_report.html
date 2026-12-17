@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas, NTT DATA và Trung tâm Tín dụng Ngân hàng"
-description: "Tổng hợp theo thông cáo chính thức cập nhật đến 14/12/2026: 109 Cinemas (~1,7 triệu hội viên, ~15.000 người đã hủy & 91.364 hồ sơ chiến dịch, mở lại rạp và bán vé online từ 11/12), nền tảng vay NTT DATA / Kyoto Bank (10.638 người & 26 ảnh KYC) và Trung tâm thông tin tín dụng Zenginkyo (~124.000 người, công bố 10/12)."
+description: "Tổng hợp theo thông cáo chính thức cập nhật đến 17/12/2026: 109 Cinemas (~1,7 triệu hội viên, lịch bán vé thường từ 14/12), NTT DATA / Kyoto Bank (10.638 người & 26 ảnh KYC, vẫn tạm ngừng 17/12), Zenginkyo (~124.000 người, vẫn tạm ngừng 17/12), NTA xác nhận đóng đấu giá điện tử, cùng làn sóng 14 - 17/12 (Ehime Bank, Resona, Trend Micro & Obayashi/NemesIIS, Goldwin 7,44M, Yodobashi 10,43M, Meitetsu Kanko ~4M)."
 image: "/featured/incidents/japan-incidents-2026-12/japan-incidents-2026-12-og.png"
 category: "Sự cố an ninh"
 redirect_from:
@@ -9,18 +9,18 @@ redirect_from:
 ---
 <div class="report-header">
   <h1>Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas, NTT DATA và Trung tâm Tín dụng Ngân hàng</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>02/12/2026</strong> · Cập nhật đến <strong>14/12/2026</strong> · Nguồn: thông cáo chính thức của NTT DATA, Tokyu Recreation (109 Cinemas) và Hiệp hội Ngân hàng Nhật Bản (Zenginkyo) · Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">INCIDENTS · JAPAN</span></p>
+  <p class="sub">Xảy ra / Công bố: <strong>02/12/2026</strong> · Cập nhật đến <strong>17/12/2026</strong> · Nguồn: thông cáo chính thức của NTT DATA, Tokyu Recreation (109 Cinemas), Zenginkyo, NTA, các doanh nghiệp liên quan &amp; PPC · Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge high">INCIDENTS · JAPAN</span></p>
 </div>
 
 <blockquote class="callout">
   <p><strong>TL;DR (dễ hiểu):</strong> Đầu tháng <strong>12/2026</strong>, ba tổ chức lớn tại Nhật Bản ghi nhận các sự cố <strong>truy cập trái phép độc lập</strong> ảnh hưởng đến dữ liệu cá nhân và buộc phải tạm ngừng dịch vụ trực tuyến.</p>
   <ul>
-    <li><strong><a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109 Cinemas (Tokyu Recreation)</a>:</strong> Phát hiện xâm nhập rạng sáng 01/12 và đóng toàn bộ web chiều tối cùng ngày. Theo thông cáo số 2 (05/12) và số 3 (10/12), phạm vi nguy cơ rò rỉ gồm <strong>~1,7 triệu hội viên Cinema Point</strong> (kèm lịch sử xem phim), <strong>~15.000 người đã hủy hội viên</strong> và tối đa <strong>91.364 hồ sơ chiến dịch web</strong> (2014 - 2024); <strong>không bao gồm thẻ tín dụng</strong>. Sau khi đóng cửa tạm thời toàn bộ 19 rạp (08 - 09/12), các rạp và hệ thống bán vé trực tuyến đã <strong>mở lại từ 11/12</strong>.</li>
-    <li><strong><a href="{{ '/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTT DATA (nền tảng vay số cho Kyoto Bank)</a>:</strong> Phát hiện truy cập đáng ngờ ngày 30/11 và ngắt kết nối ngay trong ngày; công bố ngày 02/12 xác nhận rò rỉ dữ liệu của <strong>10.638 người</strong> và ảnh giấy tờ tùy thân của <strong>26 người</strong>. 7 ngân hàng khác dùng chung nền tảng cũng tạm ngừng phòng ngừa (chưa ghi nhận rò rỉ tại các ngân hàng này); chưa có lịch mở lại chính thức tính đến 13/12.</li>
-    <li><strong><a href="{{ '/featured/incidents/zenginkyo-dec-2026/incident_report/' | relative_url }}">Trung tâm thông tin tín dụng ngân hàng (Zenginkyo, công bố 10/12)</a>:</strong> Phát hiện truy cập trái phép ngày 09/12 vào hệ thống web khai báo và công bố thông tin tín dụng (tách biệt với hệ thống chính và hệ thống thanh toán liên ngân hàng Zengin). Khoảng <strong>124.000 người</strong> nộp yêu cầu từ 14/09/2026 có nguy cơ bị ảnh hưởng, gồm khoảng <strong>8.000 báo cáo thông tin vay</strong> và một số ảnh giấy tờ xác minh.</li>
-    <li><strong>Bổ sung (14/12) - hai sự cố độc lập khác:</strong> <strong>Hatena Blog</strong> (khai thác lỗ hổng tính năng tải URL ngoài, tối đa <strong>18.835 người</strong> có dữ liệu liên lạc bị đọc, 128 tài khoản bị mạo danh; không gồm mật khẩu/thẻ) và <strong>Cục Thuế Quốc gia Nhật Bản (NTA)</strong> (hệ thống đấu giá công khai, <strong>232 người</strong> theo báo chí, <em>chưa xác minh trực tiếp</em> trên thông cáo gốc). Xem mục 2.4 và 2.5.</li>
-    <li><strong>Lưu ý quan trọng:</strong> Đây là <strong>ba sự cố riêng biệt</strong>; các thông cáo chính thức không nêu mối liên hệ hay nguyên nhân kỹ thuật chung giữa các vụ việc.</li>
-    <li><strong>Cần làm gì?</strong> Hội viên 109 Cinemas nên đổi mật khẩu khi đăng nhập lại (và đổi ở dịch vụ khác nếu dùng chung); người liên quan các vụ việc cần cảnh giác email, SMS, cuộc gọi giả mạo.</li>
+    <li><strong><a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109 Cinemas (Tokyu Recreation)</a>:</strong> Phát hiện xâm nhập rạng sáng 01/12 và đóng toàn bộ web chiều tối cùng ngày. Phạm vi nguy cơ rò rỉ gồm <strong>~1,7 triệu hội viên Cinema Point</strong> (kèm lịch sử xem phim), <strong>~15.000 người đã hủy hội viên</strong> và tối đa <strong>91.364 hồ sơ chiến dịch web</strong> (2014 - 2024); <strong>không bao gồm thẻ tín dụng</strong>. Các rạp và hệ thống bán vé trực tuyến đã mở lại từ 11/12 và trở về lịch bán vé bình thường từ các suất chiếu <strong>14/12</strong> (không có thông cáo sự cố mới tính đến 17/12).</li>
+    <li><strong><a href="{{ '/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTT DATA (nền tảng vay số cho Kyoto Bank)</a>:</strong> Phát hiện truy cập đáng ngờ ngày 30/11 và ngắt kết nối ngay trong ngày; công bố ngày 02/12 xác nhận rò rỉ dữ liệu của <strong>10.638 người</strong> và ảnh giấy tờ tùy thân của <strong>26 người</strong>. 7 ngân hàng khác dùng chung nền tảng cũng tạm ngừng phòng ngừa; <strong>vẫn chưa có lịch mở lại tính đến 17/12</strong> (lưu ý sự cố ngày 17/12 tại Ehime Bank là vụ việc riêng qua nhà thầu SBI Neo Banking System, không thuộc LDPf).</li>
+    <li><strong><a href="{{ '/featured/incidents/zenginkyo-dec-2026/incident_report/' | relative_url }}">Trung tâm thông tin tín dụng ngân hàng (Zenginkyo, công bố 10/12)</a>:</strong> Phát hiện truy cập trái phép ngày 09/12 vào hệ thống web khai báo và công bố thông tin tín dụng (tách biệt với hệ thống chính và Zengin). Khoảng <strong>124.000 người</strong> nộp yêu cầu từ 14/09/2026 có nguy cơ bị ảnh hưởng (~<strong>8.000 báo cáo vay</strong> và một số ảnh giấy tờ). <strong>Cổng trực tuyến vẫn tạm ngừng tính đến 17/12</strong> (áp dụng phương án bưu điện).</li>
+    <li><strong><a href="{{ '/featured/incidents/hatena-blog-dec-2026/incident_report/' | relative_url }}">Hatena Blog</a> &amp; <a href="{{ '/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">Cục Thuế Quốc gia (NTA)</a>:</strong> Hatena Blog đã vá lỗ hổng ngày 08/12 (tối đa <strong>18.835 người</strong>, 128 tài khoản mạo danh). Với NTA, văn bản chính thức ngày 12/12 của NTA xác nhận 6 website đã mở lại tối 12/12 nhưng <strong>hệ thống đấu giá điện tử vẫn tạm ngừng đến 17/12</strong> (phải nộp hồ sơ giấy); con số <strong>232 người</strong> vẫn chỉ ghi nhận qua báo chí.</li>
+    <li><strong>Làn sóng sự cố mới (14/12 - 17/12/2026):</strong> Xuất hiện thêm loạt vụ việc lớn gắn với lỗ hổng <strong>NemesIIS</strong> (<code>CVE-2026-142748</code>) và chuỗi cung ứng SaaS/nhà thầu: <strong>Ehime Bank</strong> (17/12, qua SBI Neo Banking System, ngừng app &amp; 10 kết nối fintech), <strong>Resona Bank</strong> (16/12, ~30.000 người nhận tiền), <strong>Trend Micro JP</strong> (15/12) &amp; <strong>Obayashi / Obayashi Road</strong> (16/12, nghi vấn NemesIIS), <strong>CTC StageCrew</strong> (16/12), <strong>Nippon RAD</strong> (16/12, ransomware), <strong>GMO Onamae / ConoHa WING</strong> (16/12), cùng các vụ rò rỉ dữ liệu lớn tại <strong>Sourcenext</strong> (22,52M), <strong>Yodobashi Camera</strong> (10,43M email), <strong>Goldwin</strong> (7,44M), <strong>Pizza Hut JP</strong> (4,07M), <strong>Meitetsu Kanko</strong> (~4M), <strong>Nishimatsuya</strong> (~2,14M), <strong>NHK Culture Center</strong> (~1,21M) và <strong>Meitetsu Muse Point</strong> (~600K). Xem <a href="#wave-dec14-17">mục 2.6</a>.</li>
+    <li><strong>Cần làm gì?</strong> Hội viên các dịch vụ bị ảnh hưởng cần đổi mật khẩu (nếu dùng chung ở nơi khác); đội ngũ kỹ thuật cần vá khẩn <strong>.NET / IIS</strong> (<code>CVE-2026-142748</code>, <code>CVE-2026-105519</code>), kiểm tra chứng chỉ <strong>SECOM / NII UPKI / JPRS</strong> trước đợt thu hồi ngày 19/12 và rà soát quyền truy cập nhà thầu/SaaS.</li>
   </ul>
 </blockquote>
 
@@ -38,8 +38,8 @@ redirect_from:
     <div class="kpi-label">NTT DATA / Kyoto Bank: 10.638 người lộ hồ sơ vay &amp; 26 người lộ ảnh giấy tờ KYC</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num">Mở lại 1 phần</div>
-    <div class="kpi-label">109 Cinemas mở lại rạp &amp; vé online (11/12); NTT DATA &amp; cổng web Zenginkyo vẫn tạm ngừng</div>
+    <div class="kpi-num">Làn sóng 14 - 17/12</div>
+    <div class="kpi-label">Ehime Bank, Resona, Trend Micro/Obayashi (NemesIIS), Goldwin (7,44M), Yodobashi (10,43M); 109 Cinemas bình thường từ 14/12</div>
   </div>
 </div>
 
@@ -47,8 +47,9 @@ redirect_from:
   <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
   <a href="#details">2. Chi tiết từng sự cố</a>
   <a href="#credit-center">2.3. Zenginkyo (10/12)</a>
-  <a href="{{ '/featured/incidents/hatena-blog-dec-2026/incident_report/' | relative_url }}">2.4. Hatena Blog</a>
-  <a href="{{ '/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">2.5. NTA</a>
+  <a href="#hatena">2.4. Hatena Blog</a>
+  <a href="#nta">2.5. NTA</a>
+  <a href="#wave-dec14-17">2.6. Làn sóng 14 - 17/12</a>
   <a href="#timeline">3. Diễn biến độc lập</a>
   <a href="#secondary-risk">4. Rủi ro thứ cấp &amp; Liên kết</a>
   <a href="#recommendations">5. Khuyến nghị thực tế</a>
@@ -56,8 +57,8 @@ redirect_from:
 </nav>
 
 <section class="an-sec">
-<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng (cập nhật đến 14/12/2026)</h2>
-<p>Bảng dưới đây tổng hợp số liệu và trạng thái dịch vụ mới nhất từ thông cáo chính thức của ba tổ chức tính đến ngày <strong>14/12/2026</strong>.</p>
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng (cập nhật đến 17/12/2026)</h2>
+<p>Bảng dưới đây tổng hợp số liệu và trạng thái dịch vụ mới nhất của nhóm 5 sự cố trọng điểm ban đầu tính đến ngày <strong>17/12/2026</strong> (các sự cố mới bùng phát từ 14/12 đến 17/12 được tổng hợp riêng tại <a href="#wave-dec14-17">mục 2.6</a>).</p>
 
 <div class="table-wrap">
 <table>
@@ -65,8 +66,8 @@ redirect_from:
     <tr>
       <th>Sự cố (độc lập)</th>
       <th>Hệ thống bị ảnh hưởng</th>
-      <th>Quy mô &amp; Dữ liệu (cập nhật đến 14/12/2026)</th>
-      <th>Trạng thái dịch vụ (tính đến 14/12/2026)</th>
+      <th>Quy mô &amp; Dữ liệu (cập nhật đến 17/12/2026)</th>
+      <th>Trạng thái dịch vụ (tính đến 17/12/2026)</th>
     </tr>
   </thead>
   <tbody>
@@ -74,31 +75,31 @@ redirect_from:
       <td><strong><a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109 Cinemas / Tokyu Recreation</a></strong><br><span class="badge high">02/12 - 11/12</span></td>
       <td>Website chính thức 109 Cinemas (trang phim, trang bán vé, dữ liệu hội viên &amp; form chiến dịch cũ)</td>
       <td><strong>Nguy cơ rò rỉ:</strong> ~<strong>1,7 triệu</strong> hội viên Cinema Point (kèm lịch sử xem phim; nhiều trường mã hóa), ~<strong>15.000</strong> người đã hủy hội viên (mã hóa) và tối đa <strong>91.364</strong> hồ sơ chiến dịch web (2014 - 2024). <strong>Không bao gồm thẻ tín dụng.</strong></td>
-      <td>Đã tạm ngừng toàn bộ web từ tối 01/12 và đóng cửa 19 rạp (08 - 09/12). <strong>Đã mở lại toàn bộ 19 rạp và bán vé online từ 11/12</strong> (lịch bán thường từ suất chiếu 14/12).</td>
+      <td>Đã tạm ngừng toàn bộ web từ tối 01/12 và đóng cửa 19 rạp (08 - 09/12). <strong>Đã mở lại toàn bộ 19 rạp và bán vé online từ 11/12</strong>; trở về lịch bán thường lệ từ các suất chiếu <strong>14/12</strong> (không có thông cáo sự cố mới đến 17/12).</td>
     </tr>
     <tr>
       <td><strong><a href="{{ '/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTT DATA / Kyoto Bank</a></strong><br><span class="badge crit">Công bố 02/12</span></td>
       <td>Website đăng ký vay cá nhân trên <strong>Loan Digital Platform (LDPf)</strong> do NTT DATA cung cấp</td>
       <td><strong>Xác nhận rò rỉ:</strong> <strong>10.638 người</strong> tại Kyoto Bank (họ tên, địa chỉ, SĐT, thông tin đơn vay) và <strong>26 người</strong> (ảnh bằng lái xe, thẻ My Number, giấy xác nhận tư cách BHYT).</td>
-      <td>Đã chặn truy cập ngoài và <strong>tạm ngừng từ 30/11</strong>. 7 ngân hàng khác dùng chung LDPf cũng tạm ngừng phòng ngừa (chưa ghi nhận rò rỉ). Chưa có thông báo mở lại tính đến 13/12.</td>
+      <td>Đã chặn truy cập ngoài và <strong>tạm ngừng từ 30/11</strong>. 7 ngân hàng khác dùng chung LDPf cũng tạm ngừng phòng ngừa (chưa ghi nhận rò rỉ). <strong>Vẫn chưa có thông báo mở lại tính đến 17/12.</strong></td>
     </tr>
     <tr>
       <td><strong><a href="{{ '/featured/incidents/zenginkyo-dec-2026/incident_report/' | relative_url }}">Trung tâm Tín dụng Ngân hàng (Zenginkyo)</a></strong><br><span class="badge high">Công bố 10/12</span></td>
       <td>Hệ thống web tiếp nhận khai báo &amp; yêu cầu công bố thông tin tín dụng (tách biệt hệ thống chính)</td>
       <td><strong>Nguy cơ rò rỉ:</strong> ~<strong>124.000 người</strong> nộp từ 14/09/2026 (~112.000 khai báo, ~12.000 công bố), gồm ~<strong>8.000 báo cáo thông tin vay</strong> và một số ảnh giấy tờ xác minh (đang kiểm đếm).</td>
-      <td>Đã chặn truy cập và <strong>ngừng hệ thống online từ 09/12</strong> (hệ thống chính &amp; hệ thống thanh toán Zengin không bị ảnh hưởng). Khai báo bản thân khẩn cấp có thể gửi qua bưu điện; yêu cầu công bố qua bưu điện chỉ áp dụng cho trường hợp thừa kế.</td>
+      <td>Đã chặn truy cập và <strong>vẫn tạm ngừng cổng online từ 09/12 đến 17/12</strong> (hệ thống chính &amp; Zengin không bị ảnh hưởng); áp dụng phương án bưu điện.</td>
     </tr>
     <tr>
       <td><strong><a href="{{ '/featured/incidents/hatena-blog-dec-2026/incident_report/' | relative_url }}">Hatena Blog (はてな)</a></strong><br><span class="badge high">Công bố 11/12</span></td>
       <td>Tính năng tải URL ngoài (blog card) của Hatena Blog; phiên đăng nhập, bản nháp và trang quản trị nhân viên</td>
       <td><strong>Tối đa:</strong> 18.835 người bị đọc dữ liệu liên lạc (gồm 4.102 chưa xác định), 128 tài khoản bị mạo danh, 2.170 bản nháp bị đọc, 92 hồ sơ xem trong trang quản trị. <strong>Không gồm mật khẩu, thẻ tín dụng.</strong></td>
-      <td>Đã vá lỗ hổng ngày 08/12 và đăng xuất phòng ngừa 79.574 tài khoản. Hatena đã báo cơ quan có thẩm quyền (11/12); xác thực bổ sung cho trang quản trị đang triển khai.</td>
+      <td>Đã vá lỗ hổng ngày 08/12 và đăng xuất phòng ngừa 79.574 tài khoản. Hatena đã báo cơ quan có thẩm quyền (11/12); chưa có thông cáo bổ sung mới đến 17/12.</td>
     </tr>
     <tr>
-      <td><strong><a href="{{ '/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">Cục Thuế Quốc gia (NTA)</a></strong><br><span class="badge high">10 - 11/12</span></td>
+      <td><strong><a href="{{ '/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">Cục Thuế Quốc gia (NTA)</a></strong><br><span class="badge high">10 - 14/12</span></td>
       <td>Các website của NTA và hệ thống đấu giá công khai (公売 điện tử); e-Tax đăng nhập/khai thuế vẫn hoạt động</td>
-      <td><strong>Theo báo chí (chưa xác minh trực tiếp):</strong> 232 người, gồm 5 người bị lộ họ tên, địa chỉ, ngày sinh, SĐT và 227 người bị lộ email.</td>
-      <td>Phát hiện giao tiếp đáng ngờ 09/12, tạm ngừng "bảo trì". Theo báo chí, 6 website mở lại tối 12/12; hệ thống đấu giá điện tử vẫn tạm ngừng tính đến 14/12.</td>
+      <td><strong>Theo báo chí (chưa có thông cáo gốc của NTA):</strong> 232 người, gồm 5 người bị lộ họ tên, địa chỉ, ngày sinh, SĐT và 227 người bị lộ email.</td>
+      <td>Văn bản NTA ngày 12/12 xác nhận 6 website mở lại ~19:00 ngày 12/12, nhưng <strong>đấu giá điện tử vẫn tạm ngừng đến 17/12</strong> (nộp hồ sơ giấy). Thông cáo 14/12 hướng dẫn gia hạn e-Tax cho sự cố ngày 10/12.</td>
     </tr>
   </tbody>
 </table>
@@ -114,7 +115,7 @@ redirect_from:
   <li><strong>Phát hiện và cô lập (30/11):</strong> NTT DATA phát hiện truy cập đáng ngờ vào website đăng ký vay cá nhân dành cho khách hàng Kyoto Bank trên nền tảng <em>Loan Digital Platform (LDPf)</em>, sau đó xác nhận có truy cập trái phép từ bên thứ ba làm rò rỉ dữ liệu cá nhân ra ngoài. Quyền truy cập từ bên ngoài được chặn ngay trong ngày 30/11 và dịch vụ được tạm ngừng.</li>
   <li><strong>Phạm vi dữ liệu đã xác nhận (02/12):</strong> (1) <strong>10.638 người dùng</strong> (một phần người làm thủ tục trên hệ thống web) bị lộ họ tên, địa chỉ, số điện thoại và thông tin liên quan đơn vay (chi tiết trường bị lộ khác nhau theo từng người); (2) <strong>26 người dùng</strong> bị lộ tệp ảnh giấy tờ xác minh danh tính gồm bằng lái xe, thẻ My Number và giấy xác nhận tư cách bảo hiểm y tế.</li>
   <li><strong>Tác động sang 7 ngân hàng khác:</strong> Để ứng phó sự cố và kiểm tra độ an toàn, các ngân hàng khác đang sử dụng chung <em>LDPf</em> gồm nhóm Resona (Resona Bank, Saitama Resona Bank, Kansai Mirai Bank, Minato Bank), Sanju San Bank, Ehime Bank và Hokuyo Bank cũng <strong>tạm ngừng dịch vụ mang tính phòng ngừa</strong>. Chưa ghi nhận rò rỉ thông tin tại 7 ngân hàng này.</li>
-  <li><strong>Tình trạng mở lại:</strong> NTT DATA cho biết chỉ quyết định mở lại dịch vụ sau khi triển khai biện pháp bảo mật cần thiết và xác nhận đầy đủ tính an toàn; tính đến 14/12/2026 chưa có thông báo mở lại chính thức.</li>
+  <li><strong>Tình trạng mở lại:</strong> NTT DATA cho biết chỉ quyết định mở lại dịch vụ sau khi triển khai biện pháp bảo mật cần thiết và xác nhận đầy đủ tính an toàn; tính đến <strong>17/12/2026</strong> chưa có thông báo mở lại chính thức tại Kyoto Bank hay 7 ngân hàng khác (lưu ý sự cố ngày 17/12 tại Ehime Bank là vụ việc riêng qua SBI Neo Banking System, không thuộc LDPf).</li>
 </ul>
 
 <h3>2.2. <a href="{{ '/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">Tokyu Recreation - Website chính thức 109 Cinemas</a></h3>
@@ -135,7 +136,7 @@ redirect_from:
 <ul>
   <li><strong>Phạm vi có nguy cơ:</strong> Khoảng <strong>124.000 người</strong> nộp yêu cầu qua internet từ <strong>14/09/2026</strong> trở đi, gồm khoảng <strong>112.000 người</strong> khai báo bản thân và <strong>12.000 người</strong> yêu cầu công bố thông tin (họ tên, địa chỉ, ngày sinh, SĐT, email, và tên/SĐT nơi làm việc nếu có nhập). Đây là số người có nguy cơ bị ảnh hưởng, chưa phải số đã xác nhận rò rỉ.</li>
   <li><strong>Thông tin nhạy cảm:</strong> Khoảng <strong>8.000 người</strong> đã nhận báo cáo thông tin tín dụng có nguy cơ lộ lịch sử vay và trả nợ; một số ảnh giấy tờ xác minh danh tính (trường hợp đăng ký kèm tên/địa chỉ cũ) cũng có thể bị ảnh hưởng và đang được kiểm đếm.</li>
-  <li><strong>Phương án thay thế:</strong> Cổng tiếp nhận trực tuyến vẫn tạm ngừng; trường hợp khai báo bản thân khẩn cấp được gợi ý gửi qua bưu điện; yêu cầu công bố qua bưu điện chỉ nhận cho trường hợp thừa kế (theo thông cáo 10/12).</li>
+  <li><strong>Phương án thay thế:</strong> Tính đến <strong>17/12/2026</strong>, cổng tiếp nhận trực tuyến vẫn tạm ngừng; trường hợp khai báo bản thân khẩn cấp được gợi ý gửi qua bưu điện; yêu cầu công bố qua bưu điện chỉ nhận cho trường hợp thừa kế (theo thông cáo 10/12).</li>
 </ul>
 <h3 id="hatena">2.4. <a href="{{ '/featured/incidents/hatena-blog-dec-2026/incident_report/' | relative_url }}">Hatena Blog - Khai thác lỗ hổng tính năng tải URL ngoài (công bố 11/12)</a></h3>
 <ul>
@@ -144,16 +145,105 @@ redirect_from:
   <li><strong>Phạm vi (tối đa, các nhóm có thể trùng nhau):</strong> (1) 18.835 người bị đọc dữ liệu liên lạc (gồm 4.102 chưa xác định); (2) 128 tài khoản bị mạo danh sử dụng; (3) 92 người bị xem trong trang quản trị nhân viên (2 người có lịch sử hợp đồng/thanh toán); (4) 2.170 người bị đọc bản nháp bài viết. Hatena đăng xuất phòng ngừa 79.574 tài khoản trước 08/12.</li>
   <li><strong>Loại dữ liệu:</strong> thông tin duy trì đăng nhập (session), địa chỉ IP, URL đã truy cập, thông tin đăng ký tài khoản (không gồm email theo tóm tắt) và nội dung bản nháp. <strong>Hatena khẳng định không gồm mật khẩu và số thẻ tín dụng.</strong></li>
   <li><strong>Người dùng nên làm:</strong> đăng nhập lại (không bắt buộc đổi mật khẩu), kiểm tra bài viết, hồ sơ, liên kết ngoài và cài đặt thông báo email; cảnh giác giả mạo (email hợp lệ chỉ từ cs@hatena.ne.jp, Hatena không bao giờ hỏi mật khẩu hay thẻ).</li>
-  <li><strong>Trạng thái:</strong> lỗ hổng đã vá 08/12; xác thực bổ sung cho trang quản trị và rà soát nhật ký đang thực hiện. Chưa thấy cập nhật chính thức sau 11/12.</li>
+  <li><strong>Trạng thái:</strong> lỗ hổng đã vá 08/12; xác thực bổ sung cho trang quản trị và rà soát nhật ký đang thực hiện. Chưa có thông cáo chính thức mới tính đến <strong>17/12/2026</strong>.</li>
 </ul>
 
-<h3 id="nta">2.5. <a href="{{ '/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">Cục Thuế Quốc gia Nhật Bản (NTA) - Hệ thống đấu giá công khai (10 - 11/12)</a></h3>
+<h3 id="nta">2.5. <a href="{{ '/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">Cục Thuế Quốc gia Nhật Bản (NTA) - Hệ thống đấu giá công khai (10 - 17/12)</a></h3>
 <ul>
-  <li><strong>Đã xác minh trên trang chính thức (bản sao của Bộ Tài chính, 10/12):</strong> NTA phát hiện "giao tiếp đáng ngờ" ngày 09/12 và tạm ngừng các website (NTA, e-Tax, tra cứu giá đường, đấu giá công khai, Tòa án thuế, Đại học Thuế) với lý do bảo trì thiết bị; đăng nhập, khai thuế e-Tax và công cụ lập tờ khai vẫn dùng được; chưa nêu ngày mở lại. Thông cáo không dùng cụm "truy cập trái phép" (không gọi là xâm nhập).</li>
-  <li><strong>Mức độ rò rỉ (chưa xác minh trực tiếp - chỉ có báo chí, 11/12):</strong> 232 người tham gia đấu giá: 5 người bị lộ họ tên, địa chỉ, ngày sinh, SĐT; 227 người bị lộ địa chỉ email. Nguồn gốc là hệ thống đấu giá điện tử. Chưa thấy báo cáo về việc bị lạm dụng; chưa tìm thấy thông cáo gốc của NTA về vụ rò rỉ.</li>
-  <li><strong>Mở lại (báo chí, 12 - 14/12):</strong> 6 website mở lại khoảng 19:00 ngày 12/12 sau kiểm tra khẩn cấp; hệ thống đấu giá điện tử vẫn tạm ngừng tính đến 14/12. Báo chí cho biết dữ liệu người nộp thuế trên e-Tax không bị rò rỉ.</li>
-  <li><strong>Lưu ý:</strong> nguyên nhân kỹ thuật chưa được công bố; PiraGo chưa tìm thấy xác nhận về báo cáo tới Ủy ban Bảo vệ thông tin cá nhân (PPC).</li>
+  <li><strong>Đã xác minh trên trang chính thức (10 - 14/12):</strong> NTA phát hiện "giao tiếp đáng ngờ" ngày 09/12 (~23:00) và tạm ngừng 6 website (NTA, e-Tax, tra cứu giá đường, đấu giá công khai, Tòa án thuế, Đại học Thuế). Văn bản chính thức ngày 12/12 của NTA (<code>000047321.pdf</code> và thông báo trên cổng <code>koubai.nta.go.jp</code>) xác nhận <strong>6 website đã mở lại ~19:00 ngày 12/12</strong>, nhưng <strong>hệ thống đấu giá điện tử (電子入札システム) vẫn tạm ngừng tính đến 17/12/2026</strong> (người tham gia phải nộp hồ sơ giấy trực tiếp hoặc qua bưu điện). Ngày 14/12, e-Tax đăng thông báo hướng dẫn gia hạn nộp hồ sơ riêng cho người gặp khó khăn nộp bảng kê/thuế khấu trừ ngày 10/12.</li>
+  <li><strong>Mức độ rò rỉ (chưa xác minh trực tiếp trên thông cáo NTA - chỉ có báo chí, 11 - 14/12):</strong> 232 người tham gia đấu giá: 5 người bị lộ họ tên, địa chỉ, ngày sinh, SĐT; 227 người bị lộ địa chỉ email. Nguồn gốc là hệ thống đấu giá điện tử; báo chí cho biết dữ liệu người nộp thuế trên e-Tax không bị rò rỉ và chưa thấy báo cáo lạm dụng.</li>
+  <li><strong>Lưu ý:</strong> nguyên nhân kỹ thuật và thông cáo chính thức về con số 232 người vẫn chưa được NTA công bố tính đến 17/12/2026.</li>
 </ul>
+
+<h3 id="wave-dec14-17">2.6. Làn sóng sự cố mới &amp; cập nhật lớn tại Nhật Bản (14/12 - 17/12/2026)</h3>
+<p>Từ ngày <strong>14/12 đến 17/12/2026</strong>, nhiều tổ chức tài chính, hạ tầng cloud, doanh nghiệp xây dựng và bán lẻ lớn tại Nhật Bản tiếp tục công bố sự cố xâm nhập hoặc báo cáo điều tra mở rộng - nổi bật là chuỗi khai thác lỗ hổng <strong>.NET Framework / IIS (NemesIIS, <code>CVE-2026-142748</code>)</strong> và các sự cố chuỗi cung ứng qua nhà thầu/SaaS.</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Tổ chức / Dịch vụ</th>
+      <th>Ngày công bố</th>
+      <th>Nguyên nhân / Hệ thống</th>
+      <th>Phạm vi &amp; Trạng thái đến 17/12/2026</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Ehime Bank (愛媛銀行)</strong><br><span class="badge crit">17/12</span></td>
+      <td>17/12/2026</td>
+      <td>Truy cập trái phép hệ thống nhà thầu <strong>SBI Neo Banking System</strong></td>
+      <td>Lộ email, thông tin nơi chuyển khoản (ngân hàng, chi nhánh, STK, số tiền), ghi chú giao dịch và access token (đang đếm số lượng). <strong>Tạm ngừng</strong> <code>ひめぎんアプリ</code>, Business Portal và 10 kết nối fintech/kế toán (Money Forward, freee, Yayoi, TKC...).</td>
+    </tr>
+    <tr>
+      <td><strong>Resona Bank (りそな銀行)</strong><br><span class="badge crit">16/12</span></td>
+      <td>16/12/2026</td>
+      <td>Truy cập trái phép <code>りそな振込承認サービス</code> (tách biệt hệ thống lõi)</td>
+      <td>Nguy cơ bị xem: <strong>10 công ty quản lý chung cư</strong>, <strong>4.077 ban quản trị</strong> và ~<strong>30.000 người nhận tiền</strong> (STK, số tiền). Chưa ghi nhận chuyển tiền trái phép; <strong>dịch vụ vẫn tạm ngừng</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Trend Micro JP &amp; Obayashi / Obayashi Road</strong><br><span class="badge crit">15 - 16/12</span></td>
+      <td>15 - 16/12/2026</td>
+      <td>Khai thác / nghi vấn <strong>NemesIIS</strong> (<code>CVE-2026-142748</code>) trên IIS/.NET</td>
+      <td><strong>Trend Micro JP (15/12):</strong> xâm nhập 1 server Partner Portal, lộ thông tin đăng nhập đối tác (đã reset toàn bộ mật khẩu). <strong>Obayashi (16/12):</strong> xâm nhập 2 hệ thống quản lý thiết bị/xe (tối đa 462 email nhà thầu phụ) + <strong>Obayashi Road</strong>; đã cô lập server, báo PPC.</td>
+    </tr>
+    <tr>
+      <td><strong>CTC (<code>StageCrew</code>) &amp; Nippon RAD (<code>アタボー5 on Azure</code>)</strong><br><span class="badge crit">16/12</span></td>
+      <td>16/12/2026</td>
+      <td>Xâm nhập cloud doanh nghiệp; Nippon RAD bị <strong>ransomware</strong> (nghi qua IIS/.NET)</td>
+      <td><strong>CTC StageCrew:</strong> lộ thông tin đăng nhập khách hàng, kẻ tấn công dùng cùng IP thử xâm nhập hệ thống riêng của khách hàng; tạm ngừng toàn bộ từ 14/12. <strong>Nippon RAD:</strong> ảnh hưởng 2 môi trường Azure khách hàng, dữ liệu không khả dụng; đang khôi phục.</td>
+    </tr>
+    <tr>
+      <td><strong>GMO Internet (Onamae.com / ConoHa WING)</strong><br><span class="badge high">Cập nhật 17/12</span></td>
+      <td>13 - 17/12/2026</td>
+      <td>Truy cập trái phép máy chủ shared hosting</td>
+      <td>Sáng 16/12 công bố khả năng dữ liệu máy chủ một số khách hàng bị xem; <strong>từ 08:00 ngày 17/12 bắt đầu khôi phục tuần tự</strong> Web/SSH/FTP/DB trên môi trường mới từ backup trước 19:50 ngày 12/12 (email đã mở lại từ 14/12).</td>
+    </tr>
+    <tr>
+      <td><strong>Yodobashi Camera (ヨドバシカメラ)</strong><br><span class="badge crit">14/12</span></td>
+      <td>14/12/2026</td>
+      <td>Xâm nhập hệ thống tích hợp dịch vụ ngoài (18/11 - 06/12)</td>
+      <td>Xác nhận rò rỉ <strong>10.432.119 địa chỉ email</strong> (chỉ gồm email, không gồm mật khẩu hay thẻ).</td>
+    </tr>
+    <tr>
+      <td><strong>Goldwin (ゴールドウイン - Báo cáo số 3)</strong><br><span class="badge crit">16/12</span></td>
+      <td>16/12/2026</td>
+      <td>Hệ thống liên kết dữ liệu ngoài của Goldwin Online Store</td>
+      <td>Tối đa <strong>7.443.198 bản ghi</strong> (người mua, người đã hủy, địa chỉ giao hàng, mật khẩu hash, 4 số cuối thẻ ở một số đơn; không 16 số thẻ/CVV). Online Store &amp; app vẫn tạm ngừng.</td>
+    </tr>
+    <tr>
+      <td><strong>Pizza Hut Japan (日本ピザハット - Báo cáo số 2)</strong><br><span class="badge crit">16/12</span></td>
+      <td>16/12/2026</td>
+      <td>Khai thác lỗ hổng API thanh toán (cập nhật vụ 19/10)</td>
+      <td>Xác nhận rò rỉ <strong>4.074.382 bản ghi</strong> (email, SĐT, session token, log giao dịch; gồm 14.570 bản ghi có 4 số cuối thẻ &amp; hạn thẻ, không full PAN/CVV).</td>
+    </tr>
+    <tr>
+      <td><strong>Meitetsu Kanko &amp; Meitetsu Muse Point</strong><br><span class="badge crit">15 - 16/12</span></td>
+      <td>15 - 16/12/2026</td>
+      <td>Hệ thống đặt tour web &amp; hệ thống điểm thành viên</td>
+      <td><strong>Meitetsu Kanko (15/12):</strong> đang điều tra tối đa ~<strong>4.000.000 bản ghi</strong> (gồm cả <strong>số hộ chiếu</strong>), đặt chỗ web tạm ngừng. <strong>Meitetsu Muse Point (16/12):</strong> tối đa ~<strong>600.000 hội viên</strong>, MyPage/app/LINE card tạm ngừng.</td>
+    </tr>
+    <tr>
+      <td><strong>Sourcenext, Nishimatsuya, NHK Culture, JustSystems, Hitomairu</strong><br><span class="badge high">11 - 16/12</span></td>
+      <td>11 - 16/12/2026</td>
+      <td>Rò rỉ dữ liệu hội viên / API nội bộ / EC</td>
+      <td><strong>Sourcenext (báo cáo cuối):</strong> <strong>22.519.986 bản ghi</strong> (API nội bộ hở từ 07/2023 + trả về mật khẩu plaintext). <strong>Nishimatsuya:</strong> ~2,14M. <strong>JustSystems:</strong> 1,48M. <strong>Hitomairu:</strong> 1,29M. <strong>NHK Culture Center (16/12):</strong> ~1,21M bản ghi.</td>
+    </tr>
+    <tr>
+      <td><strong>Chuỗi cung ứng SaaS &amp; Khác (jinjer, KARTE, eventos, Josys, Valor HD)</strong><br><span class="badge high">14 - 16/12</span></td>
+      <td>14 - 16/12/2026</td>
+      <td>Lạm dụng xác thực / dữ liệu lưu cũ trên SaaS bên thứ 3</td>
+      <td><strong>jinjer Sign (16/12):</strong> 41 công ty, 159 người, 6 PDF hợp đồng (đã mở lại 16/12). <strong>LY Corp LINE Sukimani via KARTE (16/12):</strong> ~64.000 ID cũ. <strong>Hokkaido Marathon via eventos (14/12):</strong> ~40.000 người. <strong>Colopl via Josys (15/12):</strong> 146 nhân viên. <strong>Valor HD (14/12):</strong> 140.536 hồ sơ nhân sự.</td>
+    </tr>
+    <tr>
+      <td><strong>Quy định, Chứng chỉ &amp; Thực thi pháp luật</strong><br><span class="badge med">14 - 16/12</span></td>
+      <td>14 - 16/12/2026</td>
+      <td>PPC hướng dẫn hành chính; lỗi serial chứng chỉ; điều tra quốc tế</td>
+      <td><strong>PPC - Times Car / Park24 (16/12):</strong> hướng dẫn hành chính (framework EOL bỏ vá 4 năm, lưu ảnh ID 7 năm). <strong>SECOM / NII UPKI / JPRS:</strong> thu hồi hàng loạt <strong>141.218 TLS + 1.961 S/MIME</strong> vào <strong>19/12</strong>. <strong>NPA (15/12):</strong> triệt phá hạ tầng <code>AKIRA</code> (49+ nạn nhân tại Nhật).</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 </section>
 
 <section class="an-sec">
@@ -184,7 +274,7 @@ redirect_from:
   <line x1="478" y1="61" x2="516" y2="61" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
 
   <rect x="520" y="30" width="208" height="62" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
-  <text x="624" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">Đến 14/12/2026</text>
+  <text x="624" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">Đến 17/12/2026</text>
   <text x="624" y="67" text-anchor="middle" font-size="10.5" fill="currentColor">Tiếp tục điều tra &amp; củng cố bảo mật;</text>
   <text x="624" y="82" text-anchor="middle" font-size="10.5" class="mut">chưa có lịch mở lại chính thức</text>
 
@@ -206,9 +296,9 @@ redirect_from:
   <line x1="478" y1="171" x2="516" y2="171" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
 
   <rect x="520" y="140" width="208" height="62" rx="8" fill="none" stroke="var(--low)" stroke-width="1.5"/>
-  <text x="624" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--low)">11/12/2026 (Khôi phục)</text>
-  <text x="624" y="177" text-anchor="middle" font-size="10.5" fill="currentColor">Mở lại toàn bộ 19 rạp &amp; bán vé online;</text>
-  <text x="624" y="192" text-anchor="middle" font-size="10.5" class="mut">khuyến cáo hội viên đổi mật khẩu</text>
+  <text x="624" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--low)">11/12 - 14/12 (Khôi phục)</text>
+  <text x="624" y="177" text-anchor="middle" font-size="10.5" fill="currentColor">Mở lại 19 rạp &amp; vé online (11/12);</text>
+  <text x="624" y="192" text-anchor="middle" font-size="10.5" class="mut">lịch bán bình thường từ suất 14/12</text>
 
   <line x1="12" y1="218" x2="728" y2="218" stroke="var(--line)" stroke-width="1" stroke-dasharray="5 4"/>
 
@@ -228,13 +318,13 @@ redirect_from:
   <line x1="478" y1="281" x2="516" y2="281" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ah1)"/>
 
   <rect x="520" y="250" width="208" height="62" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
-  <text x="624" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">11/12 - 14/12/2026</text>
-  <text x="624" y="287" text-anchor="middle" font-size="10.5" fill="currentColor">Họp báo xin lỗi (11/12); điều tra số ảnh</text>
-  <text x="624" y="302" text-anchor="middle" font-size="10.5" class="mut">KYC; khai báo khẩn qua bưu điện</text>
+  <text x="624" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">11/12 - 17/12/2026</text>
+  <text x="624" y="287" text-anchor="middle" font-size="10.5" fill="currentColor">Họp báo xin lỗi (11/12); vẫn ngừng cổng</text>
+  <text x="624" y="302" text-anchor="middle" font-size="10.5" class="mut">online đến 17/12; dùng bưu điện</text>
 
-  <text x="12" y="332" font-size="11" class="mut">Ba làn riêng biệt phản ánh ba sự cố độc lập theo thông cáo chính thức đến 14/12/2026; không có dấu hiệu về nguyên nhân chung.</text>
+  <text x="12" y="332" font-size="11" class="mut">Ba làn riêng biệt phản ánh ba sự cố độc lập theo thông cáo chính thức đến 17/12/2026; không có dấu hiệu về nguyên nhân chung.</text>
 </svg>
-<figcaption>Đối chiếu tiến độ phát hiện, cô lập, công bố và khôi phục của ba sự cố độc lập tính đến ngày 14/12/2026.</figcaption>
+<figcaption>Đối chiếu tiến độ phát hiện, cô lập, công bố và khôi phục của ba sự cố độc lập tính đến ngày 17/12/2026.</figcaption>
 </figure>
 </section>
 
@@ -288,9 +378,9 @@ redirect_from:
 </figure>
 
 <ol class="featured-steps">
-  <li><strong>Đối với cá nhân có khả năng liên quan:</strong> Cảnh giác với mọi email, SMS hoặc cuộc gọi tự xưng NTT DATA, Kyoto Bank, 109 Cinemas / Tokyu Recreation hoặc Zenginkyo. Không mở tệp đính kèm, không bấm liên kết lạ và không cung cấp thông tin cá nhân hay tài chính; hội viên 109 Cinemas nên đổi mật khẩu khi đăng nhập lại và tại các dịch vụ khác nếu dùng chung mật khẩu.</li>
-  <li><strong>Đối với đội phát triển web và quản trị dữ liệu:</strong> Kiểm kê các bảng dữ liệu chiến dịch marketing hoặc biểu mẫu cũ (tương tự dữ liệu kéo dài từ 2014 đến 2024) còn tồn tại trên máy chủ web công khai; áp dụng lịch xóa tự động theo thời hạn lưu giữ và tách biệt hoàn toàn kho lưu ảnh giấy tờ tùy thân (KYC) với tầng ứng dụng web công khai.</li>
-  <li><strong>Đối với kiến trúc dịch vụ và quản trị nhà cung cấp (PM / Ops):</strong> Tách vùng mạng, tài khoản và dữ liệu giữa cổng thông tin công khai với hệ thống giao dịch cốt lõi (bán vé, đăng ký tài chính, hồ sơ tín dụng); đồng thời lập sẵn quy trình cô lập nhanh và kênh tiếp nhận thay thế (như bưu điện hoặc quầy trực tiếp) khi hệ thống trực tuyến phải tạm ngừng.</li>
+  <li><strong>Đối với cá nhân có khả năng liên quan:</strong> Cảnh giác với mọi email, SMS hoặc cuộc gọi tự xưng các đơn vị bị ảnh hưởng (NTT DATA, Kyoto Bank, Ehime Bank, Resona Bank, 109 Cinemas, Zenginkyo, Goldwin, Meitetsu, Yodobashi...). Không mở tệp đính kèm, không bấm liên kết lạ; đổi mật khẩu trên các tài khoản bị ảnh hưởng (và dịch vụ dùng chung mật khẩu).</li>
+  <li><strong>Đối với đội phát triển web, hạ tầng &amp; quản trị dữ liệu:</strong> Vá khẩn lỗ hổng <strong>.NET Framework / IIS (<code>CVE-2026-142748</code> NemesIIS, <code>CVE-2026-105519</code>)</strong> trước khi bị khai thác hoặc cài ransomware; kiểm tra và thay thế chứng chỉ <strong>SECOM / NII UPKI / JPRS</strong> trước đợt thu hồi hàng loạt ngày <strong>19/12</strong>; áp dụng lịch xóa tự động dữ liệu cũ và không lưu ảnh KYC lâu dài (rút kinh nghiệm từ chỉ đạo của PPC đối với Times Car / Park24).</li>
+  <li><strong>Đối với kiến trúc dịch vụ và quản trị nhà cung cấp (PM / Ops):</strong> Kiểm soát quyền truy cập, tách biệt tenant và xoay vòng token/credential đối với nhà thầu và SaaS bên thứ ba (SBI Neo Banking System, <code>KARTE</code>, <code>eventos</code>, <code>Josys</code>, <code>StageCrew</code>); đồng thời lập sẵn quy trình cô lập nhanh và kênh tiếp nhận thay thế khi hệ thống trực tuyến phải tạm ngừng.</li>
 </ol>
 </section>
 
@@ -303,8 +393,11 @@ redirect_from:
   <li><span class="badge low">Nguồn chính thức · 10/12/2026</span> Tokyu Recreation / 109 Cinemas - <a href="https://www.tokyu-rec.co.jp/news/6135/" target="_blank" rel="noopener noreferrer">Thông báo số 3: Cập nhật lịch sử xem phim &amp; ~15.000 người đã hủy hội viên</a></li>
   <li><span class="badge low">Nguồn chính thức · 10/12/2026</span> Tokyu Recreation / 109 Cinemas - <a href="https://www.tokyu-rec.co.jp/news/6147/" target="_blank" rel="noopener noreferrer">Thông báo lịch mở bán vé trực tuyến từ ngày 11/12/2026</a></li>
   <li><span class="badge low">Nguồn chính thức · 11/12/2026</span> Hatena Co., Ltd. - <a href="https://hatena-announce.hatenastaff.com/entry/2026/12/11/163000" target="_blank" rel="noopener noreferrer">Báo cáo và lời xin lỗi về rò rỉ thông tin do khai thác lỗ hổng Hatena Blog</a></li>
-  <li><span class="badge low">Nguồn chính thức · 10/12/2026</span> Cục Thuế Quốc gia qua Bộ Tài chính - <a href="https://www.mof.go.jp/public_relations/20261210.html" target="_blank" rel="noopener noreferrer">Thông báo tạm ngừng các website do phát hiện giao tiếp đáng ngờ</a></li>
-  <li><span class="badge med">Báo chí · chưa xác minh trực tiếp · 11/12/2026</span> NHK - <a href="https://news.web.nhk/newsweb/na/nd-20261211de90485" target="_blank" rel="noopener noreferrer">NTA: rò rỉ thông tin người tham gia đấu giá (~232 người)</a>; ITmedia (14/12) về việc mở lại 6 website</li>
+  <li><span class="badge low">Nguồn chính thức · 10 - 14/12/2026</span> Cục Thuế Quốc gia Nhật Bản (NTA) &amp; Bộ Tài chính - <a href="https://www.mof.go.jp/public_relations/20261210.html" target="_blank" rel="noopener noreferrer">Thông báo tạm ngừng (10/12)</a>, <a href="https://www.nta.go.jp/files/000047321.pdf" target="_blank" rel="noopener noreferrer">Thông báo mở lại 6 website &amp; tiếp tục ngừng đấu giá điện tử (12/12 PDF)</a>, <a href="https://www.koubai.nta.go.jp/auctionx/public/hp001_01.php?os=8051&amp;doc=7" target="_blank" rel="noopener noreferrer">Thông báo cổng đấu giá công khai (12/12)</a> và <a href="https://www.e-tax.nta.go.jp/topics/2026/topics_20261214.htm" target="_blank" rel="noopener noreferrer">Hướng dẫn gia hạn e-Tax (14/12)</a></li>
+  <li><span class="badge med">Báo chí · chưa xác minh trực tiếp · 11 - 14/12/2026</span> NHK &amp; ITmedia - <a href="https://news.web.nhk/newsweb/na/nd-20261211de90485" target="_blank" rel="noopener noreferrer">NTA: rò rỉ thông tin người tham gia đấu giá (~232 người)</a> và <a href="https://www.itmedia.co.jp/news/article/2612/14/2000003984/" target="_blank" rel="noopener noreferrer">ITmedia (14/12)</a></li>
   <li><span class="badge low">Nguồn chính thức · 10/12/2026</span> Hiệp hội Ngân hàng Nhật Bản (Zenginkyo) - <a href="https://www.zenginkyo.or.jp/news/2026/n121001/" target="_blank" rel="noopener noreferrer">Thông báo về truy cập trái phép vào hệ thống web khai báo &amp; công bố thông tin tín dụng</a></li>
+  <li><span class="badge low">Nguồn chính thức · 17/12/2026</span> Ehime Bank - <a href="https://www.himegin.co.jp/new_info/20261217_1.html" target="_blank" rel="noopener noreferrer">Thông báo truy cập trái phép tại nhà thầu SBI Neo Banking System &amp; tạm ngừng Himegin App</a></li>
+  <li><span class="badge low">Nguồn chính thức · 15 - 16/12/2026</span> Tài chính, Hạ tầng &amp; NemesIIS - <a href="https://www.resona-gr.co.jp/holdings/news/newsrelease_c/2026/files/20261216_1t.pdf" target="_blank" rel="noopener noreferrer">Resona Bank (16/12 PDF)</a>, <a href="https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html" target="_blank" rel="noopener noreferrer">Trend Micro Japan (15/12)</a>, <a href="https://www.obayashi.co.jp/news/detail/news20261216_1.html" target="_blank" rel="noopener noreferrer">Obayashi (16/12)</a>, <a href="https://www.ctc-g.co.jp/news/release/20261216-02206.html" target="_blank" rel="noopener noreferrer">CTC StageCrew (16/12)</a></li>
+  <li><span class="badge low">Nguồn chính thức · 14 - 16/12/2026</span> Bán lẻ, Du lịch &amp; Quy định - <a href="https://global.yodobashi/announcement/2382/" target="_blank" rel="noopener noreferrer">Yodobashi Camera (14/12)</a>, <a href="https://about.goldwin.co.jp/news/page-41201" target="_blank" rel="noopener noreferrer">Goldwin Báo cáo 3 (16/12)</a>, <a href="https://corp.pizzahut.jp/info/5652" target="_blank" rel="noopener noreferrer">Pizza Hut Japan (16/12)</a>, <a href="https://www.mwt.co.jp/press/2026/press_20261215.pdf" target="_blank" rel="noopener noreferrer">Meitetsu Kanko (15/12 PDF)</a>, <a href="https://www.meitetsu.co.jp/profile/news/2026/__icsFiles/afieldfile/2026/12/16/26-12-16pointservice_3.pdf" target="_blank" rel="noopener noreferrer">Nagoya Railroad (16/12 PDF)</a>, <a href="https://www.sourcenext.com/support/i/2026/1211_info/" target="_blank" rel="noopener noreferrer">Sourcenext</a>, <a href="https://www.ppc.go.jp/files/pdf/261216_houdou.pdf" target="_blank" rel="noopener noreferrer">PPC - Times Car / Park24 (16/12 PDF)</a></li>
 </ul>
 </section>
