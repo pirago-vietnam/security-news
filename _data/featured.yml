@@ -4,6 +4,29 @@
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
 # disclosed: 2026-12-17
+- id: nodejs-cve-2026-143945
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/nodejs-cve-2026-143945/analysis/"
+  icon: "⬢"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · Node.js 26 ≤ 26.15.0 → 26.15.1"}
+  nav: {vi: "Node.js 26 JSON.parse (CVE-2026-143945)", ja: "Node.js 26 JSON.parse（CVE-2026-143945）"}
+  title: {vi: "Node.js 26 JSON.parse (CVE-2026-143945) - Hỏng bộ nhớ sau SyntaxError, có thể dẫn đến RCE", ja: "Node.js 26 JSON.parse（CVE-2026-143945）- SyntaxError 後のメモリ破損、RCE の可能性"}
+  date: {vi: "Công bố 17/12/2026 · Đã phát hành · 26.15.1 / 27.0.0-alpha.0.4.0", ja: "2026年12月17日公開 · 公開済み · 26.15.1 / 27.0.0-alpha.0.4.0"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・対策ガイドを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "V8 JSON parser để lại trạng thái hỏng khi <code>JSON.parse()</code> từ chối JSON lồng sâu sai cú pháp: <strong>DoS</strong> và <strong>RCE</strong> đã được tái hiện; <code>try/catch</code> không chặn được.", ja: "深くネストした不正な JSON を <code>JSON.parse()</code> が拒否した際に V8 JSON parser が状態を破損：<strong>DoS</strong> と <strong>RCE</strong> が再現済み。<code>try/catch</code> では防げません。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Chỉ <strong>Node.js 26 ≤ 26.15.0</strong> (gồm bản vá 09/12) và <strong>27 alpha ≤ alpha.0.3.0</strong>. Node.js 22 / 24 không bị ảnh hưởng.", ja: "<strong>Node.js 26 ≤ 26.15.0</strong>（12月9日の修正版を含む）と <strong>27 alpha ≤ alpha.0.3.0</strong> のみ。Node.js 22 / 24 は影響なし。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Nâng cấp <strong>26.15.1</strong> (hoặc <code>27.0.0-alpha.0.4.0</code>), rebuild image và restart toàn bộ tiến trình; nginx phía trước không phải bản sửa.", ja: "<strong>26.15.1</strong>（または <code>27.0.0-alpha.0.4.0</code>）へ更新し、image を rebuild して全プロセスを再起動。前段の nginx は修正ではありません。"}
+
+# disclosed: 2026-12-17
 - id: php-security-2026-12
   category: vulnerability
   month: "2026-12"

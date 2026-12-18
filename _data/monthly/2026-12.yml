@@ -33,8 +33,8 @@ tldr:
   points:
   - vi: '<strong>Trình duyệt &amp; Package:</strong> Cập nhật khẩn <strong>Vite</strong> (<code>CVE-2026-140097</code> KEV), <strong>Chrome 159</strong>, <strong>pnpm</strong> (10.0), <strong>undici</strong> (14 CVE), <strong>mysql2</strong>, <strong>cross-spawn</strong>, <strong>Ruby mustache</strong> (9.8) &amp; <strong>Apache CXF/Tika</strong> (14/12).'
     ja: '<strong>ブラウザ・パッケージ：</strong> <strong>Vite</strong>（<code>CVE-2026-140097</code> KEV）、<strong>Chrome 159</strong>、<strong>pnpm</strong>（10.0）、<strong>undici</strong>（14件）、<strong>mysql2</strong>、<strong>cross-spawn</strong>、<strong>Ruby mustache</strong>（9.8）、<strong>Apache CXF/Tika</strong>（12月14日）を即時更新。'
-  - vi: '<strong>Runtime, Framework &amp; PQC:</strong> Nâng <strong>Node.js</strong> (17 CVE) &amp; <strong>Laravel + Carbon</strong>, vá plugin WP <strong>Popup Maker</strong> (<code>1.25.0+</code>), theo dõi <strong>Next.js</strong> (15/12 US), rời <strong>PHP 8.2</strong> (EOL 31/12) &amp; kiểm kê <strong>CA P-256 / PQC</strong>.'
-    ja: '<strong>ランタイム・FW・PQC：</strong> <strong>Node.js</strong>（17件）・<strong>Laravel＋Carbon</strong>・WP <strong>Popup Maker</strong>（<code>1.25.0+</code>）を更新し、<strong>Next.js</strong>（12月15日米国公開予定）・<strong>PHP 8.2 EOL</strong>・<strong>P-256 CA/PQC</strong> へ対応。'
+  - vi: '<strong>Runtime, Framework &amp; PQC:</strong> Nâng <strong>Node.js</strong> (17 CVE + CVE-2026-143945, 26.15.1) &amp; <strong>Laravel + Carbon</strong>, vá plugin WP <strong>Popup Maker</strong> (<code>1.25.0+</code>), theo dõi <strong>Next.js</strong> (15/12 US), rời <strong>PHP 8.2</strong> (EOL 31/12) &amp; kiểm kê <strong>CA P-256 / PQC</strong>.'
+    ja: '<strong>ランタイム・FW・PQC：</strong> <strong>Node.js</strong>（17件＋CVE-2026-143945、26.15.1）・<strong>Laravel＋Carbon</strong>・WP <strong>Popup Maker</strong>（<code>1.25.0+</code>）を更新し、<strong>Next.js</strong>（12月15日米国公開予定）・<strong>PHP 8.2 EOL</strong>・<strong>P-256 CA/PQC</strong> へ対応。'
   - vi: '<strong>Cloud &amp; Hạ tầng:</strong> Vá ngay <strong>Oracle24Shell</strong> (<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><code>CVE-2026-127507</code></a>), <a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/"><strong>Linux Dirty Wrap</strong></a> (<code>CVE-2026-145930</code>), <strong>GitLab 19.6.4</strong> (15/12 RCE), <strong>Microsoft IIS</strong> (OOB &amp; NemesIIS), <strong>GKE/K8s</strong> (<code>094..097</code>), <strong>AWS</strong> (<code>204..216</code>), <strong>Apache 2.4.72</strong>, <strong>Linux</strong> (KEV/UAF) &amp; bật lại <code>auto-apply</code> <strong>HCP Terraform</strong>.'
     ja: '<strong>クラウド・インフラ：</strong> <strong>Oracle24Shell</strong>（<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><code>CVE-2026-127507</code></a>）・<a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/"><strong>Linux Dirty Wrap</strong></a>（<code>CVE-2026-145930</code>）・<strong>GitLab 19.6.4</strong>（12月15日 RCE）・<strong>IIS</strong>（OOB/NemesIIS）・<strong>GKE</strong>（<code>094〜097</code>）・<strong>AWS</strong>（<code>204〜216</code>）・<strong>Apache 2.4.72</strong>・<strong>Linux</strong>（KEV/UAF）を更新し、<strong>HCP Terraform</strong> 復旧設定を確認。'
   - vi: '<strong>Sự cố &amp; Quản trị Secret:</strong> Rà soát tài khoản/backup nếu dùng <strong>GMO Onamae/ConoHa WING</strong>, <strong>WADAX byGMO</strong>, <strong>Trend Micro Partner Portal</strong>, <strong>Oro/Josys/Latitude.sh/easyDNS</strong>; cấm dữ liệu thật ở staging.'
@@ -76,8 +76,8 @@ card:
   - sev: high
     label: Node.js (09/12) &amp; Next.js (15/12)
     text:
-      vi: '<strong>Node.js</strong> đã phát hành <strong>09/12/2026</strong> (<code>v22.24.0 / v24.24.0 / v26.15.0</code>) vá <strong>17 CVE</strong> (4 High, 12 Med, 1 Low) + <code>llhttp/openssl/undici/zstd</code> (<a href="@home@featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/">chi tiết</a>). <strong>Next.js</strong> (10 lỗi <code>16.5.x</code>) dự kiến phát hành cuối ngày <strong>15/12/2026</strong> (giờ Mỹ, <code>16.5.1</code> vẫn mới nhất); <strong>PHP 8.2 EOL 31/12</strong>.'
-      ja: '<strong>Node.js</strong>（<code>v22.24.0 / v24.24.0 / v26.15.0</code>）が <strong>12月9日</strong> 公開、<strong>17件の CVE</strong> を修正（<a href="@home@featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/">詳細</a>）。<strong>Next.js</strong>（<code>16.5.x</code> 10件）は米国時間 <strong>12月15日</strong> 公開予定（<code>16.5.1</code> 時点最新）、<strong>PHP 8.2 EOL（12月31日）</strong>移行も必須。'
+      vi: '<strong>Node.js</strong> <a href="@home@featured/vulnerabilities/nodejs-cve-2026-143945/analysis/"><strong>CVE-2026-143945</strong></a> (17/12, Critical, 26.x cần <code>26.15.1</code>) và đã phát hành <strong>09/12/2026</strong> (<code>v22.24.0 / v24.24.0 / v26.15.0</code>) vá <strong>17 CVE</strong> (4 High, 12 Med, 1 Low) + <code>llhttp/openssl/undici/zstd</code> (<a href="@home@featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/">chi tiết</a>). <strong>Next.js</strong> (10 lỗi <code>16.5.x</code>) dự kiến phát hành cuối ngày <strong>15/12/2026</strong> (giờ Mỹ, <code>16.5.1</code> vẫn mới nhất); <strong>PHP 8.2 EOL 31/12</strong>.'
+      ja: '<strong>Node.js</strong> <a href="@home@featured/vulnerabilities/nodejs-cve-2026-143945/analysis/"><strong>CVE-2026-143945</strong></a>（12月17日、Critical、26 系は <code>26.15.1</code> 必須）、および（<code>v22.24.0 / v24.24.0 / v26.15.0</code>）が <strong>12月9日</strong> 公開、<strong>17件の CVE</strong> を修正（<a href="@home@featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/">詳細</a>）。<strong>Next.js</strong>（<code>16.5.x</code> 10件）は米国時間 <strong>12月15日</strong> 公開予定（<code>16.5.1</code> 時点最新）、<strong>PHP 8.2 EOL（12月31日）</strong>移行も必須。'
   - sev: crit
     label: Làn sóng sự cố Nhật Bản &amp; Toàn cầu
     text:
@@ -299,8 +299,19 @@ sections:
       vi: 'Node.js <code>22.x &lt; 22.24.0</code>, <code>24.x &lt; 24.24.0</code>, <code>26.x &lt; 26.15.0</code> &amp; nhánh EOL (<code>&le; 20.x, 23.x, 25.x</code>).'
       ja: '<code>22.x &lt; 22.24.0</code>・<code>24.x &lt; 24.24.0</code>・<code>26.x &lt; 26.15.0</code> および EOL 系列。'
     fix:
-      vi: 'Nâng ngay lên <strong>v22.24.0 / v24.24.0 / v26.15.0</strong> (cùng Docker image) và restart dịch vụ.'
-      ja: '<strong>v22.24.0 / v24.24.0 / v26.15.0</strong> へ即時更新し再起動。'
+      vi: 'Nâng ngay lên <strong>v22.24.0 / v24.24.0</strong>; nhánh 26 lên <strong>v26.15.1</strong> (xem dòng CVE-2026-143945), cùng Docker image, và restart dịch vụ.'
+      ja: '<strong>v22.24.0 / v24.24.0</strong>、26 系は <strong>v26.15.1</strong>（CVE-2026-143945 の行を参照）へ即時更新し再起動。'
+  - name: 'Node.js 26: JSON.parse (CVE-2026-143945)'
+    sev: crit
+    summary:
+      vi: 'Ngày <strong>17/12</strong>: V8 JSON parser để lại trạng thái hỏng khi <code>JSON.parse()</code> từ chối JSON lồng sâu sai cú pháp; <code>try/catch</code> không chặn được. <strong>DoS</strong> và <strong>RCE</strong> đã tái hiện trên 26.15.0. (<a href="@home@featured/vulnerabilities/nodejs-cve-2026-143945/analysis/">Chi tiết</a>)'
+      ja: '<strong>12月17日</strong>：深くネストした不正な JSON を <code>JSON.parse()</code> が拒否する際に V8 JSON parser が状態を破損。<code>try/catch</code> では防げず、<strong>DoS</strong> と <strong>RCE</strong> が 26.15.0 で再現済み。（<a href="@home@featured/vulnerabilities/nodejs-cve-2026-143945/analysis/">詳細</a>）'
+    impact:
+      vi: 'Chỉ <code>Node.js 26.x &le; 26.15.0</code> (gồm bản vá 09/12) &amp; <code>27 alpha &le; alpha.0.3.0</code>. Node.js 22 / 24 không bị ảnh hưởng.'
+      ja: '<code>Node.js 26.x &le; 26.15.0</code>（12月9日の修正版を含む）と <code>27 alpha &le; alpha.0.3.0</code> のみ。22 / 24 は影響なし。'
+    fix:
+      vi: 'Nâng lên <strong>v26.15.1</strong> (hoặc <code>27.0.0-alpha.0.4.0</code>), rebuild image và restart toàn bộ tiến trình.'
+      ja: '<strong>v26.15.1</strong>（または <code>27.0.0-alpha.0.4.0</code>）へ更新し、image 再構築・全プロセス再起動。'
   - name: 'Ruby &amp; RubyGems: mustache (CVE-2026-130001)'
     sev: crit
     summary:
