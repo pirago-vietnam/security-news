@@ -373,7 +373,7 @@ npm audit</code></pre>
 </ol>
 
 <h3>方法2：脆弱性グループ別の暫定回避策（即時更新できない場合）</h3>
-<blockquote class="callout"><p><strong>推奨事項の区別：</strong><code>stream</code> から <code>request</code> への切り替え、ヘッダ形式の変更、自動リダイレクト無効化、DNS インターセプターの順序変更は <code>undici</code> 公式アドバイザリに記載されたワークアラウンドです。機微データでの共有キャッシュ停止や <code>headers</code> オブジェクトの分離は、PiraGo による多層防御（Defense-in-Depth）推奨策です。</p></blockquote>
+<blockquote class="callout"><p><strong>推奨事項の区別：</strong><code>stream</code> から <code>request</code> への切り替え、ヘッダ形式の変更、自動リダイレクト無効化、DNS インターセプターの順序変更は <code>undici</code> 公式アドバイザリに記載されたワークアラウンドです。機微データでの共有キャッシュ停止や <code>headers</code> オブジェクトの分離は、補足の多層防御（Defense-in-Depth）推奨策です。</p></blockquote>
 <ol class="featured-steps">
   <li><strong><code>CVE-2026-139829</code>（HTTP/2 stream アップロードクラッシュ）：</strong>外部サーバーへの HTTP/2 ストリーミング送信を <code>undici.stream()</code> から <code>undici.request()</code> へ切り替えるか、リクエストボディを事前にバッファリングして送信します。</li>
   <li><strong><code>CVE-2026-138000</code>（ペア配列ヘッダでのリトライ DoS）：</strong>リクエストヘッダをペア配列（<code>[['x-key', 'val']]</code>）ではなく通常のプレーンオブジェクト（<code>{ 'x-key': 'val' }</code>）またはフラット配列で渡します。</li>

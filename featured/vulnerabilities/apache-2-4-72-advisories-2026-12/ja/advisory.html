@@ -359,7 +359,7 @@ rpm -q --changelog httpd 2&gt;/dev/null | grep -E "2\.4\.72|CVE-2026-137827|CVE-
 </figure>
 
 <blockquote class="callout">
-  <p><strong>公式推奨事項と多層防御の区別：</strong><code>2.4.72</code> へのアップグレードおよび HTTP/2・逆引き DNS の無効化は Apache 公式（ASF）および Linux ベンダーの推奨対策です。<code>Require host</code> の IP 許可リスト化、mTLS 設定の VirtualHost 集約、および <code>error_log</code> でのワーカー異常終了監視は PiraGo の多層防御推奨事項です。</p>
+  <p><strong>公式推奨事項と多層防御の区別：</strong><code>2.4.72</code> へのアップグレードおよび HTTP/2・逆引き DNS の無効化は Apache 公式（ASF）および Linux ベンダーの推奨対策です。<code>Require host</code> の IP 許可リスト化、mTLS 設定の VirtualHost 集約、および <code>error_log</code> でのワーカー異常終了監視は 補足の多層防御推奨事項です。</p>
 </blockquote>
 
 <ol class="featured-steps">

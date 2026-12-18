@@ -256,7 +256,7 @@ Get-InboundConnector | Select-Object Name, ConnectorType, Enabled, EFSkipLastIP,
   <text x="587" y="80" font-size="10" class="mut">X-OriginatorOrg lệch</text>
 
   <rect x="0" y="114" width="740" height="80" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="16" y="138" font-size="11.5" font-weight="700" fill="var(--high)">Lưu ý vận hành &amp; Phòng thủ chiều sâu (khuyến nghị bổ sung PiraGo):</text>
+  <text x="16" y="138" font-size="11.5" font-weight="700" fill="var(--high)">Lưu ý vận hành &amp; Phòng thủ chiều sâu (khuyến nghị bổ sung):</text>
   <text x="16" y="158" font-size="10.5" fill="currentColor">• KHÔNG tắt Enhanced Filtering for Connectors nếu đang dùng hợp pháp với SEG/gateway bên thứ ba (theo MSRC ADV260002).</text>
   <text x="16" y="176" font-size="10.5" class="mut">• Bật phishing-resistant MFA (FIDO2/Passkey) cho GitHub, cloud, M365 để giảm thiệt hại nếu nhân sự lỡ bấm link email giả mạo.</text>
 </svg>
@@ -264,7 +264,7 @@ Get-InboundConnector | Select-Object Name, ConnectorType, Enabled, EFSkipLastIP,
 </figure>
 
 <blockquote class="callout">
-  <p><strong>Phân biệt hướng dẫn chính thức của Microsoft và khuyến nghị bổ sung của PiraGo:</strong> Phần bản vá dịch vụ, giữ nguyên Enhanced Filtering, ký <strong>DKIM</strong>, siết <strong>DMARC</strong> và rà <strong>DMARC aggregate report</strong> là khuyến nghị chính thức trong <code>ADV260002</code>. Các bước săn dấu hiệu header (<code>H:</code>, <code>CIP:</code>, <code>SFP:1501</code>, <code>HybridOnPrem</code>, <code>X-OriginatorOrg</code>) và siết MFA/FIDO2 là khuyến nghị phòng thủ chiều sâu (defense-in-depth) bổ sung dựa trên báo cáo kỹ thuật của Guardio Labs.</p>
+  <p><strong>Phân biệt hướng dẫn chính thức của Microsoft và khuyến nghị bổ sung:</strong> Phần bản vá dịch vụ, giữ nguyên Enhanced Filtering, ký <strong>DKIM</strong>, siết <strong>DMARC</strong> và rà <strong>DMARC aggregate report</strong> là khuyến nghị chính thức trong <code>ADV260002</code>. Các bước săn dấu hiệu header (<code>H:</code>, <code>CIP:</code>, <code>SFP:1501</code>, <code>HybridOnPrem</code>, <code>X-OriginatorOrg</code>) và siết MFA/FIDO2 là khuyến nghị phòng thủ chiều sâu (defense-in-depth) bổ sung dựa trên báo cáo kỹ thuật của Guardio Labs.</p>
 </blockquote>
 
 <ol>

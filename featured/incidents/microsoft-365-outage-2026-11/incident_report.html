@@ -202,7 +202,7 @@ redirect_from:
 </figure>
 
 <ol>
-  <li><strong>Rà soát &amp; săn tìm phishing tại PiraGo / khách hàng dùng M365:</strong> Dùng Microsoft Defender for Office 365 (Threat Explorer / Advanced Hunting) hoặc log email gateway kiểm tra thư có tiêu đề <code>"Outage -"</code>, nội dung nhắc <code>EX1550543</code> hoặc link SendGrid trỏ ra ngoài; chặn các domain IoC đã nêu và nhắc nhân viên chỉ kiểm tra trạng thái dịch vụ trực tiếp trên Microsoft 365 Admin Center.</li>
+  <li><strong>Rà soát &amp; săn tìm phishing tại tổ chức / khách hàng dùng M365:</strong> Dùng Microsoft Defender for Office 365 (Threat Explorer / Advanced Hunting) hoặc log email gateway kiểm tra thư có tiêu đề <code>"Outage -"</code>, nội dung nhắc <code>EX1550543</code> hoặc link SendGrid trỏ ra ngoài; chặn các domain IoC đã nêu và nhắc nhân viên chỉ kiểm tra trạng thái dịch vụ trực tiếp trên Microsoft 365 Admin Center.</li>
   <li><strong>Kiểm thử tải sát phần cứng production:</strong> Khi thiết kế dịch vụ có đồng thời cao (Go, Java, .NET, C++), không chỉ test trên VM ít vCPU - các lỗi tranh chấp khóa (lock contention) và false sharing thường chỉ lộ diện ở cấu hình nhiều nhân.</li>
   <li><strong>Tách biệt blast radius và kiểm soát failover:</strong> Định nghĩa ngưỡng dung lượng tối thiểu (headroom) trước khi cho phép failover chéo giữa các dịch vụ lớn dùng chung lớp gateway/proxy; trang bị cơ chế warm-up hoặc load shedding để node mới khởi động không bị sập ngược bởi retry storm.</li>
   <li><strong>Không để công cụ bảo mật phụ thuộc đơn tuyến vào 1 SaaS:</strong> Đảm bảo kênh cảnh báo SOC/SIEM có đường dự phòng khi email/Teams nội bộ gián đoạn.</li>
@@ -218,6 +218,6 @@ redirect_from:
   <li><strong>Microsoft Threat Intelligence:</strong> <a href="https://www.microsoft.com/en-us/security/blog/2026/11/16/high-volume-phishing-campaign-uses-microsoft-365-outage-lures-target-multiple-industry-sectors-2/" target="_blank" rel="noopener">Microsoft Security Blog (16/11/2026)</a> về chiến dịch phishing lợi dụng mã <code>EX1550543</code> (đưa tin bởi SecurityWeek, Infosecurity Magazine, eSentire).</li>
   <li><strong>Quốc hội Anh &amp; Hướng dẫn SLA Credit:</strong> <a href="https://hansard.parliament.uk/Commons/2026-11-16/debates/52FEDF8F-7F19-47A6-9FB7-1930054C9061/Microsoft365Outage" target="_blank" rel="noopener">UK Parliament Hansard (16/11/2026)</a>; <a href="https://www.softwareone.com/en-ie/blog/articles/2026/11/19/microsoft-365-outage-sla-credits-next-steps" target="_blank" rel="noopener">SoftwareOne (hạn chót SLA 31/12/2026)</a>.</li>
   <li><strong>Phân tích mạng &amp; tác động toàn cầu:</strong> ThousandEyes, Al Jazeera, The Guardian, ComputerWeekly (74+ quốc gia, ~24–30 giờ gián đoạn &amp; khôi phục).</li>
-  <li><strong>Đối chiếu tin tức tuần 12–17/11/2026:</strong> <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo bảo mật tháng 11/2026 (PiraGo)</a>.</li>
+  <li><strong>Đối chiếu tin tức tuần 12–17/11/2026:</strong> <a href="{{ '/monthly/2026-11/' | relative_url }}">Báo cáo bảo mật tháng 11/2026</a>.</li>
 </ul>
 </section>

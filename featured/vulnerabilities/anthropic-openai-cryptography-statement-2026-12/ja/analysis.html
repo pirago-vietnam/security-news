@@ -12,7 +12,7 @@ permalink: /ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-
   <p class="sub">公開日：<strong>2026年12月5日</strong> · <strong>2026年12月10日</strong> 時点 · 出典：Anthropic &amp; OpenAI 共同声明、Anthropic Changelog/AUP（<strong>2026年12月8日</strong>）、NSA/CISA（<strong>2026年12月2日</strong>）、NIST（<strong>2026年12月3日</strong>） · <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a> · <span class="badge high">戦略的勧告</span></p>
 </div>
 
-<blockquote class="callout"><strong>最初に：</strong> 一般公開されているシステムへの<strong>差し迫った脅威はなく、NIST の耐量子暗号（PQC）標準にも影響はありません</strong>。ただし戦略的な転換点として、Anthropic と OpenAI の両社は自社システムの PQC 移行計画を数年先から <strong>2027年上半期（H1 2027）</strong>へ前倒しし、<strong>2026年12月8日</strong>には Anthropic が利用規約（<em>Usage Policy</em>）を改定して Claude による暗号解析攻撃の開発を禁止・リアルタイム保護を導入しました（<strong>Cyber Verification Program</strong> も例外なし）。PiraGo のエンジニアチームは従来型暗号（RSA/ECC/TLS/SSH/JWT/KMS）の棚卸しと暗号アジリティ（<em>crypto-agility</em>）への備えを開始してください。Chrome 側の <strong>2027年3月15日</strong>期限については別記事「<a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">Google Chrome ECDSA P-256 CA 信頼停止の分析</a>」も参照してください。本ページには攻撃コードは含まれません。</blockquote>
+<blockquote class="callout"><strong>最初に：</strong> 一般公開されているシステムへの<strong>差し迫った脅威はなく、NIST の耐量子暗号（PQC）標準にも影響はありません</strong>。ただし戦略的な転換点として、Anthropic と OpenAI の両社は自社システムの PQC 移行計画を数年先から <strong>2027年上半期（H1 2027）</strong>へ前倒しし、<strong>2026年12月8日</strong>には Anthropic が利用規約（<em>Usage Policy</em>）を改定して Claude による暗号解析攻撃の開発を禁止・リアルタイム保護を導入しました（<strong>Cyber Verification Program</strong> も例外なし）。エンジニアチームは従来型暗号（RSA/ECC/TLS/SSH/JWT/KMS）の棚卸しと暗号アジリティ（<em>crypto-agility</em>）への備えを開始してください。Chrome 側の <strong>2027年3月15日</strong>期限については別記事「<a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">Google Chrome ECDSA P-256 CA 信頼停止の分析</a>」も参照してください。本ページには攻撃コードは含まれません。</blockquote>
 
 <dl class="kpi-grid kpi-grid--terms">
   <div class="kpi-card"><dt class="kpi-label">一般への差し迫った脅威</dt><dd class="kpi-num low">なし</dd></div>
@@ -233,7 +233,7 @@ openssl s_client -connect "$STAGING_HOST:443" -groups X25519MLKEM768 &lt;/dev/nu
 
   <h3>短期的対策 - 現行の暗号衛生管理を徹底</h3>
   <blockquote class="callout"><strong>声明の核心：</strong> 共同声明は一般向けの差し迫った脅威を否定しつつも、NSA が示した手順に沿って<em>責任を持って迅速に</em>移行を進める必要性を強調しています。</blockquote>
-  <p><strong>PiraGo 推奨の運用対策：</strong> すべての公開サービスで TLS 1.3 および Perfect Forward Secrecy（PFS）を必須化し、証明書・署名鍵のライフサイクルを短縮するとともに、AWS KMS / GCP KMS による一元的な鍵管理と AEAD（AES-256-GCM 等）の徹底で、クラウド事業者の PQC 対応拡大に即応できる状態を維持してください。</p>
+  <p><strong>補足推奨の運用対策：</strong> すべての公開サービスで TLS 1.3 および Perfect Forward Secrecy（PFS）を必須化し、証明書・署名鍵のライフサイクルを短縮するとともに、AWS KMS / GCP KMS による一元的な鍵管理と AEAD（AES-256-GCM 等）の徹底で、クラウド事業者の PQC 対応拡大に即応できる状態を維持してください。</p>
 </section>
 
 <section class="an-sec">

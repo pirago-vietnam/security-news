@@ -25,7 +25,7 @@ redirect_from:
 </blockquote>
 
 <blockquote class="callout">
-  <p><strong>表記の凡例:</strong> <span class="badge low">確認済</span> = Binance 自身の発表（報道経由で伝えられたもの。一次テキストは PiraGo では未読）。<span class="badge med">報道</span> = TRM Labs、Chainalysis、報道機関など第三者による報告で、Binance は確認していません。<span class="badge high">未検証</span> = 単一情報源、または検索結果のスニペットのみ。</p>
+  <p><strong>表記の凡例:</strong> <span class="badge low">確認済</span> = Binance 自身の発表（報道経由で伝えられたもの。一次テキストは未読）。<span class="badge med">報道</span> = TRM Labs、Chainalysis、報道機関など第三者による報告で、Binance は確認していません。<span class="badge high">未検証</span> = 単一情報源、または検索結果のスニペットのみ。</p>
 </blockquote>
 
 <nav class="an-nav" aria-label="目次">
@@ -178,49 +178,49 @@ redirect_from:
 
 <section class="an-sec">
 <h2 id="recommendations">6. 推奨事項</h2>
-<p>各項目に出所を明記します。<strong>情報源より</strong> = 報道された事実から読み取れる点。<strong>PiraGo の推奨</strong> = PiraGo の見解で、Binance や TRM が公表した対策ではありません。</p>
+<p>各項目に出所を明記します。<strong>情報源より</strong> = 報道された事実から読み取れる点。<strong>補足推奨</strong> = 補足の見解で、Binance や TRM が公表した対策ではありません。</p>
 <h3>6.1. 開発・DevOps 端末の保護</h3>
 <ul>
   <li><strong>[情報源より]</strong> 暫定的な侵入経路は DevOps エンジニアのノート PC の侵害とされているため、DevOps 端末は最重要資産として扱う。</li>
-  <li><strong>[PiraGo の推奨]</strong> 本番クラウドへのアクセスは専用の管理端末（または管理されたプロファイル）に限定し、私的なブラウジングや未検証のインストールを禁止する。</li>
-  <li><strong>[PiraGo の推奨]</strong> ディスク暗号化、MDM、OS の自動更新、既定でローカル管理者権限なし、可能なら許可リスト方式。</li>
-  <li><strong>[PiraGo の推奨]</strong> クラウドコンソール、Git ホスティング、レジストリには FIDO2 ハードウェアキーによる MFA。特権ロールでは SMS/TOTP へのフォールバックを無効化。</li>
-  <li><strong>[PiraGo の推奨]</strong> ディスク上に長期クラウド認証情報を置かない（AWS IAM Identity Center / SSO、gcloud の短期認証を使用）。<code>~/.aws/credentials</code>、サービスアカウント JSON、<code>.env</code> を端末でスキャンする。</li>
-  <li><strong>[PiraGo の推奨]</strong> IDE 拡張とパッケージのインストールスクリプトを審査する。可能なら <code>npm ci --ignore-scripts</code>、ロックファイル（package-lock、composer.lock、Maven のチェックサム検証）を固定し、許可リスト付きのプライベートレジストリプロキシを使う。</li>
+  <li><strong>[補足推奨]</strong> 本番クラウドへのアクセスは専用の管理端末（または管理されたプロファイル）に限定し、私的なブラウジングや未検証のインストールを禁止する。</li>
+  <li><strong>[補足推奨]</strong> ディスク暗号化、MDM、OS の自動更新、既定でローカル管理者権限なし、可能なら許可リスト方式。</li>
+  <li><strong>[補足推奨]</strong> クラウドコンソール、Git ホスティング、レジストリには FIDO2 ハードウェアキーによる MFA。特権ロールでは SMS/TOTP へのフォールバックを無効化。</li>
+  <li><strong>[補足推奨]</strong> ディスク上に長期クラウド認証情報を置かない（AWS IAM Identity Center / SSO、gcloud の短期認証を使用）。<code>~/.aws/credentials</code>、サービスアカウント JSON、<code>.env</code> を端末でスキャンする。</li>
+  <li><strong>[補足推奨]</strong> IDE 拡張とパッケージのインストールスクリプトを審査する。可能なら <code>npm ci --ignore-scripts</code>、ロックファイル（package-lock、composer.lock、Maven のチェックサム検証）を固定し、許可リスト付きのプライベートレジストリプロキシを使う。</li>
 </ul>
 <h3>6.2. CI/CD とコンテナのサービスアカウント・シークレットの範囲</h3>
 <ul>
   <li><strong>[情報源より]</strong> 攻撃者はサービスコンテナに到達して出金を実行したと報じられている。失効しない権限トークンについての指摘もありますが、これは未確認の分析です。</li>
-  <li><strong>[PiraGo の推奨]</strong> ワークロードごとに 1 つのサービスアカウントと最小権限。パイプラインで人間の管理者アイデンティティを共有しない。</li>
-  <li><strong>[PiraGo の推奨]</strong> 保存キーの代わりに OIDC フェデレーション（GitHub Actions から AWS/GCP）を使い、短い TTL のトークンにする。失効しないトークンは使わない。</li>
-  <li><strong>[PiraGo の推奨]</strong> シークレットは Secrets Manager / Secret Manager に置き、環境変数ファイルやイメージに入れない。定期的に、また端末のインシデント時にローテーションする。</li>
-  <li><strong>[PiraGo の推奨]</strong> パイプラインの変更権限を制限（ブランチ保護、必須レビュー、本番デプロイは手動承認付きの保護環境）。</li>
-  <li><strong>[PiraGo の推奨]</strong> コンテナの egress フィルタリングとネットワークポリシー。想定外の IP やリージョンからのサービスアカウント使用を、CloudTrail、GCP Audit Logs でアラートする。</li>
-  <li><strong>[PiraGo の推奨]</strong> ユーザーやサービスの全トークン・全キーを数分で失効できる緊急手順（break-glass）を準備する。</li>
+  <li><strong>[補足推奨]</strong> ワークロードごとに 1 つのサービスアカウントと最小権限。パイプラインで人間の管理者アイデンティティを共有しない。</li>
+  <li><strong>[補足推奨]</strong> 保存キーの代わりに OIDC フェデレーション（GitHub Actions から AWS/GCP）を使い、短い TTL のトークンにする。失効しないトークンは使わない。</li>
+  <li><strong>[補足推奨]</strong> シークレットは Secrets Manager / Secret Manager に置き、環境変数ファイルやイメージに入れない。定期的に、また端末のインシデント時にローテーションする。</li>
+  <li><strong>[補足推奨]</strong> パイプラインの変更権限を制限（ブランチ保護、必須レビュー、本番デプロイは手動承認付きの保護環境）。</li>
+  <li><strong>[補足推奨]</strong> コンテナの egress フィルタリングとネットワークポリシー。想定外の IP やリージョンからのサービスアカウント使用を、CloudTrail、GCP Audit Logs でアラートする。</li>
+  <li><strong>[補足推奨]</strong> ユーザーやサービスの全トークン・全キーを数分で失効できる緊急手順（break-glass）を準備する。</li>
 </ul>
 <h3>6.3. 出金・取引承認の統制（金銭、暗号資産、決済を扱う顧客案件向け）</h3>
 <ul>
   <li><strong>[情報源より]</strong> 資金は約 20 分で 10 のチェーンに流出し、ホットウォレットの認可が悪用された（TRM による EIP-7702 の署名済み認可の報告）。</li>
-  <li><strong>[PiraGo の推奨]</strong> 資産・時間枠ごとの速度と金額の上限、自動サーキットブレーカー、ホットウォレット残高の上限を設ける。</li>
-  <li><strong>[PiraGo の推奨]</strong> 大口または新規送金先への送金は、別デバイス・別ネットワークでの多者承認とする。承認者をコードをデプロイした同じアイデンティティにしない。</li>
-  <li><strong>[PiraGo の推奨]</strong> 送金先の許可リストと、変更時の遅延。</li>
-  <li><strong>[PiraGo の推奨]</strong> 署名はアプリケーションホストから分離（ポリシー付きの HSM/MPC/KMS）し、別デバイスで人が読める形のトランザクション確認を行う。</li>
-  <li><strong>[PiraGo の推奨]</strong> リアルタイムの異常検知と、試験済みの緊急停止手順。</li>
+  <li><strong>[補足推奨]</strong> 資産・時間枠ごとの速度と金額の上限、自動サーキットブレーカー、ホットウォレット残高の上限を設ける。</li>
+  <li><strong>[補足推奨]</strong> 大口または新規送金先への送金は、別デバイス・別ネットワークでの多者承認とする。承認者をコードをデプロイした同じアイデンティティにしない。</li>
+  <li><strong>[補足推奨]</strong> 送金先の許可リストと、変更時の遅延。</li>
+  <li><strong>[補足推奨]</strong> 署名はアプリケーションホストから分離（ポリシー付きの HSM/MPC/KMS）し、別デバイスで人が読める形のトランザクション確認を行う。</li>
+  <li><strong>[補足推奨]</strong> リアルタイムの異常検知と、試験済みの緊急停止手順。</li>
 </ul>
 <h3>6.4. 端末の EDR と検知</h3>
 <ul>
-  <li><strong>[PiraGo の推奨]</strong> 全エンジニア端末（macOS を含む）に EDR を導入し、改ざん防止を有効にして、アラートを担当者のいるチャンネルに送る。</li>
-  <li><strong>[PiraGo の推奨]</strong> 検知対象: Terminal/IDE の不審な子プロセス、新しい launch agent、<code>curl | sh</code>、ad hoc 署名の不明なバイナリ、新規インフラへの外向き通信、認証情報ファイルへのアクセス。</li>
-  <li><strong>[PiraGo の推奨]</strong> CLI セッションからのクラウド API 呼び出しがベースラインから外れた場合（新しいリージョン、IAM 変更、キー作成）をログとアラートの対象にする。</li>
-  <li><strong>[PiraGo の推奨]</strong> 隔離手順: 疑いがあれば端末を隔離し、SSO セッションを失効させ、その端末が到達できた全シークレットをローテーションする。</li>
+  <li><strong>[補足推奨]</strong> 全エンジニア端末（macOS を含む）に EDR を導入し、改ざん防止を有効にして、アラートを担当者のいるチャンネルに送る。</li>
+  <li><strong>[補足推奨]</strong> 検知対象: Terminal/IDE の不審な子プロセス、新しい launch agent、<code>curl | sh</code>、ad hoc 署名の不明なバイナリ、新規インフラへの外向き通信、認証情報ファイルへのアクセス。</li>
+  <li><strong>[補足推奨]</strong> CLI セッションからのクラウド API 呼び出しがベースラインから外れた場合（新しいリージョン、IAM 変更、キー作成）をログとアラートの対象にする。</li>
+  <li><strong>[補足推奨]</strong> 隔離手順: 疑いがあれば端末を隔離し、SSO セッションを失効させ、その端末が到達できた全シークレットをローテーションする。</li>
 </ul>
 <h3>6.5. ソーシャルエンジニアリング対策</h3>
 <ul>
   <li><strong>[情報源より]</strong> ノート PC がどう侵害されたかは情報源で確立されていないため、フィッシングと決めつけない。TRM の Ethereum に関する分析では、署名済み認可がフィッシングで入手された可能性が高いとされています。</li>
-  <li><strong>[PiraGo の推奨]</strong> 見知らぬ採用担当者、「コーディングテスト」、「課題リポジトリ」、「投資家・パートナー」からの連絡は敵対的とみなし、未知のリポジトリは使い捨ての VM/Codespace で実行し、業務端末では実行しない。</li>
-  <li><strong>[PiraGo の推奨]</strong> アクセス、リリース、支払いの依頼は別経路で確認し、自分で開始していない MFA プロンプトは承認しない。</li>
-  <li><strong>[PiraGo の推奨]</strong> 実例を使った短い定期的なフィッシング・誘い込み訓練と、責めない報告窓口。</li>
-  <li><strong>[PiraGo の推奨]</strong> 依存関係の追加やパッケージ公開の権限を限定し、新しいメンテナーや依存関係をレビューする。</li>
+  <li><strong>[補足推奨]</strong> 見知らぬ採用担当者、「コーディングテスト」、「課題リポジトリ」、「投資家・パートナー」からの連絡は敵対的とみなし、未知のリポジトリは使い捨ての VM/Codespace で実行し、業務端末では実行しない。</li>
+  <li><strong>[補足推奨]</strong> アクセス、リリース、支払いの依頼は別経路で確認し、自分で開始していない MFA プロンプトは承認しない。</li>
+  <li><strong>[補足推奨]</strong> 実例を使った短い定期的なフィッシング・誘い込み訓練と、責めない報告窓口。</li>
+  <li><strong>[補足推奨]</strong> 依存関係の追加やパッケージ公開の権限を限定し、新しいメンテナーや依存関係をレビューする。</li>
 </ul>
 </section>
 

@@ -364,13 +364,13 @@ sudo systemctl status php8.4-fpm --no-pager</code></pre>
 
 <h3>暫定対策・緩和策</h3>
 <blockquote class="callout">
-  <p><strong>推奨ソースの区分：</strong> <em>[Vendor]</em> は PHP Security Advisories の公式回避策、<em>[PiraGo Defense-in-Depth]</em> は本番環境向けの多層防御推奨事項です。</p>
+  <p><strong>推奨ソースの区分：</strong> <em>[Vendor]</em> は PHP Security Advisories の公式回避策、<em>[defense-in-depth]</em> は本番環境向けの多層防御推奨事項です。</p>
 </blockquote>
 <ul>
   <li><strong>[Vendor] JIT 無効化（<code>CVE-2026-150691</code>）：</strong> <code>php.ini</code> で <code>opcache.jit=disable</code> および <code>opcache.jit_buffer_size=0</code> を設定し再起動します。OPcache 競合（<code>CVE-2026-150690</code>）には、デプロイ時のトラフィック遮断とキャッシュウォームアップ、またはクラッシュ頻発時の一時的な <code>opcache.enable=0</code> が有効です。</li>
   <li><strong>[Vendor] <code>mod_php</code> のリスク軽減（<code>CVE-2026-150630</code>・<code>CVE-2026-151113</code>）：</strong> <strong>PHP-FPM</strong> への移行を推奨します。継続利用する場合は <code>virtual()</code> や SSI による PHP サブリクエスト実行を避け、<code>ErrorDocument 400/500</code> に PHP スクリプトを指定しないでください。</li>
   <li><strong>[Vendor] <code>gb18030</code> SQLi 回避（<code>CVE-2026-151070</code>）：</strong> 文字列エスケープではなくサーバー側プリペアドステートメント（<code>$pdo-&gt;setAttribute(PDO::ATTR_EMULATE_PREPARES, false)</code> または <code>mysqli_prepare()</code>）を使用するか、接続文字コードを <code>utf8mb4</code> へ変更します。</li>
-  <li><strong>[PiraGo Defense-in-Depth] シェル呼び出し・入力検証の強化：</strong> <code>escapeshellcmd()</code>/<code>escapeshellarg()</code> の代わりに配列引数を取る <code>proc_open()</code> を利用し、WSDL は信頼できる HTTPS ソースまたはローカル検証済みファイルのみを読み込み（<code>CVE-2026-151055</code>・<code>CVE-2026-151056</code>）、<code>DateTimeZone::getTransitions()</code> へ渡すタイムスタンプ範囲をアプリ側で制限してください（<code>CVE-2026-150739</code>）。</li>
+  <li><strong>[defense-in-depth] シェル呼び出し・入力検証の強化：</strong> <code>escapeshellcmd()</code>/<code>escapeshellarg()</code> の代わりに配列引数を取る <code>proc_open()</code> を利用し、WSDL は信頼できる HTTPS ソースまたはローカル検証済みファイルのみを読み込み（<code>CVE-2026-151055</code>・<code>CVE-2026-151056</code>）、<code>DateTimeZone::getTransitions()</code> へ渡すタイムスタンプ範囲をアプリ側で制限してください（<code>CVE-2026-150739</code>）。</li>
 </ul>
 </section>
 

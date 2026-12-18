@@ -371,7 +371,7 @@ npm audit</code></pre>
 </ol>
 
 <h3>Cách 2: Biện pháp tạm thời theo từng nhóm lỗi (khi chưa nâng cấp kịp)</h3>
-<blockquote class="callout"><p><strong>Phân biệt khuyến nghị:</strong> Các workaround về đổi <code>stream</code> sang <code>request</code>, đổi định dạng header khỏi mảng cặp, tắt auto-redirect và sắp xếp thứ tự DNS interceptor được nêu trong các advisory chính thức của <code>undici</code>. Các khuyến nghị về tắt shared cache cho dữ liệu nhạy cảm và cô lập object <code>headers</code> là biện pháp phòng thủ theo chiều sâu (defense-in-depth) từ PiraGo.</p></blockquote>
+<blockquote class="callout"><p><strong>Phân biệt khuyến nghị:</strong> Các workaround về đổi <code>stream</code> sang <code>request</code>, đổi định dạng header khỏi mảng cặp, tắt auto-redirect và sắp xếp thứ tự DNS interceptor được nêu trong các advisory chính thức của <code>undici</code>. Các khuyến nghị về tắt shared cache cho dữ liệu nhạy cảm và cô lập object <code>headers</code> là biện pháp phòng thủ theo chiều sâu (defense-in-depth) bổ sung.</p></blockquote>
 <ol class="featured-steps">
   <li><strong><code>CVE-2026-139829</code> (HTTP/2 stream upload crash):</strong> chuyển các lệnh upload streaming qua HTTP/2 tới server bên ngoài từ <code>undici.stream()</code> sang <code>undici.request()</code> hoặc buffer body trước khi gửi.</li>
   <li><strong><code>CVE-2026-138000</code> (Retry interceptor với header dạng tuple):</strong> truyền request headers dưới dạng plain object (<code>{ 'x-key': 'val' }</code>) hoặc mảng phẳng thay vì mảng cặp <code>[['x-key', 'val']]</code>.</li>

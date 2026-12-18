@@ -421,7 +421,7 @@ node -p "process.versions"</code></pre>
 </ol>
 
 <h3>方法 2：暫定緩和策（即時更新できない場合）</h3>
-<blockquote class="callout"><p><strong>推奨事項の区別：</strong>Node.js 公式アドバイザリではランタイムのアップグレードが恒久対策とされています。以下はメンテナンスウィンドウまでの攻撃面を縮小するための PiraGo 独自の多層防御（defense-in-depth）推奨策です。</p></blockquote>
+<blockquote class="callout"><p><strong>推奨事項の区別：</strong>Node.js 公式アドバイザリではランタイムのアップグレードが恒久対策とされています。以下はメンテナンスウィンドウまでの攻撃面を縮小するための 補足の多層防御（defense-in-depth）推奨策です。</p></blockquote>
 <ol class="featured-steps">
   <li><strong><code>crypto</code> PEM によるイベントループ停止の防止（<code>CVE-2026-143948</code>）：</strong>外部入力の PEM 文字列を <code>crypto.createPublicKey()</code> や <code>verify()</code> に渡す前に、<code>Proc-Type:</code> や <code>DEK-Info:</code> ヘッダが含まれていないか検証して拒否します。</li>
   <li><strong>HTTP/2 <code>respondWithFD()</code> UAF リスクの低減（<code>CVE-2026-143941</code>）：</strong>リバースプロキシ（Nginx / ALB / Envoy）側で HTTP/2 を終端して Node.js とは HTTP/1.1 で通信するか、一時的に <code>respondWithFD()</code> を避けて <code>respondWithFile()</code> 等へ切り替えます。</li>

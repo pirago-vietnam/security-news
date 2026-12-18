@@ -250,7 +250,7 @@ curl -sS -H "PRIVATE-TOKEN: &lt;token&gt;" "https://&lt;your-gitlab&gt;/&lt;grou
 </ol>
 
 <h3>方法 2：暫定対策・多層防御（即時更新が困難な場合）</h3>
-<blockquote class="callout"><p>GitLab の公式修正は <code>MR !280416</code> による文言緩和と URL 変更ですが、管理者向けの無効化スイッチは提供されていません。以下の Nginx <code>sub_filter</code> 設定は報告者（Mubelotix）が提示した Self-Managed 向けの回避策であり、AI エージェント側の入力無害化と通信監視は PiraGo による多層防御の推奨です。</p></blockquote>
+<blockquote class="callout"><p>GitLab の公式修正は <code>MR !280416</code> による文言緩和と URL 変更ですが、管理者向けの無効化スイッチは提供されていません。以下の Nginx <code>sub_filter</code> 設定は報告者（Mubelotix）が提示した Self-Managed 向けの回避策であり、AI エージェント側の入力無害化と通信監視は 補足の多層防御推奨です。</p></blockquote>
 <ol class="featured-steps">
   <li><strong><code>gitlab.rb</code> の Nginx <code>sub_filter</code> で非表示ブロック／外部 URL を除去（Self-Managed）：</strong>パッチ適用前や、<code>ai-context</code> 出力自体を抑止したい場合、GitLab 組み込み Nginx の <code>custom_gitlab_server_config</code> で応答 HTML を書き換えます（圧縮応答では <code>sub_filter</code> が効かないため <code>gzip off;</code> または上流設定に注意してください）：
     <pre><code class="language-ruby"># /etc/gitlab/gitlab.rb に追記（テスト環境で動作確認の上で適用）
@@ -265,7 +265,7 @@ EOS</code></pre>
 curl -sS -H "PRIVATE-TOKEN: &lt;token&gt;" "https://&lt;your-gitlab&gt;/&lt;group&gt;/&lt;project&gt;/-/issues/1" \
   | grep -n 'projects/34675721'   # 置換後は出力されないこと</code></pre>
   </li>
-  <li><strong>AI コーディングエージェント側の多層防御（PiraGo 推奨）：</strong>Issue/Work Item ページの HTML ではなく公式 REST/GraphQL API から構造化データのみを取得し、HTML を扱う場合も <code>display: none</code> や <code>gl-hidden</code> 要素をパース段階で除外してください。また、Issue 本文・メタデータ由来のコマンド実行や外部 URL 自動取得を許可しない設定にします。</li>
+  <li><strong>AI コーディングエージェント側の多層防御（補足推奨）：</strong>Issue/Work Item ページの HTML ではなく公式 REST/GraphQL API から構造化データのみを取得し、HTML を扱う場合も <code>display: none</code> や <code>gl-hidden</code> 要素をパース段階で除外してください。また、Issue 本文・メタデータ由来のコマンド実行や外部 URL 自動取得を許可しない設定にします。</li>
   <li><strong>監視・ログ点検（Threat Hunting）：</strong>
     <ul>
       <li>開発用プロキシや AI エージェントのツール実行ログで、Issue 閲覧直後に <code>gitlab.com/api/v4/projects/34675721</code> への不審な外部アクセスや、意図しない <code>glab</code> CLI 実行・推奨出力が発生していないか点検します。</li>

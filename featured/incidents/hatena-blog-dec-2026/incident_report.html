@@ -126,14 +126,14 @@ category: "Sự cố an ninh"
   <text x="652" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Vá 08/12; đăng xuất</text>
   <text x="652" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">79.574 tài khoản</text>
 
-  <text x="12" y="138" font-size="11" class="mut">Lưu ý: tên loại lỗ hổng không được nêu trong thông cáo; mô tả dạng SSRF là suy luận của PiraGo.</text>
+  <text x="12" y="138" font-size="11" class="mut">Lưu ý: tên loại lỗ hổng không được nêu trong thông cáo; mô tả dạng SSRF là suy luận từ mô tả.</text>
 </svg>
 <figcaption>Chuỗi khai thác lỗ hổng tính năng tải URL ngoài của Hatena Blog và biện pháp xử lý (không gồm chi tiết khai thác).</figcaption>
 </figure>
 <ul>
   <li><strong>Điểm yếu:</strong> tính năng tải URL bên ngoài (để hiển thị blog card) cho phép vượt cơ chế chặn kết nối tới mạng nội bộ, dẫn tới đọc được dữ liệu không dành cho người dùng bên ngoài.</li>
   <li><strong>Hậu quả:</strong> lộ thông tin duy trì đăng nhập nên kẻ tấn công có thể mạo danh tài khoản mà không cần mật khẩu; đây là lý do Hatena đăng xuất phòng ngừa 79.574 tài khoản.</li>
-  <li><strong>Phân loại (suy luận PiraGo):</strong> mô tả tương tự lỗ hổng SSRF (Server-Side Request Forgery); thông cáo không gọi tên loại lỗ hổng.</li>
+  <li><strong>Phân loại (suy luận):</strong> mô tả tương tự lỗ hổng SSRF (Server-Side Request Forgery); thông cáo không gọi tên loại lỗ hổng.</li>
   <li><strong>Nguyên nhân gốc:</strong> chưa có chi tiết thêm; việc xác thực bổ sung cho trang quản trị và rà soát nhật ký kiểm toán vẫn đang tiến hành.</li>
 </ul>
 </section>

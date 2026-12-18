@@ -1367,7 +1367,7 @@
   badge: {sev: crit, text: "CRITICAL"}
   nav: {vi: "PHP CVE-2026-109618", ja: "PHP CVE-2026-109618"}
   title: {vi: "PHP2Shell (CVE-2026-109618 / 109619) - RCE không cần xác thực trong lõi PHP", ja: "PHP2Shell（CVE-2026-109618 / 109619）- PHP コアの認証不要 RCE"}
-  date: {vi: "Lỗ hổng RCE PHP · TL;DR dễ hiểu & hướng dẫn xử lý cho kỹ sư PiraGo", ja: "PHP の RCE 脆弱性 · TL;DR（かんたん解説）& PiraGo エンジニア向け対応ガイド"}
+  date: {vi: "Lỗ hổng RCE PHP · TL;DR dễ hiểu & hướng dẫn xử lý cho kỹ sư", ja: "PHP の RCE 脆弱性 · TL;DR（かんたん解説）& エンジニア向け対応ガイド"}
   link: {vi: "Xem hướng dẫn đầy đủ →", ja: "ガイド全文を見る →"}
   items:
     - sev: crit

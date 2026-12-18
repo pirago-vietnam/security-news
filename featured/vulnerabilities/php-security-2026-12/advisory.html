@@ -365,13 +365,13 @@ sudo systemctl status php8.4-fpm --no-pager</code></pre>
 
 <h3>Biện pháp tạm thời &amp; Giảm thiểu rủi ro</h3>
 <blockquote class="callout">
-  <p><strong>Phân biệt nguồn khuyến nghị:</strong> Các mục gắn nhãn <em>[Vendor]</em> là biện pháp tạm thời chính thức từ PHP Security Advisories; các mục gắn nhãn <em>[PiraGo Defense-in-Depth]</em> là lớp phòng thủ bổ sung khuyến nghị cho môi trường production.</p>
+  <p><strong>Phân biệt nguồn khuyến nghị:</strong> Các mục gắn nhãn <em>[Vendor]</em> là biện pháp tạm thời chính thức từ PHP Security Advisories; các mục gắn nhãn <em>[defense-in-depth]</em> là lớp phòng thủ bổ sung khuyến nghị cho môi trường production.</p>
 </blockquote>
 <ul>
   <li><strong>[Vendor] Tắt JIT (<code>CVE-2026-150691</code>):</strong> Đặt <code>opcache.jit=disable</code> và <code>opcache.jit_buffer_size=0</code> trong <code>php.ini</code> rồi restart PHP-FPM/Apache. Với lỗi race OPcache (<code>CVE-2026-150690</code>), có thể warm cache trước khi nhận traffic mới khi deploy hoặc tạm đặt <code>opcache.enable=0</code> nếu gặp crash liên tục (lưu ý giảm hiệu năng).</li>
   <li><strong>[Vendor] Giảm rủi ro trên <code>mod_php</code> (<code>CVE-2026-150630</code>, <code>CVE-2026-151113</code>):</strong> Khuyến nghị chuyển sang <strong>PHP-FPM</strong>. Nếu phải giữ <code>mod_php</code>, không gọi subrequest PHP qua <code>virtual()</code> hoặc SSI trong script đang chạy, và không trỏ <code>ErrorDocument 400/500</code> tới script PHP.</li>
   <li><strong>[Vendor] Ngăn SQLi qua <code>gb18030</code> (<code>CVE-2026-151070</code>):</strong> Sử dụng server-side prepared statements (<code>$pdo-&gt;setAttribute(PDO::ATTR_EMULATE_PREPARES, false)</code> hoặc <code>mysqli_prepare()</code>) thay vì escape thủ công, hoặc chuyển connection charset sang <code>utf8mb4</code>.</li>
-  <li><strong>[PiraGo Defense-in-Depth] Tránh shell string &amp; bảo vệ endpoint nội bộ:</strong> Thay <code>escapeshellcmd()</code>/<code>escapeshellarg()</code> bằng <code>proc_open()</code> truyền mảng tham số để loại bỏ hoàn toàn lớp lỗi command injection qua charset; chỉ nạp WSDL từ nguồn tin cậy qua HTTPS hoặc bản lưu cục bộ (<code>CVE-2026-151055</code>, <code>CVE-2026-151056</code>); kiểm tra giới hạn đầu vào trước khi gọi <code>DateTimeZone::getTransitions()</code> (<code>CVE-2026-150739</code>).</li>
+  <li><strong>[defense-in-depth] Tránh shell string &amp; bảo vệ endpoint nội bộ:</strong> Thay <code>escapeshellcmd()</code>/<code>escapeshellarg()</code> bằng <code>proc_open()</code> truyền mảng tham số để loại bỏ hoàn toàn lớp lỗi command injection qua charset; chỉ nạp WSDL từ nguồn tin cậy qua HTTPS hoặc bản lưu cục bộ (<code>CVE-2026-151055</code>, <code>CVE-2026-151056</code>); kiểm tra giới hạn đầu vào trước khi gọi <code>DateTimeZone::getTransitions()</code> (<code>CVE-2026-150739</code>).</li>
 </ul>
 </section>
 

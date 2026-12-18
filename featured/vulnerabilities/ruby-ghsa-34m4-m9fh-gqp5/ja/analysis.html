@@ -175,12 +175,12 @@ docker ps -q | xargs -I{} sh -c 'docker exec {} ruby -v 2&gt;/dev/null'
 </ol>
 
 <h3>方法 2：暫定対策・多層防御（即時更新が困難な場合）</h3>
-<blockquote class="callout"><p><code>ruby-lang.org</code> および各製品ベンダーの公式対策は、修正版 Ruby／ベンダー版への更新です。<strong>Cloudflare</strong> と <strong>CrowdSec</strong> は <code>CVE-2026-132825</code> 向け WAF ルールを提供しています。以下のアクセス制限・旧 1 バイト文字コード遮断・ログ監視は PiraGo による暫定の多層防御推奨であり、<strong>Ruby 本体の更新に代わるものではありません</strong>。</p></blockquote>
+<blockquote class="callout"><p><code>ruby-lang.org</code> および各製品ベンダーの公式対策は、修正版 Ruby／ベンダー版への更新です。<strong>Cloudflare</strong> と <strong>CrowdSec</strong> は <code>CVE-2026-132825</code> 向け WAF ルールを提供しています。以下のアクセス制限・旧 1 バイト文字コード遮断・ログ監視は 補足の暫定多層防御推奨であり、<strong>Ruby 本体の更新に代わるものではありません</strong>。</p></blockquote>
 <ol>
   <li><strong>公開範囲の制限：</strong>必須でない社内サービス（Rails/Sinatra、GitLab、GHES、OpenProject 等）は VPN・IP 許可リスト・SSO の背後に退避します。</li>
   <li><strong>WAF による暫定防御：</strong><strong>Cloudflare</strong>（Free/Managed 双方で利用可）と <strong>CrowdSec</strong> が提供する <code>CVE-2026-132825</code> 向け遮断ルールを有効化します。</li>
-  <li><strong>リバースプロキシでの旧 1 バイト文字コード遮断（PiraGo 多層防御）：</strong>本脆弱性は 14 種の旧 1 バイト文字コード（<code>ISO-8859-1/2/3/4/9/10/13/14/15/16</code>、<code>Windows-1250/1252/1254/1257</code>）でのみ発生し、UTF-8 は影響を受けません。更新までの間、プロキシ側で旧 1 バイト charset を指定するリクエストを遮断します：
-    <pre><code class="language-nginx"># NGINX（PiraGo 多層防御）：Content-Type の旧 1 バイト charset を拒否
+  <li><strong>リバースプロキシでの旧 1 バイト文字コード遮断（補足の多層防御）：</strong>本脆弱性は 14 種の旧 1 バイト文字コード（<code>ISO-8859-1/2/3/4/9/10/13/14/15/16</code>、<code>Windows-1250/1252/1254/1257</code>）でのみ発生し、UTF-8 は影響を受けません。更新までの間、プロキシ側で旧 1 バイト charset を指定するリクエストを遮断します：
+    <pre><code class="language-nginx"># NGINX（補足の多層防御）：Content-Type の旧 1 バイト charset を拒否
 if ($http_content_type ~* "charset\s*=\s*(iso-8859-|windows-125)") {
     return 400;
 }</code></pre>

@@ -173,12 +173,12 @@ docker ps -q | xargs -I{} sh -c 'docker exec {} ruby -v 2&gt;/dev/null'
 </ol>
 
 <h3>Cách 2: Biện pháp tạm thời &amp; phòng thủ chiều sâu (khi chưa thể nâng cấp ngay)</h3>
-<blockquote class="callout"><p><code>ruby-lang.org</code> và các nhà phát triển sản phẩm khuyến nghị nâng cấp lên bản Ruby/vendor đã vá làm biện pháp triệt để; <strong>Cloudflare</strong> và <strong>CrowdSec</strong> đã phát hành luật WAF cho <code>CVE-2026-132825</code>. Các biện pháp thu hẹp truy cập, lọc bảng mã 1-byte và rà soát log dưới đây là khuyến nghị phòng thủ chiều sâu tạm thời của PiraGo - <strong>không thay thế việc nâng cấp Ruby</strong>.</p></blockquote>
+<blockquote class="callout"><p><code>ruby-lang.org</code> và các nhà phát triển sản phẩm khuyến nghị nâng cấp lên bản Ruby/vendor đã vá làm biện pháp triệt để; <strong>Cloudflare</strong> và <strong>CrowdSec</strong> đã phát hành luật WAF cho <code>CVE-2026-132825</code>. Các biện pháp thu hẹp truy cập, lọc bảng mã 1-byte và rà soát log dưới đây là khuyến nghị phòng thủ chiều sâu tạm thời bổ sung (không phải hướng dẫn chính thức) - <strong>không thay thế việc nâng cấp Ruby</strong>.</p></blockquote>
 <ol>
   <li><strong>Thu hẹp bề mặt tiếp cận:</strong> đưa các dịch vụ nội bộ (Rails/Sinatra, GitLab, GHES, OpenProject) ra sau VPN, IP allow-list hoặc SSO nếu chưa cần mở công khai trên internet.</li>
   <li><strong>Bật WAF chặn tạm thời:</strong> kích hoạt rule bảo vệ <code>CVE-2026-132825</code> trên <strong>Cloudflare</strong> (gói Free &amp; Managed) hoặc <strong>CrowdSec</strong>.</li>
-  <li><strong>Chặn bảng mã 1-byte cũ tại reverse proxy (PiraGo defense-in-depth):</strong> lỗ hổng chỉ kích hoạt trên 14 bảng mã 1-byte cũ (<code>ISO-8859-1/2/3/4/9/10/13/14/15/16</code>, <code>Windows-1250/1252/1254/1257</code>; UTF-8 không bị ảnh hưởng). Trong khi chờ nâng Ruby, có thể từ chối các request mang header <code>Content-Type</code> khai báo charset 1-byte cũ ở proxy:
-    <pre><code class="language-nginx"># NGINX (PiraGo defense-in-depth): từ chối request khai báo charset 1-byte cũ
+  <li><strong>Chặn bảng mã 1-byte cũ tại reverse proxy (defense-in-depth):</strong> lỗ hổng chỉ kích hoạt trên 14 bảng mã 1-byte cũ (<code>ISO-8859-1/2/3/4/9/10/13/14/15/16</code>, <code>Windows-1250/1252/1254/1257</code>; UTF-8 không bị ảnh hưởng). Trong khi chờ nâng Ruby, có thể từ chối các request mang header <code>Content-Type</code> khai báo charset 1-byte cũ ở proxy:
+    <pre><code class="language-nginx"># NGINX (defense-in-depth): từ chối request khai báo charset 1-byte cũ
 if ($http_content_type ~* "charset\s*=\s*(iso-8859-|windows-125)") {
     return 400;
 }</code></pre>

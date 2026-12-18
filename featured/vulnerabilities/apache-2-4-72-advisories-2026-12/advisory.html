@@ -357,7 +357,7 @@ rpm -q --changelog httpd 2&gt;/dev/null | grep -E "2\.4\.72|CVE-2026-137827|CVE-
 </figure>
 
 <blockquote class="callout">
-  <p><strong>Khuyến nghị chính thức vs. Phòng thủ chiều sâu:</strong> Nâng cấp lên Apache HTTP Server <code>2.4.72</code> và tắt HTTP/2 hoặc reverse DNS là hướng dẫn chính thức từ ASF và các hãng Linux distro. Khuyến nghị thay <code>Require host</code> bằng IP allowlist (<code>Require ip</code>), chuyển xác thực mTLS lên VirtualHost/Reverse Proxy và giám sát dấu hiệu crash worker trong <code>error_log</code> là lớp phòng thủ chiều sâu của PiraGo.</p>
+  <p><strong>Khuyến nghị chính thức vs. Phòng thủ chiều sâu:</strong> Nâng cấp lên Apache HTTP Server <code>2.4.72</code> và tắt HTTP/2 hoặc reverse DNS là hướng dẫn chính thức từ ASF và các hãng Linux distro. Khuyến nghị thay <code>Require host</code> bằng IP allowlist (<code>Require ip</code>), chuyển xác thực mTLS lên VirtualHost/Reverse Proxy và giám sát dấu hiệu crash worker trong <code>error_log</code> là lớp phòng thủ chiều sâu bổ sung.</p>
 </blockquote>
 
 <ol class="featured-steps">

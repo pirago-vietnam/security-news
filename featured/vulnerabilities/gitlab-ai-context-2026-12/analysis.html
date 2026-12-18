@@ -229,7 +229,7 @@ sudo cat /opt/gitlab/version-manifest.txt | head -n 5
 docker exec &lt;gitlab-container&gt; head -n 1 /opt/gitlab/version-manifest.txt</code></pre>
   </li>
   <li><strong>Áp dụng biện pháp tạm thời trên GitLab Self-Managed (Nginx <code>sub_filter</code>):</strong> Trong thời gian chờ bản phát hành chứa MR !280416 (hoặc nếu muốn loại bỏ hoàn toàn khối <code>ai-context</code> vì chưa có công tắc tắt admin), có thể chèn cấu hình <code>sub_filter</code> vào <code>/etc/gitlab/gitlab.rb</code> để trung hòa thẻ ẩn và URL API bên ngoài trước khi trả HTML về client/agent:
-    <pre><code class="language-ruby"># /etc/gitlab/gitlab.rb (PiraGo / Mubelotix workaround cho self-managed)
+    <pre><code class="language-ruby"># /etc/gitlab/gitlab.rb (Mubelotix workaround cho self-managed)
 nginx['custom_gitlab_server_config'] = &lt;&lt;-EOS
   sub_filter_once off;
   sub_filter 'data-testid="ai-context"' 'data-testid="ai-context-disabled" style="display:none" hidden';

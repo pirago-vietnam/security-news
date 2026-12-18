@@ -189,7 +189,7 @@ osv-scanner scan source -r .</code></pre>
 </ol>
 
 <h3>方法 2：暫定対策・多層防御（リポジトリ統一・検証導入までの間）</h3>
-<blockquote class="callout"><p>Gradle・Maven の公式指針はリポジトリ管理、ロックファイル、チェックサム／署名検証の適用を推奨しています。以下の設定はパイプライン標準化を完了するまでの間、ビルド時コード実行や依存関係混乱のリスクを抑えるための PiraGo による多層防御ガイドです。</p></blockquote>
+<blockquote class="callout"><p>Gradle・Maven の公式指針はリポジトリ管理、ロックファイル、チェックサム／署名検証の適用を推奨しています。以下の設定はパイプライン標準化を完了するまでの間、ビルド時コード実行や依存関係混乱のリスクを抑えるための 補足の多層防御ガイドです。</p></blockquote>
 <ol>
   <li><strong><code>mirrorOf *</code>（Maven）と <code>exclusiveContent</code>（Gradle）の即時適用：</strong>サードパーティ POM による外部リポジトリ参照や、未登録の内部 groupId が公開リポジトリから解決されるのを防ぎます：
     <pre><code class="language-xml">&lt;!-- ~/.m2/settings.xml：すべての解決を社内リポジトリマネージャ経由に強制 --&gt;

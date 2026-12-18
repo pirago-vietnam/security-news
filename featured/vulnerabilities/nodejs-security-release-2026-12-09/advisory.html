@@ -419,7 +419,7 @@ node -p "process.versions"</code></pre>
 </ol>
 
 <h3>Cách 2: Biện pháp tạm thời (khi chưa kịp nâng cấp)</h3>
-<blockquote class="callout"><p><strong>Phân biệt khuyến nghị:</strong> Bản phát hành chính thức của Node.js xác định nâng cấp runtime là biện pháp khắc phục triệt để. Các biện pháp dưới đây là khuyến nghị phòng thủ theo chiều sâu (defense-in-depth) từ PiraGo nhằm giảm bề mặt tấn công trong thời gian chờ lịch bảo trì.</p></blockquote>
+<blockquote class="callout"><p><strong>Phân biệt khuyến nghị:</strong> Bản phát hành chính thức của Node.js xác định nâng cấp runtime là biện pháp khắc phục triệt để. Các biện pháp dưới đây là khuyến nghị phòng thủ theo chiều sâu (defense-in-depth) bổ sung nhằm giảm bề mặt tấn công trong thời gian chờ lịch bảo trì.</p></blockquote>
 <ol class="featured-steps">
   <li><strong>Chống treo event loop qua <code>crypto</code> PEM (<code>CVE-2026-143948</code>):</strong> kiểm tra và từ chối chuỗi PEM đầu vào từ người dùng nếu chứa header <code>Proc-Type:</code> hoặc <code>DEK-Info:</code> trước khi đưa vào <code>crypto.createPublicKey()</code> / <code>verify()</code>.</li>
   <li><strong>Giảm rủi ro HTTP/2 <code>respondWithFD()</code> UAF (<code>CVE-2026-143941</code>):</strong> chấm dứt HTTP/2 ở reverse proxy (Nginx / ALB / Envoy) và giao tiếp về Node.js qua HTTP/1.1, hoặc tạm thay <code>respondWithFD()</code> bằng <code>respondWithFile()</code> / stream có kiểm soát vòng đời.</li>

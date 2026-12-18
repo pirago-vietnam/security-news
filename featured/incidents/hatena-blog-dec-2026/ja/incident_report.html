@@ -128,14 +128,14 @@ permalink: /ja/featured/incidents/hatena-blog-dec-2026/incident_report/
   <text x="652" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">12/8に修正、79,574</text>
   <text x="652" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">アカウントをログアウト</text>
 
-  <text x="12" y="138" font-size="11" class="mut">注：脆弱性の分類名は発表に明記されておらず、SSRF型という記述はPiraGoによる推測です。</text>
+  <text x="12" y="138" font-size="11" class="mut">注：脆弱性の分類名は発表に明記されておらず、SSRF型という記述は推測です。</text>
 </svg>
 <figcaption>はてなブログの外部URL取得機能の脆弱性悪用の流れと対応（悪用手順の詳細は含みません）。</figcaption>
 </figure>
 <ul>
   <li><strong>弱点：</strong>ブログカード表示のための外部URL取得機能で、内部ネットワークへの接続を制限する仕組みを回避でき、外部の利用者に見せるべきでないデータを読み取れました。</li>
   <li><strong>影響：</strong>ログイン維持情報が閲覧されたため、パスワードなしでアカウントになりすませる状態でした。これが79,574アカウントを予防的にログアウトした理由です。</li>
-  <li><strong>分類（PiraGoの推測）：</strong>SSRF（Server-Side Request Forgery）に類する説明ですが、発表は脆弱性の分類名を明記していません。</li>
+  <li><strong>分類（推測）：</strong>SSRF（Server-Side Request Forgery）に類する説明ですが、発表は脆弱性の分類名を明記していません。</li>
   <li><strong>根本原因：</strong>追加の詳細は未公表。管理画面の追加認証と監査ログの確認は継続中です。</li>
 </ul>
 </section>
