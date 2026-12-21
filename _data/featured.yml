@@ -73,6 +73,29 @@
       text: {vi: "Cập nhật kernel <strong>6.18.68 / 6.12.122 / 6.6.165 / 6.1.195</strong> (hoặc bản vá distro) và reboot; tạm thời chặn module <code>tls</code> (<code>install tls /bin/false</code>).", ja: "カーネル <strong>6.18.68 / 6.12.122 / 6.6.165 / 6.1.195</strong>（またはディストリ修正版）へ更新し再起動。暫定策として <code>tls</code> モジュールを無効化（<code>install tls /bin/false</code>）。"}
 
 # disclosed: 2026-12-15
+- id: keycloak-cve-2026-127227
+  category: vulnerability
+  month: "2026-12"
+  path: "featured/vulnerabilities/keycloak-cve-2026-127227/analysis/"
+  icon: "🔑"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · 9.6 · IDP BROKERING"}
+  nav: {vi: "Keycloak (CVE-2026-127227)", ja: "Keycloak（CVE-2026-127227）"}
+  title: {vi: "Keycloak (CVE-2026-127227) - Lỗ hổng Account Takeover qua External IdP Brokering", ja: "Keycloak（CVE-2026-127227）- External IdP Brokering 経由の Account Takeover 脆弱性"}
+  date: {vi: "Công bố 15/12/2026 · Cập nhật 22/12/2026 · Keycloak 26.8.4 / Red Hat", ja: "2026年12月15日公開 · 2026年12月22日時点 · Keycloak 26.8.4 / Red Hat"}
+  link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・対策ガイドを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "<strong>Account Takeover (CVSS 9.6, CWE-841)</strong>: attacker có tài khoản trên external IdP có thể chiếm đoạt bất kỳ tài khoản local nào trong realm (kể cả admin) chỉ bằng <code>username</code> qua <code>after-post-broker-login</code>. PoC public, nghi ngờ bị khai thác (chưa xác nhận).", ja: "<strong>Account Takeover（CVSS 9.6、CWE-841）</strong>：external IdP アカウントを持つ攻撃者が <code>after-post-broker-login</code> 経由で <code>username</code> のみから任意ローカルアカウント（管理者含む）を乗っ取り可能。PoC 公開、悪用の疑いあり（未確認）。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Keycloak <code>&lt; 26.8.3</code>, RHBK <code>&lt; 26.6.10 / 26.4.19</code>, RH-SSO <code>&lt; 7.6.15</code> trên realm có bật <strong>external IdP brokering</strong>.", ja: "<strong>external IdP brokering</strong> 有効な realm 上の Keycloak <code>&lt; 26.8.3</code>・RHBK <code>&lt; 26.6.10 / 26.4.19</code>・RH-SSO <code>&lt; 7.6.15</code>。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "<strong>Không có workaround</strong>: nâng cấp <strong>26.8.4 (tối thiểu 26.8.3) / 26.6.10 / 26.4.19 / 7.6.15</strong> và kiểm tra custom SPI (<code>resetAuthentication()</code> / <code>resetFlow()</code>).", ja: "<strong>回避策なし</strong>：<strong>26.8.4（最低 26.8.3）/ 26.6.10 / 26.4.19 / 7.6.15</strong> へ更新し、custom SPI（<code>resetAuthentication()</code> / <code>resetFlow()</code>）を確認。"}
+
+# disclosed: 2026-12-15
 - id: oracle24shell-cve-2026-127507
   category: vulnerability
   month: "2026-12"

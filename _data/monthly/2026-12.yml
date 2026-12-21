@@ -2,8 +2,8 @@ title:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 description:
-  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 17/12/2026) theo nhóm công nghệ trọng tâm: Oracle24Shell (CVE-2026-127507, 9.8 RCE), Linux Dirty Wrap (CVE-2026-145930), GitLab 19.6.4 (15/12 RCE), Microsoft 365 SoftSeal (ADV260002), Vite RCE (CVE-2026-140097 KEV), Microsoft IIS OOB &amp; NemesIIS (CVE-2026-105519, CVE-2026-142748 KEV), pnpm RCE (10.0), undici 14 CVE, Node.js (17 CVE), Chrome 159 (273 bản vá) &amp; CA P-256, Laravel &amp; Carbon, mustache Ruby RCE, Apache CXF (9.8) / Tika (8.3) / 2.4.72, AWS (2026-204..216-AWS), GCP (GCP-2026-092..097), Linux (KEV &amp; Use-After-Rebirth), HashiCorp HCSEC-2026-64 (khôi phục 15/12), cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu.'
-  ja: '2026年12月 セキュリティレポート（2026年12月17日時点）：Oracle24Shell（CVE-2026-127507、9.8 RCE）、Linux Dirty Wrap（CVE-2026-145930）、GitLab 19.6.4（12月15日 RCE）、M365 SoftSeal（ADV260002）、Vite RCE（CVE-2026-140097 KEV）、Microsoft IIS OOB・NemesIIS（KEV）、pnpm RCE（10.0）、undici 14件、Node.js（17件）、Chrome 159（273件修正）＆ P-256 CA、Laravel ＆ Carbon、Ruby mustache RCE、Apache CXF（9.8）/ Tika（8.3）/ 2.4.72、AWS（2026-204〜216-AWS）、GCP（GCP-2026-092〜097）、Linux（KEV ＆ Use-After-Rebirth）、HashiCorp HCSEC-2026-64（12月15日復旧）、国内・海外インシデントを網羅。'
+  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 20/12/2026) theo nhóm công nghệ trọng tâm: Keycloak IdP Account Takeover (CVE-2026-127227, 9.6), Oracle24Shell (CVE-2026-127507, 9.8 RCE), Linux Dirty Wrap (CVE-2026-145930), GitLab 19.6.4 (15/12 RCE), Microsoft 365 SoftSeal (ADV260002), Vite RCE (CVE-2026-140097 KEV), Microsoft IIS OOB &amp; NemesIIS (CVE-2026-105519, CVE-2026-142748 KEV), pnpm RCE (10.0), undici 14 CVE, Node.js (17 CVE + 26.15.1), Chrome 159 (273 bản vá) &amp; CA P-256, Laravel &amp; Carbon, mustache Ruby RCE, Apache CXF (9.8) / Tika (8.3) / 2.4.72, AWS (2026-204..216-AWS), GCP (GCP-2026-092..097), Linux (KEV &amp; Use-After-Rebirth), HashiCorp HCSEC-2026-64 (khôi phục 15/12), cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu.'
+  ja: '2026年12月 セキュリティレポート（2026年12月20日時点）：Keycloak IdP Account Takeover（CVE-2026-127227、9.6）、Oracle24Shell（CVE-2026-127507、9.8 RCE）、Linux Dirty Wrap（CVE-2026-145930）、GitLab 19.6.4（12月15日 RCE）、M365 SoftSeal（ADV260002）、Vite RCE（CVE-2026-140097 KEV）、Microsoft IIS OOB・NemesIIS（KEV）、pnpm RCE（10.0）、undici 14件、Node.js（17件＋26.15.1）、Chrome 159（273件修正）＆ P-256 CA、Laravel ＆ Carbon、Ruby mustache RCE、Apache CXF（9.8）/ Tika（8.3）/ 2.4.72、AWS（2026-204〜216-AWS）、GCP（GCP-2026-092〜097）、Linux（KEV ＆ Use-After-Rebirth）、HashiCorp HCSEC-2026-64（12月15日復旧）、国内・海外インシデントを網羅。'
 nav:
   vi: Tháng 12/2026
   ja: 2026年12月
@@ -35,8 +35,8 @@ tldr:
     ja: '<strong>ブラウザ・パッケージ：</strong> <strong>Vite</strong>（<code>CVE-2026-140097</code> KEV）、<strong>Chrome 159</strong>、<strong>pnpm</strong>（10.0）、<strong>undici</strong>（14件）、<strong>mysql2</strong>、<strong>cross-spawn</strong>、<strong>Ruby mustache</strong>（9.8）、<strong>Apache CXF/Tika</strong>（12月14日）を即時更新。'
   - vi: '<strong>Runtime, Framework &amp; PQC:</strong> Nâng <strong>Node.js</strong> (17 CVE + CVE-2026-143945, 26.15.1) &amp; <strong>Laravel + Carbon</strong>, vá plugin WP <strong>Popup Maker</strong> (<code>1.25.0+</code>), theo dõi <strong>Next.js</strong> (15/12 US), rời <strong>PHP 8.2</strong> (EOL 31/12) &amp; kiểm kê <strong>CA P-256 / PQC</strong>.'
     ja: '<strong>ランタイム・FW・PQC：</strong> <strong>Node.js</strong>（17件＋CVE-2026-143945、26.15.1）・<strong>Laravel＋Carbon</strong>・WP <strong>Popup Maker</strong>（<code>1.25.0+</code>）を更新し、<strong>Next.js</strong>（12月15日米国公開予定）・<strong>PHP 8.2 EOL</strong>・<strong>P-256 CA/PQC</strong> へ対応。'
-  - vi: '<strong>Cloud &amp; Hạ tầng:</strong> Vá ngay <strong>Oracle24Shell</strong> (<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><code>CVE-2026-127507</code></a>), <a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/"><strong>Linux Dirty Wrap</strong></a> (<code>CVE-2026-145930</code>), <strong>GitLab 19.6.4</strong> (15/12 RCE), <strong>Microsoft IIS</strong> (OOB &amp; NemesIIS), <strong>GKE/K8s</strong> (<code>094..097</code>), <strong>AWS</strong> (<code>204..216</code>), <strong>Apache 2.4.72</strong>, <strong>Linux</strong> (KEV/UAF) &amp; bật lại <code>auto-apply</code> <strong>HCP Terraform</strong>.'
-    ja: '<strong>クラウド・インフラ：</strong> <strong>Oracle24Shell</strong>（<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><code>CVE-2026-127507</code></a>）・<a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/"><strong>Linux Dirty Wrap</strong></a>（<code>CVE-2026-145930</code>）・<strong>GitLab 19.6.4</strong>（12月15日 RCE）・<strong>IIS</strong>（OOB/NemesIIS）・<strong>GKE</strong>（<code>094〜097</code>）・<strong>AWS</strong>（<code>204〜216</code>）・<strong>Apache 2.4.72</strong>・<strong>Linux</strong>（KEV/UAF）を更新し、<strong>HCP Terraform</strong> 復旧設定を確認。'
+  - vi: '<strong>Cloud &amp; Hạ tầng:</strong> Vá ngay <a href="@home@featured/vulnerabilities/keycloak-cve-2026-127227/analysis/"><strong>Keycloak</strong></a> (<code>CVE-2026-127227</code>, 9.6), <strong>Oracle24Shell</strong> (<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><code>CVE-2026-127507</code></a>), <a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/"><strong>Linux Dirty Wrap</strong></a> (<code>CVE-2026-145930</code>), <strong>GitLab 19.6.4</strong> (15/12 RCE), <strong>Microsoft IIS</strong> (OOB &amp; NemesIIS), <strong>GKE/K8s</strong> (<code>094..097</code>), <strong>AWS</strong> (<code>204..216</code>), <strong>Apache 2.4.72</strong>, <strong>Linux</strong> (KEV/UAF) &amp; bật lại <code>auto-apply</code> <strong>HCP Terraform</strong>.'
+    ja: '<strong>クラウド・インフラ：</strong> <a href="@home@featured/vulnerabilities/keycloak-cve-2026-127227/analysis/"><strong>Keycloak</strong></a>（<code>CVE-2026-127227</code>、9.6）・<strong>Oracle24Shell</strong>（<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><code>CVE-2026-127507</code></a>）・<a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/"><strong>Linux Dirty Wrap</strong></a>（<code>CVE-2026-145930</code>）・<strong>GitLab 19.6.4</strong>（12月15日 RCE）・<strong>IIS</strong>（OOB/NemesIIS）・<strong>GKE</strong>（<code>094〜097</code>）・<strong>AWS</strong>（<code>204〜216</code>）・<strong>Apache 2.4.72</strong>・<strong>Linux</strong>（KEV/UAF）を更新し、<strong>HCP Terraform</strong> 復旧設定を確認。'
   - vi: '<strong>Sự cố &amp; Quản trị Secret:</strong> Rà soát tài khoản/backup nếu dùng <strong>GMO Onamae/ConoHa WING</strong>, <strong>WADAX byGMO</strong>, <strong>Trend Micro Partner Portal</strong>, <strong>Oro/Josys/Latitude.sh/easyDNS</strong>; cấm dữ liệu thật ở staging.'
     ja: '<strong>インシデント・鍵管理：</strong> <strong>お名前.com/ConoHa WING</strong>・<strong>WADAX byGMO</strong>・<strong>トレンドマイクロ</strong>・<strong>Oro/Josys/Latitude.sh/easyDNS</strong> 利用時は鍵変更・復旧確認を実施し、検証環境の本番データ禁止を徹底。'
 
@@ -118,6 +118,13 @@ sections:
     due:
       vi: Ngay lập tức (KEV đã quá hạn 12-13/12)
       ja: 即時（KEV 期限 2026年12月12日-13日 超過）
+  - task:
+      vi: 'Vá khẩn <strong>Keycloak / RHBK / RH-SSO</strong> (<a href="@home@featured/vulnerabilities/keycloak-cve-2026-127227/analysis/"><code>CVE-2026-127227</code></a>, 9.6, không có workaround) lên <code>26.8.3 / 26.6.10 / 26.4.19 / 7.6.15</code> nếu realm bật external IdP brokering.'
+      ja: '<strong>Keycloak / RHBK / RH-SSO</strong>（<a href="@home@featured/vulnerabilities/keycloak-cve-2026-127227/analysis/"><code>CVE-2026-127227</code></a>、9.6、回避策なし）を <code>26.8.3 / 26.6.10 / 26.4.19 / 7.6.15</code> へ即時更新（external IdP 有効時）。'
+    sev: crit
+    due:
+      vi: Ngay lập tức
+      ja: 即時
   - task:
       vi: 'Vá khẩn <strong>Oracle Database</strong> (<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><strong>Oracle24Shell</strong> <code>CVE-2026-127507</code></a>, 9.8): nâng <code>19.33+ / 23.26.4+ / CPU465</code> (21c); tạm thời chặn <strong>TCP 1521</strong> ngoài vùng tin cậy.'
       ja: '<strong>Oracle Database</strong>（<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><strong>Oracle24Shell</strong> <code>CVE-2026-127507</code></a>、9.8）を <code>19.33+ / 23.26.4+ / CPU465</code> へ更新。暫定策として <strong>TCP 1521</strong> を信頼元のみに制限。'
@@ -515,6 +522,17 @@ sections:
     fix:
       vi: 'Nâng ngay lên <strong>19.6.4 / 19.5.11 / 19.4.13</strong> (nâng ExifTool <code>13.68+</code> nếu tự compile); lọc <code>ai-context</code>.'
       ja: '直ちに <strong>19.6.4 / 19.5.11 / 19.4.13</strong> へ更新（ソースビルドは ExifTool <code>13.68+</code>）。'
+  - name: 'Keycloak / RHBK / RH-SSO (CVE-2026-127227)'
+    sev: crit
+    summary:
+      vi: '<a href="@home@featured/vulnerabilities/keycloak-cve-2026-127227/analysis/"><strong>Account Takeover</strong></a> (<code>CVE-2026-127227</code>, CVSS <strong>9.6</strong>, 15/12): <code>after-post-broker-login</code> không ràng buộc cờ hoàn tất broker với user ban đầu, cho phép attacker có tài khoản external IdP chiếm đoạt bất kỳ user nào (kể cả admin) chỉ bằng <code>username</code>. PoC public, nghi ngờ bị khai thác.'
+      ja: '<a href="@home@featured/vulnerabilities/keycloak-cve-2026-127227/analysis/"><strong>Account Takeover</strong></a>（<code>CVE-2026-127227</code>、CVSS <strong>9.6</strong>、12月15日）：<code>after-post-broker-login</code> が broker 完了状態を元ユーザーに紐付けず、external IdP ユーザーから <code>username</code> のみで任意アカウント（管理者含む）を乗っ取り可能。PoC 公開、悪用の疑いあり。'
+    impact:
+      vi: 'Keycloak <code>&lt; 26.8.3</code>, RHBK <code>&lt; 26.6.10 / 26.4.19</code>, RH-SSO <code>&lt; 7.6.15</code> bật external IdP.'
+      ja: 'external IdP 有効な Keycloak <code>&lt; 26.8.3</code>・RHBK <code>&lt; 26.6.10 / 26.4.19</code>・RH-SSO <code>&lt; 7.6.15</code>。'
+    fix:
+      vi: 'Nâng ngay <strong>26.8.3 / 26.6.10 / 26.4.19 / 7.6.15</strong> (không có workaround; upstream mới nhất 26.8.4); kiểm tra custom SPI.'
+      ja: '直ちに <strong>26.8.3 / 26.6.10 / 26.4.19 / 7.6.15</strong> へ更新（回避策なし、upstream 最新は 26.8.4）。custom SPI を確認。'
   - name: 'Oracle Database (Oracle24Shell, CVE-2026-127507)'
     sev: crit
     summary:
