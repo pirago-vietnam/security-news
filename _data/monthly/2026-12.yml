@@ -2,8 +2,8 @@ title:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 description:
-  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 20/12/2026) theo nhóm công nghệ trọng tâm: Keycloak IdP Account Takeover (CVE-2026-127227, 9.6), Oracle24Shell (CVE-2026-127507, 9.8 RCE), Linux Dirty Wrap (CVE-2026-145930), GitLab 19.6.4 (15/12 RCE), Microsoft 365 SoftSeal (ADV260002), Vite RCE (CVE-2026-140097 KEV), Microsoft IIS OOB &amp; NemesIIS (CVE-2026-105519, CVE-2026-142748 KEV), pnpm RCE (10.0), undici 14 CVE, Node.js (17 CVE + 26.15.1), Chrome 159 (273 bản vá) &amp; CA P-256, Laravel &amp; Carbon, mustache Ruby RCE, Apache CXF (9.8) / Tika (8.3) / 2.4.72, AWS (2026-204..216-AWS), GCP (GCP-2026-092..097), Linux (KEV &amp; Use-After-Rebirth), HashiCorp HCSEC-2026-64 (khôi phục 15/12), cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu.'
-  ja: '2026年12月 セキュリティレポート（2026年12月20日時点）：Keycloak IdP Account Takeover（CVE-2026-127227、9.6）、Oracle24Shell（CVE-2026-127507、9.8 RCE）、Linux Dirty Wrap（CVE-2026-145930）、GitLab 19.6.4（12月15日 RCE）、M365 SoftSeal（ADV260002）、Vite RCE（CVE-2026-140097 KEV）、Microsoft IIS OOB・NemesIIS（KEV）、pnpm RCE（10.0）、undici 14件、Node.js（17件＋26.15.1）、Chrome 159（273件修正）＆ P-256 CA、Laravel ＆ Carbon、Ruby mustache RCE、Apache CXF（9.8）/ Tika（8.3）/ 2.4.72、AWS（2026-204〜216-AWS）、GCP（GCP-2026-092〜097）、Linux（KEV ＆ Use-After-Rebirth）、HashiCorp HCSEC-2026-64（12月15日復旧）、国内・海外インシデントを網羅。'
+  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 22/12/2026) theo nhóm công nghệ trọng tâm: Keycloak IdP Account Takeover (CVE-2026-127227, 9.6), Oracle24Shell (CVE-2026-127507, 9.8 RCE), Linux Dirty Wrap (CVE-2026-145930), GitLab 19.6.4 (15/12 RCE), Microsoft 365 SoftSeal (ADV260002), Vite RCE (CVE-2026-140097 KEV), Microsoft IIS OOB &amp; NemesIIS (CVE-2026-105519, CVE-2026-142748 KEV), pnpm RCE (10.0), undici 14 CVE, Node.js (17 CVE + 26.15.1), Chrome 159 (273 bản vá) &amp; CA P-256, Laravel &amp; Carbon, mustache Ruby RCE, Apache CXF (9.8) / Tika (8.3) / 2.4.72, AWS (2026-204..216-AWS), GCP (GCP-2026-092..097), Linux (KEV &amp; Use-After-Rebirth), HashiCorp HCSEC-2026-64 (khôi phục 15/12), cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu.'
+  ja: '2026年12月 セキュリティレポート（2026年12月22日時点）：Keycloak IdP Account Takeover（CVE-2026-127227、9.6）、Oracle24Shell（CVE-2026-127507、9.8 RCE）、Linux Dirty Wrap（CVE-2026-145930）、GitLab 19.6.4（12月15日 RCE）、M365 SoftSeal（ADV260002）、Vite RCE（CVE-2026-140097 KEV）、Microsoft IIS OOB・NemesIIS（KEV）、pnpm RCE（10.0）、undici 14件、Node.js（17件＋26.15.1）、Chrome 159（273件修正）＆ P-256 CA、Laravel ＆ Carbon、Ruby mustache RCE、Apache CXF（9.8）/ Tika（8.3）/ 2.4.72、AWS（2026-204〜216-AWS）、GCP（GCP-2026-092〜097）、Linux（KEV ＆ Use-After-Rebirth）、HashiCorp HCSEC-2026-64（12月15日復旧）、国内・海外インシデントを網羅。'
 nav:
   vi: Tháng 12/2026
   ja: 2026年12月
@@ -14,8 +14,8 @@ h1:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 sub:
-  vi: 'Số liệu tính đến <strong>17/12/2026</strong> - Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30/11 đến 17/12/2026.'
-  ja: '<strong>2026年12月17日</strong>時点の情報です - 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月17日の国内・海外インシデントを統合。'
+  vi: 'Số liệu tính đến <strong>22/12/2026</strong> - Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30/11 đến 22/12/2026.'
+  ja: '<strong>2026年12月22日</strong>時点の情報です - 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月22日の国内・海外インシデントを統合。'
 placeholder:
   vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: Oracle24Shell, Dirty Wrap, SoftSeal, Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET)...'
   ja: '🔍 CVE、フレームワーク、インシデントで検索（例: Oracle24Shell, Dirty Wrap, SoftSeal, Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET）...'
@@ -25,16 +25,16 @@ scope:
 
 tldr:
   title:
-    vi: 'TL;DR - Đánh giá chung tháng 12/2026 (cập nhật 17/12)'
-    ja: 'TL;DR - 2026年12月 総括評価（12月17日更新）'
+    vi: 'TL;DR - Đánh giá chung tháng 12/2026 (cập nhật 22/12)'
+    ja: 'TL;DR - 2026年12月 総括評価（12月22日更新）'
   summary:
-    vi: 'Nửa đầu tháng 12/2026 (30/11..17/12) ở mức <strong>rủi ro rất cao</strong>: bùng phát lỗ hổng zero-day &amp; spoofing bị khai thác thực tế (M365 SoftSeal, Vite, IIS/NemesIIS, Exchange OWA, Linux BPF, Cisco, Fortinet), lỗ hổng 24 năm tuổi <strong>Oracle24Shell</strong> (<code>CVE-2026-127507</code>, 9.8 RCE), <strong>Linux Dirty Wrap</strong> (<code>CVE-2026-145930</code>, 7.8 LPE kèm Public PoC), đợt vá khẩn <strong>GitLab 19.6.4</strong> (15/12), <strong>Apache CXF/Tika/2.4.72</strong>, Chrome 159, Node.js, K8s/GCP, AWS, cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu. Các team cần ưu tiên 4 nhóm hành động:'
-    ja: '2026年12月前半（11月30日〜12月17日）は<strong>極めて高いリスク水準</strong>です。実悪用中のゼロデイ・なりすまし（M365 SoftSeal・Vite・IIS/NemesIIS・Exchange OWA・Linux BPF・Cisco・Fortinet）、24年間潜伏の <strong>Oracle24Shell</strong>（<code>CVE-2026-127507</code>、9.8 RCE）、<strong>Linux Dirty Wrap</strong>（<code>CVE-2026-145930</code>、7.8 LPE、Public PoC 公開）、<strong>GitLab 19.6.4</strong>（12月15日緊急修正）、<strong>Apache CXF/Tika/2.4.72</strong>、Chrome 159・Node.js・K8s/GCP・AWS の大規模修正、さらに国内外の障害が集中しました。以下4領域を優先対応してください：'
+    vi: 'Từ 30/11 đến 22/12/2026, tình hình ở mức <strong>rủi ro rất cao</strong>: bùng phát lỗ hổng zero-day &amp; spoofing bị khai thác thực tế (M365 SoftSeal, Vite, IIS/NemesIIS, Exchange OWA, Linux BPF, Cisco, Fortinet), lỗ hổng 24 năm tuổi <strong>Oracle24Shell</strong> (<code>CVE-2026-127507</code>, 9.8 RCE), <strong>Linux Dirty Wrap</strong> (<code>CVE-2026-145930</code>, 7.8 LPE kèm Public PoC), đợt vá khẩn <strong>GitLab 19.6.4</strong> (15/12), <strong>Apache CXF/Tika/2.4.72</strong>, Chrome 159, Node.js, K8s/GCP, AWS, cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu. Mới 16-21/12: <strong>PHP</strong> 5 Critical, KEV <strong>Cisco ASA/F5/FortiWeb/Mitel</strong>, <strong>ScyllaDB Cloud</strong> bị xâm nhập. Các team cần ưu tiên 4 nhóm hành động:'
+    ja: '2026年11月30日〜12月22日は<strong>極めて高いリスク水準</strong>です。実悪用中のゼロデイ・なりすまし（M365 SoftSeal・Vite・IIS/NemesIIS・Exchange OWA・Linux BPF・Cisco・Fortinet）、24年間潜伏の <strong>Oracle24Shell</strong>（<code>CVE-2026-127507</code>、9.8 RCE）、<strong>Linux Dirty Wrap</strong>（<code>CVE-2026-145930</code>、7.8 LPE、Public PoC 公開）、<strong>GitLab 19.6.4</strong>（12月15日緊急修正）、<strong>Apache CXF/Tika/2.4.72</strong>、Chrome 159・Node.js・K8s/GCP・AWS の大規模修正、さらに国内外の障害が集中しました。16日-21日には <strong>PHP</strong> Critical 5件、<strong>Cisco ASA/F5/FortiWeb/Mitel</strong> の KEV 追加、<strong>ScyllaDB Cloud</strong> 侵害も発生。以下4領域を優先対応してください：'
   points:
   - vi: '<strong>Trình duyệt &amp; Package:</strong> Cập nhật khẩn <strong>Vite</strong> (<code>CVE-2026-140097</code> KEV), <strong>Chrome 159</strong>, <strong>pnpm</strong> (10.0), <strong>undici</strong> (14 CVE), <strong>mysql2</strong>, <strong>cross-spawn</strong>, <strong>Ruby mustache</strong> (9.8) &amp; <strong>Apache CXF/Tika</strong> (14/12).'
     ja: '<strong>ブラウザ・パッケージ：</strong> <strong>Vite</strong>（<code>CVE-2026-140097</code> KEV）、<strong>Chrome 159</strong>、<strong>pnpm</strong>（10.0）、<strong>undici</strong>（14件）、<strong>mysql2</strong>、<strong>cross-spawn</strong>、<strong>Ruby mustache</strong>（9.8）、<strong>Apache CXF/Tika</strong>（12月14日）を即時更新。'
-  - vi: '<strong>Runtime, Framework &amp; PQC:</strong> Nâng <strong>Node.js</strong> (17 CVE + CVE-2026-143945, 26.15.1) &amp; <strong>Laravel + Carbon</strong>, vá plugin WP <strong>Popup Maker</strong> (<code>1.25.0+</code>), theo dõi <strong>Next.js</strong> (15/12 US), rời <strong>PHP 8.2</strong> (EOL 31/12) &amp; kiểm kê <strong>CA P-256 / PQC</strong>.'
-    ja: '<strong>ランタイム・FW・PQC：</strong> <strong>Node.js</strong>（17件＋CVE-2026-143945、26.15.1）・<strong>Laravel＋Carbon</strong>・WP <strong>Popup Maker</strong>（<code>1.25.0+</code>）を更新し、<strong>Next.js</strong>（12月15日米国公開予定）・<strong>PHP 8.2 EOL</strong>・<strong>P-256 CA/PQC</strong> へ対応。'
+  - vi: '<strong>Runtime, Framework &amp; PQC:</strong> Nâng <strong>Node.js</strong> (17 CVE + CVE-2026-143945, 26.15.1) &amp; <strong>Laravel + Carbon</strong>, vá plugin WP <strong>Popup Maker</strong> (<code>1.25.0+</code>), theo dõi <strong>Next.js</strong> <code>16.5.2/15.5.31</code>, rời <strong>PHP 8.2</strong> (EOL 31/12) &amp; kiểm kê <strong>CA P-256 / PQC</strong>.'
+    ja: '<strong>ランタイム・FW・PQC：</strong> <strong>Node.js</strong>（17件＋CVE-2026-143945、26.15.1）・<strong>Laravel＋Carbon</strong>・WP <strong>Popup Maker</strong>（<code>1.25.0+</code>）を更新し、<strong>Next.js</strong> <code>16.5.2/15.5.31</code>・<strong>PHP 8.2 EOL</strong>・<strong>P-256 CA/PQC</strong> へ対応。'
   - vi: '<strong>Cloud &amp; Hạ tầng:</strong> Vá ngay <a href="@home@featured/vulnerabilities/keycloak-cve-2026-127227/analysis/"><strong>Keycloak</strong></a> (<code>CVE-2026-127227</code>, 9.6), <strong>Oracle24Shell</strong> (<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><code>CVE-2026-127507</code></a>), <a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/"><strong>Linux Dirty Wrap</strong></a> (<code>CVE-2026-145930</code>), <strong>GitLab 19.6.4</strong> (15/12 RCE), <strong>Microsoft IIS</strong> (OOB &amp; NemesIIS), <strong>GKE/K8s</strong> (<code>094..097</code>), <strong>AWS</strong> (<code>204..216</code>), <strong>Apache 2.4.72</strong>, <strong>Linux</strong> (KEV/UAF) &amp; bật lại <code>auto-apply</code> <strong>HCP Terraform</strong>.'
     ja: '<strong>クラウド・インフラ：</strong> <a href="@home@featured/vulnerabilities/keycloak-cve-2026-127227/analysis/"><strong>Keycloak</strong></a>（<code>CVE-2026-127227</code>、9.6）・<strong>Oracle24Shell</strong>（<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><code>CVE-2026-127507</code></a>）・<a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/"><strong>Linux Dirty Wrap</strong></a>（<code>CVE-2026-145930</code>）・<strong>GitLab 19.6.4</strong>（12月15日 RCE）・<strong>IIS</strong>（OOB/NemesIIS）・<strong>GKE</strong>（<code>094〜097</code>）・<strong>AWS</strong>（<code>204〜216</code>）・<strong>Apache 2.4.72</strong>・<strong>Linux</strong>（KEV/UAF）を更新し、<strong>HCP Terraform</strong> 復旧設定を確認。'
   - vi: '<strong>Sự cố &amp; Quản trị Secret:</strong> Rà soát tài khoản/backup nếu dùng <strong>GMO Onamae/ConoHa WING</strong>, <strong>WADAX byGMO</strong>, <strong>Trend Micro Partner Portal</strong>, <strong>Oro/Josys/Latitude.sh/easyDNS</strong>; cấm dữ liệu thật ở staging.'
@@ -45,9 +45,14 @@ card:
     vi: Báo cáo tháng 12/2026
     ja: 2026年12月レポート
   date:
-    vi: Cập nhật đến 16/12/2026 · Định kỳ hàng tháng
-    ja: 2026年12月16日 時点 · 月次定期レポート
+    vi: Cập nhật đến 22/12/2026 · Định kỳ hàng tháng
+    ja: 2026年12月22日 時点 · 月次定期レポート
   items:
+  - sev: crit
+    label: PHP, Next.js &amp; KEV (15-18/12)
+    text:
+      vi: '<strong>PHP</strong> 15 CVE, 5 Critical → <code>8.2.37..8.6.1</code> (<a href="@home@featured/vulnerabilities/php-security-2026-12/advisory/">chi tiết</a>); <strong>Next.js</strong> → <code>16.5.2 / 15.5.31</code>; <strong>Chrome</strong> <code>159.0.8154.112</code>; KEV <strong>Cisco ASA/FTD</strong>, <strong>F5</strong>, <strong>FortiWeb</strong>, <strong>Mitel</strong>.'
+      ja: '<strong>PHP</strong> 15件（Critical 5件）→ <code>8.2.37〜8.6.1</code>（<a href="@home@featured/vulnerabilities/php-security-2026-12/advisory/">詳細</a>）、<strong>Next.js</strong> → <code>16.5.2 / 15.5.31</code>、<strong>Chrome</strong> <code>159.0.8154.112</code>、KEV：<strong>Cisco ASA/FTD</strong>・<strong>F5</strong>・<strong>FortiWeb</strong>・<strong>Mitel</strong>。'
   - sev: crit
     label: Vite (CVE-2026-140097 KEV)
     text:
@@ -91,12 +96,26 @@ sections:
   type: actions
   rows:
   - task:
-      vi: 'Xoay secrets/mật khẩu cho <strong>GMO Onamae/ConoHa WING</strong>, <strong>WADAX byGMO</strong> (<code>wps104</code>), <strong>Trend Micro Partner Portal</strong>, <strong>Oro applog</strong>, <strong>Josys</strong>, <strong>Latitude.sh</strong> &amp; <strong>easyDNS</strong>.'
-      ja: '<strong>お名前.com/ConoHa WING</strong>・<strong>WADAX byGMO</strong>・<strong>トレンドマイクロ Partner Portal</strong>・<strong>Oro applog</strong>・<strong>Josys</strong>・<strong>Latitude.sh</strong>・<strong>easyDNS</strong> の鍵・PWを即時変更。'
+      vi: 'Rà KEV đợt 16-18/12: <strong>Cisco ASA/FTD</strong> (<code>CVE-2026-131524</code>, pre-auth RCE), <strong>F5 BIG-IP</strong>, <strong>FortiWeb</strong>, <strong>Mitel MiCollab</strong>, <strong>Drupal Core</strong>, <strong>PingAM</strong>, <strong>Barracuda ESG</strong> & <strong>Next.js</strong> (<code>CVE-2025-29927</code>).'
+      ja: '16日-18日追加の KEV を点検：<strong>Cisco ASA/FTD</strong>（<code>CVE-2026-131524</code>、認証前 RCE）・<strong>F5 BIG-IP</strong>・<strong>FortiWeb</strong>・<strong>Mitel MiCollab</strong>・<strong>Drupal Core</strong>・<strong>PingAM</strong>・<strong>Barracuda ESG</strong>・<strong>Next.js</strong>（<code>CVE-2025-29927</code>）。'
     sev: crit
     due:
-      vi: Ngay lập tức
-      ja: 即時
+      vi: 'Ngay lập tức (đa số hạn KEV 19-21/12 đã qua)'
+      ja: '即時（KEV 期限の大半は 12月19日-21日で超過）'
+  - task:
+      vi: 'Vá <strong>PHP</strong> <code>8.2.37/8.3.38/8.4.29/8.5.14/8.6.1</code> (<a href="@home@featured/vulnerabilities/php-security-2026-12/advisory/">15 CVE, 5 Critical</a>) và restart FPM/Apache; cập nhật <strong>Chrome</strong> <code>159.0.8154.112+</code> (Critical <code>CVE-2026-155242</code>).'
+      ja: '<strong>PHP</strong> を <code>8.2.37/8.3.38/8.4.29/8.5.14/8.6.1</code> へ更新（<a href="@home@featured/vulnerabilities/php-security-2026-12/advisory/">15件、Critical 5件</a>）し FPM/Apache を再起動。<strong>Chrome</strong> <code>159.0.8154.112+</code>（Critical <code>CVE-2026-155242</code>）も適用。'
+    sev: crit
+    due:
+      vi: 'Ngay lập tức'
+      ja: '即時'
+  - task:
+      vi: 'Xoay secrets/mật khẩu cho <strong>ScyllaDB Cloud</strong>, <strong>Redis packages</strong> (đổi signing key), <strong>GMO Onamae/ConoHa WING</strong>, <strong>WADAX</strong>, <strong>Trend Micro Partner Portal</strong>, <strong>Oro</strong>, <strong>Josys</strong>, <strong>Latitude.sh</strong> & <strong>easyDNS</strong>.'
+      ja: '<strong>ScyllaDB Cloud</strong>・<strong>Redis packages</strong>（署名鍵の差し替え）・<strong>お名前.com/ConoHa WING</strong>・<strong>WADAX</strong>・<strong>トレンドマイクロ Partner Portal</strong>・<strong>Oro</strong>・<strong>Josys</strong>・<strong>Latitude.sh</strong>・<strong>easyDNS</strong> の鍵・PWを変更。'
+    sev: crit
+    due:
+      vi: 'Ngay lập tức'
+      ja: '即時'
   - task:
       vi: 'Nâng ngay <strong>Vite</strong> (<code>6.4.6/7.3.8/8.1.7/8.2.5/8.3.7+</code>, <a href="@home@featured/vulnerabilities/vite-cve-2026-140097/analysis/"><code>CVE-2026-140097</code></a> KEV) &amp; tắt mở mạng dev server (<code>--host</code> / <code>0.0.0.0</code>).'
       ja: '<strong>Vite</strong>（<code>6.4.6/7.3.8/8.1.7/8.2.5/8.3.7+</code>、<a href="@home@featured/vulnerabilities/vite-cve-2026-140097/analysis/"><code>CVE-2026-140097</code></a> KEV）を即時更新し、dev サーバーの外部公開（<code>--host</code> / <code>0.0.0.0</code>）を停止。'
@@ -140,8 +159,8 @@ sections:
       vi: Ngay lập tức
       ja: 即時
   - task:
-      vi: 'Cập nhật <a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/"><strong>Chrome 159</strong></a> (<code>159.0.8154.58/.59+</code>), <strong>mustache</strong> (<code>1.1.3+</code>), WP <strong>Popup Maker</strong> (<code>1.25.0+</code>), <strong>Mailbird</strong> (<code>4.39.1+</code>), <strong>TeamViewer</strong>, <strong>Ivanti</strong> &amp; <strong>Exchange OWA</strong> (<a href="@home@featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/">145693</a>).'
-      ja: '<a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/"><strong>Chrome 159</strong></a>（<code>159.0.8154.58/.59+</code>）、<strong>mustache</strong>（<code>1.1.3+</code>）、WP <strong>Popup Maker</strong>（<code>1.25.0+</code>）、<strong>Mailbird</strong>（<code>4.39.1+</code>）、<strong>TeamViewer</strong>、<strong>Ivanti</strong>、<strong>Exchange OWA</strong> 緩和策を適用。'
+      vi: 'Cập nhật <a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/"><strong>Chrome 159</strong></a> (<code>159.0.8154.112+</code>), <strong>mustache</strong> (<code>1.1.3+</code>), WP <strong>Popup Maker</strong> (<code>1.25.0+</code>), <strong>Mailbird</strong> (<code>4.39.1+</code>), <strong>TeamViewer</strong>, <strong>Ivanti</strong> &amp; <strong>Exchange OWA</strong> (<a href="@home@featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/">145693</a>).'
+      ja: '<a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/"><strong>Chrome 159</strong></a>（<code>159.0.8154.112+</code>）、<strong>mustache</strong>（<code>1.1.3+</code>）、WP <strong>Popup Maker</strong>（<code>1.25.0+</code>）、<strong>Mailbird</strong>（<code>4.39.1+</code>）、<strong>TeamViewer</strong>、<strong>Ivanti</strong>、<strong>Exchange OWA</strong> 緩和策を適用。'
     sev: crit
     due:
       vi: Ngay lập tức
@@ -168,12 +187,12 @@ sections:
       vi: Trước 17/12/2026
       ja: 2026年12月17日 まで
   - task:
-      vi: 'Nâng <strong>Node.js</strong> lên <code>v22.24.0/24.24.0/26.15.0</code> (<a href="@home@featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/">17 CVE 09/12</a>) &amp; chuẩn bị deploy bản vá <strong>Next.js</strong> (dự kiến cuối ngày <strong>15/12</strong> giờ Mỹ).'
-      ja: '<strong>Node.js</strong>（<code>v22.24.0/24.24.0/26.15.0</code>、<a href="@home@featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/">17件</a>）へ更新し、<strong>Next.js</strong>（米国時間 <strong>12月15日</strong> 公開予定）を即時適用。'
+      vi: 'Nâng <strong>Node.js</strong> <code>22.24.0/24.24.0/26.15.1</code> (<a href="@home@featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/">17 CVE</a>) & <strong>Next.js</strong> <code>16.5.2 / 15.5.31</code> (bản vá 15/12: 5 High, 3 Medium), rebuild và redeploy.'
+      ja: '<strong>Node.js</strong> <code>22.24.0/24.24.0/26.15.1</code>（<a href="@home@featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/">17件</a>）と <strong>Next.js</strong> <code>16.5.2 / 15.5.31</code>（12月15日修正：High 5件・Medium 3件）へ更新し再デプロイ。'
     sev: high
     due:
-      vi: Ngay khi Next.js phát hành
-      ja: Next.js 公開後即時
+      vi: 'Ngay lập tức'
+      ja: '即時'
   - task:
       vi: 'Rà DMARC RUA report, bật <strong>DKIM</strong> &amp; siết <strong>DMARC</strong> (<code>quarantine/reject</code>) sau chiến dịch <strong>M365 SoftSeal</strong> (<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/"><code>ADV260002</code></a>, giữ nguyên Enhanced Filtering hợp pháp).'
       ja: '<strong>M365 SoftSeal</strong>（<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/"><code>ADV260002</code></a>）を受け DMARC RUA 点検・<strong>DKIM</strong> 署名有効化・<strong>DMARC</strong> 厳格化（正規 Enhanced Filtering は維持）を実施。'
@@ -201,17 +220,17 @@ sections:
     ja: 2. ブラウザ・パッケージ（Chrome/V8, npm, Composer, Maven）
   type: component
   rows:
-  - name: Google Chrome &amp; V8 + CA P-256
+  - name: 'Google Chrome &amp; V8 + CA P-256'
     sev: crit
     summary:
-      vi: '<a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/"><strong>Chrome 159 Stable</strong></a> (08/12) vá <strong>273 lỗi</strong> (6 Critical trên ANGLE, Dawn, WebAudio, ShapeDetection); Extended <code>156.0.8078.149</code> vá 25 lỗi (gồm <a href="@home@featured/vulnerabilities/chrome-cve-2026-141683/analysis/"><code>CVE-2026-141683</code></a>). Từ <strong>15/03/2027</strong> Chrome ngừng tin cậy CA <strong>ECDSA P-256</strong>.'
-      ja: '<a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/"><strong>Chrome 159 Stable</strong></a>（12月8日）で <strong>273件</strong>（Critical 6件）修正、Extended <code>156.0.8078.149</code> も 25件修正。<strong>2027年3月15日</strong> より <strong>ECDSA P-256</strong> CA 信頼停止。'
+      vi: '<strong>17/12:</strong> Stable <code>159.0.8154.112/.113</code> vá 16 lỗi, gồm Critical <code>CVE-2026-155242</code> (UAF FileAPI); Extended <code>156.0.8078.159</code> vá 17 lỗi. Trước đó <a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/">Chrome 159 (08/12, 273 bản vá)</a>.'
+      ja: '<strong>12月17日：</strong> Stable <code>159.0.8154.112/.113</code> で16件修正（Critical <code>CVE-2026-155242</code>、FileAPI の UAF）、Extended <code>156.0.8078.159</code> は17件。先行の <a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/">Chrome 159（12月8日、273件）</a>も参照。'
     impact:
-      vi: 'Chrome &lt; <code>159.0.8154.58</code> (Extended &lt; <code>156.0.8078.149</code>) và site dùng CA P-256.'
-      ja: 'Chrome <code>159.0.8154.58</code> 未満および P-256 CA 利用サイト。'
+      vi: 'Chrome &lt; <code>159.0.8154.112</code> (Extended &lt; <code>156.0.8078.159</code>) và site dùng CA P-256.'
+      ja: 'Chrome <code>159.0.8154.112</code> 未満（Extended <code>156.0.8078.159</code> 未満）、P-256 CA 利用サイト。'
     fix:
-      vi: 'Cập nhật Chrome <strong>159.0.8154.58/.59+</strong>; thay chứng chỉ CA P-256 trước <strong>15/03/2027</strong> (<a href="@home@featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/">xem</a>).'
-      ja: 'Chrome <strong>159.0.8154.58/.59+</strong> へ更新し、<strong>2027年3月15日</strong> までに非 P-256 CA へ切替（<a href="@home@featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/">解説</a>）。'
+      vi: 'Cập nhật Chrome <code>159.0.8154.112+</code> và relaunch; thay chứng chỉ CA P-256 trước <strong>15/03/2027</strong> (<a href="@home@featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/">xem</a>).'
+      ja: 'Chrome <code>159.0.8154.112+</code> へ更新し再起動。P-256 CA 証明書は <strong>2027年3月15日</strong> までに差し替え（<a href="@home@featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/">詳細</a>）。'
   - name: 'npm: pnpm (CVE-2026-145650)'
     sev: crit
     summary:
@@ -330,17 +349,17 @@ sections:
     fix:
       vi: 'Nâng lên <code>mustache 1.1.3+</code> (<a href="@home@featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/">phân tích</a>) &amp; <code>dragonfly 1.4.2+</code>.'
       ja: '<code>mustache 1.1.3+</code>（<a href="@home@featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/">分析</a>）・<code>dragonfly 1.4.2+</code> へ更新。'
-  - name: PHP &amp; WordPress Plugins
+  - name: 'PHP &amp; WordPress Plugins'
     sev: crit
     summary:
-      vi: 'Core PHP không có CVE mới (<strong>PHP 8.2 EOL 31/12</strong>). Plugin WP: <strong>Popup Maker</strong> bị supply-chain (14/12, chèn JS backdoor admin); <strong>JetAppointment</strong> (<code>144346</code>, <strong>9.8</strong>), <strong>Rencontre</strong> (<strong>8.1</strong>), <strong>GamiPress</strong> (7.5 SQLi).'
-      ja: 'PHP コア新規なし（<strong>8.2 は 12月31日 EOL</strong>）。WP プラグイン：<strong>Popup Maker</strong> サプライチェーン攻撃（12月14日、admin JS 注入）、<strong>JetAppointment</strong>（<strong>9.8</strong>）、<strong>Rencontre</strong>（<strong>8.1</strong>）、<strong>GamiPress</strong>（7.5）。'
+      vi: '<strong>PHP</strong> (17/12) vá <strong>15 CVE</strong>, 5 Critical (9.2-9.3): <code>gb18030</code> SQLi, shell escaping, JIT, <code>mod_php</code> UAF (<a href="@home@featured/vulnerabilities/php-security-2026-12/advisory/">chi tiết</a>). WP <strong>Popup Maker</strong> bị supply-chain (14/12).'
+      ja: '<strong>PHP</strong>（12月17日）が <strong>15件</strong> 修正、Critical 5件（9.2-9.3）：<code>gb18030</code> SQLi、shell escaping、JIT、<code>mod_php</code> UAF（<a href="@home@featured/vulnerabilities/php-security-2026-12/advisory/">詳細</a>）。WP <strong>Popup Maker</strong> はサプライチェーン攻撃（12月14日）。'
     impact:
-      vi: 'Hệ thống PHP &le; 8.2, WP <strong>Popup Maker</strong> <code>1.17.1-1.24.0</code> &amp; các plugin trên.'
-      ja: 'PHP 8.2 以下、WP <strong>Popup Maker</strong> <code>1.17.1-1.24.0</code> および該当プラグイン利用サイト。'
+      vi: 'PHP trước <code>8.2.37/8.3.38/8.4.29/8.5.14/8.6.1</code>; WP Popup Maker <code>1.17.1-1.24.0</code>.'
+      ja: '<code>8.2.37/8.3.38/8.4.29/8.5.14/8.6.1</code> 未満の PHP、Popup Maker <code>1.17.1-1.24.0</code>。'
     fix:
-      vi: 'Nâng <strong>Popup Maker</strong> lên <code>1.25.0+</code> &amp; rà user admin lạ; chuyển khỏi PHP 8.2 trước 31/12.'
-      ja: '<strong>Popup Maker</strong> <code>1.25.0+</code> 更新と不正管理者点検、年内に PHP 8.2 移行。'
+      vi: 'Nâng PHP và restart FPM/Apache; Popup Maker <code>1.25.0+</code>, rà admin lạ; rời PHP 8.2 (EOL 31/12).'
+      ja: 'PHP 更新後 FPM/Apache 再起動。Popup Maker <code>1.25.0+</code> と管理者点検。PHP 8.2 は 12月31日 EOL。'
   - name: Java (OpenJDK &amp; Spring Tools)
     sev: high
     summary:
@@ -381,18 +400,29 @@ sections:
       vi: 'Nâng lên <strong>12.74.0+ / 13.44.1+</strong> &amp; <strong>Carbon 3.15.2+</strong>, chạy <code>optimize:clear</code> (<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">chi tiết</a>).'
       ja: '<strong>12.74.0+ / 13.44.1+</strong> ＆ <strong>Carbon 3.15.2+</strong> へ更新（<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">詳細</a>）。'
   - name:
-      vi: 'Next.js (Lịch vá 15/12)'
-      ja: 'Next.js（12月15日 パッチ予定）'
+      vi: 'Next.js 16.5.2 / 15.5.31'
+      ja: 'Next.js 16.5.2 / 15.5.31'
+    sev: crit
+    summary:
+      vi: 'Bản vá 15/12: <strong>5 High</strong> (lộ credential qua Server Action redirect, lộ key qua <code>distDir</code>, DoS) và <strong>3 Medium</strong> (XSS, bypass middleware). KEV 16/12 thêm <code>CVE-2025-29927</code> (lỗi cũ).'
+      ja: '12月15日修正：<strong>High 5件</strong>（Server Action リダイレクトで認証情報漏洩、<code>distDir</code> で鍵露出、DoS）と <strong>Medium 3件</strong>（XSS、middleware 回避）。16日に旧 <code>CVE-2025-29927</code> が KEV 追加。'
+    impact:
+      vi: 'App Next.js chưa vá; 13.x/14.x không có bản vá cho đợt này.'
+      ja: '未修正の Next.js アプリ。13.x/14.x は今回の修正版なし。'
+    fix:
+      vi: 'Nâng <code>16.5.2</code> / <code>15.5.31</code> (nâng major nếu còn 13/14); kiểm tra authz gần data, không chỉ ở Proxy.'
+      ja: '<code>16.5.2</code> / <code>15.5.31</code> へ更新（13/14系は移行）。認可は Proxy だけでなくデータ層で実施。'
+  - name: 'Spring Security / Framework / Boot (17/12)'
     sev: high
     summary:
-      vi: 'Tính đến 20:48 ICT ngày <strong>15/12</strong>, <code>next@16.5.1</code> (07/12) vẫn là bản mới nhất trên npm. Bản vá bảo mật <strong>15/12/2026</strong> (giờ Mỹ) gồm <strong>10 lỗi</strong> (8 High, 1 Med, 1 Low) trên <code>16.5.x</code>; <code>next-auth v4</code> có <code>145493</code>.'
-      ja: '<strong>12月15日</strong> 20:48 ICT 時点で <code>16.5.1</code> が最新。米国時間 <strong>12月15日</strong> に <code>16.5.x</code> 向け <strong>10件</strong>（High 8）のセキュリティ修正公開予定。<code>next-auth v4</code> に <code>145493</code>。'
+      vi: '10 advisory: <code>CVE-2026-59458</code> (bearer token gộp quyền session), <code>CVE-2026-123897</code> (<strong>High</strong>, DoS qua <code>DataBinder</code>), <code>CVE-2026-59466</code> (Boot WAR thiếu cờ <code>Secure</code> cho session cookie).'
+      ja: '10件の advisory：<code>CVE-2026-59458</code>（bearer token に session 権限が混入）、<code>CVE-2026-123897</code>（<strong>High</strong>、<code>DataBinder</code> で DoS）、<code>CVE-2026-59466</code>（Boot WAR の session cookie に <code>Secure</code> なし）。'
     impact:
-      vi: 'Mọi ứng dụng Next.js đang chạy &amp; <code>next-auth v4</code>.'
-      ja: '稼働中の Next.js アプリ全般および <code>next-auth v4</code>。'
+      vi: 'Spring Security 7.0-7.2.0; Framework 5.3-7.0; Boot 4.0-4.2.0 (WAR + Spring Session).'
+      ja: 'Spring Security 7.0-7.2.0、Framework 5.3-7.0、Boot 4.0-4.2.0（WAR＋Spring Session）。'
     fix:
-      vi: 'Theo dõi <code>nextjs.org/blog</code> và nâng cấp <code>16.5.x</code> ngay khi phát hành.'
-      ja: '<code>nextjs.org/blog</code> を監視し、公開後速やかに <code>16.5.x</code> へ更新。'
+      vi: 'Security <code>7.2.1/7.1.4/7.0.10</code>; Framework <code>7.0.11</code> (6.x chỉ bản Enterprise); Boot <code>4.2.1/4.1.4/4.0.11</code>.'
+      ja: 'Security <code>7.2.1/7.1.4/7.0.10</code>、Framework <code>7.0.11</code>（6系は Enterprise 版のみ）、Boot <code>4.2.1/4.1.4/4.0.11</code>。'
   - name: Spring Boot &amp; Spring Tools
     sev: crit
     summary:
@@ -405,16 +435,16 @@ sections:
       vi: 'Nâng Boot lên <strong>4.1.3 / 4.0.10 / 4.2.0</strong> (<a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">xem</a>); IDE lên <strong>5.5.0+ / 2.5.0+</strong>.'
       ja: 'Boot <strong>4.1.3 / 4.0.10 / 4.2.0</strong>（<a href="@home@featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/">分析</a>）、IDE <strong>5.5.0+ / 2.5.0+</strong> へ更新。'
   - name: 'Nuxt &amp; Quasar'
-    sev: low
+    sev: med
     summary:
-      vi: 'Không có CVE mới cho Nuxt hoặc Quasar trong 30/11..15/12.'
-      ja: '11月30日-12月15日 において Nuxt・Quasar の新規脆弱性なし。'
+      vi: '<strong>Nuxt</strong> <code>CVE-2026-147610</code> (10/12, Medium): bypass route rules bằng dấu <code>/</code> lặp hoặc được encode. Chưa ghi nhận CVE Quasar mới trong tháng.'
+      ja: '<strong>Nuxt</strong> <code>CVE-2026-147610</code>（12月10日、Medium）：重複・エンコードした <code>/</code> で route rules を回避。今月の Quasar 新規 CVE は未確認。'
     impact:
-      vi: 'Không có tác động mới.'
-      ja: '新規影響なし。'
+      vi: 'Nuxt 3.0.0 trở lên, trước <code>4.7.0</code>.'
+      ja: 'Nuxt 3.0.0 以上 <code>4.7.0</code> 未満。'
     fix:
-      vi: 'Duy trì Nuxt <code>4.6.3+</code> &amp; kiểm tra gói npm (<code>vite</code>, <code>pnpm</code>, <code>undici</code>).'
-      ja: 'Nuxt <code>4.6.3+</code> 維持・依存 npm（<code>vite</code>・<code>pnpm</code>・<code>undici</code>）点検。'
+      vi: 'Nâng Nuxt <code>4.7.0+</code>; không chỉ dựa route rules để phân quyền.'
+      ja: 'Nuxt <code>4.7.0+</code> へ更新し、route rules のみに認可を依存しない。'
   - name: 'Symfony Mailer (CVE-2026-133755)'
     sev: med
     summary:
@@ -432,6 +462,28 @@ sections:
     ja: '5. クラウド・企業インフラ（AWS, GCP, CI/CD ＆ ゼロデイ）'
   type: provider
   rows:
+  - name: 'Edge &amp; KEV mới (16-18/12)'
+    sev: crit
+    summary:
+      vi: 'KEV: <strong>Cisco ASA/FTD</strong> <code>CVE-2026-131524</code> (10.0), <strong>F5 BIG-IP</strong> <code>41225</code>, <strong>FortiWeb</strong> <code>142383</code>, <strong>IIS2Bleed</strong> <code>145705</code>, <strong>Mitel MiCollab</strong> (8 CVE), Acronis, Drupal Core, PingAM, Barracuda ESG.'
+      ja: 'KEV 追加：<strong>Cisco ASA/FTD</strong> <code>CVE-2026-131524</code>（10.0）、<strong>F5 BIG-IP</strong> <code>41225</code>、<strong>FortiWeb</strong> <code>142383</code>、<strong>IIS2Bleed</strong> <code>145705</code>、<strong>Mitel MiCollab</strong>（8件）、Acronis、Drupal Core、PingAM、Barracuda ESG。'
+    impact:
+      vi: 'Thiết bị VPN/WAF/LB/PBX, IAM và CMS đang mở Internet.'
+      ja: 'インターネット公開の VPN/WAF/LB/PBX、IAM、CMS。'
+    fix:
+      vi: 'ASA <code>9.20.4.54/9.22.3.50/9.24.10.3</code>; FortiWeb <code>8.0.6/7.6.10/7.4.14/7.2.13</code>; F5 <code>21.0.0.2/17.5.1.6/17.1.3.2</code>; rà dấu hiệu bị xâm nhập.'
+      ja: 'ASA <code>9.20.4.54/9.22.3.50/9.24.10.3</code>、FortiWeb <code>8.0.6/7.6.10/7.4.14/7.2.13</code>、F5 <code>21.0.0.2/17.5.1.6/17.1.3.2</code>。侵害痕跡も確認。'
+  - name: 'GCP-2026-098..101 &amp; AWS (17-21/12)'
+    sev: high
+    summary:
+      vi: 'GCP <strong>101</strong> (Node.js 26 RCE trên App Engine/Cloud Run), <strong>100</strong> (VMware VMSA-2026-0012), <strong>099/098</strong> (đã vá phía Google). AWS: RDS Oracle, <strong>PHP</strong>, CDK command injection, Lambda Deploy Action lộ credential.'
+      ja: 'GCP <strong>101</strong>（App Engine/Cloud Run の Node.js 26 RCE）、<strong>100</strong>（VMware VMSA-2026-0012）、<strong>099/098</strong>（Google 側で修正済）。AWS：RDS Oracle、<strong>PHP</strong>、CDK command injection、Lambda Deploy Action の認証情報漏洩。'
+    impact:
+      vi: 'Node.js 26 &lt; <code>26.15.1</code> trên GCP; VMware Engine; RDS Oracle; CI dùng AWS CDK / Lambda Deploy Action.'
+      ja: 'GCP 上の Node.js 26 <code>26.15.1</code> 未満、VMware Engine、RDS Oracle、CDK / Lambda Deploy Action を使う CI。'
+    fix:
+      vi: 'Redeploy Node.js <code>26.15.1</code>; áp RDS <code>mrp-2026-12.r1</code>; cập nhật CDK & Action theo <a href="https://aws.amazon.com/security/security-bulletins/">AWS bulletin</a>.'
+      ja: 'Node.js <code>26.15.1</code> で再デプロイ、RDS は <code>mrp-2026-12.r1</code> 適用、CDK・Action は <a href="https://aws.amazon.com/security/security-bulletins/">AWS bulletin</a> に従い更新。'
   - name: 'GCP (GCP-2026-092..097)'
     sev: crit
     summary:
@@ -550,17 +602,17 @@ sections:
     ja: '6. インフラ・アプリ関連インシデント（Incidents - 国内＆海外）'
   type: provider
   rows:
-  - name: 'Nhật Bản mới (12-15/12): GMO Onamae, Trend Micro, JustSystems'
+  - name: 'Nhật Bản mới (12-21/12): GMO Onamae, Trend Micro, Impress'
     sev: crit
     summary:
-      vi: '<strong>GMO Onamae.com &amp; ConoHa WING</strong>: tắt toàn bộ server 13/12, khôi phục từ tối 15/12 bằng backup trước 12/12. <strong>Trend Micro JP</strong> (15/12): bị khai thác <strong>NemesIIS</strong> (<code>142748</code>) trên 1 server Partner Portal. <strong>JustSystems</strong> (1,48M), <strong>Hitomairu</strong> (1,29M), <strong>Umekaze</strong> (385K), <strong>Lacoste JP</strong> (26,7K), <strong>Sonpo</strong> (20,8K).'
-      ja: '<strong>お名前.com・ConoHa WING</strong>（12月13日全停止、12月15日夕より新環境へ順次復旧）。<strong>トレンドマイクロ</strong>（12月15日、Partner Portal 1台が <strong>NemesIIS</strong> 被害）。<strong>ジャストシステム</strong>（148万）、<strong>ひとまいる</strong>（129万）、<strong>雨風太陽</strong>（38.5万）、<strong>ラコステ</strong>（2.6万）、<strong>損保協会</strong>（2万）。'
+      vi: '<strong>GMO</strong>: dừng 13/12, khôi phục web từ 17/12, hoàn tất <strong>20/12</strong> bằng backup trước 06:00 ngày 12/12. <strong>Impress</strong> (21/12, CLUB Impress/GANREF nghi lộ dữ liệu). <strong>Trend Micro JP</strong> (NemesIIS), <strong>JustSystems</strong> (1,48M).'
+      ja: '<strong>GMO</strong>：13日停止、17日から順次再開、<strong>12月20日</strong>全復旧（12日6時前の backup）。<strong>インプレス</strong>（21日公表、CLUB Impress/GANREF 漏洩の可能性）。<strong>トレンドマイクロ</strong>（NemesIIS）、<strong>ジャストシステム</strong>（148万）。'
     impact:
-      vi: 'Gián đoạn hosting GMO, lộ tài khoản Partner Portal &amp; dữ liệu khách hàng EC Nhật.'
-      ja: '共用サーバー停止、Partner Portal 認証情報、国内 EC 顧客情報流出。'
+      vi: 'Nội dung web cập nhật sau 12/12 có thể mất; tài khoản hội viên và Partner Portal.'
+      ja: '12日以降の更新が未反映の可能性。会員情報・Partner Portal 認証情報。'
     fix:
-      vi: 'Đổi mật khẩu hosting/WP (<strong>GMO</strong>) &amp; <strong>Trend Micro Partner Portal</strong>; kiểm tra backup trước 12/12.'
-      ja: '<strong>GMO</strong>・<strong>トレンドマイクロ</strong> 利用時は PW 変更と 12月12日 以前バックアップ確認。'
+      vi: '<strong>GMO</strong>: đối chiếu web/DB sau khôi phục, đổi mật khẩu; đổi mật khẩu dùng lại ở Impress & Partner Portal.'
+      ja: '<strong>GMO</strong>：復旧後の web/DB を照合し PW 変更。Impress・Partner Portal と同一 PW の使い回しも変更。'
   - name: 'Nhật Bản cập nhật (05-15/12): Suntory, PAL CLOSET, NHN, Montbell'
     sev: crit
     summary:
@@ -572,6 +624,17 @@ sections:
     fix:
       vi: 'Xoay vòng key Oro/Josys/WADAX; cấm dữ liệu thật ở staging (<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">Rakuten</a> &amp; <a href="@home@featured/incidents/japan-incidents-2026-12/incident_report/">tổng hợp</a>).'
       ja: 'Oro/Josys/WADAX 鍵更新・本番データ禁止（<a href="@home@featured/incidents/rakuten-sec/rakuten_securities_security_incident_report/">楽天</a>・<a href="@home@featured/incidents/japan-incidents-2026-12/incident_report/">総括</a>）。'
+  - name: 'SaaS &amp; Dev tools (16-21/12): ScyllaDB, Redis, Ivanti'
+    sev: crit
+    summary:
+      vi: '<strong>ScyllaDB Cloud</strong> (16-18/12): credential bị đánh cắp, lộ secret, 11 khách bị ảnh hưởng dữ liệu. <strong>Redis</strong>: lộ token GitHub, workflow độc hại (14/12, chưa xác minh trực tiếp). <strong>Ivanti Cloud ITSM</strong> dừng dịch vụ (21/12).'
+      ja: '<strong>ScyllaDB Cloud</strong>（16日-18日）：認証情報窃取で secret 漏洩、11顧客のデータに影響。<strong>Redis</strong>：GitHub token 漏洩と悪性 workflow（14日、一次情報未確認）。<strong>Ivanti Cloud ITSM</strong> はサービス停止（21日）。'
+    impact:
+      vi: 'Khách hàng DBaaS, người cài từ <code>packages.redis.io</code>, người dùng Ivanti ITSM cloud.'
+      ja: 'DBaaS 利用者、<code>packages.redis.io</code> 利用環境、Ivanti ITSM cloud 利用者。'
+    fix:
+      vi: 'ScyllaDB: đổi password DB user, rà IP allowlist; Redis: xóa signing key cũ, thêm key mới.'
+      ja: 'ScyllaDB：DB user の PW 変更と IP allowlist 点検。Redis：旧署名鍵を削除し新鍵を登録。'
   - name: 'Toàn cầu (05-15/12): Azure Storage, Woolworths, Akira, Barnes &amp; Noble'
     sev: crit
     summary:
@@ -589,6 +652,8 @@ sections:
     ja: 7. 情報の信頼性に関する注記 &amp; 参考情報
   type: list
   items:
+  - vi: '<strong>Cập nhật 22/12/2026:</strong> Đối chiếu nextjs.org, chromereleases.googleblog.com, CISA KEV, GCP/AWS bulletin, internet.gmo, scylladb.com. Sự cố Redis và thông số F5/ASA lấy từ nguồn thứ cấp, cần kiểm tra lại với vendor.'
+    ja: '<strong>2026年12月22日更新：</strong>nextjs.org、chromereleases、CISA KEV、GCP/AWS bulletin、internet.gmo、scylladb.com と照合。Redis の事案と F5/ASA の詳細は二次情報のため、ベンダー情報で要確認。'
   - vi: '<strong>Linux Dirty Wrap (16/12/2026):</strong> Chi tiết kỹ thuật và PoC của <code>CVE-2026-145930</code> được đối chiếu từ báo cáo gốc <code>agus.red/DirtyWrap</code>, danh sách gửi thư <code>oss-sec (16/12/2026)</code> và bản tin tổng hợp của The Hacker News.'
     ja: '<strong>Linux Dirty Wrap（2026年12月16日）：</strong> <code>CVE-2026-145930</code> の技術詳細・PoC 情報は <code>agus.red/DirtyWrap</code>、メーリングリスト <code>oss-sec（12月16日）</code>、および The Hacker News の報道と照合済み。'
   - vi: '<strong>Đối chiếu nguồn chính thức CVE.org, NVD, CISA KEV &amp; GitHub Advisories (05-16/12/2026):</strong> Toàn bộ mã CVE/GHSA (<code>Oracle24Shell</code> <code>CVE-2026-127507</code> / <code>ZDI-26-1268</code> / Oracle Dec 2026 CPU 15/12, <code>GitLab 19.6.4</code> 15/12 <code>CVE-2026-151084</code>, <code>Apache CXF</code> <code>CVE-2026-135912</code> &amp; <code>Tika</code> <code>148997</code> 14/12, <code>Vite</code> <code>140097</code> KEV, <code>Chrome 159</code>, <code>Node.js</code> 17 CVE, <code>IIS</code> <code>105519</code> &amp; <code>NemesIIS</code> <code>142748</code> KEV, <code>Linux BPF</code> <code>52910</code> KEV &amp; <code>Use-After-Rebirth</code> <code>143204/143466</code>, <code>Apache 2.4.72</code>, <code>Popup Maker</code>, <code>pnpm</code>, <code>undici</code>, <code>mustache</code>, <code>Exchange OWA</code>), bản tin <strong>GCP</strong> (<code>GCP-2026-092..097</code>), <strong>AWS</strong> (<code>2026-204..216-AWS</code>), <strong>HashiCorp</strong> (<code>HCSEC-2026-64</code> 15/12) và <strong>CISA KEV</strong> (<code>2026.12.11</code> &amp; alert 14/12) đã được đối chiếu trực tiếp.'
