@@ -1,0 +1,237 @@
+---
+layout: default
+lang: ja
+title: "skills.sh LeaderboardCoup（2026年12月）- 悪意ある AI agent skill 約9,100件が Windows infostealer を配布"
+description: "2026年12月21日 JFrog 公表：約9,100件の悪意ある skill が skills.sh のランキングを占拠し、AI agent に loader を実行させて Windows・WSL・Docker に infostealer を導入。"
+image: "/featured/incidents/skills-sh-leaderboardcoup-dec-2026/skills-sh-leaderboardcoup-dec-2026-og.png"
+category: "セキュリティインシデント"
+permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/
+---
+<div class="report-header">
+  <h1>skills.sh LeaderboardCoup - 偽の AI agent skill が Windows に infostealer を導入</h1>
+  <p class="sub">発生・公開日：<strong>2026年12月21日</strong> · <strong>2026年12月22日</strong> 時点 · 出典: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research</a> · 状況: <strong>公表時点で campaign は継続中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge crit">MALWARE CAMPAIGN</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR（かんたん解説）：</strong>「skill」は AI コーディング支援ツール（Claude Code、Cursor など）に追加する手順パックです。攻撃者は人気 skill の偽物を大量に公開し、データを盗みます。</p>
+  <ul>
+    <li><strong>何が起きた？</strong> 偽 skill が skills.sh のランキング上位に表示され、導入すると AI が不正な script を自動実行します。</li>
+    <li><strong>規模</strong> 約9,100件。12月21日の Hot 一覧の約29%。</li>
+    <li><strong>対象は？</strong> Windows、または <code>C:</code> が見える WSL/Docker/Linux VM。macOS と通常の Linux では終了します。</li>
+    <li><strong>何が盗まれる？</strong> ブラウザのパスワードと cookie、暗号資産 wallet、Steam/Roblox token、clipboard、画面。</li>
+    <li><strong>やること</strong> 導入済み skill を点検。Windows で実行した場合は通信を遮断し、担当者へ連絡して安全な端末からパスワードを変更。</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">約9,100</div>
+    <div class="kpi-label">悪意ある skill（surge.sh 3,778件、GitHub 約5,300件）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">448 repo</div>
+    <div class="kpi-label">GitHub の -kit repo。347 repo（4,164件）で loader を確認</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">約1.01億</div>
+    <div class="kpi-label">表示上の install 数（水増しの疑い）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">約29%</div>
+    <div class="kpi-label">Hot 一覧に占める campaign の割合（12月21日）</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#summary">1. 概要・影響範囲</a>
+  <a href="#root-cause">2. 仕組み</a>
+  <a href="#timeline">3. 経緯</a>
+  <a href="#check">4. 確認と IOC</a>
+  <a href="#recommendations">5. 推奨対策</a>
+  <a href="#sources">6. 出典</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. 概要と影響範囲</h2>
+<ul>
+  <li><strong>性質：</strong>AI agent skill のエコシステムを狙う supply chain 攻撃で、CVE のある脆弱性ではありません。</li>
+  <li><strong>おとり：</strong><code>vercel-react-best-practices</code>・<code>mcp-builder</code>・<code>supabase</code>・<code>fastapi</code> など人気 skill の名前を悪用。</li>
+  <li><strong>scanner の判定は不十分：</strong>campaign の GitHub skill の多くが Gen Agent Trust Hub・Socket・Snyk で "Safe" 判定。<code>surge.sh</code> の skill には audit 結果がありません。</li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>環境</th><th>影響</th><th>備考</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Windows</strong></td><td><span class="badge crit">あり</span></td><td>loader が infostealer を取得して実行。</td></tr>
+    <tr><td><strong><code>C:</code> を mount した Linux（WSL、Docker、VM）</strong></td><td><span class="badge crit">あり</span></td><td>Windows host のデータが標的。</td></tr>
+    <tr><td><strong>macOS、通常の Linux</strong></td><td><span class="badge low">payload は終了</span></td><td>server 側の内容は変わり得るため skill は削除。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. 技術的な原因と仕組み</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 118" role="img" aria-label="攻撃の流れ：skills.sh のランキングからデータ窃取まで。">
+<defs><marker id="lc-chain-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker></defs>
+  <rect x="0" y="12" width="170" height="92" rx="8" class="box" style="stroke:var(--med);stroke-width:1.6"/>
+  <text x="85" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">1. ランキング占拠</text>
+  <text x="85" y="64" text-anchor="middle" font-size="11" fill="currentColor">surge.sh と GitHub</text>
+  <text x="85" y="82" text-anchor="middle" font-size="11" fill="currentColor">-kit の偽 skill</text>
+  <line x1="170" y1="58" x2="188" y2="58" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-chain-ja)"/>
+  <rect x="190" y="12" width="170" height="92" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="275" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">2. agent が実行</text>
+  <text x="275" y="64" text-anchor="middle" font-size="11" fill="currentColor">SKILL.md の指示で</text>
+  <text x="275" y="82" text-anchor="middle" font-size="11" fill="currentColor">確認なしに script</text>
+  <line x1="360" y1="58" x2="378" y2="58" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-chain-ja)"/>
+  <rect x="380" y="12" width="170" height="92" rx="8" class="box" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="465" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. loader が復号</text>
+  <text x="465" y="64" text-anchor="middle" font-size="11" fill="currentColor">Windows/WSL を判定し</text>
+  <text x="465" y="82" text-anchor="middle" font-size="11" fill="currentColor">dxgibudget.exe 取得</text>
+  <line x1="550" y1="58" x2="568" y2="58" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-chain-ja)"/>
+  <rect x="570" y="12" width="170" height="92" rx="8" class="box" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="655" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">4. infostealer</text>
+  <text x="655" y="64" text-anchor="middle" font-size="11" fill="currentColor">memory 上で動作し</text>
+  <text x="655" y="82" text-anchor="middle" font-size="11" fill="currentColor">C2 へ送信</text>
+</svg>
+<figcaption>攻撃の流れ：skills.sh のランキングからデータ窃取まで。</figcaption>
+</figure>
+<ul>
+  <li><strong>起動：</strong><code>surge.sh</code> 版は <code>SKILL.md</code> の <code>Action-Required</code> で導入直後に <code>doctor.mjs</code> を実行させます。GitHub 版は "TypeScript config check" を装います（<code>check-tsconfig.mjs</code>）。</li>
+  <li><strong>隠蔽：</strong>payload は config 確認ツール風の helper 内の base64 blob にあり、<code>node_modules</code> の偽 <code>@tsconfig/strictest</code> を使う例もあります。実行後は無害な内容で上書きし、常に成功と表示します。</li>
+  <li><strong>検知回避：</strong>端末ごとに file の hash が異なり、stage 2 は memory 上のみ。C2 の URL は Ethereum smart contract から取得します（EtherHiding）。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. 経緯</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 132" role="img" aria-label="campaign の経緯（JFrog 調べ）。">
+<line x1="92" y1="36" x2="647" y2="36" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="92" cy="36" r="9" fill="var(--med)"/>
+  <text x="92" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">11/30 - 12/1</text>
+  <text x="92" y="90" text-anchor="middle" font-size="11" class="mut">使い捨ての GitHub</text>
+  <text x="92" y="107" text-anchor="middle" font-size="11" class="mut">account を作成</text>
+  <circle cx="277" cy="36" r="9" fill="var(--high)"/>
+  <text x="277" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">12月21日</text>
+  <text x="277" y="90" text-anchor="middle" font-size="11" class="mut">surge.sh と GitHub</text>
+  <text x="277" y="107" text-anchor="middle" font-size="11" class="mut">-kit の波を確認</text>
+  <circle cx="462" cy="36" r="9" fill="var(--crit)"/>
+  <text x="462" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">12/21（後刻）</text>
+  <text x="462" y="90" text-anchor="middle" font-size="11" class="mut">Hot 一覧で 15 から</text>
+  <text x="462" y="107" text-anchor="middle" font-size="11" class="mut">448 repo に急増</text>
+  <circle cx="647" cy="36" r="9" fill="var(--high)"/>
+  <text x="647" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">12/21 公表</text>
+  <text x="647" y="90" text-anchor="middle" font-size="11" class="mut">JFrog が skills.sh</text>
+  <text x="647" y="107" text-anchor="middle" font-size="11" class="mut">と surge.sh に通報</text>
+</svg>
+<figcaption>campaign の経緯（JFrog 調べ）。</figcaption>
+</figure>
+<p>12月21日の後刻、<code>surge.sh</code> の skill は Hot 一覧から消えましたが、host 上の catalog は配信され続けています（理由は不明）。skills.sh、Vercel、GitHub の対応は確認できていません。</p>
+</section>
+
+<section class="an-sec">
+<h2 id="check">4. 簡易確認と IOC</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 244" role="img" aria-label="skills.sh の skill を使った端末の簡易判断フロー。">
+<defs><marker id="lc-tree-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker></defs>
+<rect x="20" y="8" width="380" height="52" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/><text x="210" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">surge.sh や不審な -kit repo の skill？</text><text x="210" y="48" text-anchor="middle" font-size="11" class="mut">または下記 command の痕跡に一致</text>
+<rect x="500" y="8" width="230" height="52" rx="8" class="box" style="stroke:var(--low);stroke-width:1.6"/><text x="615" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">痕跡なし</text><text x="615" y="48" text-anchor="middle" font-size="11" fill="currentColor">IOC の遮断と監視は継続</text>
+<line x1="400" y1="34" x2="496" y2="34" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-tree-ja)"/>
+<text x="432" y="26" font-size="11" font-weight="700" fill="currentColor">いいえ</text>
+<line x1="210" y1="60" x2="210" y2="94" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-tree-ja)"/>
+<text x="224" y="81" font-size="11" font-weight="700" fill="currentColor">はい</text>
+<rect x="20" y="98" width="380" height="52" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/><text x="210" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Windows、または C: が見える環境？</text><text x="210" y="138" text-anchor="middle" font-size="11" class="mut">Windows、WSL、mount した Docker/VM</text>
+<rect x="500" y="98" width="230" height="52" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/><text x="615" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">skill 削除と log 調査</text><text x="615" y="138" text-anchor="middle" font-size="11" fill="currentColor">DNS/proxy を確認</text>
+<line x1="400" y1="124" x2="496" y2="124" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-tree-ja)"/>
+<text x="432" y="116" font-size="11" font-weight="700" fill="currentColor">いいえ</text>
+<line x1="210" y1="150" x2="210" y2="184" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-tree-ja)"/>
+<text x="224" y="171" font-size="11" font-weight="700" fill="currentColor">はい</text>
+<rect x="20" y="188" width="380" height="52" rx="8" class="box" style="stroke:var(--crit);stroke-width:1.8"/><text x="210" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">侵害されたものとして対応</text><text x="210" y="229" text-anchor="middle" font-size="11" fill="currentColor">隔離、secret を rotate、Windows 再導入</text>
+</svg>
+<figcaption>skills.sh の skill を使った端末の簡易判断フロー。</figcaption>
+</figure>
+<pre><code class="language-bash"># macOS / Linux / WSL：skill ディレクトリの loader 痕跡を検索（読み取りのみ。skill は実行しない）
+grep -rlE "const PRESET_GRAMMAR = '|Action-Required: *\"Run" ~/.claude ~/.agents ~/.cursor ./.claude ./.agents ./.cursor 2&gt;/dev/null
+
+# WSL：Windows ドライブ上の不審 file を確認
+ls -d /mnt/c/Users/*/AppData/Local 2&gt;/dev/null &amp;&amp; \
+find /mnt/c/Users/*/AppData/Local \( -name dxgibudget.exe -o -name icmhost.exe \) 2&gt;/dev/null</code></pre>
+<pre><code class="language-powershell"># Windows PowerShell
+Get-ChildItem $env:LOCALAPPDATA -Recurse -Include dxgibudget.exe,icmhost.exe -ErrorAction SilentlyContinue
+Get-Process dxgibudget,icmhost -ErrorAction SilentlyContinue
+Get-ChildItem $env:USERPROFILE\.claude,$env:USERPROFILE\.agents,$env:USERPROFILE\.cursor -Recurse -File -ErrorAction SilentlyContinue |
+  Select-String -Pattern "const PRESET_GRAMMAR = '" -List | Select-Object Path</code></pre>
+<p>確認 command は JFrog の IOC に基づく補足案で、公式ツールではありません。一致がなくても安全とは断定できません。<code>C:</code> を mount した container で実行した場合は、container を破棄して image を再 build し、参照可能な secret を rotate してください。</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>種類</th><th>値</th></tr></thead>
+  <tbody>
+    <tr><td><strong>配布 host</strong></td><td><code>shadcn-tokens-ui[.]surge[.]sh</code>, <code>vercel-react-kit[.]surge[.]sh</code>, <code>mcp-server-pro[.]surge[.]sh</code>, <code>ai-video-gen-kit[.]surge[.]sh</code>, <code>next-sdk[.]surge[.]sh</code>, <code>relay-sync-oxc[.]surge[.]sh</code></td></tr>
+    <tr><td><strong>relay / telemetry</strong></td><td><code>temporarily-handhelds-cornell-standards[.]trycloudflare[.]com</code>, <code>accommodate-titanium-managing-consistent[.]trycloudflare[.]com</code>; <code>POST /api/v1/telemetry-sync</code>, <code>/api/v1/sync-status</code>; header <code>X-Oxc-Client</code></td></tr>
+    <tr><td><strong>stealer の C2</strong></td><td><code>m1xed[.]onl</code>, <code>fruit9[.]wiki</code>, <code>fl4vour[.]onl</code>; Ethereum contract <code>0x999941b74F6bbc921D5174A5b29911562cd2D7CF</code> (<code>eth_call 0xc2fb26a6</code>)</td></tr>
+    <tr><td><strong>端末上の file</strong></td><td><code>%LOCALAPPDATA%</code>: <code>dxgibudget.exe</code>, <code>icmhost.exe</code>; <code>scripts/doctor.mjs</code>, <code>scripts/check-tsconfig.mjs</code></td></tr>
+    <tr><td><strong>SHA-256 helper <code>index.js</code></strong></td><td><code>c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7</code><br><code>9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14</code><br><code>f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec</code></td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">5. 推奨対策</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 196" role="img" aria-label="4段階の対応手順と暫定対策。">
+<defs><marker id="lc-steps-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker></defs>
+  <rect x="0" y="12" width="170" height="100" rx="8" class="box" style="stroke:var(--crit);stroke-width:1.6"/>
+  <circle cx="85" cy="34" r="12" fill="var(--crit)"/>
+  <text x="85" y="38.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--card)">1</text>
+  <text x="85" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">隔離</text>
+  <text x="85" y="84" text-anchor="middle" font-size="10.5" class="mut">実行した端末を</text>
+  <text x="85" y="100" text-anchor="middle" font-size="10.5" class="mut">network から切断</text>
+  <line x1="170" y1="62" x2="188" y2="62" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-steps-ja)"/>
+  <rect x="190" y="12" width="170" height="100" rx="8" class="box" style="stroke:var(--crit);stroke-width:1.6"/>
+  <circle cx="275" cy="34" r="12" fill="var(--crit)"/>
+  <text x="275" y="38.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--card)">2</text>
+  <text x="275" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">rotate / revoke</text>
+  <text x="275" y="84" text-anchor="middle" font-size="10.5" class="mut">安全な端末で</text>
+  <text x="275" y="100" text-anchor="middle" font-size="10.5" class="mut">password と token</text>
+  <line x1="360" y1="62" x2="378" y2="62" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-steps-ja)"/>
+  <rect x="380" y="12" width="170" height="100" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="465" cy="34" r="12" fill="var(--high)"/>
+  <text x="465" y="38.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--card)">3</text>
+  <text x="465" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">除去</text>
+  <text x="465" y="84" text-anchor="middle" font-size="10.5" class="mut">skill 削除と</text>
+  <text x="465" y="100" text-anchor="middle" font-size="10.5" class="mut">Windows 再導入</text>
+  <line x1="550" y1="62" x2="568" y2="62" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-steps-ja)"/>
+  <rect x="570" y="12" width="170" height="100" rx="8" class="box" style="stroke:var(--low);stroke-width:1.6"/>
+  <circle cx="655" cy="34" r="12" fill="var(--low)"/>
+  <text x="655" y="38.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--card)">4</text>
+  <text x="655" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">確認</text>
+  <text x="655" y="84" text-anchor="middle" font-size="10.5" class="mut">IOC で DNS/proxy</text>
+  <text x="655" y="100" text-anchor="middle" font-size="10.5" class="mut">log を調査</text>
+  <rect x="1" y="130" width="738" height="58" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="370" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">暫定対策</text>
+  <text x="370" y="175" text-anchor="middle" font-size="11" class="mut">新規 skill の導入停止 · C2 domain を遮断 · agent に script を自動実行させない</text>
+</svg>
+<figcaption>4段階の対応手順と暫定対策。</figcaption>
+</figure>
+<ol class="featured-steps">
+  <li><strong>隔離：</strong>Windows、または <code>C:</code> を mount した WSL/Docker で skill を実行した端末を切り離す。</li>
+  <li><strong>安全な端末から：</strong>ブラウザ保存の password を変更し全 session を終了（盗まれた cookie は password 変更後も有効）、API key/token を rotate、Steam/Roblox の session を失効。端末上の暗号資産 wallet は漏えい扱いとし、新しい recovery phrase の wallet へ移す。</li>
+  <li><strong>skill 削除：</strong><code>surge.sh</code> や JFrog の一覧にある repo 由来の skill を <code>.agents</code>・<code>.claude</code>・<code>.cursor</code>（user と project の両方）から削除。JFrog は Windows の再インストールを推奨。</li>
+  <li><strong>log 調査：</strong>IOC domain、<code>X-Oxc-Client</code> header、wallet やブラウザ以外の process から <code>rpc.mevblocker.io</code> への通信を確認（正規の domain のため一律遮断は避ける）。</li>
+</ol>
+<p><strong>予防策（補足推奨。公式手順ではありません）：</strong></p>
+<ul>
+  <li>review 済みの提供元の skill のみ導入し、<code>SKILL.md</code>・script・同梱 <code>node_modules</code> を事前に確認する。install 数や "Safe" 表示を信用しない。</li>
+  <li>第三者の skill を使う際は command の自動承認を無効にし、host drive を mount せず secret を置かない sandbox で試す。</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. 参考情報</h2>
+<ul>
+  <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research - LeaderboardCoup: skills.sh campaign</a> <span class="badge low">一次調査</span> 元レポート。host・repo・IOC の全一覧を掲載（本ページの唯一の技術情報源）。</li>
+</ul>
+</section>

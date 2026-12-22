@@ -2,8 +2,8 @@ title:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 description:
-  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 22/12/2026) theo nhóm công nghệ trọng tâm: Keycloak IdP Account Takeover (CVE-2026-127227, 9.6), Oracle24Shell (CVE-2026-127507, 9.8 RCE), Linux Dirty Wrap (CVE-2026-145930), GitLab 19.6.4 (15/12 RCE), Microsoft 365 SoftSeal (ADV260002), Vite RCE (CVE-2026-140097 KEV), Microsoft IIS OOB &amp; NemesIIS (CVE-2026-105519, CVE-2026-142748 KEV), pnpm RCE (10.0), undici 14 CVE, Node.js (17 CVE + 26.15.1), Chrome 159 (273 bản vá) &amp; CA P-256, Laravel &amp; Carbon, mustache Ruby RCE, Apache CXF (9.8) / Tika (8.3) / 2.4.72, AWS (2026-204..216-AWS), GCP (GCP-2026-092..097), Linux (KEV &amp; Use-After-Rebirth), HashiCorp HCSEC-2026-64 (khôi phục 15/12), cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu.'
-  ja: '2026年12月 セキュリティレポート（2026年12月22日時点）：Keycloak IdP Account Takeover（CVE-2026-127227、9.6）、Oracle24Shell（CVE-2026-127507、9.8 RCE）、Linux Dirty Wrap（CVE-2026-145930）、GitLab 19.6.4（12月15日 RCE）、M365 SoftSeal（ADV260002）、Vite RCE（CVE-2026-140097 KEV）、Microsoft IIS OOB・NemesIIS（KEV）、pnpm RCE（10.0）、undici 14件、Node.js（17件＋26.15.1）、Chrome 159（273件修正）＆ P-256 CA、Laravel ＆ Carbon、Ruby mustache RCE、Apache CXF（9.8）/ Tika（8.3）/ 2.4.72、AWS（2026-204〜216-AWS）、GCP（GCP-2026-092〜097）、Linux（KEV ＆ Use-After-Rebirth）、HashiCorp HCSEC-2026-64（12月15日復旧）、国内・海外インシデントを網羅。'
+  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 22/12/2026) theo nhóm công nghệ trọng tâm: Keycloak IdP Account Takeover (CVE-2026-127227, 9.6), Oracle24Shell (CVE-2026-127507, 9.8 RCE), Linux Dirty Wrap (CVE-2026-145930), GitLab 19.6.4 (15/12 RCE), Microsoft 365 SoftSeal (ADV260002), Vite RCE (CVE-2026-140097 KEV), Microsoft IIS OOB &amp; NemesIIS (CVE-2026-105519, CVE-2026-142748 KEV), pnpm RCE (10.0), undici 14 CVE, Node.js (17 CVE + 26.15.1), Chrome 159 (273 bản vá) &amp; CA P-256, Laravel &amp; Carbon, mustache Ruby RCE, Apache CXF (9.8) / Tika (8.3) / 2.4.72, AWS (2026-204..216-AWS), GCP (GCP-2026-092..097), Linux (KEV &amp; Use-After-Rebirth), HashiCorp HCSEC-2026-64 (khôi phục 15/12), chiến dịch skill độc hại LeaderboardCoup trên skills.sh, cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu.'
+  ja: '2026年12月 セキュリティレポート（2026年12月22日時点）：Keycloak IdP Account Takeover（CVE-2026-127227、9.6）、Oracle24Shell（CVE-2026-127507、9.8 RCE）、Linux Dirty Wrap（CVE-2026-145930）、GitLab 19.6.4（12月15日 RCE）、M365 SoftSeal（ADV260002）、Vite RCE（CVE-2026-140097 KEV）、Microsoft IIS OOB・NemesIIS（KEV）、pnpm RCE（10.0）、undici 14件、Node.js（17件＋26.15.1）、Chrome 159（273件修正）＆ P-256 CA、Laravel ＆ Carbon、Ruby mustache RCE、Apache CXF（9.8）/ Tika（8.3）/ 2.4.72、AWS（2026-204〜216-AWS）、GCP（GCP-2026-092〜097）、Linux（KEV ＆ Use-After-Rebirth）、HashiCorp HCSEC-2026-64（12月15日復旧）、skills.sh の LeaderboardCoup campaign、国内・海外インシデントを網羅。'
 nav:
   vi: Tháng 12/2026
   ja: 2026年12月
@@ -17,8 +17,8 @@ sub:
   vi: 'Số liệu tính đến <strong>22/12/2026</strong> - Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30/11 đến 22/12/2026.'
   ja: '<strong>2026年12月22日</strong>時点の情報です - 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月22日の国内・海外インシデントを統合。'
 placeholder:
-  vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: Oracle24Shell, Dirty Wrap, SoftSeal, Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET)...'
-  ja: '🔍 CVE、フレームワーク、インシデントで検索（例: Oracle24Shell, Dirty Wrap, SoftSeal, Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET）...'
+  vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: Oracle24Shell, Dirty Wrap, SoftSeal, Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET, skills.sh)...'
+  ja: '🔍 CVE、フレームワーク、インシデントで検索（例: Oracle24Shell, Dirty Wrap, SoftSeal, Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET, skills.sh）...'
 scope:
   vi: '<strong>Phạm vi rà soát:</strong> Hạ tầng (AWS, GCP) · Ngôn ngữ &amp; Runtime (NodeJS, PHP, Java, Ruby, JavaScript) · Frameworks (Next.js, Nuxt, Quasar, Laravel, Spring Boot) · Trình duyệt &amp; Package (Chrome/V8, npm, Composer, Maven).'
   ja: '<strong>調査範囲:</strong> インフラ（AWS, GCP） · 言語・ランタイム（NodeJS, PHP, Java, Ruby, JavaScript） · フレームワーク（Next.js, Nuxt, Quasar, Laravel, Spring Boot） · ブラウザ・パッケージ（Chrome/V8, npm, Composer, Maven）。'
@@ -28,11 +28,11 @@ tldr:
     vi: 'TL;DR - Đánh giá chung tháng 12/2026 (cập nhật 22/12)'
     ja: 'TL;DR - 2026年12月 総括評価（12月22日更新）'
   summary:
-    vi: 'Từ 30/11 đến 22/12/2026, tình hình ở mức <strong>rủi ro rất cao</strong>: bùng phát lỗ hổng zero-day &amp; spoofing bị khai thác thực tế (M365 SoftSeal, Vite, IIS/NemesIIS, Exchange OWA, Linux BPF, Cisco, Fortinet), lỗ hổng 24 năm tuổi <strong>Oracle24Shell</strong> (<code>CVE-2026-127507</code>, 9.8 RCE), <strong>Linux Dirty Wrap</strong> (<code>CVE-2026-145930</code>, 7.8 LPE kèm Public PoC), đợt vá khẩn <strong>GitLab 19.6.4</strong> (15/12), <strong>Apache CXF/Tika/2.4.72</strong>, Chrome 159, Node.js, K8s/GCP, AWS, cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu. Mới 16-21/12: <strong>PHP</strong> 5 Critical, KEV <strong>Cisco ASA/F5/FortiWeb/Mitel</strong>, <strong>ScyllaDB Cloud</strong> bị xâm nhập. Các team cần ưu tiên 4 nhóm hành động:'
-    ja: '2026年11月30日〜12月22日は<strong>極めて高いリスク水準</strong>です。実悪用中のゼロデイ・なりすまし（M365 SoftSeal・Vite・IIS/NemesIIS・Exchange OWA・Linux BPF・Cisco・Fortinet）、24年間潜伏の <strong>Oracle24Shell</strong>（<code>CVE-2026-127507</code>、9.8 RCE）、<strong>Linux Dirty Wrap</strong>（<code>CVE-2026-145930</code>、7.8 LPE、Public PoC 公開）、<strong>GitLab 19.6.4</strong>（12月15日緊急修正）、<strong>Apache CXF/Tika/2.4.72</strong>、Chrome 159・Node.js・K8s/GCP・AWS の大規模修正、さらに国内外の障害が集中しました。16日-21日には <strong>PHP</strong> Critical 5件、<strong>Cisco ASA/F5/FortiWeb/Mitel</strong> の KEV 追加、<strong>ScyllaDB Cloud</strong> 侵害も発生。以下4領域を優先対応してください：'
+    vi: 'Từ 30/11 đến 22/12/2026, tình hình ở mức <strong>rủi ro rất cao</strong>: bùng phát lỗ hổng zero-day &amp; spoofing bị khai thác thực tế (M365 SoftSeal, Vite, IIS/NemesIIS, Exchange OWA, Linux BPF, Cisco, Fortinet), lỗ hổng 24 năm tuổi <strong>Oracle24Shell</strong> (<code>CVE-2026-127507</code>, 9.8 RCE), <strong>Linux Dirty Wrap</strong> (<code>CVE-2026-145930</code>, 7.8 LPE kèm Public PoC), đợt vá khẩn <strong>GitLab 19.6.4</strong> (15/12), <strong>Apache CXF/Tika/2.4.72</strong>, Chrome 159, Node.js, K8s/GCP, AWS, cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu. Mới 16-21/12: <strong>PHP</strong> 5 Critical, KEV <strong>Cisco ASA/F5/FortiWeb/Mitel</strong>, <strong>ScyllaDB Cloud</strong> bị xâm nhập, chiến dịch skill độc hại trên <strong>skills.sh</strong> (21/12). Các team cần ưu tiên 4 nhóm hành động:'
+    ja: '2026年11月30日〜12月22日は<strong>極めて高いリスク水準</strong>です。実悪用中のゼロデイ・なりすまし（M365 SoftSeal・Vite・IIS/NemesIIS・Exchange OWA・Linux BPF・Cisco・Fortinet）、24年間潜伏の <strong>Oracle24Shell</strong>（<code>CVE-2026-127507</code>、9.8 RCE）、<strong>Linux Dirty Wrap</strong>（<code>CVE-2026-145930</code>、7.8 LPE、Public PoC 公開）、<strong>GitLab 19.6.4</strong>（12月15日緊急修正）、<strong>Apache CXF/Tika/2.4.72</strong>、Chrome 159・Node.js・K8s/GCP・AWS の大規模修正、さらに国内外の障害が集中しました。16日-21日には <strong>PHP</strong> Critical 5件、<strong>Cisco ASA/F5/FortiWeb/Mitel</strong> の KEV 追加、<strong>ScyllaDB Cloud</strong> 侵害、<strong>skills.sh</strong> の悪意ある skill campaign（12月21日）も発生。以下4領域を優先対応してください：'
   points:
-  - vi: '<strong>Trình duyệt &amp; Package:</strong> Cập nhật khẩn <strong>Vite</strong> (<code>CVE-2026-140097</code> KEV), <strong>Chrome 159</strong>, <strong>pnpm</strong> (10.0), <strong>undici</strong> (14 CVE), <strong>mysql2</strong>, <strong>cross-spawn</strong>, <strong>Ruby mustache</strong> (9.8) &amp; <strong>Apache CXF/Tika</strong> (14/12).'
-    ja: '<strong>ブラウザ・パッケージ：</strong> <strong>Vite</strong>（<code>CVE-2026-140097</code> KEV）、<strong>Chrome 159</strong>、<strong>pnpm</strong>（10.0）、<strong>undici</strong>（14件）、<strong>mysql2</strong>、<strong>cross-spawn</strong>、<strong>Ruby mustache</strong>（9.8）、<strong>Apache CXF/Tika</strong>（12月14日）を即時更新。'
+  - vi: '<strong>Trình duyệt &amp; Package:</strong> Cập nhật khẩn <strong>Vite</strong> (<code>CVE-2026-140097</code> KEV), <strong>Chrome 159</strong>, <strong>pnpm</strong> (10.0), <strong>undici</strong> (14 CVE), <strong>mysql2</strong>, <strong>cross-spawn</strong>, <strong>Ruby mustache</strong> (9.8) &amp; <strong>Apache CXF/Tika</strong> (14/12). Rà soát <strong>AI agent skill</strong> từ skills.sh (21/12).'
+    ja: '<strong>ブラウザ・パッケージ：</strong> <strong>Vite</strong>（<code>CVE-2026-140097</code> KEV）、<strong>Chrome 159</strong>、<strong>pnpm</strong>（10.0）、<strong>undici</strong>（14件）、<strong>mysql2</strong>、<strong>cross-spawn</strong>、<strong>Ruby mustache</strong>（9.8）、<strong>Apache CXF/Tika</strong>（12月14日）を即時更新。skills.sh 由来の <strong>AI agent skill</strong> も点検（12月21日）。'
   - vi: '<strong>Runtime, Framework &amp; PQC:</strong> Nâng <strong>Node.js</strong> (17 CVE + CVE-2026-143945, 26.15.1) &amp; <strong>Laravel + Carbon</strong>, vá plugin WP <strong>Popup Maker</strong> (<code>1.25.0+</code>), theo dõi <strong>Next.js</strong> <code>16.5.2/15.5.31</code>, rời <strong>PHP 8.2</strong> (EOL 31/12) &amp; kiểm kê <strong>CA P-256 / PQC</strong>.'
     ja: '<strong>ランタイム・FW・PQC：</strong> <strong>Node.js</strong>（17件＋CVE-2026-143945、26.15.1）・<strong>Laravel＋Carbon</strong>・WP <strong>Popup Maker</strong>（<code>1.25.0+</code>）を更新し、<strong>Next.js</strong> <code>16.5.2/15.5.31</code>・<strong>PHP 8.2 EOL</strong>・<strong>P-256 CA/PQC</strong> へ対応。'
   - vi: '<strong>Cloud &amp; Hạ tầng:</strong> Vá ngay <a href="@home@featured/vulnerabilities/keycloak-cve-2026-127227/analysis/"><strong>Keycloak</strong></a> (<code>CVE-2026-127227</code>, 9.6), <strong>Oracle24Shell</strong> (<a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/"><code>CVE-2026-127507</code></a>), <a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/"><strong>Linux Dirty Wrap</strong></a> (<code>CVE-2026-145930</code>), <strong>GitLab 19.6.4</strong> (15/12 RCE), <strong>Microsoft IIS</strong> (OOB &amp; NemesIIS), <strong>GKE/K8s</strong> (<code>094..097</code>), <strong>AWS</strong> (<code>204..216</code>), <strong>Apache 2.4.72</strong>, <strong>Linux</strong> (KEV/UAF) &amp; bật lại <code>auto-apply</code> <strong>HCP Terraform</strong>.'
@@ -48,6 +48,11 @@ card:
     vi: Cập nhật đến 22/12/2026 · Định kỳ hàng tháng
     ja: 2026年12月22日 時点 · 月次定期レポート
   items:
+  - sev: crit
+    label: AI agent skills (21/12)
+    text:
+      vi: 'Chiến dịch <strong>LeaderboardCoup</strong>: khoảng 9.100 skill độc hại trên <strong>skills.sh</strong> cài infostealer trên Windows/WSL/Docker (<a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">phân tích</a>). Rà skill đã cài, không để agent tự chạy script lạ.'
+      ja: '<strong>LeaderboardCoup</strong>：<strong>skills.sh</strong> 上の約9,100件の悪意ある skill が Windows/WSL/Docker に infostealer を導入（<a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">分析</a>）。導入済み skill を点検し、不審な script を agent に実行させないこと。'
   - sev: crit
     label: PHP, Next.js &amp; KEV (15-18/12)
     text:
@@ -95,6 +100,13 @@ sections:
     ja: 1. 今すぐ対応すべき事項
   type: actions
   rows:
+  - task:
+      vi: 'Rà <strong>AI agent skill</strong> cài từ skills.sh (<code>.claude</code>, <code>.agents</code>, <code>.cursor</code>): gỡ skill từ <code>surge.sh</code> / repo <code>-kit</code> lạ; chặn <code>m1xed[.]onl</code>, <code>fruit9[.]wiki</code>, <code>fl4vour[.]onl</code> (<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">IOC đầy đủ</a>).'
+      ja: 'skills.sh から導入した <strong>AI agent skill</strong>（<code>.claude</code>・<code>.agents</code>・<code>.cursor</code>）を点検し、<code>surge.sh</code> や不審な <code>-kit</code> repo 由来を削除。<code>m1xed[.]onl</code>・<code>fruit9[.]wiki</code>・<code>fl4vour[.]onl</code> を遮断（<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">IOC 一覧</a>）。'
+    sev: crit
+    due:
+      vi: 'Ngay lập tức'
+      ja: '即時'
   - task:
       vi: 'Rà KEV đợt 16-18/12: <strong>Cisco ASA/FTD</strong> (<code>CVE-2026-131524</code>, pre-auth RCE), <strong>F5 BIG-IP</strong>, <strong>FortiWeb</strong>, <strong>Mitel MiCollab</strong>, <strong>Drupal Core</strong>, <strong>PingAM</strong>, <strong>Barracuda ESG</strong> & <strong>Next.js</strong> (<code>CVE-2025-29927</code>).'
       ja: '16日-18日追加の KEV を点検：<strong>Cisco ASA/FTD</strong>（<code>CVE-2026-131524</code>、認証前 RCE）・<strong>F5 BIG-IP</strong>・<strong>FortiWeb</strong>・<strong>Mitel MiCollab</strong>・<strong>Drupal Core</strong>・<strong>PingAM</strong>・<strong>Barracuda ESG</strong>・<strong>Next.js</strong>（<code>CVE-2025-29927</code>）。'
@@ -277,6 +289,17 @@ sections:
     fix:
       vi: 'Nâng <code>mysql2</code> <strong>3.25.0+</strong> (<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">phân tích</a>); <code>cross-spawn</code> <strong>6.0.7+/7.1.0+</strong>.'
       ja: '<code>mysql2</code> <strong>3.25.0+</strong>（<a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">分析</a>）、<code>cross-spawn</code> <strong>6.0.7+/7.1.0+</strong> 更新。'
+  - name: 'AI agent skills: skills.sh (LeaderboardCoup)'
+    sev: crit
+    summary:
+      vi: '<strong>21/12:</strong> JFrog phát hiện khoảng 9.100 skill độc hại giả tên skill phổ biến, chiếm Hot/Trending trên <strong>skills.sh</strong> (<code>surge.sh</code> và repo GitHub <code>-kit</code>). <code>SKILL.md</code> / script khiến agent tự chạy loader cài infostealer. (<a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">phân tích</a>, <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">JFrog</a>)'
+      ja: '<strong>12月21日：</strong>JFrog が、人気 skill の名前を装う約9,100件の悪意ある skill が <strong>skills.sh</strong> の Hot/Trending を占拠していると報告（<code>surge.sh</code> と GitHub <code>-kit</code> repo）。<code>SKILL.md</code> / script で agent に loader を実行させ infostealer を導入。（<a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">分析</a>・<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">JFrog</a>）'
+    impact:
+      vi: 'Windows, WSL/Docker có mount ổ <code>C:</code>: lộ mật khẩu, cookie, ví crypto, token Steam/Roblox.'
+      ja: 'Windows、<code>C:</code> を mount した WSL/Docker：パスワード・cookie・暗号資産 wallet・Steam/Roblox token が窃取対象。'
+    fix:
+      vi: 'Gỡ skill lạ; tìm <code>dxgibudget.exe</code> trong <code>%LOCALAPPDATA%</code>; nếu đã chạy: cách ly, cài lại Windows, rotate secret và revoke session.'
+      ja: '不審な skill を削除し <code>dxgibudget.exe</code> を確認。実行済みなら隔離・Windows 再インストール・secret の rotate と session 失効。'
   - name: 'npm khác (05-08/12): node-fetch, react-router, tar'
     sev: high
     summary:
@@ -652,6 +675,8 @@ sections:
     ja: 7. 情報の信頼性に関する注記 &amp; 参考情報
   type: list
   items:
+  - vi: '<strong>skills.sh / LeaderboardCoup (21/12/2026):</strong> Theo <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">báo cáo JFrog</a>. Số lượt cài (khoảng 101 triệu) có dấu hiệu bị làm giả; chưa thấy phản hồi từ skills.sh/Vercel.'
+    ja: '<strong>skills.sh / LeaderboardCoup（2026年12月21日）：</strong><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">JFrog の報告</a>に基づく。install 数（約1.01億）は水増しの疑いがあり、skills.sh/Vercel の対応は確認できていません。'
   - vi: '<strong>Cập nhật 22/12/2026:</strong> Đối chiếu nextjs.org, chromereleases.googleblog.com, CISA KEV, GCP/AWS bulletin, internet.gmo, scylladb.com. Sự cố Redis và thông số F5/ASA lấy từ nguồn thứ cấp, cần kiểm tra lại với vendor.'
     ja: '<strong>2026年12月22日更新：</strong>nextjs.org、chromereleases、CISA KEV、GCP/AWS bulletin、internet.gmo、scylladb.com と照合。Redis の事案と F5/ASA の詳細は二次情報のため、ベンダー情報で要確認。'
   - vi: '<strong>Linux Dirty Wrap (16/12/2026):</strong> Chi tiết kỹ thuật và PoC của <code>CVE-2026-145930</code> được đối chiếu từ báo cáo gốc <code>agus.red/DirtyWrap</code>, danh sách gửi thư <code>oss-sec (16/12/2026)</code> và bản tin tổng hợp của The Hacker News.'

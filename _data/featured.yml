@@ -3,6 +3,29 @@
 # Ghi chú `# disclosed: YYYY-MM-DD` ngay trên mỗi entry để đối chiếu cho các lần cập nhật sau.
 # `path` tính từ gốc ngôn ngữ (vi: "/", ja: "/ja/").
 
+# disclosed: 2026-12-21
+- id: skills-sh-leaderboardcoup-dec-2026
+  category: incident
+  month: "2026-12"
+  path: "featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/"
+  icon: "🧩"
+  accent: true
+  badge: {sev: crit, text: "CRITICAL · AI agent skills · Windows infostealer"}
+  nav: {vi: "skills.sh LeaderboardCoup (12/2026)", ja: "skills.sh LeaderboardCoup（2026年12月）"}
+  title: {vi: "skills.sh LeaderboardCoup - 9.100 AI agent skill độc hại cài infostealer", ja: "skills.sh LeaderboardCoup - 悪意ある AI agent skill 約9,100件が infostealer を配布"}
+  date: {vi: "Công bố 21/12/2026 · Cập nhật đến 22/12/2026", ja: "2026年12月21日公開 · 2026年12月22日 時点"}
+  link: {vi: "Xem phân tích & hướng dẫn xử lý →", ja: "分析・対応ガイドを見る →"}
+  items:
+    - sev: crit
+      label: {vi: "Nguy cơ", ja: "リスク"}
+      text: {vi: "Skill giả chiếm bảng xếp hạng <strong>skills.sh</strong> khiến agent tự chạy loader, đánh cắp mật khẩu, cookie, ví crypto.", ja: "偽 skill が <strong>skills.sh</strong> のランキングを占拠し、agent に loader を実行させて password・cookie・wallet を窃取。"}
+    - sev: high
+      label: {vi: "Phạm vi", ja: "対象"}
+      text: {vi: "Windows và WSL/Docker/VM có mount ổ <code>C:</code>.", ja: "Windows、および <code>C:</code> を mount した WSL/Docker/VM。"}
+    - sev: low
+      label: {vi: "Khắc phục", ja: "対策"}
+      text: {vi: "Gỡ skill lạ, cách ly máy đã chạy, rotate secret, cài lại Windows.", ja: "不審な skill を削除し、実行端末を隔離、secret を rotate、Windows を再導入。"}
+
 # disclosed: 2026-12-17
 - id: nodejs-cve-2026-143945
   category: vulnerability

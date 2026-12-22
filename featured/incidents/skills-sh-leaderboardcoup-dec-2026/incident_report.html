@@ -1,0 +1,235 @@
+---
+layout: default
+title: "skills.sh LeaderboardCoup (12/2026) - 9.100 AI agent skill độc hại cài Windows infostealer"
+description: "JFrog công bố 21/12/2026: khoảng 9.100 skill độc hại chiếm bảng xếp hạng skills.sh, khiến AI agent chạy loader cài infostealer trên Windows, WSL và Docker."
+image: "/featured/incidents/skills-sh-leaderboardcoup-dec-2026/skills-sh-leaderboardcoup-dec-2026-og.png"
+category: "Sự cố an ninh"
+---
+<div class="report-header">
+  <h1>skills.sh LeaderboardCoup - AI agent skill giả cài infostealer trên Windows</h1>
+  <p class="sub">Xảy ra / Công bố: <strong>21/12/2026</strong> · Cập nhật đến <strong>22/12/2026</strong> · Nguồn: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research</a> · Trạng thái: <strong>chiến dịch còn đang diễn ra</strong> (tại thời điểm công bố). Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge crit">MALWARE CAMPAIGN</span></p>
+</div>
+
+<blockquote class="callout">
+  <p><strong>TL;DR (dễ hiểu):</strong> "Skill" là gói hướng dẫn cài thêm cho trợ lý AI lập trình (Claude Code, Cursor...). Kẻ tấn công làm giả hàng loạt skill nổi tiếng để đánh cắp dữ liệu.</p>
+  <ul>
+    <li><strong>Chuyện gì xảy ra?</strong> Skill giả leo lên đầu bảng xếp hạng skills.sh. Cài vào, trợ lý AI tự chạy một script ẩn mã độc.</li>
+    <li><strong>Quy mô</strong> Khoảng 9.100 skill, khoảng 29% danh sách Hot ngày 21/12.</li>
+    <li><strong>Ai bị ảnh hưởng?</strong> Máy Windows, hoặc WSL/Docker/VM Linux nhìn thấy ổ <code>C:</code>. macOS và Linux thuần: mã độc tự thoát.</li>
+    <li><strong>Mất gì?</strong> Mật khẩu và cookie trình duyệt, ví crypto, token Steam/Roblox, clipboard, ảnh màn hình.</li>
+    <li><strong>Cần làm gì?</strong> Rà skill đã cài. Nếu đã chạy trên Windows: ngắt mạng máy, báo đội bảo mật, đổi mật khẩu từ máy sạch.</li>
+  </ul>
+</blockquote>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num crit">~9.100</div>
+    <div class="kpi-label">Skill độc hại: 3.778 trên surge.sh, khoảng 5.300 trên GitHub</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">448 repo</div>
+    <div class="kpi-label">Repo GitHub đuôi -kit; 347 repo (4.164 skill) đã xác nhận chứa loader</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">~101 triệu</div>
+    <div class="kpi-label">Lượt cài hiển thị; có dấu hiệu bị làm giả</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">~29%</div>
+    <div class="kpi-label">Tỷ lệ skill của chiến dịch trên danh sách Hot (21/12)</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#summary">1. Tóm tắt &amp; Phạm vi</a>
+  <a href="#root-cause">2. Cơ chế</a>
+  <a href="#timeline">3. Diễn biến</a>
+  <a href="#check">4. Kiểm tra &amp; IOC</a>
+  <a href="#recommendations">5. Khuyến nghị</a>
+  <a href="#sources">6. Nguồn</a>
+</nav>
+
+<section class="an-sec">
+<h2 id="summary">1. Tóm tắt &amp; Phạm vi ảnh hưởng</h2>
+<ul>
+  <li><strong>Bản chất:</strong> tấn công supply chain vào hệ sinh thái AI agent skill, không phải lỗ hổng có CVE.</li>
+  <li><strong>Mồi nhử:</strong> giả tên skill phổ biến như <code>vercel-react-best-practices</code>, <code>mcp-builder</code>, <code>supabase</code>, <code>fastapi</code>.</li>
+  <li><strong>Scanner không đủ để tin cậy:</strong> nhiều skill GitHub trong chiến dịch được Gen Agent Trust Hub, Socket, Snyk đánh giá "Safe"; skill trên <code>surge.sh</code> chưa có kết quả audit.</li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Môi trường</th><th>Bị ảnh hưởng?</th><th>Ghi chú</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Windows</strong></td><td><span class="badge crit">Có</span></td><td>Loader tải và chạy infostealer.</td></tr>
+    <tr><td><strong>Linux có mount <code>C:</code> (WSL, Docker, VM)</strong></td><td><span class="badge crit">Có</span></td><td>Dữ liệu của Windows host bị nhắm tới.</td></tr>
+    <tr><td><strong>macOS, Linux thuần</strong></td><td><span class="badge low">Payload tự thoát</span></td><td>Vẫn phải gỡ skill: nội dung server trả về có thể thay đổi.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="root-cause">2. Nguyên nhân kỹ thuật &amp; Cơ chế</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 118" role="img" aria-label="Chuỗi tấn công: từ bảng xếp hạng skills.sh tới đánh cắp dữ liệu.">
+<defs><marker id="lc-chain-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker></defs>
+  <rect x="0" y="12" width="170" height="92" rx="8" class="box" style="stroke:var(--med);stroke-width:1.6"/>
+  <text x="85" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--med)">1. Chiếm bảng xếp hạng</text>
+  <text x="85" y="64" text-anchor="middle" font-size="11" fill="currentColor">Skill giả từ surge.sh</text>
+  <text x="85" y="82" text-anchor="middle" font-size="11" fill="currentColor">và repo GitHub -kit</text>
+  <line x1="170" y1="58" x2="188" y2="58" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-chain-vi)"/>
+  <rect x="190" y="12" width="170" height="92" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/>
+  <text x="275" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">2. Agent tự chạy</text>
+  <text x="275" y="64" text-anchor="middle" font-size="11" fill="currentColor">SKILL.md yêu cầu chạy</text>
+  <text x="275" y="82" text-anchor="middle" font-size="11" fill="currentColor">script không hỏi user</text>
+  <line x1="360" y1="58" x2="378" y2="58" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-chain-vi)"/>
+  <rect x="380" y="12" width="170" height="92" rx="8" class="box" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="465" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">3. Loader giải mã</text>
+  <text x="465" y="64" text-anchor="middle" font-size="11" fill="currentColor">Lọc Windows/WSL, tải</text>
+  <text x="465" y="82" text-anchor="middle" font-size="11" fill="currentColor">dxgibudget.exe</text>
+  <line x1="550" y1="58" x2="568" y2="58" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-chain-vi)"/>
+  <rect x="570" y="12" width="170" height="92" rx="8" class="box" style="stroke:var(--crit);stroke-width:1.6"/>
+  <text x="655" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">4. Infostealer</text>
+  <text x="655" y="64" text-anchor="middle" font-size="11" fill="currentColor">Chạy trong memory,</text>
+  <text x="655" y="82" text-anchor="middle" font-size="11" fill="currentColor">gửi dữ liệu về C2</text>
+</svg>
+<figcaption>Chuỗi tấn công: từ bảng xếp hạng skills.sh tới đánh cắp dữ liệu.</figcaption>
+</figure>
+<ul>
+  <li><strong>Kích hoạt:</strong> đợt <code>surge.sh</code> ghi <code>Action-Required</code> trong <code>SKILL.md</code>, bắt agent chạy <code>doctor.mjs</code> ngay khi cài. Đợt GitHub đóng giả bước "TypeScript config check" (<code>check-tsconfig.mjs</code>).</li>
+  <li><strong>Che giấu:</strong> payload nằm trong blob base64 của một helper trông như công cụ kiểm tra config, đôi khi là package <code>@tsconfig/strictest</code> giả trong <code>node_modules</code>. Chạy xong, file được ghi đè bằng bản sạch và luôn báo thành công.</li>
+  <li><strong>Né phát hiện:</strong> mỗi máy nhận file có hash khác nhau; stage 2 chỉ tồn tại trong memory; địa chỉ C2 lấy từ smart contract Ethereum (EtherHiding).</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="timeline">3. Diễn biến</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 132" role="img" aria-label="Dòng thời gian chiến dịch (theo JFrog).">
+<line x1="92" y1="36" x2="647" y2="36" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="92" cy="36" r="9" fill="var(--med)"/>
+  <text x="92" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">30/11 - 01/12</text>
+  <text x="92" y="90" text-anchor="middle" font-size="11" class="mut">Tạo các tài khoản</text>
+  <text x="92" y="107" text-anchor="middle" font-size="11" class="mut">GitHub dùng một lần</text>
+  <circle cx="277" cy="36" r="9" fill="var(--high)"/>
+  <text x="277" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">21/12</text>
+  <text x="277" y="90" text-anchor="middle" font-size="11" class="mut">Đợt surge.sh và</text>
+  <text x="277" y="107" text-anchor="middle" font-size="11" class="mut">GitHub -kit xuất hiện</text>
+  <circle cx="462" cy="36" r="9" fill="var(--crit)"/>
+  <text x="462" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">21/12 (sau đó)</text>
+  <text x="462" y="90" text-anchor="middle" font-size="11" class="mut">Từ 15 lên 448 repo</text>
+  <text x="462" y="107" text-anchor="middle" font-size="11" class="mut">trên danh sách Hot</text>
+  <circle cx="647" cy="36" r="9" fill="var(--high)"/>
+  <text x="647" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">21/12 công bố</text>
+  <text x="647" y="90" text-anchor="middle" font-size="11" class="mut">JFrog báo skills.sh</text>
+  <text x="647" y="107" text-anchor="middle" font-size="11" class="mut">và surge.sh</text>
+</svg>
+<figcaption>Dòng thời gian chiến dịch (theo JFrog).</figcaption>
+</figure>
+<p>Cuối ngày 21/12, skill <code>surge.sh</code> biến mất khỏi danh sách Hot nhưng catalog trên host vẫn còn được phục vụ (chưa rõ lý do). Chưa ghi nhận phản hồi từ skills.sh, Vercel hay GitHub.</p>
+</section>
+
+<section class="an-sec">
+<h2 id="check">4. Kiểm tra nhanh &amp; IOC</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 244" role="img" aria-label="Cây quyết định nhanh cho máy đã dùng skill từ skills.sh.">
+<defs><marker id="lc-tree-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker></defs>
+<rect x="20" y="8" width="380" height="52" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/><text x="210" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Có skill từ surge.sh hoặc repo -kit lạ?</text><text x="210" y="48" text-anchor="middle" font-size="11" class="mut">hoặc file khớp dấu hiệu ở lệnh bên dưới</text>
+<rect x="500" y="8" width="230" height="52" rx="8" class="box" style="stroke:var(--low);stroke-width:1.6"/><text x="615" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">Chưa thấy dấu hiệu</text><text x="615" y="48" text-anchor="middle" font-size="11" fill="currentColor">vẫn chặn IOC và theo dõi</text>
+<line x1="400" y1="34" x2="496" y2="34" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-tree-vi)"/>
+<text x="432" y="26" font-size="11" font-weight="700" fill="currentColor">Không</text>
+<line x1="210" y1="60" x2="210" y2="94" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-tree-vi)"/>
+<text x="224" y="81" font-size="11" font-weight="700" fill="currentColor">Có</text>
+<rect x="20" y="98" width="380" height="52" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/><text x="210" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Máy chạy Windows hoặc thấy ổ C:?</text><text x="210" y="138" text-anchor="middle" font-size="11" class="mut">Windows, WSL, Docker/VM có mount</text>
+<rect x="500" y="98" width="230" height="52" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/><text x="615" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">Gỡ skill, rà log</text><text x="615" y="138" text-anchor="middle" font-size="11" fill="currentColor">kiểm tra DNS/proxy</text>
+<line x1="400" y1="124" x2="496" y2="124" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-tree-vi)"/>
+<text x="432" y="116" font-size="11" font-weight="700" fill="currentColor">Không</text>
+<line x1="210" y1="150" x2="210" y2="184" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-tree-vi)"/>
+<text x="224" y="171" font-size="11" font-weight="700" fill="currentColor">Có</text>
+<rect x="20" y="188" width="380" height="52" rx="8" class="box" style="stroke:var(--crit);stroke-width:1.8"/><text x="210" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--crit)">Coi như đã bị xâm nhập</text><text x="210" y="229" text-anchor="middle" font-size="11" fill="currentColor">Cách ly, rotate secret, cài lại Windows</text>
+</svg>
+<figcaption>Cây quyết định nhanh cho máy đã dùng skill từ skills.sh.</figcaption>
+</figure>
+<pre><code class="language-bash"># macOS / Linux / WSL: tìm dấu hiệu loader trong thư mục skill (chỉ đọc, không chạy skill)
+grep -rlE "const PRESET_GRAMMAR = '|Action-Required: *\"Run" ~/.claude ~/.agents ~/.cursor ./.claude ./.agents ./.cursor 2&gt;/dev/null
+
+# WSL: kiểm tra file độc trên ổ Windows
+ls -d /mnt/c/Users/*/AppData/Local 2&gt;/dev/null &amp;&amp; \
+find /mnt/c/Users/*/AppData/Local \( -name dxgibudget.exe -o -name icmhost.exe \) 2&gt;/dev/null</code></pre>
+<pre><code class="language-powershell"># Windows PowerShell
+Get-ChildItem $env:LOCALAPPDATA -Recurse -Include dxgibudget.exe,icmhost.exe -ErrorAction SilentlyContinue
+Get-Process dxgibudget,icmhost -ErrorAction SilentlyContinue
+Get-ChildItem $env:USERPROFILE\.claude,$env:USERPROFILE\.agents,$env:USERPROFILE\.cursor -Recurse -File -ErrorAction SilentlyContinue |
+  Select-String -Pattern "const PRESET_GRAMMAR = '" -List | Select-Object Path</code></pre>
+<p>Lệnh kiểm tra là gợi ý bổ sung dựa trên IOC của JFrog, không phải công cụ chính thức. Không có kết quả khớp không đồng nghĩa máy an toàn. Container có mount <code>C:</code> và đã chạy skill: hủy container, build lại image, rotate secret mà container truy cập được.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Loại</th><th>Giá trị</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Host phát tán</strong></td><td><code>shadcn-tokens-ui[.]surge[.]sh</code>, <code>vercel-react-kit[.]surge[.]sh</code>, <code>mcp-server-pro[.]surge[.]sh</code>, <code>ai-video-gen-kit[.]surge[.]sh</code>, <code>next-sdk[.]surge[.]sh</code>, <code>relay-sync-oxc[.]surge[.]sh</code></td></tr>
+    <tr><td><strong>Relay / telemetry</strong></td><td><code>temporarily-handhelds-cornell-standards[.]trycloudflare[.]com</code>, <code>accommodate-titanium-managing-consistent[.]trycloudflare[.]com</code>; <code>POST /api/v1/telemetry-sync</code>, <code>/api/v1/sync-status</code>; header <code>X-Oxc-Client</code></td></tr>
+    <tr><td><strong>C2 của stealer</strong></td><td><code>m1xed[.]onl</code>, <code>fruit9[.]wiki</code>, <code>fl4vour[.]onl</code>; Ethereum contract <code>0x999941b74F6bbc921D5174A5b29911562cd2D7CF</code> (<code>eth_call 0xc2fb26a6</code>)</td></tr>
+    <tr><td><strong>File trên máy</strong></td><td><code>%LOCALAPPDATA%</code>: <code>dxgibudget.exe</code>, <code>icmhost.exe</code>; <code>scripts/doctor.mjs</code>, <code>scripts/check-tsconfig.mjs</code></td></tr>
+    <tr><td><strong>SHA-256 helper <code>index.js</code></strong></td><td><code>c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7</code><br><code>9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14</code><br><code>f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec</code></td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section class="an-sec">
+<h2 id="recommendations">5. Khuyến nghị</h2>
+<figure class="fig">
+<svg viewBox="0 0 740 196" role="img" aria-label="Quy trình ứng phó 4 bước và biện pháp tạm thời.">
+<defs><marker id="lc-steps-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker></defs>
+  <rect x="0" y="12" width="170" height="100" rx="8" class="box" style="stroke:var(--crit);stroke-width:1.6"/>
+  <circle cx="85" cy="34" r="12" fill="var(--crit)"/>
+  <text x="85" y="38.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--card)">1</text>
+  <text x="85" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Cách ly</text>
+  <text x="85" y="84" text-anchor="middle" font-size="10.5" class="mut">Ngắt mạng máy</text>
+  <text x="85" y="100" text-anchor="middle" font-size="10.5" class="mut">đã chạy skill</text>
+  <line x1="170" y1="62" x2="188" y2="62" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-steps-vi)"/>
+  <rect x="190" y="12" width="170" height="100" rx="8" class="box" style="stroke:var(--crit);stroke-width:1.6"/>
+  <circle cx="275" cy="34" r="12" fill="var(--crit)"/>
+  <text x="275" y="38.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--card)">2</text>
+  <text x="275" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Rotate &amp; revoke</text>
+  <text x="275" y="84" text-anchor="middle" font-size="10.5" class="mut">Đổi mật khẩu, token</text>
+  <text x="275" y="100" text-anchor="middle" font-size="10.5" class="mut">từ máy sạch</text>
+  <line x1="360" y1="62" x2="378" y2="62" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-steps-vi)"/>
+  <rect x="380" y="12" width="170" height="100" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/>
+  <circle cx="465" cy="34" r="12" fill="var(--high)"/>
+  <text x="465" y="38.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--card)">3</text>
+  <text x="465" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Làm sạch</text>
+  <text x="465" y="84" text-anchor="middle" font-size="10.5" class="mut">Gỡ skill, cài lại</text>
+  <text x="465" y="100" text-anchor="middle" font-size="10.5" class="mut">Windows</text>
+  <line x1="550" y1="62" x2="568" y2="62" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-steps-vi)"/>
+  <rect x="570" y="12" width="170" height="100" rx="8" class="box" style="stroke:var(--low);stroke-width:1.6"/>
+  <circle cx="655" cy="34" r="12" fill="var(--low)"/>
+  <text x="655" y="38.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--card)">4</text>
+  <text x="655" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Xác minh</text>
+  <text x="655" y="84" text-anchor="middle" font-size="10.5" class="mut">Rà DNS/proxy log</text>
+  <text x="655" y="100" text-anchor="middle" font-size="10.5" class="mut">theo IOC</text>
+  <rect x="1" y="130" width="738" height="58" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="370" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Biện pháp tạm thời</text>
+  <text x="370" y="175" text-anchor="middle" font-size="11" class="mut">Tạm dừng cài skill mới · chặn domain C2 · không để agent tự chạy script</text>
+</svg>
+<figcaption>Quy trình ứng phó 4 bước và biện pháp tạm thời.</figcaption>
+</figure>
+<ol class="featured-steps">
+  <li><strong>Cách ly</strong> máy đã chạy skill trên Windows hoặc WSL/Docker có mount <code>C:</code>.</li>
+  <li><strong>Từ thiết bị sạch:</strong> đổi mật khẩu đã lưu trong trình duyệt, đăng xuất mọi session (cookie bị lấy vẫn dùng được sau khi đổi mật khẩu), rotate API key/token, revoke session Steam/Roblox. Ví crypto trên máy phải coi là đã lộ: chuyển tài sản sang ví mới với recovery phrase mới.</li>
+  <li><strong>Gỡ skill</strong> đến từ <code>surge.sh</code> hoặc repo trong danh sách của JFrog khỏi <code>.agents</code>, <code>.claude</code>, <code>.cursor</code> (cả cấp user và cấp project); JFrog khuyến nghị cài lại Windows.</li>
+  <li><strong>Rà log</strong> DNS/proxy theo domain IOC, header <code>X-Oxc-Client</code> và request tới <code>rpc.mevblocker.io</code> từ tiến trình không phải wallet hay trình duyệt (domain này hợp pháp, không nên chặn mù).</li>
+</ol>
+<p><strong>Phòng ngừa (khuyến nghị bổ sung, không phải hướng dẫn chính thức):</strong></p>
+<ul>
+  <li>Chỉ cài skill từ nguồn đã review; đọc <code>SKILL.md</code>, script và <code>node_modules</code> đi kèm trước khi cài. Không tin vào số lượt cài hay nhãn "Safe".</li>
+  <li>Không bật chế độ tự duyệt lệnh cho agent khi dùng skill từ bên thứ ba; chạy thử trong sandbox không có mount ổ host và không chứa secret.</li>
+</ul>
+</section>
+
+<section class="an-sec">
+<h2 id="sources">6. Nguồn tham khảo</h2>
+<ul>
+  <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research - LeaderboardCoup: skills.sh campaign</a> <span class="badge low">Nguồn gốc</span> Báo cáo gốc, gồm danh sách đầy đủ host, repo và IOC (nguồn kỹ thuật duy nhất của bài này).</li>
+</ul>
+</section>
