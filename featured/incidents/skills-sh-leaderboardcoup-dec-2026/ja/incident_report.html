@@ -9,13 +9,13 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
 ---
 <div class="report-header">
   <h1>skills.sh LeaderboardCoup - 偽の AI agent skill が Windows に infostealer を導入</h1>
-  <p class="sub">発生・公開日：<strong>2026年12月21日</strong> · <strong>2026年12月22日</strong> 時点 · 出典: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research</a> · 状況: <strong>公表時点で campaign は継続中</strong>. 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge crit">MALWARE CAMPAIGN</span></p>
+  <p class="sub">発生・公開日：<strong>2026年12月21日</strong> · <strong>2026年12月22日</strong> 時点 · 出典: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research</a>、<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">Vercel Security Bulletin</a> · 状況: Vercel は <code>surge.sh</code> 由来を skills.sh から削除し、<strong>GitHub 上の skill を調査中</strong>。 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge crit">MALWARE CAMPAIGN</span></p>
 </div>
 
 <blockquote class="callout">
   <p><strong>TL;DR（かんたん解説）：</strong>「skill」は AI コーディング支援ツール（Claude Code、Cursor など）に追加する手順パックです。攻撃者は人気 skill の偽物を大量に公開し、データを盗みます。</p>
   <ul>
-    <li><strong>何が起きた？</strong> 偽 skill が skills.sh のランキング上位に表示され、導入すると AI が不正な script を自動実行します。</li>
+    <li><strong>何が起きた？</strong> 偽 skill が skills.sh のランキング上位に表示され、導入すると AI が不正な script を実行する恐れがあります。ランキングから削除されても、端末に導入済みの skill は残ります。</li>
     <li><strong>規模</strong> 約9,100件。12月21日の Hot 一覧の約29%。</li>
     <li><strong>対象は？</strong> Windows、または <code>C:</code> が見える WSL/Docker/Linux VM。macOS と通常の Linux では終了します。</li>
     <li><strong>何が盗まれる？</strong> ブラウザのパスワードと cookie、暗号資産 wallet、Steam/Roblox token、clipboard、画面。</li>
@@ -34,7 +34,7 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
   </div>
   <div class="kpi-card">
     <div class="kpi-num high">約1.01億</div>
-    <div class="kpi-label">表示上の install 数（水増しの疑い）</div>
+    <div class="kpi-label">表示上の install 数合計。JFrog は不自然と指摘（偽装は未証明）</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num crit">約29%</div>
@@ -56,7 +56,7 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
 <ul>
   <li><strong>性質：</strong>AI agent skill のエコシステムを狙う supply chain 攻撃で、CVE のある脆弱性ではありません。</li>
   <li><strong>おとり：</strong><code>vercel-react-best-practices</code>・<code>mcp-builder</code>・<code>supabase</code>・<code>fastapi</code> など人気 skill の名前を悪用。</li>
-  <li><strong>scanner の判定は不十分：</strong>campaign の GitHub skill の多くが Gen Agent Trust Hub・Socket・Snyk で "Safe" 判定。<code>surge.sh</code> の skill には audit 結果がありません。</li>
+  <li><strong>scanner の判定は不十分：</strong>campaign の GitHub skill の多くが Gen Agent Trust Hub・Socket・Snyk で "Safe" 判定。<code>surge.sh</code> の skill には audit 結果がありません。Vercel も、audit を受けた悪意ある skill が検知されない例が多かったとしています。</li>
 </ul>
 <div class="table-wrap">
 <table>
@@ -128,7 +128,14 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
 </svg>
 <figcaption>campaign の経緯（JFrog 調べ）。</figcaption>
 </figure>
-<p>12月21日の後刻、<code>surge.sh</code> の skill は Hot 一覧から消えましたが、host 上の catalog は配信され続けています（理由は不明）。skills.sh、Vercel、GitHub の対応は確認できていません。</p>
+<p>12月21日の後刻、<code>surge.sh</code> の skill は Hot 一覧から消えましたが、host 上の catalog は配信され続けています（理由は不明）。GitHub の対応は確認できていません。</p>
+<p><strong>Vercel の対応（12月21日付 bulletin）</strong>（<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">security bulletin</a>）：</p>
+<ul>
+  <li>skills.sh のランキングと検索結果から <code>surge.sh</code> 由来を削除し、今後の index もブロック。</li>
+  <li>GitHub 上の skill は引き続き調査中。</li>
+  <li>scan の網羅性と検知の改善に向け、security partner と連携。</li>
+  <li>未 scan の skill には "This skill has not been security scanned yet. Use at your own risk." を表示。</li>
+</ul>
 </section>
 
 <section class="an-sec">
@@ -136,7 +143,7 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
 <figure class="fig">
 <svg viewBox="0 0 740 244" role="img" aria-label="skills.sh の skill を使った端末の簡易判断フロー。">
 <defs><marker id="lc-tree-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker></defs>
-<rect x="20" y="8" width="380" height="52" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/><text x="210" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">surge.sh や不審な -kit repo の skill？</text><text x="210" y="48" text-anchor="middle" font-size="11" class="mut">または下記 command の痕跡に一致</text>
+<rect x="20" y="8" width="380" height="52" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/><text x="210" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">JFrog 一覧の提供元の skill？</text><text x="210" y="48" text-anchor="middle" font-size="11" class="mut">または下記 command の痕跡に一致</text>
 <rect x="500" y="8" width="230" height="52" rx="8" class="box" style="stroke:var(--low);stroke-width:1.6"/><text x="615" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">痕跡なし</text><text x="615" y="48" text-anchor="middle" font-size="11" fill="currentColor">IOC の遮断と監視は継続</text>
 <line x1="400" y1="34" x2="496" y2="34" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-tree-ja)"/>
 <text x="432" y="26" font-size="11" font-weight="700" fill="currentColor">いいえ</text>
@@ -152,6 +159,11 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
 </svg>
 <figcaption>skills.sh の skill を使った端末の簡易判断フロー。</figcaption>
 </figure>
+<p><strong>まず導入元を確認：</strong>install command や shell history の URL を確認し、完全な hostname または GitHub の <code>owner/repo</code> を <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#campaign-hosts" target="_blank" rel="noopener noreferrer">JFrog の影響を受けた提供元一覧</a>と照合します。skill 名（例：<code>vercel-react-best-practices</code>）や <code>-kit</code> という末尾だけでは悪意ある複製と判断できません。導入しただけでは agent が script を実行したとは限りません。</p>
+<pre><code class="language-bash"># macOS / Linux / WSL：shell history の skill 導入 command
+grep -hE "skills (add|install)" ~/.bash_history ~/.zsh_history 2&gt;/dev/null</code></pre>
+<pre><code class="language-powershell"># Windows PowerShell
+Select-String -Path (Get-PSReadLineOption).HistorySavePath -Pattern 'skills (add|install)'</code></pre>
 <pre><code class="language-bash"># macOS / Linux / WSL：skill ディレクトリの loader 痕跡を検索（読み取りのみ。skill は実行しない）
 grep -rlE "const PRESET_GRAMMAR = '|Action-Required: *\"Run" ~/.claude ~/.agents ~/.cursor ./.claude ./.agents ./.cursor 2&gt;/dev/null
 
@@ -219,9 +231,10 @@ Get-ChildItem $env:USERPROFILE\.claude,$env:USERPROFILE\.agents,$env:USERPROFILE
 <ol class="featured-steps">
   <li><strong>隔離：</strong>Windows、または <code>C:</code> を mount した WSL/Docker で skill を実行した端末を切り離す。</li>
   <li><strong>安全な端末から：</strong>ブラウザ保存の password を変更し全 session を終了（盗まれた cookie は password 変更後も有効）、API key/token を rotate、Steam/Roblox の session を失効。端末上の暗号資産 wallet は漏えい扱いとし、新しい recovery phrase の wallet へ移す。</li>
-  <li><strong>skill 削除：</strong><code>surge.sh</code> や JFrog の一覧にある repo 由来の skill を <code>.agents</code>・<code>.claude</code>・<code>.cursor</code>（user と project の両方）から削除。JFrog は Windows の再インストールを推奨。</li>
+  <li><strong>skill 削除：</strong><code>surge.sh</code> や JFrog の一覧にある repo 由来の skill を <code>.agents</code>・<code>.claude</code>・<code>.cursor</code>（user と project の両方）から削除。skills.sh の一覧から消えても端末の skill は残ります。端末と wallet の復旧は <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#remediation" target="_blank" rel="noopener noreferrer">JFrog の手順</a>に従ってください（Windows の再インストールを推奨）。</li>
   <li><strong>log 調査：</strong>IOC domain、<code>X-Oxc-Client</code> header、wallet やブラウザ以外の process から <code>rpc.mevblocker.io</code> への通信を確認（正規の domain のため一律遮断は避ける）。</li>
 </ol>
+<p>導入した skill が該当するか判断できない場合は <a href="https://vercel.com/contact/security" target="_blank" rel="noopener noreferrer">Vercel Security</a> に問い合わせてください。</p>
 <p><strong>予防策（補足推奨。公式手順ではありません）：</strong></p>
 <ul>
   <li>review 済みの提供元の skill のみ導入し、<code>SKILL.md</code>・script・同梱 <code>node_modules</code> を事前に確認する。install 数や "Safe" 表示を信用しない。</li>
@@ -231,7 +244,23 @@ Get-ChildItem $env:USERPROFILE\.claude,$env:USERPROFILE\.agents,$env:USERPROFILE
 
 <section class="an-sec">
 <h2 id="sources">6. 参考情報</h2>
-<ul>
-  <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research - LeaderboardCoup: skills.sh campaign</a> <span class="badge low">一次調査</span> 元レポート。host・repo・IOC の全一覧を掲載（本ページの唯一の技術情報源）。</li>
-</ul>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <p><strong>JFrog Security Research</strong> <span class="badge low">元レポート</span></p>
+    <p><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">LeaderboardCoup: skills.sh campaign</a></p>
+    <div class="kpi-label">技術分析、数値、経緯、IOC（2026年12月21日）。</div>
+    <ul>
+      <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#campaign-hosts" target="_blank" rel="noopener noreferrer">影響を受けた提供元一覧</a></li>
+      <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#remediation" target="_blank" rel="noopener noreferrer">復旧手順</a></li>
+    </ul>
+  </div>
+  <div class="kpi-card">
+    <p><strong>Vercel</strong> <span class="badge low">運営元</span></p>
+    <p><a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">Security bulletin: Malicious agent skills listed on skills.sh</a></p>
+    <div class="kpi-label">skills.sh 運営元の対応と推奨対応（2026年12月21日）。</div>
+    <ul>
+      <li><a href="https://vercel.com/contact/security" target="_blank" rel="noopener noreferrer">Vercel Security に問い合わせ</a></li>
+    </ul>
+  </div>
+</div>
 </section>

@@ -7,13 +7,13 @@ category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>skills.sh LeaderboardCoup - AI agent skill giả cài infostealer trên Windows</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>21/12/2026</strong> · Cập nhật đến <strong>22/12/2026</strong> · Nguồn: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research</a> · Trạng thái: <strong>chiến dịch còn đang diễn ra</strong> (tại thời điểm công bố). Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge crit">MALWARE CAMPAIGN</span></p>
+  <p class="sub">Xảy ra / Công bố: <strong>21/12/2026</strong> · Cập nhật đến <strong>22/12/2026</strong> · Nguồn: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research</a>, <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">Vercel Security Bulletin</a> · Trạng thái: Vercel đã gỡ nguồn <code>surge.sh</code> khỏi skills.sh, <strong>đang điều tra skill trên GitHub</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge crit">MALWARE CAMPAIGN</span></p>
 </div>
 
 <blockquote class="callout">
   <p><strong>TL;DR (dễ hiểu):</strong> "Skill" là gói hướng dẫn cài thêm cho trợ lý AI lập trình (Claude Code, Cursor...). Kẻ tấn công làm giả hàng loạt skill nổi tiếng để đánh cắp dữ liệu.</p>
   <ul>
-    <li><strong>Chuyện gì xảy ra?</strong> Skill giả leo lên đầu bảng xếp hạng skills.sh. Cài vào, trợ lý AI tự chạy một script ẩn mã độc.</li>
+    <li><strong>Chuyện gì xảy ra?</strong> Skill giả leo lên đầu bảng xếp hạng skills.sh. Cài vào, trợ lý AI có thể chạy một script ẩn mã độc. Gỡ khỏi bảng xếp hạng không gỡ skill đã cài trên máy.</li>
     <li><strong>Quy mô</strong> Khoảng 9.100 skill, khoảng 29% danh sách Hot ngày 21/12.</li>
     <li><strong>Ai bị ảnh hưởng?</strong> Máy Windows, hoặc WSL/Docker/VM Linux nhìn thấy ổ <code>C:</code>. macOS và Linux thuần: mã độc tự thoát.</li>
     <li><strong>Mất gì?</strong> Mật khẩu và cookie trình duyệt, ví crypto, token Steam/Roblox, clipboard, ảnh màn hình.</li>
@@ -32,7 +32,7 @@ category: "Sự cố an ninh"
   </div>
   <div class="kpi-card">
     <div class="kpi-num high">~101 triệu</div>
-    <div class="kpi-label">Lượt cài hiển thị; có dấu hiệu bị làm giả</div>
+    <div class="kpi-label">Tổng lượt cài hiển thị; JFrog đánh giá là trông giả tạo nhưng chưa chứng minh được</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num crit">~29%</div>
@@ -54,7 +54,7 @@ category: "Sự cố an ninh"
 <ul>
   <li><strong>Bản chất:</strong> tấn công supply chain vào hệ sinh thái AI agent skill, không phải lỗ hổng có CVE.</li>
   <li><strong>Mồi nhử:</strong> giả tên skill phổ biến như <code>vercel-react-best-practices</code>, <code>mcp-builder</code>, <code>supabase</code>, <code>fastapi</code>.</li>
-  <li><strong>Scanner không đủ để tin cậy:</strong> nhiều skill GitHub trong chiến dịch được Gen Agent Trust Hub, Socket, Snyk đánh giá "Safe"; skill trên <code>surge.sh</code> chưa có kết quả audit.</li>
+  <li><strong>Scanner không đủ để tin cậy:</strong> nhiều skill GitHub trong chiến dịch được Gen Agent Trust Hub, Socket, Snyk đánh giá "Safe"; skill trên <code>surge.sh</code> chưa có kết quả audit. Vercel cho biết skill độc hại đã qua audit thường không bị gắn cờ.</li>
 </ul>
 <div class="table-wrap">
 <table>
@@ -126,7 +126,14 @@ category: "Sự cố an ninh"
 </svg>
 <figcaption>Dòng thời gian chiến dịch (theo JFrog).</figcaption>
 </figure>
-<p>Cuối ngày 21/12, skill <code>surge.sh</code> biến mất khỏi danh sách Hot nhưng catalog trên host vẫn còn được phục vụ (chưa rõ lý do). Chưa ghi nhận phản hồi từ skills.sh, Vercel hay GitHub.</p>
+<p>Cuối ngày 21/12, skill <code>surge.sh</code> biến mất khỏi danh sách Hot nhưng catalog trên host vẫn còn được phục vụ (chưa rõ lý do). Chưa ghi nhận phản hồi từ GitHub.</p>
+<p><strong>Phản hồi của Vercel (bulletin ngày 21/12)</strong> theo <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">security bulletin</a>:</p>
+<ul>
+  <li>Gỡ các nguồn <code>surge.sh</code> khỏi bảng xếp hạng và kết quả tìm kiếm của skills.sh, chặn index lại.</li>
+  <li>Đang tiếp tục điều tra các skill lưu trên GitHub.</li>
+  <li>Phối hợp với các đối tác bảo mật để cải thiện độ phủ scan và khả năng phát hiện.</li>
+  <li>Skill chưa được scan nay hiển thị cảnh báo "This skill has not been security scanned yet. Use at your own risk."</li>
+</ul>
 </section>
 
 <section class="an-sec">
@@ -134,7 +141,7 @@ category: "Sự cố an ninh"
 <figure class="fig">
 <svg viewBox="0 0 740 244" role="img" aria-label="Cây quyết định nhanh cho máy đã dùng skill từ skills.sh.">
 <defs><marker id="lc-tree-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker></defs>
-<rect x="20" y="8" width="380" height="52" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/><text x="210" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Có skill từ surge.sh hoặc repo -kit lạ?</text><text x="210" y="48" text-anchor="middle" font-size="11" class="mut">hoặc file khớp dấu hiệu ở lệnh bên dưới</text>
+<rect x="20" y="8" width="380" height="52" rx="8" class="box" style="stroke:var(--high);stroke-width:1.6"/><text x="210" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Có skill từ nguồn trong danh sách JFrog?</text><text x="210" y="48" text-anchor="middle" font-size="11" class="mut">hoặc file khớp dấu hiệu ở lệnh bên dưới</text>
 <rect x="500" y="8" width="230" height="52" rx="8" class="box" style="stroke:var(--low);stroke-width:1.6"/><text x="615" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--low)">Chưa thấy dấu hiệu</text><text x="615" y="48" text-anchor="middle" font-size="11" fill="currentColor">vẫn chặn IOC và theo dõi</text>
 <line x1="400" y1="34" x2="496" y2="34" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#lc-tree-vi)"/>
 <text x="432" y="26" font-size="11" font-weight="700" fill="currentColor">Không</text>
@@ -150,6 +157,11 @@ category: "Sự cố an ninh"
 </svg>
 <figcaption>Cây quyết định nhanh cho máy đã dùng skill từ skills.sh.</figcaption>
 </figure>
+<p><strong>Kiểm tra nguồn đã cài trước:</strong> xem URL trong lệnh cài hoặc shell history, rồi đối chiếu đầy đủ hostname hoặc GitHub <code>owner/repo</code> với <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#campaign-hosts" target="_blank" rel="noopener noreferrer">danh sách nguồn bị ảnh hưởng của JFrog</a>. Chỉ riêng tên skill (ví dụ <code>vercel-react-best-practices</code>) hoặc đuôi <code>-kit</code> không đủ để kết luận là bản độc hại. Cài đặt cũng chưa chứng minh agent đã chạy script.</p>
+<pre><code class="language-bash"># macOS / Linux / WSL: các lệnh cài skill trong shell history
+grep -hE "skills (add|install)" ~/.bash_history ~/.zsh_history 2&gt;/dev/null</code></pre>
+<pre><code class="language-powershell"># Windows PowerShell
+Select-String -Path (Get-PSReadLineOption).HistorySavePath -Pattern 'skills (add|install)'</code></pre>
 <pre><code class="language-bash"># macOS / Linux / WSL: tìm dấu hiệu loader trong thư mục skill (chỉ đọc, không chạy skill)
 grep -rlE "const PRESET_GRAMMAR = '|Action-Required: *\"Run" ~/.claude ~/.agents ~/.cursor ./.claude ./.agents ./.cursor 2&gt;/dev/null
 
@@ -217,9 +229,10 @@ Get-ChildItem $env:USERPROFILE\.claude,$env:USERPROFILE\.agents,$env:USERPROFILE
 <ol class="featured-steps">
   <li><strong>Cách ly</strong> máy đã chạy skill trên Windows hoặc WSL/Docker có mount <code>C:</code>.</li>
   <li><strong>Từ thiết bị sạch:</strong> đổi mật khẩu đã lưu trong trình duyệt, đăng xuất mọi session (cookie bị lấy vẫn dùng được sau khi đổi mật khẩu), rotate API key/token, revoke session Steam/Roblox. Ví crypto trên máy phải coi là đã lộ: chuyển tài sản sang ví mới với recovery phrase mới.</li>
-  <li><strong>Gỡ skill</strong> đến từ <code>surge.sh</code> hoặc repo trong danh sách của JFrog khỏi <code>.agents</code>, <code>.claude</code>, <code>.cursor</code> (cả cấp user và cấp project); JFrog khuyến nghị cài lại Windows.</li>
+  <li><strong>Gỡ skill</strong> đến từ <code>surge.sh</code> hoặc repo trong danh sách của JFrog khỏi <code>.agents</code>, <code>.claude</code>, <code>.cursor</code> (cả cấp user và cấp project); Gỡ khỏi listing trên skills.sh không gỡ skill đã có trên máy. Khôi phục thiết bị và ví theo <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#remediation" target="_blank" rel="noopener noreferrer">hướng dẫn của JFrog</a> (khuyến nghị cài lại Windows).</li>
   <li><strong>Rà log</strong> DNS/proxy theo domain IOC, header <code>X-Oxc-Client</code> và request tới <code>rpc.mevblocker.io</code> từ tiến trình không phải wallet hay trình duyệt (domain này hợp pháp, không nên chặn mù).</li>
 </ol>
+<p>Không chắc một skill đã cài có bị ảnh hưởng hay không: liên hệ <a href="https://vercel.com/contact/security" target="_blank" rel="noopener noreferrer">Vercel Security</a>.</p>
 <p><strong>Phòng ngừa (khuyến nghị bổ sung, không phải hướng dẫn chính thức):</strong></p>
 <ul>
   <li>Chỉ cài skill từ nguồn đã review; đọc <code>SKILL.md</code>, script và <code>node_modules</code> đi kèm trước khi cài. Không tin vào số lượt cài hay nhãn "Safe".</li>
@@ -229,7 +242,23 @@ Get-ChildItem $env:USERPROFILE\.claude,$env:USERPROFILE\.agents,$env:USERPROFILE
 
 <section class="an-sec">
 <h2 id="sources">6. Nguồn tham khảo</h2>
-<ul>
-  <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research - LeaderboardCoup: skills.sh campaign</a> <span class="badge low">Nguồn gốc</span> Báo cáo gốc, gồm danh sách đầy đủ host, repo và IOC (nguồn kỹ thuật duy nhất của bài này).</li>
-</ul>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <p><strong>JFrog Security Research</strong> <span class="badge low">Báo cáo gốc</span></p>
+    <p><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">LeaderboardCoup: skills.sh campaign</a></p>
+    <div class="kpi-label">Phân tích kỹ thuật, số liệu, dòng thời gian và IOC (21/12/2026).</div>
+    <ul>
+      <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#campaign-hosts" target="_blank" rel="noopener noreferrer">Danh sách nguồn bị ảnh hưởng</a></li>
+      <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#remediation" target="_blank" rel="noopener noreferrer">Hướng dẫn khắc phục</a></li>
+    </ul>
+  </div>
+  <div class="kpi-card">
+    <p><strong>Vercel</strong> <span class="badge low">Đơn vị vận hành</span></p>
+    <p><a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">Security bulletin: Malicious agent skills listed on skills.sh</a></p>
+    <div class="kpi-label">Phản hồi của đơn vị vận hành skills.sh và khuyến nghị xử lý (21/12/2026).</div>
+    <ul>
+      <li><a href="https://vercel.com/contact/security" target="_blank" rel="noopener noreferrer">Liên hệ Vercel Security</a></li>
+    </ul>
+  </div>
+</div>
 </section>

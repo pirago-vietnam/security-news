@@ -101,8 +101,8 @@ sections:
   type: actions
   rows:
   - task:
-      vi: 'Rà <strong>AI agent skill</strong> cài từ skills.sh (<code>.claude</code>, <code>.agents</code>, <code>.cursor</code>): gỡ skill từ <code>surge.sh</code> / repo <code>-kit</code> lạ; chặn <code>m1xed[.]onl</code>, <code>fruit9[.]wiki</code>, <code>fl4vour[.]onl</code> (<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">IOC đầy đủ</a>).'
-      ja: 'skills.sh から導入した <strong>AI agent skill</strong>（<code>.claude</code>・<code>.agents</code>・<code>.cursor</code>）を点検し、<code>surge.sh</code> や不審な <code>-kit</code> repo 由来を削除。<code>m1xed[.]onl</code>・<code>fruit9[.]wiki</code>・<code>fl4vour[.]onl</code> を遮断（<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">IOC 一覧</a>）。'
+      vi: 'Rà <strong>AI agent skill</strong> cài từ skills.sh (<code>.claude</code>, <code>.agents</code>, <code>.cursor</code>): đối chiếu nguồn cài với danh sách JFrog và gỡ skill khớp; chặn <code>m1xed[.]onl</code>, <code>fruit9[.]wiki</code>, <code>fl4vour[.]onl</code> (<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">IOC đầy đủ</a>).'
+      ja: 'skills.sh から導入した <strong>AI agent skill</strong>（<code>.claude</code>・<code>.agents</code>・<code>.cursor</code>）を点検し、導入元を JFrog の一覧と照合し、該当 skill を削除。<code>m1xed[.]onl</code>・<code>fruit9[.]wiki</code>・<code>fl4vour[.]onl</code> を遮断（<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">IOC 一覧</a>）。'
     sev: crit
     due:
       vi: 'Ngay lập tức'
@@ -292,14 +292,14 @@ sections:
   - name: 'AI agent skills: skills.sh (LeaderboardCoup)'
     sev: crit
     summary:
-      vi: '<strong>21/12:</strong> JFrog phát hiện khoảng 9.100 skill độc hại giả tên skill phổ biến, chiếm Hot/Trending trên <strong>skills.sh</strong> (<code>surge.sh</code> và repo GitHub <code>-kit</code>). <code>SKILL.md</code> / script khiến agent tự chạy loader cài infostealer. (<a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">phân tích</a>, <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">JFrog</a>)'
-      ja: '<strong>12月21日：</strong>JFrog が、人気 skill の名前を装う約9,100件の悪意ある skill が <strong>skills.sh</strong> の Hot/Trending を占拠していると報告（<code>surge.sh</code> と GitHub <code>-kit</code> repo）。<code>SKILL.md</code> / script で agent に loader を実行させ infostealer を導入。（<a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">分析</a>・<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">JFrog</a>）'
+      vi: '<strong>21/12:</strong> JFrog phát hiện khoảng 9.100 skill độc hại giả tên skill phổ biến, chiếm Hot/Trending trên <strong>skills.sh</strong> (<code>surge.sh</code> và repo GitHub <code>-kit</code>). <code>SKILL.md</code> / script khiến agent tự chạy loader cài infostealer. Vercel đã gỡ nguồn <code>surge.sh</code>. (<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener">Vercel</a>, <a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">phân tích</a>, <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">JFrog</a>)'
+      ja: '<strong>12月21日：</strong>JFrog が、人気 skill の名前を装う約9,100件の悪意ある skill が <strong>skills.sh</strong> の Hot/Trending を占拠していると報告（<code>surge.sh</code> と GitHub <code>-kit</code> repo）。<code>SKILL.md</code> / script で agent に loader を実行させ infostealer を導入。Vercel は <code>surge.sh</code> 由来を削除済み。（<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener">Vercel</a>・<a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">分析</a>・<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">JFrog</a>）'
     impact:
       vi: 'Windows, WSL/Docker có mount ổ <code>C:</code>: lộ mật khẩu, cookie, ví crypto, token Steam/Roblox.'
       ja: 'Windows、<code>C:</code> を mount した WSL/Docker：パスワード・cookie・暗号資産 wallet・Steam/Roblox token が窃取対象。'
     fix:
-      vi: 'Gỡ skill lạ; tìm <code>dxgibudget.exe</code> trong <code>%LOCALAPPDATA%</code>; nếu đã chạy: cách ly, cài lại Windows, rotate secret và revoke session.'
-      ja: '不審な skill を削除し <code>dxgibudget.exe</code> を確認。実行済みなら隔離・Windows 再インストール・secret の rotate と session 失効。'
+      vi: 'Gỡ skill thuộc nguồn độc hại; tìm <code>dxgibudget.exe</code> trong <code>%LOCALAPPDATA%</code>; nếu đã chạy: cách ly, cài lại Windows, rotate secret và revoke session.'
+      ja: '該当する skill を削除し <code>dxgibudget.exe</code> を確認。実行済みなら隔離・Windows 再インストール・secret の rotate と session 失効。'
   - name: 'npm khác (05-08/12): node-fetch, react-router, tar'
     sev: high
     summary:
@@ -675,8 +675,8 @@ sections:
     ja: 7. 情報の信頼性に関する注記 &amp; 参考情報
   type: list
   items:
-  - vi: '<strong>skills.sh / LeaderboardCoup (21/12/2026):</strong> Theo <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">báo cáo JFrog</a>. Số lượt cài (khoảng 101 triệu) có dấu hiệu bị làm giả; chưa thấy phản hồi từ skills.sh/Vercel.'
-    ja: '<strong>skills.sh / LeaderboardCoup（2026年12月21日）：</strong><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">JFrog の報告</a>に基づく。install 数（約1.01億）は水増しの疑いがあり、skills.sh/Vercel の対応は確認できていません。'
+  - vi: '<strong>skills.sh / LeaderboardCoup (21/12/2026):</strong> Theo <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">báo cáo JFrog</a>. Số lượt cài hiển thị (tổng khoảng 101 triệu) trông giả tạo, nhưng JFrog cho biết chưa thể chứng minh vì không xem được telemetry và chưa rõ cơ chế. <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener">Vercel</a> (bulletin 21/12) đã gỡ nguồn <code>surge.sh</code> khỏi skills.sh và đang điều tra skill trên GitHub.'
+    ja: '<strong>skills.sh / LeaderboardCoup（2026年12月21日）：</strong><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">JFrog の報告</a>に基づく。表示上の install 数（合計約1.01億）は不自然ですが、JFrog は telemetry を確認できず仕組みも不明なため、偽装とは証明できないとしています。<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener">Vercel</a>（12月21日付 bulletin）は <code>surge.sh</code> 由来を skills.sh から削除し、GitHub 上の skill を調査中。'
   - vi: '<strong>Cập nhật 22/12/2026:</strong> Đối chiếu nextjs.org, chromereleases.googleblog.com, CISA KEV, GCP/AWS bulletin, internet.gmo, scylladb.com. Sự cố Redis và thông số F5/ASA lấy từ nguồn thứ cấp, cần kiểm tra lại với vendor.'
     ja: '<strong>2026年12月22日更新：</strong>nextjs.org、chromereleases、CISA KEV、GCP/AWS bulletin、internet.gmo、scylladb.com と照合。Redis の事案と F5/ASA の詳細は二次情報のため、ベンダー情報で要確認。'
   - vi: '<strong>Linux Dirty Wrap (16/12/2026):</strong> Chi tiết kỹ thuật và PoC của <code>CVE-2026-145930</code> được đối chiếu từ báo cáo gốc <code>agus.red/DirtyWrap</code>, danh sách gửi thư <code>oss-sec (16/12/2026)</code> và bản tin tổng hợp của The Hacker News.'
