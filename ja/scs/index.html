@@ -1,0 +1,594 @@
+---
+layout: default
+lang: ja
+title: "SCS評価制度（IPA）- サプライチェーン強化に向けたセキュリティ対策評価制度"
+description: "IPA・経産省のSCS評価制度の全体像を整理：★3/★4/★5の段階別評価、NIST CSF準拠の26/43要求事項、運営体制、評価フロー、登録費用、2027年3月以降のスケジュールと備え。"
+image: "/scs/scs-og.png"
+category: "制度・基準ガイド"
+permalink: /ja/scs/
+---
+
+<div class="report-header">
+  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+    <span class="badge low">IPA · 経産省 / NCO</span>
+    <span class="badge high">★3 / ★4 / ★5</span>
+    <span class="badge med">SUPPLY CHAIN SECURITY</span>
+  </div>
+  <h1>SCS評価制度 - サプライチェーン強化に向けたセキュリティ対策評価制度（IPA）</h1>
+  <p class="sub">公開日：<strong>2026年4月21日</strong> · 更新日：<strong>2026年12月23日</strong> · 経産省・内閣官房国家サイバー統括室の方針（2026年3月27日）に基づき <strong>IPA</strong> が運営</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num low">★3 · 26</div>
+    <div class="kpi-label">最低限の要求事項 · 専門家確認付き自己評価 · 有効期限1年</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">★4 · 43</div>
+    <div class="kpi-label">上位要求事項 · 第三者評価＋技術検証 · 有効期限3年</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">7 / 16</div>
+    <div class="kpi-label">7大分類・16中分類（NIST CSF の6機能に準拠）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">2027年3月</div>
+    <div class="kpi-label">★3/★4 申請受付開始 · 4月以降に登録企業を公表</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#tldr">TL;DR</a>
+  <a href="#tiers">1. ★3/★4/★5 の違い</a>
+  <a href="#governance">2. 運営体制</a>
+  <a href="#criteria">3. 要求事項・文書</a>
+  <a href="#process">4. 評価フロー</a>
+  <a href="#timeline">5. スケジュール・費用</a>
+  <a href="#pirago">6. オフショア企業向け</a>
+  <a href="#sources">7. 公式情報</a>
+</nav>
+
+<section class="an-sec" id="tldr">
+  <h2>TL;DR（かんたん解説）</h2>
+  <ul>
+    <li><strong>何の制度か？</strong> <strong>SCS評価制度</strong>（サプライチェーン強化に向けたセキュリティ対策評価制度）は、発注側と取引先が共通の基準でセキュリティ対策状況を確認・可視化するための制度です。</li>
+    <li><strong>義務か？</strong> 法的な強制参加ではありません。ただし、二者間の契約や官公庁調達において、発注側が <strong>★3</strong> または <strong>★4</strong> の取得を要件化する可能性があります。</li>
+    <li><strong>ISMS / ISO 27001 との違いは？</strong> ★3・★4 は代表的な脅威に効く対策を絞った baseline 型であり、ISMS を <strong>補完する関係</strong>（代替ではありません）。特定製品（EDR 等）の導入義務もありません。</li>
+    <li><strong>いつ何をすべきか？</strong> <strong>2027年3月</strong>の申請受付開始（英語版文書の公開予定含む）に向け、<code>SCS-400</code> の ★3（26要求事項）と現行 ISMS の差分確認を今から進めるのが現実的です。</li>
+  </ul>
+</section>
+
+<section class="an-sec" id="tiers">
+  <h2>1. 段階別評価の概要（★3 / ★4 / ★5）</h2>
+  <p>上位段階は下位段階を包含する設計のため、<strong>★4 の取得にあたって事前に ★3 を取得する必要はありません</strong>。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 218" role="img" aria-label="SCS評価制度の★3・★4・★5の比較図">
+      <!-- ★3 Card -->
+      <rect x="10" y="14" width="230" height="184" rx="10" class="box" style="stroke: var(--low); stroke-width: 1.8;"/>
+      <rect x="24" y="28" width="66" height="24" rx="12" style="fill: var(--low-bg); stroke: var(--low-border);"/>
+      <text x="57" y="45" text-anchor="middle" font-size="13" font-weight="800" style="fill: var(--low);">★3</text>
+      <text x="100" y="45" font-size="12" font-weight="700" fill="currentColor">Baseline</text>
+      <text x="24" y="76" font-size="22" font-weight="800" style="fill: var(--low);">26要求事項</text>
+      <text x="24" y="98" font-size="12" class="mut">既知の脆弱性を悪用する一般攻撃</text>
+      <line x1="24" y1="112" x2="226" y2="112" style="stroke: var(--line);"/>
+      <text x="24" y="133" font-size="12" fill="currentColor">方法：専門家確認付き自己評価</text>
+      <text x="24" y="150" font-size="12" class="mut">（★3確認責任者が確認）</text>
+      <text x="24" y="175" font-size="12" font-weight="700" fill="currentColor">有効期限：1年 · 登録料1万円*</text>
+
+      <!-- Arrow 1 -->
+      <line x1="240" y1="106" x2="254" y2="106" style="stroke: var(--text-muted); stroke-width: 1.6;"/>
+
+      <!-- ★4 Card -->
+      <rect x="255" y="14" width="230" height="184" rx="10" class="box" style="stroke: var(--high); stroke-width: 1.8;"/>
+      <rect x="269" y="28" width="66" height="24" rx="12" style="fill: var(--high-bg); stroke: var(--high-border);"/>
+      <text x="302" y="45" text-anchor="middle" font-size="13" font-weight="800" style="fill: var(--high);">★4</text>
+      <text x="345" y="45" font-size="12" font-weight="700" fill="currentColor">★3を包含</text>
+      <text x="269" y="76" font-size="22" font-weight="800" style="fill: var(--high);">43要求事項</text>
+      <text x="269" y="98" font-size="12" class="mut">供給停止・機密漏えいの大影響</text>
+      <line x1="269" y1="112" x2="471" y2="112" style="stroke: var(--line);"/>
+      <text x="269" y="133" font-size="12" fill="currentColor">方法：第三者評価＋技術検証</text>
+      <text x="269" y="150" font-size="12" class="mut">（現地/リモート監査あり）</text>
+      <text x="269" y="175" font-size="12" font-weight="700" fill="currentColor">有効期限：3年 · 登録料6万円</text>
+
+      <!-- Arrow 2 -->
+      <line x1="485" y1="106" x2="499" y2="106" style="stroke: var(--text-muted); stroke-width: 1.6; stroke-dasharray: 3,3;"/>
+
+      <!-- ★5 Card -->
+      <rect x="500" y="14" width="230" height="184" rx="10" class="box" style="stroke: var(--med); stroke-width: 1.5; stroke-dasharray: 5,4;"/>
+      <rect x="514" y="28" width="66" height="24" rx="12" style="fill: var(--med-bg); stroke: var(--med-border);"/>
+      <text x="547" y="45" text-anchor="middle" font-size="13" font-weight="800" style="fill: var(--med);">★5</text>
+      <text x="590" y="45" font-size="12" font-weight="700" fill="currentColor">高度対策</text>
+      <text x="514" y="76" font-size="22" font-weight="800" style="fill: var(--med);">検討中</text>
+      <text x="514" y="98" font-size="12" class="mut">より高度なサイバー攻撃</text>
+      <line x1="514" y1="112" x2="716" y2="112" style="stroke: var(--line);"/>
+      <text x="514" y="133" font-size="12" fill="currentColor">既存 guideline 準拠の</text>
+      <text x="514" y="150" font-size="12" class="mut">best practice（詳細未定）</text>
+      <text x="514" y="175" font-size="12" font-weight="700" class="mut">有効期限・費用：未定</text>
+
+      <text x="10" y="213" font-size="11" class="mut">* ★3 の通常登録料は年20,000円。2028年3月31日までは年10,000円に減額（専門家確認や第三者評価の費用は別途）。</text>
+    </svg>
+    <figcaption>図1：★3・★4・★5 の対象脅威、要求事項数、評価方式、有効期限の比較。</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>段階</th>
+          <th>対象となる脅威と範囲</th>
+          <th>要求事項数</th>
+          <th>評価方式</th>
+          <th>有効期限</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge low">★3</span></td>
+          <td>広く認知された脆弱性を悪用する一般的な攻撃。サプライチェーン全企業に求められる最低限の対策。</td>
+          <td><strong>26</strong></td>
+          <td>専門家確認付き自己評価</td>
+          <td>1年</td>
+        </tr>
+        <tr>
+          <td><span class="badge high">★4</span></td>
+          <td>供給停止や機密情報漏えいによりサプライチェーンへ大きな影響をもたらす攻撃への対策とレジリエンス。</td>
+          <td><strong>43</strong></td>
+          <td>第三者評価（現地/リモート監査＋技術検証）</td>
+          <td>3年</td>
+        </tr>
+        <tr>
+          <td><span class="badge med">★5</span></td>
+          <td>より高度な攻撃。既存 guideline に沿ったリスク管理型の best practice（★3/★4 精緻化後に具体化）。</td>
+          <td>未定</td>
+          <td>検討中</td>
+          <td>未定</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="an-sec" id="governance">
+  <h2>2. 制度運営体制と関係主体</h2>
+  <p>政策策定、制度運営（IPA）、各種委員会、指定機関および SCS セキュリティ専門家の役割を分離して透明性を確保しています。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 278" role="img" aria-label="SCS評価制度の運営体制図">
+      <defs>
+        <marker id="scs-arr-ja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.65"/>
+        </marker>
+      </defs>
+
+      <!-- Row 1: Policy -->
+      <rect x="190" y="10" width="360" height="44" rx="8" class="box" style="stroke: var(--pirago-blue); stroke-width: 1.6;"/>
+      <text x="370" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">経済産業省 &amp; 内閣官房国家サイバー統括室</text>
+      <text x="370" y="46" text-anchor="middle" font-size="11" class="mut">制度方針策定・運営監督</text>
+
+      <line x1="370" y1="54" x2="370" y2="78" stroke="currentColor" opacity="0.65" stroke-width="1.4" marker-end="url(#scs-arr-ja)"/>
+
+      <!-- Row 2: Committees & IPA -->
+      <rect x="16" y="80" width="206" height="54" rx="8" class="box"/>
+      <text x="119" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">運営審議委員会</text>
+      <text x="119" y="119" text-anchor="middle" font-size="10.5" class="mut">制度運営の適正性を審議</text>
+
+      <rect x="252" y="80" width="236" height="54" rx="8" class="box" style="stroke: var(--low); stroke-width: 1.8;"/>
+      <text x="370" y="102" text-anchor="middle" font-size="13" font-weight="800" style="fill: var(--low);">IPA（制度運営機関）</text>
+      <text x="370" y="119" text-anchor="middle" font-size="10.5" class="mut">申請審査・公表・ロゴ付与</text>
+
+      <rect x="518" y="80" width="206" height="54" rx="8" class="box"/>
+      <text x="621" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">指定委員会</text>
+      <text x="621" y="119" text-anchor="middle" font-size="10.5" class="mut">各事業者の指定を審査</text>
+
+      <line x1="222" y1="107" x2="250" y2="107" stroke="currentColor" opacity="0.55" stroke-width="1.3" marker-end="url(#scs-arr-ja)"/>
+      <line x1="518" y1="107" x2="490" y2="107" stroke="currentColor" opacity="0.55" stroke-width="1.3" marker-end="url(#scs-arr-ja)"/>
+
+      <!-- Connectors to Row 3 -->
+      <line x1="370" y1="134" x2="370" y2="156" stroke="currentColor" opacity="0.55" stroke-width="1.3"/>
+      <line x1="105" y1="156" x2="635" y2="156" stroke="currentColor" opacity="0.45" stroke-width="1.2"/>
+      <line x1="105" y1="156" x2="105" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-arr-ja)"/>
+      <line x1="282" y1="156" x2="282" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-arr-ja)"/>
+      <line x1="458" y1="156" x2="458" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-arr-ja)"/>
+      <line x1="635" y1="156" x2="635" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-arr-ja)"/>
+
+      <!-- Row 3: Designated orgs & experts -->
+      <rect x="20" y="170" width="170" height="48" rx="8" class="box"/>
+      <text x="105" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">評価機関</text>
+      <text x="105" y="207" text-anchor="middle" font-size="10" class="mut">SCS-310（★4第三者評価）</text>
+
+      <rect x="197" y="170" width="170" height="48" rx="8" class="box"/>
+      <text x="282" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">技術検証事業者</text>
+      <text x="282" y="207" text-anchor="middle" font-size="10" class="mut">SCS-320（脆弱性検証）</text>
+
+      <rect x="373" y="170" width="170" height="48" rx="8" class="box"/>
+      <text x="458" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">研修事業者</text>
+      <text x="458" y="207" text-anchor="middle" font-size="10" class="mut">SCS-330A / SCS-330B</text>
+
+      <rect x="550" y="170" width="170" height="48" rx="8" class="box" style="stroke: var(--high); stroke-width: 1.4;"/>
+      <text x="635" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">SCSセキュリティ専門家</text>
+      <text x="635" y="207" text-anchor="middle" font-size="10" class="mut">★3確認 / ★4評価責任者</text>
+
+      <!-- Row 4: Applicant -->
+      <line x1="370" y1="218" x2="370" y2="232" stroke="currentColor" opacity="0.45" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <rect x="140" y="232" width="460" height="38" rx="8" class="box" style="stroke: var(--text-muted);"/>
+      <text x="370" y="255" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">登録希望組織：★3 または ★4 の評価完了後に IPA へ登録申請</text>
+    </svg>
+    <figcaption>図2：制度運営体制と指定事業者（指定の有効期間3年）・SCSセキュリティ専門家の位置づけ。</figcaption>
+  </figure>
+
+  <h3>SCSセキュリティ専門家の主な要件</h3>
+  <ul>
+    <li>指定研修事業者の必須研修（2027年1月以降順次開始予定）を修了し、IPA へ登録すること。</li>
+    <li>対象資格のいずれかを保有すること：<strong>情報処理安全確保支援士</strong>、<strong>公認情報セキュリティ監査人</strong> / <strong>主任監査人</strong>、<strong>CISSP</strong>、<strong>CISA</strong>、<strong>CISM</strong>、<strong>ISO 27001 Lead Auditor</strong>（ISO27001主任審査員）。</li>
+    <li>IPA の「中小企業サイバーセキュリティ支援者リスト」とは別制度・別要件です。</li>
+  </ul>
+
+  <h3>指定事業者の区分（有効期間3年）</h3>
+  <ul>
+    <li><strong>評価機関（<code>SCS-310</code>）：</strong> ★4評価責任者を1名以上配置し、品質管理および情報保護体制を維持。</li>
+    <li><strong>技術検証事業者（<code>SCS-320</code>）：</strong> ★4技術検証責任者を1名以上配置し、技術検証手順と情報保護を遵守。</li>
+    <li><strong>研修事業者（<code>SCS-330A</code> / <code>SCS-330B</code>）：</strong> 適格な講師を配置し、制度が定める研修基準に従って実施。</li>
+  </ul>
+</section>
+
+<section class="an-sec" id="criteria">
+  <h2>3. 要求事項の構成と主要公開文書</h2>
+  <p>評価基準は <strong>NIST CSF の6機能</strong>（Govern / Identify / Protect / Detect / Respond / Recover）に沿った <strong>7大分類・16中分類</strong>で構成されています。</p>
+  <ol class="featured-steps">
+    <li><strong>ガバナンスの整備</strong> - 方針策定、体制・責任の明確化。</li>
+    <li><strong>取引先管理</strong> - サプライヤー・委託先のリスク管理。</li>
+    <li><strong>リスクの特定</strong> - IT 資産把握と脆弱性の特定。</li>
+    <li><strong>攻撃等の防御</strong> - 認証・アクセス制御・パッチ適用・防御設定。</li>
+    <li><strong>攻撃等の検知</strong> - ログ管理・監視・異常検知。</li>
+    <li><strong>インシデントへの対応</strong> - 初動対応・封じ込め・連絡体制。</li>
+    <li><strong>インシデントからの復旧</strong> - バックアップ・復旧手順と再発防止。</li>
+  </ol>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>文書番号</th>
+          <th>名称（IPA 公式リンク）</th>
+          <th>版・形式・容量</th>
+          <th>更新日</th>
+          <th>概要・備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>-</td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-documents-overview.pdf" target="_blank" rel="noopener noreferrer">要求事項・評価基準、ガイド、解説書等の位置づけ</a></td>
+          <td>PDF · 623 KB</td>
+          <td>-</td>
+          <td>要求事項・評価ガイド・解説書の全体関係と位置づけ。</td>
+        </tr>
+        <tr>
+          <td><code>SCS-400</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-400-criteria-v1.1.xlsx" target="_blank" rel="noopener noreferrer">★3・★4 要求事項・評価基準</a></td>
+          <td>Ver.1.1 · Excel · 42 KB</td>
+          <td>2026年10月29日</td>
+          <td>★3（26件）・★4（43件）の要求事項と判定基準。10月29日に No. <code>4-4-4-1</code> の表記を「軽減」→「低減」へ修正。</td>
+        </tr>
+        <tr>
+          <td>-</td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-criteria-comparison.pdf" target="_blank" rel="noopener noreferrer">変更箇所（2026年10月28日版と3月27日版の差異）</a></td>
+          <td>PDF · 1.3 MB</td>
+          <td>-</td>
+          <td>2026年10月28日公開版と2026年3月27日公開版の差分資料。</td>
+        </tr>
+        <tr>
+          <td><code>SCS-410</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-410-self-assess-guide-v1.0.1.pdf" target="_blank" rel="noopener noreferrer">★3・★4 自己評価等ガイド</a></td>
+          <td>v1.0.1 · PDF · 1.3 MB</td>
+          <td>2026年12月1日</td>
+          <td>取得単位・範囲設定、自己評価、★3確認責任者等による確認手順。</td>
+        </tr>
+        <tr>
+          <td><code>SCS-410AP</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-410AP-self-assess-sheet-v1.0.1.xlsx" target="_blank" rel="noopener noreferrer">別紙_アセスメントシート</a></td>
+          <td>v1.0.1 · Excel · 104 KB</td>
+          <td>2026年12月1日</td>
+          <td>自己評価で使用するアセスメントシートのテンプレート。</td>
+        </tr>
+        <tr>
+          <td><code>SCS-420</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-420-3rdparty-assess-guide-v1.0.1.pdf" target="_blank" rel="noopener noreferrer">★4 第三者評価ガイド</a></td>
+          <td>v1.0.1 · PDF · 1.2 MB</td>
+          <td>2026年12月1日</td>
+          <td>評価機関向けの ★4 第三者評価手順。</td>
+        </tr>
+        <tr>
+          <td><code>SCS-430</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-430-vuln-assess-guide-v1.0.pdf" target="_blank" rel="noopener noreferrer">★4 技術検証ガイド</a></td>
+          <td>v1.0 · PDF · 739 KB</td>
+          <td>2026年10月28日</td>
+          <td>★4 技術検証（脆弱性検証）の手順と評価対象組織の留意点。</td>
+        </tr>
+        <tr>
+          <td><code>SCS-620</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-620-handbook-v1.0.pdf" target="_blank" rel="noopener noreferrer">★3・★4 要求事項・評価基準 解説書</a></td>
+          <td>v1.0 · PDF · 2.0 MB</td>
+          <td>2026年10月28日</td>
+          <td>自己評価・範囲設定の考え方と実務ポイントの解説。</td>
+        </tr>
+        <tr>
+          <td><code>SCS-100</code></td>
+          <td>基本規程</td>
+          <td>PDF · 395 KB</td>
+          <td>2026年12月1日</td>
+          <td>登録希望組織・評価実施者・運営関係者の基本遵守事項（<code>regulation.html</code> 掲載）。</td>
+        </tr>
+        <tr>
+          <td>-</td>
+          <td><a href="https://www.jnsa.org/result/isms/2026/index.html" target="_blank" rel="noopener noreferrer">SCS評価制度とISMSとの対比表（JNSA）</a></td>
+          <td>Web</td>
+          <td>-</td>
+          <td>要求事項・評価基準と ISMS との対比表（経産省サイトで <em>New!</em> 表示）。</td>
+        </tr>
+        <tr>
+          <td>-</td>
+          <td><a href="https://www.meti.go.jp/policy/netsecurity/docs/scs/scs_2_en.pdf" target="_blank" rel="noopener noreferrer">Development Policy for the SCS Program（英語版）</a></td>
+          <td>PDF（英語）</td>
+          <td>2026年12月23日</td>
+          <td>経産省が公開した制度構築方針本文の英訳版（<em>scs_2_en.pdf</em>）。</td>
+        </tr>
+        <tr>
+          <td>-</td>
+          <td><a href="https://www.meti.go.jp/policy/netsecurity/docs/scs/SCS-400-criteria-v1.1_en.xlsx" target="_blank" rel="noopener noreferrer">★3/★4 Requirements &amp; Evaluation Criteria v1.1（英語版）</a></td>
+          <td>Excel（英語）</td>
+          <td>2026年12月23日</td>
+          <td>経産省が公開した <code>SCS-400 Ver.1.1</code> の英訳版。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>要求事項・評価用ガイド類の更新履歴（<code>requirements-criteria.html</code>）</h3>
+  <ul>
+    <li><strong>2026年12月1日：</strong> <code>SCS-410</code>・<code>SCS-410AP</code>・<code>SCS-420</code> に軽微修正および版数更新（<code>v1.0.1</code>）。</li>
+    <li><strong>2026年10月29日：</strong> <code>SCS-400</code>（No. <code>4-4-4-1</code> 誤字修正）・<code>SCS-410</code>・<code>SCS-410AP</code>・<code>SCS-420</code> を軽微修正（版数変更なし）。</li>
+    <li><strong>2026年10月28日：</strong> <code>SCS-400</code>（<code>Ver.1.1</code>）を更新し、<code>SCS-410</code>・<code>SCS-420</code>・<code>SCS-430</code>・<code>SCS-620</code> を初版公開。</li>
+    <li><strong>2026年4月21日：</strong> ★3・★4 要求事項・評価基準（<code>SCS-400</code>）を初版公開。</li>
+  </ul>
+
+  <h3>経済産業省（METI）の公式情報（2026年12月23日確認）</h3>
+  <ul>
+    <li><strong>策定経緯：</strong> 2025年4月に「中間取りまとめ」を公表。2025年12月26日〜2026年1月24日の意見募集では <strong>93者から569件</strong>の意見が提出され、2026年3月27日に「制度構築方針」を公表（<a href="https://www.meti.go.jp/policy/netsecurity/docs/scs/scs_1.pdf" target="_blank" rel="noopener noreferrer">概要 637KB</a> · <a href="https://www.meti.go.jp/policy/netsecurity/docs/scs/scs_2.pdf" target="_blank" rel="noopener noreferrer">本文 2,831KB</a>）。</li>
+    <li><strong>対象範囲の明確化：</strong> 対象は<strong>IT 基盤（クラウド環境を含む）</strong>。製造環境等の制御（<strong>OT</strong>）システムや委託元へ提供する<strong>製品等</strong>は直接の対象外とし、別制度・ガイドラインでの対応を想定。</li>
+    <li><strong>格付け制度ではない：</strong> 事業者の対策状況を可視化して二者間取引の負担を減らす仕組みであり、レベルを競わせる格付け制度ではないと明記されています。</li>
+    <li><strong>注意喚起：</strong> SCS評価制度に係る不適切な勧誘に対する<a href="https://www.meti.go.jp/policy/netsecurity/20260427_scs.html" target="_blank" rel="noopener noreferrer">注意喚起（2026年4月27日）</a>が公開されています。</li>
+    <li><strong>中小企業支援・取引適正化：</strong> <a href="https://www.meti.go.jp/policy/netsecurity/otasuketai_jissho.html" target="_blank" rel="noopener noreferrer">サイバーセキュリティお助け隊サービス（新類型）</a>や<a href="https://www.meti.go.jp/policy/netsecurity/partnership2.html" target="_blank" rel="noopener noreferrer">パートナーシップ構築の取組</a>と連携。</li>
+    <li><strong>2026年12月23日更新：</strong> 経産省特設ページで <strong>英訳版2資料</strong>（<code>scs_2_en.pdf</code>・<code>SCS-400-criteria-v1.1_en.xlsx</code>）が先行公開されました。</li>
+  </ul>
+</section>
+
+<section class="an-sec" id="process">
+  <h2>4. ★3・★4 の評価フローと実施内容</h2>
+  <p>原則として対象段階の <strong>全要求事項を満たすこと</strong>が求められます。★4 では書面確認に加えて現地/リモート監査と技術検証が必須となります。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 210" role="img" aria-label="★3と★4の評価手順の比較フロー図">
+      <defs>
+        <marker id="scs-flow-ja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.6"/>
+        </marker>
+      </defs>
+
+      <!-- Lane ★3 -->
+      <text x="12" y="28" font-size="13" font-weight="800" style="fill: var(--low);">★3 - 専門家確認付き自己評価（5ステップ）</text>
+      <rect x="12" y="40" width="126" height="48" rx="7" class="box"/>
+      <text x="75" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">1. 自己評価実施</text>
+      <text x="75" y="76" text-anchor="middle" font-size="10" class="mut">26要求事項</text>
+
+      <line x1="138" y1="64" x2="156" y2="64" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-flow-ja)"/>
+
+      <rect x="158" y="40" width="134" height="48" rx="7" class="box" style="stroke: var(--low); stroke-width: 1.5;"/>
+      <text x="225" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">2. 専門家確認</text>
+      <text x="225" y="76" text-anchor="middle" font-size="10" class="mut">★3確認責任者が署名</text>
+
+      <line x1="292" y1="64" x2="310" y2="64" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-flow-ja)"/>
+
+      <rect x="312" y="40" width="130" height="48" rx="7" class="box"/>
+      <text x="377" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">3. 適合宣言書</text>
+      <text x="377" y="76" text-anchor="middle" font-size="10" class="mut">経営層が発行</text>
+
+      <line x1="442" y1="64" x2="460" y2="64" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-flow-ja)"/>
+
+      <rect x="462" y="40" width="118" height="48" rx="7" class="box"/>
+      <text x="521" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">4. IPA へ申請</text>
+      <text x="521" y="76" text-anchor="middle" font-size="10" class="mut">登録手続き</text>
+
+      <line x1="580" y1="64" x2="598" y2="64" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-flow-ja)"/>
+
+      <rect x="600" y="40" width="128" height="48" rx="7" class="box" style="fill: var(--low-bg); stroke: var(--low); stroke-width: 1.5;"/>
+      <text x="664" y="61" text-anchor="middle" font-size="11" font-weight="800" style="fill: var(--low);">5. 公表・ロゴ付与</text>
+      <text x="664" y="76" text-anchor="middle" font-size="10" class="mut">有効期限1年</text>
+
+      <!-- Divider -->
+      <line x1="12" y1="108" x2="728" y2="108" style="stroke: var(--line); stroke-dasharray: 4,3;"/>
+
+      <!-- Lane ★4 -->
+      <text x="12" y="132" font-size="13" font-weight="800" style="fill: var(--high);">★4 - 第三者評価＋技術検証（6ステップ）</text>
+      <rect x="12" y="144" width="106" height="48" rx="7" class="box"/>
+      <text x="65" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">1. 自己評価</text>
+      <text x="65" y="180" text-anchor="middle" font-size="9.5" class="mut">43要求事項</text>
+
+      <line x1="118" y1="168" x2="132" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.2" marker-end="url(#scs-flow-ja)"/>
+
+      <rect x="134" y="144" width="106" height="48" rx="7" class="box"/>
+      <text x="187" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">2. 評価機関依頼</text>
+      <text x="187" y="180" text-anchor="middle" font-size="9.5" class="mut">指定機関を選定</text>
+
+      <line x1="240" y1="168" x2="254" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.2" marker-end="url(#scs-flow-ja)"/>
+
+      <rect x="256" y="144" width="124" height="48" rx="7" class="box" style="stroke: var(--high); stroke-width: 1.5;"/>
+      <text x="318" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">3. 監査・技術検証</text>
+      <text x="318" y="180" text-anchor="middle" font-size="9.5" class="mut">面談＋脆弱性検証</text>
+
+      <line x1="380" y1="168" x2="394" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.2" marker-end="url(#scs-flow-ja)"/>
+
+      <rect x="396" y="144" width="106" height="48" rx="7" class="box"/>
+      <text x="449" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">4. 適合宣言書</text>
+      <text x="449" y="180" text-anchor="middle" font-size="9.5" class="mut">経営層が発行</text>
+
+      <line x1="502" y1="168" x2="516" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.2" marker-end="url(#scs-flow-ja)"/>
+
+      <rect x="518" y="144" width="96" height="48" rx="7" class="box"/>
+      <text x="566" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">5. IPA 申請</text>
+      <text x="566" y="180" text-anchor="middle" font-size="9.5" class="mut">報告書を添付</text>
+
+      <line x1="614" y1="168" x2="628" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.2" marker-end="url(#scs-flow-ja)"/>
+
+      <rect x="630" y="144" width="98" height="48" rx="7" class="box" style="fill: var(--high-bg); stroke: var(--high); stroke-width: 1.5;"/>
+      <text x="679" y="165" text-anchor="middle" font-size="10.5" font-weight="800" style="fill: var(--high);">6. ロゴ付与</text>
+      <text x="679" y="180" text-anchor="middle" font-size="9.5" class="mut">有効期限3年</text>
+    </svg>
+    <figcaption>図3：自己評価から IPA 登録・ロゴマーク付与までの手順比較。</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>実施内容</th>
+          <th>★3</th>
+          <th>★4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>書面確認（Document review）</td>
+          <td>1〜2日</td>
+          <td>1〜2日</td>
+        </tr>
+        <tr>
+          <td>現地・リモート監査（面談、文書・ログ・画面確認）</td>
+          <td>なし</td>
+          <td>1〜2日</td>
+        </tr>
+        <tr>
+          <td>技術検証（対象 IT システム・機器の脆弱性検証）</td>
+          <td>なし</td>
+          <td>1〜2日</td>
+        </tr>
+        <tr>
+          <td>未達成項目の是正対応</td>
+          <td>是正後、SCSセキュリティ専門家の承認</td>
+          <td>通知後一定期間内（例：1か月）に是正報告を提出</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="an-sec" id="timeline">
+  <h2>5. スケジュールと登録費用</h2>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 128" role="img" aria-label="2026年4月から2028年3月までのSCS評価制度スケジュール">
+      <line x1="40" y1="54" x2="700" y2="54" style="stroke: var(--line-strong); stroke-width: 3;"/>
+
+      <!-- 2026/04 -->
+      <circle cx="60" cy="54" r="7" style="fill: var(--pirago-blue);"/>
+      <text x="60" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">2026/04</text>
+      <text x="60" y="78" text-anchor="middle" font-size="10" class="mut">IPA サイト開設</text>
+
+      <!-- 2026/12 -->
+      <circle cx="195" cy="54" r="7" style="fill: var(--high);"/>
+      <text x="195" y="34" text-anchor="middle" font-size="11" font-weight="700" style="fill: var(--high);">2026/12</text>
+      <text x="195" y="78" text-anchor="middle" font-size="10" class="mut">ロゴ・指定事業者</text>
+      <text x="195" y="92" text-anchor="middle" font-size="10" class="mut">一覧を公表</text>
+
+      <!-- 2027/01 -->
+      <circle cx="325" cy="54" r="7" style="fill: var(--med);"/>
+      <text x="325" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">2027/01+</text>
+      <text x="325" y="78" text-anchor="middle" font-size="10" class="mut">研修開始・</text>
+      <text x="325" y="92" text-anchor="middle" font-size="10" class="mut">専門家公表</text>
+
+      <!-- 2027/03 -->
+      <circle cx="455" cy="54" r="8" style="fill: var(--crit);"/>
+      <text x="455" y="34" text-anchor="middle" font-size="11" font-weight="800" style="fill: var(--crit);">2027/03</text>
+      <text x="455" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">申請受付開始</text>
+      <text x="455" y="92" text-anchor="middle" font-size="10" class="mut">英語版文書公開</text>
+
+      <!-- 2027/04 -->
+      <circle cx="575" cy="54" r="7" style="fill: var(--low);"/>
+      <text x="575" y="34" text-anchor="middle" font-size="11" font-weight="700" style="fill: var(--low);">2027/04+</text>
+      <text x="575" y="78" text-anchor="middle" font-size="10" class="mut">登録企業の</text>
+      <text x="575" y="92" text-anchor="middle" font-size="10" class="mut">一般公表開始</text>
+
+      <!-- 2028/03 -->
+      <circle cx="685" cy="54" r="7" style="fill: var(--text-muted);"/>
+      <text x="685" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">2028/03/31</text>
+      <text x="685" y="78" text-anchor="middle" font-size="10" class="mut">★3登録料減額</text>
+      <text x="685" y="92" text-anchor="middle" font-size="10" class="mut">（1万円）終了</text>
+    </svg>
+    <figcaption>図4：2026年4月のポータル公開から2028年3月の減額期間終了までの主要マイルストーン。</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>段階</th>
+          <th>IPA 登録料（公式公表）</th>
+          <th>外部評価・検証費用</th>
+          <th>更新周期</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge low">★3</span></td>
+          <td><strong>20,000円</strong> / 回（2028年3月31日までは <strong>10,000円</strong>）</td>
+          <td>FAQ 未公表（専門家・コンサルにより異なる）</td>
+          <td>1年ごと</td>
+        </tr>
+        <tr>
+          <td><span class="badge high">★4</span></td>
+          <td><strong>60,000円</strong> / 回</td>
+          <td>FAQ 未公表（第三者評価・技術検証費用は別途）</td>
+          <td>3年ごと</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="an-sec" id="pirago">
+  <h2>6. オフショア企業への影響と対応</h2>
+  <div class="callout">
+    <p><strong>公式情報と実務推奨の区別：</strong> 2026年12月3日更新の IPA FAQ には、<strong>海外事業者・オフショア開発ベンダー向けの個別規定や免除措置は記載されていません</strong>。なお、<strong>2026年12月23日</strong>に経産省から主要2資料の英語版が先行公開されました。以下は、日本企業と取引するオフショア企業向けの自主的な準備推奨です。</p>
+  </div>
+
+  <h3>適用範囲と実務上の選択肢</h3>
+  <ul>
+    <li><strong>公式見解（IPA FAQ・経産省）：</strong> 海外事業者・オフショアベンダー向けの個別規定や免除措置は未記載で、日本国外からの単独登録可否も公式には明示されていません。なお、<strong>2026年12月23日</strong>に経産省が制度構築方針（<code>scs_2_en.pdf</code>）と <code>SCS-400 Ver.1.1</code>（<code>SCS-400-criteria-v1.1_en.xlsx</code>）の<strong>英語版</strong>を先行公開しました（IPA FAQ の 2027年3月予定より前倒し）。</li>
+    <li><strong>適用範囲の考え方（<code>SCS-410</code>）：</strong> 取得単位は「個社 / 国内外を含む企業グループ / 事業部等」から柔軟に設定可能です。海外拠点やオフショア委託先が評価対象 IT 基盤に接続する場合でも、VLAN や firewall 等で<strong>技術的に境界を分離</strong>できれば評価範囲外と整理できる余地があります。</li>
+    <li><strong>現実的な対応アプローチ：</strong> 法的義務ではないものの、日本側顧客が契約要件として ★3 / ★4 や <code>SCS-400</code> 相当のチェックリスト提出を求める可能性があります。案件に応じて、(a) 日本法人またはグループ単位での取得、(b) 現行 ISO 27001 / ISMS と ★3（26要求事項）の突合・説明資料の整備、を選択します。</li>
+  </ul>
+
+  <h3>推奨される準備ステップ</h3>
+  <ol class="featured-steps">
+    <li><strong>ISMS / ISO 27001 と ★3 の差分確認：</strong> <code>SCS-400</code>（★3の26要求事項）と <code>SCS-410</code> のアセスメントシートを用いて現行 ISMS とのギャップを整理します。</li>
+    <li><strong>日本側顧客との期待値確認：</strong> 2027年度以降の取引・契約で ★3 または ★4 の取得や類似 checklist の提出が想定されるか事前にヒアリングします。</li>
+    <li><strong>不足しやすい技術項目の点検：</strong> IT 資産管理、MFA、最小権限、定期パッチ適用、ログ保全、インシデント対応手順を顧客案件・社内環境の両面で点検します。</li>
+    <li><strong>2027年3月公開分の継続フォロー：</strong> 申請ガイド、指定機関リスト、英語版文書の公開後に社内対応方針をアップデートします。</li>
+  </ol>
+</section>
+
+<section class="an-sec" id="sources">
+  <h2>7. 公式情報・参考リンク</h2>
+  <ul>
+    <li><a href="https://www.ipa.go.jp/security/scs/details.html" target="_blank" rel="noopener noreferrer">IPA - SCS評価制度の詳細情報</a>（2026年12月16日更新）</li>
+    <li><a href="https://www.ipa.go.jp/security/scs/index.html" target="_blank" rel="noopener noreferrer">IPA - SCS評価制度 ポータル</a>（2026年12月8日更新）</li>
+    <li><a href="https://www.ipa.go.jp/security/scs/requirements-criteria.html" target="_blank" rel="noopener noreferrer">IPA - 要求事項・評価基準・ガイド等（SCS-400 / 410 / 420 / 430 / 620）</a>（2026年12月1日更新）</li>
+    <li><a href="https://www.ipa.go.jp/security/scs/regulation.html" target="_blank" rel="noopener noreferrer">IPA - 制度規程・規則・基準・手順（SCS-100〜530）</a>（2026年12月1日更新）</li>
+    <li><a href="https://www.ipa.go.jp/security/scs/faq.html" target="_blank" rel="noopener noreferrer">IPA - SCS評価制度 よくあるご質問（FAQ）</a>（2026年12月3日更新）</li>
+    <li><a href="https://www.meti.go.jp/policy/netsecurity/scs.html" target="_blank" rel="noopener noreferrer">経済産業省 - SCS評価制度 特設ページ</a>（2026年12月23日更新）</li>
+    <li><a href="https://www.meti.go.jp/press/2025/03/20260327001/20260327001.html" target="_blank" rel="noopener noreferrer">経済産業省・内閣官房 - 制度構築方針公表ニュースリリース（2026年3月27日）</a></li>
+    <li><a href="https://www.meti.go.jp/policy/netsecurity/20260427_scs.html" target="_blank" rel="noopener noreferrer">経済産業省 - 不適切な勧誘に対する注意喚起（2026年4月27日）</a></li>
+    <li><a href="https://www.jnsa.org/result/isms/2026/index.html" target="_blank" rel="noopener noreferrer">JNSA - SCS評価制度の要求事項・評価基準と ISMS との対比表</a></li>
+  </ul>
+</section>

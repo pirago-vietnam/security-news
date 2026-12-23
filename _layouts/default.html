@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/pirago-theme.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  {% if page.path contains 'featured/' %}
+  {% if page.path contains 'featured/' or page.path contains 'scs/' %}
     {% assign featured_case = page.path | split: '/' | slice: 2 | first %}
     <link rel="stylesheet" href="{{ '/assets/css/featured.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% endif %}

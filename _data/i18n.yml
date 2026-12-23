@@ -63,6 +63,26 @@ vi:
   share_line: "Chia sẻ qua LINE"
   copy_link: "Sao chép liên kết"
   copied: "Đã sao chép!"
+  general_news_nav: "Tin tức chung"
+  general_news_heading: "Tin tức chung"
+  general_news_sub: "Cập nhật chính sách, tiêu chuẩn bảo mật và thông tin đáng chú ý cho đội ngũ kỹ sư & PM"
+  scs_nav: "SCS"
+  scs_heading: "SCS評価制度 (IPA)"
+  scs_sub: "Chuyên mục tổng hợp chế độ đánh giá bảo mật chuỗi cung ứng của IPA Nhật Bản (★3 / ★4 / ★5)"
+  scs_card_badge: "CHÍNH SÁCH · IPA · ★3 / ★4 / ★5"
+  scs_card_title: "SCS評価制度 - Chế độ đánh giá bảo mật chuỗi cung ứng của IPA (METI / NCO)"
+  scs_card_date: "Công bố 21/04/2026 · Cập nhật 23/12/2026 (METI đã đăng bản tiếng Anh) · Nhận hồ sơ từ 03/2027"
+  scs_card_link: "Xem chuyên mục SCS評価制度 →"
+  scs_card_items:
+    - sev: low
+      label: "Mục tiêu"
+      text: "Chuẩn hóa đánh giá an ninh mạng giữa bên đặt hàng và nhà cung cấp theo 7 nhóm chính, 16 mục con (bám sát 6 chức năng NIST CSF); METI đã đăng bản tiếng Anh ngày 23/12/2026."
+    - sev: high
+      label: "Phân cấp"
+      text: "<strong>★3</strong> (26 yêu cầu, tự đánh giá có chuyên gia xác nhận, hiệu lực 1 năm) và <strong>★4</strong> (43 yêu cầu, third-party assessment + technical verification, 3 năm); <strong>★5</strong> đang xem xét."
+    - sev: med
+      label: "Lộ trình"
+      text: "Công bố tổ chức đánh giá/đào tạo tháng 12/2026, nhận hồ sơ từ 03/2027, ưu đãi phí đăng ký ★3 (10.000 JPY/năm) đến 31/03/2028."
   not_found:
     badge: "HTTP 404 · NOT FOUND"
     heading: "Không tìm thấy trang bạn yêu cầu"
@@ -136,6 +156,26 @@ ja:
   share_line: "LINE で共有"
   copy_link: "リンクをコピー"
   copied: "コピーしました!"
+  general_news_nav: "一般ニュース"
+  general_news_heading: "一般ニュース・制度情報"
+  general_news_sub: "エンジニア・PM 向けのセキュリティ政策、基準、注目情報のまとめ"
+  scs_nav: "SCS"
+  scs_heading: "SCS評価制度（IPA）"
+  scs_sub: "IPA「サプライチェーン強化に向けたセキュリティ対策評価制度」の解説・対応ガイド（★3 / ★4 / ★5）"
+  scs_card_badge: "制度ガイド · IPA · ★3 / ★4 / ★5"
+  scs_card_title: "SCS評価制度 - サプライチェーン強化に向けたセキュリティ対策評価制度（IPA / 経産省）"
+  scs_card_date: "2026年4月21日公開 · 2026年12月23日更新（経産省が英語版公開） · 2027年3月申請受付開始"
+  scs_card_link: "SCS評価制度の特集ページを見る →"
+  scs_card_items:
+    - sev: low
+      label: "目的"
+      text: "発注側と取引先間のセキュリティ確認を標準化。NIST CSF の6機能に沿った7大分類・16中分類の基準で構成（12月23日に経産省が英語版を公開）。"
+    - sev: high
+      label: "評価段階"
+      text: "<strong>★3</strong>（26要求事項、専門家確認付き自己評価、有効期限1年）と <strong>★4</strong>（43要求事項、第三者評価＋技術検証、有効期限3年）。<strong>★5</strong> は検討中。"
+    - sev: med
+      label: "スケジュール"
+      text: "2026年12月に評価・研修事業者等を公表、2027年3月から申請受付開始。★3登録料の減額措置（年1万円）は2028年3月31日まで。"
   not_found:
     badge: "HTTP 404 · NOT FOUND"
     heading: "お探しのページが見つかりませんでした"

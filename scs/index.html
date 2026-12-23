@@ -1,0 +1,593 @@
+---
+layout: default
+title: "SCS評価制度 (IPA) - Chế độ đánh giá bảo mật chuỗi cung ứng"
+description: "Tổng hợp chi tiết chế độ SCS評価制度 của IPA/METI Nhật Bản: phân cấp ★3/★4/★5, 26 và 43 yêu cầu theo NIST CSF, cơ cấu vận hành, quy trình đánh giá, chi phí đăng ký, lộ trình đến 04/2027 và khuyến nghị cho PiraGo."
+image: "/scs/scs-og.png"
+category: "Tiêu chuẩn & Chính sách"
+permalink: /scs/
+---
+
+<div class="report-header">
+  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+    <span class="badge low">IPA · METI / NCO</span>
+    <span class="badge high">★3 / ★4 / ★5</span>
+    <span class="badge med">SUPPLY CHAIN SECURITY</span>
+  </div>
+  <h1>SCS評価制度 - Chế độ đánh giá bảo mật chuỗi cung ứng (IPA)</h1>
+  <p class="sub">Công bố: <strong>21/04/2026</strong> · Cập nhật: <strong>23/12/2026</strong> · Chế độ do <strong>IPA</strong> vận hành dựa trên định hướng chính sách của METI &amp; NCO (27/03/2026)</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num low">★3 · 26</div>
+    <div class="kpi-label">Yêu cầu tối thiểu · Tự đánh giá có chuyên gia xác nhận · Hiệu lực 1 năm</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">★4 · 43</div>
+    <div class="kpi-label">Yêu cầu nâng cao · Third-party assessment + technical verification · 3 năm</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">7 / 16</div>
+    <div class="kpi-label">7 nhóm chính · 16 mục con bám sát 6 chức năng NIST CSF</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num med">03/2027</div>
+    <div class="kpi-label">Mở đăng ký ★3/★4 · Công bố doanh nghiệp từ 04/2027</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#tldr">TL;DR</a>
+  <a href="#tiers">1. Phân cấp ★3/★4/★5</a>
+  <a href="#governance">2. Cơ cấu vận hành</a>
+  <a href="#criteria">3. Yêu cầu &amp; Tài liệu</a>
+  <a href="#process">4. Quy trình đánh giá</a>
+  <a href="#timeline">5. Lộ trình &amp; Chi phí</a>
+  <a href="#pirago">6. Đối với doanh nghiệp Offshore</a>
+  <a href="#sources">7. Nguồn tham khảo</a>
+</nav>
+
+<section class="an-sec" id="tldr">
+  <h2>TL;DR (dễ hiểu)</h2>
+  <ul>
+    <li><strong>Là gì?</strong> <strong>SCS評価制度</strong> (<em>サプライチェーン強化に向けたセキュリティ対策評価制度</em>) là hệ thống chứng nhận/đánh giá bảo mật chuỗi cung ứng do IPA Nhật Bản vận hành, giúp doanh nghiệp đặt hàng và nhà cung cấp dùng chung một thước đo thay vì mỗi khách hàng gửi một checklist riêng.</li>
+    <li><strong>Có bắt buộc không?</strong> Không bắt buộc theo pháp luật. Tuy nhiên, từng bên đặt hàng có thể đưa mức <strong>★3</strong> hoặc <strong>★4</strong> vào hợp đồng giao dịch hoặc đấu thầu công (tùy cơ quan mua sắm).</li>
+    <li><strong>Khác gì ISO 27001 / ISMS?</strong> ★3 và ★4 đi theo hướng baseline (chọn các biện pháp tác động lớn trước mối đe dọa phổ biến), <strong>bổ sung chứ không thay thế</strong> ISMS / ISO 27001. Chế độ không ép dùng sản phẩm bảo mật cụ thể (như EDR).</li>
+    <li><strong>PM &amp; đội kỹ thuật cần làm gì?</strong> Nắm mốc <strong>03/2027</strong> mở nhận hồ sơ (tài liệu tiếng Anh dự kiến công bố cùng kỳ). Sớm đối chiếu checklist ★3 (26 yêu cầu) với hiện trạng ISMS/ISO 27001 nội bộ để sẵn sàng khi khách hàng Nhật yêu cầu.</li>
+  </ul>
+</section>
+
+<section class="an-sec" id="tiers">
+  <h2>1. Tổng quan &amp; Phân cấp đánh giá (★3 / ★4 / ★5)</h2>
+  <p>Chế độ áp dụng cấu trúc đánh giá nhiều tầng: cấp cao hơn bao trùm cấp thấp hơn, vì vậy doanh nghiệp <strong>không bắt buộc phải đạt ★3 trước khi đăng ký ★4</strong>.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 230" role="img" aria-label="Sơ đồ so sánh 3 cấp độ đánh giá SCS: ★3, ★4 và ★5">
+      <!-- ★3 Card -->
+      <rect x="10" y="14" width="230" height="184" rx="10" class="box" style="stroke: var(--low); stroke-width: 1.8;"/>
+      <rect x="24" y="28" width="66" height="24" rx="12" style="fill: var(--low-bg); stroke: var(--low-border);"/>
+      <text x="57" y="45" text-anchor="middle" font-size="13" font-weight="800" style="fill: var(--low);">★3</text>
+      <text x="100" y="45" font-size="12" font-weight="700" fill="currentColor">Baseline</text>
+      <text x="24" y="76" font-size="22" font-weight="800" style="fill: var(--low);">26 yêu cầu</text>
+      <text x="24" y="98" font-size="12" class="mut">Tấn công phổ biến (lỗ hổng đã biết)</text>
+      <line x1="24" y1="112" x2="226" y2="112" style="stroke: var(--line);"/>
+      <text x="24" y="133" font-size="12" fill="currentColor">Phương thức: Tự đánh giá</text>
+      <text x="24" y="150" font-size="12" class="mut">(chuyên gia xác nhận)</text>
+      <text x="24" y="175" font-size="12" font-weight="700" fill="currentColor">Hiệu lực: 1 năm · 10.000 JPY*</text>
+
+      <!-- Arrow 1 -->
+      <line x1="240" y1="106" x2="254" y2="106" style="stroke: var(--text-muted); stroke-width: 1.6;"/>
+
+      <!-- ★4 Card -->
+      <rect x="255" y="14" width="230" height="184" rx="10" class="box" style="stroke: var(--high); stroke-width: 1.8;"/>
+      <rect x="269" y="28" width="66" height="24" rx="12" style="fill: var(--high-bg); stroke: var(--high-border);"/>
+      <text x="302" y="45" text-anchor="middle" font-size="13" font-weight="800" style="fill: var(--high);">★4</text>
+      <text x="345" y="45" font-size="12" font-weight="700" fill="currentColor">Bao gồm ★3</text>
+      <text x="269" y="76" font-size="22" font-weight="800" style="fill: var(--high);">43 yêu cầu</text>
+      <text x="269" y="98" font-size="12" class="mut">Ngừng chuỗi cung ứng / lộ bí mật</text>
+      <line x1="269" y1="112" x2="471" y2="112" style="stroke: var(--line);"/>
+      <text x="269" y="133" font-size="12" fill="currentColor">Phương thức: Third-party</text>
+      <text x="269" y="150" font-size="12" class="mut">(audit + technical verification)</text>
+      <text x="269" y="175" font-size="12" font-weight="700" fill="currentColor">Hiệu lực: 3 năm · 60.000 JPY</text>
+
+      <!-- Arrow 2 -->
+      <line x1="485" y1="106" x2="499" y2="106" style="stroke: var(--text-muted); stroke-width: 1.6; stroke-dasharray: 3,3;"/>
+
+      <!-- ★5 Card -->
+      <rect x="500" y="14" width="230" height="184" rx="10" class="box" style="stroke: var(--med); stroke-width: 1.5; stroke-dasharray: 5,4;"/>
+      <rect x="514" y="28" width="66" height="24" rx="12" style="fill: var(--med-bg); stroke: var(--med-border);"/>
+      <text x="547" y="45" text-anchor="middle" font-size="13" font-weight="800" style="fill: var(--med);">★5</text>
+      <text x="590" y="45" font-size="12" font-weight="700" fill="currentColor">Nâng cao</text>
+      <text x="514" y="76" font-size="22" font-weight="800" style="fill: var(--med);">Đang xem xét</text>
+      <text x="514" y="98" font-size="12" class="mut">Tấn công tinh vi hơn</text>
+      <line x1="514" y1="112" x2="716" y2="112" style="stroke: var(--line);"/>
+      <text x="514" y="133" font-size="12" fill="currentColor">Best practice theo hướng dẫn</text>
+      <text x="514" y="150" font-size="12" class="mut">sẽ chốt sau khi hoàn thiện ★3/★4</text>
+      <text x="514" y="175" font-size="12" font-weight="700" class="mut">Hiệu lực &amp; chi phí: TBD</text>
+
+      <text x="10" y="213" font-size="10.5" class="mut">* Phí đăng ký ★3 chuẩn: 20.000 JPY/năm, giảm còn 10.000 JPY/năm đến hết 31/03/2028 (chưa gồm phí chuyên gia/bên đánh giá).</text>
+    </svg>
+    <figcaption>Hình 1: So sánh phạm vi đe dọa, số lượng yêu cầu, phương thức đánh giá và thời hạn hiệu lực giữa ★3, ★4 và ★5.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Cấp độ</th>
+          <th>Mối đe dọa mục tiêu &amp; Phạm vi</th>
+          <th>Yêu cầu</th>
+          <th>Phương thức đánh giá</th>
+          <th>Hiệu lực</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge low">★3</span></td>
+          <td>Tấn công phổ biến lợi dụng lỗ hổng đã biết; mức tối thiểu cho mọi doanh nghiệp trong chuỗi cung ứng.</td>
+          <td><strong>26</strong></td>
+          <td>Tự đánh giá có chuyên gia xác nhận (<em>専門家確認付き自己評価</em>)</td>
+          <td>1 năm</td>
+        </tr>
+        <tr>
+          <td><span class="badge high">★4</span></td>
+          <td>Tấn công gây gián đoạn nghiêm trọng chuỗi cung ứng hoặc rò rỉ tài sản mật; gồm containment, bảo vệ tài sản đối tác và phục hồi theo vai trò.</td>
+          <td><strong>43</strong></td>
+          <td>Third-party assessment (<em>第三者評価</em>) kèm technical verification</td>
+          <td>3 năm</td>
+        </tr>
+        <tr>
+          <td><span class="badge med">★5</span></td>
+          <td>Tấn công nâng cao hơn; dự kiến theo best practice quản lý rủi ro bám sát các guideline hiện hành.</td>
+          <td>TBD</td>
+          <td>Đang xem xét (<em>検討中</em>)</td>
+          <td>TBD</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="an-sec" id="governance">
+  <h2>2. Cơ cấu vận hành &amp; Hệ sinh thái</h2>
+  <p>Chế độ được tổ chức tách bạch giữa cơ quan xây dựng chính sách, cơ quan vận hành (IPA), các ủy ban thẩm định và các tổ chức/chuyên gia thực hiện đánh giá độc lập.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 278" role="img" aria-label="Sơ đồ cơ cấu vận hành và các bên liên quan trong SCS評価制度">
+      <defs>
+        <marker id="scs-arr-vi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.65"/>
+        </marker>
+      </defs>
+
+      <!-- Row 1: Policy -->
+      <rect x="190" y="10" width="360" height="44" rx="8" class="box" style="stroke: var(--pirago-blue); stroke-width: 1.6;"/>
+      <text x="370" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">METI &amp; NCO (Chính sách &amp; Giám sát)</text>
+      <text x="370" y="46" text-anchor="middle" font-size="11" class="mut">経済産業省 · 内閣官房国家サイバー統括室</text>
+
+      <line x1="370" y1="54" x2="370" y2="78" stroke="currentColor" opacity="0.65" stroke-width="1.4" marker-end="url(#scs-arr-vi)"/>
+
+      <!-- Row 2: Committees & IPA -->
+      <rect x="16" y="80" width="206" height="54" rx="8" class="box"/>
+      <text x="119" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Ủy ban Thẩm định Vận hành</text>
+      <text x="119" y="119" text-anchor="middle" font-size="10.5" class="mut">運営審議委員会 (giám sát thể chế)</text>
+
+      <rect x="252" y="80" width="236" height="54" rx="8" class="box" style="stroke: var(--low); stroke-width: 1.8;"/>
+      <text x="370" y="102" text-anchor="middle" font-size="13" font-weight="800" style="fill: var(--low);">IPA (Cơ quan vận hành)</text>
+      <text x="370" y="119" text-anchor="middle" font-size="10.5" class="mut">Duyệt hồ sơ · Công bố · Cấp logo ★3/★4</text>
+
+      <rect x="518" y="80" width="206" height="54" rx="8" class="box"/>
+      <text x="621" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Ủy ban Chỉ định</text>
+      <text x="621" y="119" text-anchor="middle" font-size="10.5" class="mut">指定委員会 (thẩm định tổ chức)</text>
+
+      <line x1="222" y1="107" x2="250" y2="107" stroke="currentColor" opacity="0.55" stroke-width="1.3" marker-end="url(#scs-arr-vi)"/>
+      <line x1="518" y1="107" x2="490" y2="107" stroke="currentColor" opacity="0.55" stroke-width="1.3" marker-end="url(#scs-arr-vi)"/>
+
+      <!-- Connectors to Row 3 -->
+      <line x1="370" y1="134" x2="370" y2="156" stroke="currentColor" opacity="0.55" stroke-width="1.3"/>
+      <line x1="105" y1="156" x2="635" y2="156" stroke="currentColor" opacity="0.45" stroke-width="1.2"/>
+      <line x1="105" y1="156" x2="105" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-arr-vi)"/>
+      <line x1="282" y1="156" x2="282" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-arr-vi)"/>
+      <line x1="458" y1="156" x2="458" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-arr-vi)"/>
+      <line x1="635" y1="156" x2="635" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-arr-vi)"/>
+
+      <!-- Row 3: Designated orgs & experts -->
+      <rect x="20" y="170" width="170" height="48" rx="8" class="box"/>
+      <text x="105" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Tổ chức Đánh giá</text>
+      <text x="105" y="207" text-anchor="middle" font-size="10" class="mut">評価機関 (SCS-310)</text>
+
+      <rect x="197" y="170" width="170" height="48" rx="8" class="box"/>
+      <text x="282" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Đơn vị Kiểm thử KT</text>
+      <text x="282" y="207" text-anchor="middle" font-size="10" class="mut">技術検証事業者 (SCS-320)</text>
+
+      <rect x="373" y="170" width="170" height="48" rx="8" class="box"/>
+      <text x="458" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Đơn vị Đào tạo</text>
+      <text x="458" y="207" text-anchor="middle" font-size="10" class="mut">研修事業者 (SCS-330A/B)</text>
+
+      <rect x="550" y="170" width="170" height="48" rx="8" class="box" style="stroke: var(--high); stroke-width: 1.4;"/>
+      <text x="635" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Chuyên gia SCS</text>
+      <text x="635" y="207" text-anchor="middle" font-size="10" class="mut">Xác nhận ★3 / Trưởng nhóm ★4</text>
+
+      <!-- Row 4: Applicant -->
+      <line x1="370" y1="218" x2="370" y2="232" stroke="currentColor" opacity="0.45" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <rect x="40" y="232" width="660" height="38" rx="8" class="box" style="stroke: var(--text-muted);"/>
+      <text x="370" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Tổ chức đăng ký (登録希望組織): Hoàn thành đánh giá ★3 hoặc ★4 → Nộp hồ sơ lên IPA</text>
+    </svg>
+    <figcaption>Hình 2: Cơ cấu quản trị và vai trò các tổ chức chỉ định (thời hạn chỉ định 3 năm) cùng chuyên gia bảo mật SCS.</figcaption>
+  </figure>
+
+  <h3>Điều kiện trở thành Chuyên gia Bảo mật SCS (<em>SCSセキュリティ専門家</em>)</h3>
+  <ul>
+    <li>Hoàn thành khóa đào tạo bắt buộc về chế độ, kiến thức và kỹ năng thực thi do đơn vị đào tạo chỉ định tổ chức (dự kiến khai giảng từ <strong>01/2027</strong>) và đăng ký với IPA.</li>
+    <li>Sở hữu ít nhất một chứng chỉ chuyên môn được chấp nhận: <strong>情報処理安全確保支援士</strong>, <strong>公認情報セキュリティ監査人</strong> / <strong>主任監査人</strong>, <strong>CISSP</strong>, <strong>CISA</strong>, <strong>CISM</strong> hoặc <strong>ISO 27001 Lead Auditor</strong> (<em>ISO27001主任審査員</em>).</li>
+    <li>Lưu ý: Tiêu chuẩn này khác với danh sách chuyên gia hỗ trợ SME hiện hành của IPA (<em>SME Cybersecurity Support List</em>).</li>
+  </ul>
+
+  <h3>Tiêu chuẩn tổ chức được chỉ định (hiệu lực 3 năm)</h3>
+  <ul>
+    <li><strong>Tổ chức đánh giá (<code>SCS-310</code>):</strong> Có tối thiểu 1 <code>★4評価責任者</code>, thực hiện đào tạo đánh giá viên, kiểm soát chất lượng và bảo mật thông tin.</li>
+    <li><strong>Đơn vị technical verification (<code>SCS-320</code>):</strong> Có tối thiểu 1 <code>★4技術検証責任者</code>, đảm bảo quy trình kiểm thử lỗ hổng và bảo vệ thông tin khách hàng.</li>
+    <li><strong>Đơn vị đào tạo (<code>SCS-330A</code> / <code>SCS-330B</code>):</strong> Bố trí giảng viên đạt chuẩn, hoàn thành đào tạo bắt buộc về chế độ và tuân thủ tiêu chuẩn giảng dạy.</li>
+  </ul>
+</section>
+
+<section class="an-sec" id="criteria">
+  <h2>3. Cấu trúc yêu cầu &amp; Tài liệu chính thức</h2>
+  <p>Các yêu cầu được tổ chức thành <strong>7 nhóm lớn</strong> và <strong>16 mục con</strong>, bám sát <strong>6 chức năng</strong> của khung <strong>NIST CSF</strong> (<em>Govern, Identify, Protect, Detect, Respond, Recover</em>):</p>
+  <ol class="featured-steps">
+    <li><strong>Thiết lập quản trị</strong> (<em>ガバナンスの整備</em>) - chính sách, trách nhiệm và giám sát nội bộ.</li>
+    <li><strong>Quản lý đối tác</strong> (<em>取引先管理</em>) - kiểm soát rủi ro từ nhà cung cấp và bên thứ ba.</li>
+    <li><strong>Xác định rủi ro</strong> (<em>リスクの特定</em>) - quản lý tài sản IT và nhận diện lỗ hổng.</li>
+    <li><strong>Phòng thủ trước tấn công</strong> (<em>攻撃等の防御</em>) - xác thực, phân quyền, vá lỗi và cấu hình an toàn.</li>
+    <li><strong>Phát hiện tấn công</strong> (<em>攻撃等の検知</em>) - log, giám sát và cảnh báo bất thường.</li>
+    <li><strong>Ứng phó sự cố</strong> (<em>インシデントへの対応</em>) - quy trình phản ứng, cô lập và liên lạc khẩn cấp.</li>
+    <li><strong>Phục hồi sau sự cố</strong> (<em>インシデントからの復旧</em>) - backup, khôi phục hệ thống và bài học sau sự cố.</li>
+  </ol>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Tên tài liệu (IPA)</th>
+          <th>Phiên bản / Dung lượng</th>
+          <th>Cập nhật</th>
+          <th>Nội dung chính &amp; Lưu ý</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>-</td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-documents-overview.pdf" target="_blank" rel="noopener noreferrer">要求事項・評価基準、ガイド、解説書等の位置づけ</a></td>
+          <td>PDF · 623 KB</td>
+          <td>-</td>
+          <td>Sơ đồ tổng quan vai trò và mối quan hệ giữa tiêu chí, guide và sổ tay giải thích.</td>
+        </tr>
+        <tr>
+          <td><code>SCS-400</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-400-criteria-v1.1.xlsx" target="_blank" rel="noopener noreferrer">★3・★4 要求事項・評価基準</a></td>
+          <td>Ver.1.1 · Excel · 42 KB</td>
+          <td>29/10/2026</td>
+          <td>Danh mục yêu cầu và tiêu chí đạt ★3 (26) / ★4 (43). Bản sửa nhỏ 29/10 chỉnh lỗi chính tả mục <code>4-4-4-1</code> (<em>軽減</em> → <em>低減</em>).</td>
+        </tr>
+        <tr>
+          <td>-</td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-criteria-comparison.pdf" target="_blank" rel="noopener noreferrer">変更箇所（2026/10/28 vs 2026/03/27）</a></td>
+          <td>PDF · 1,3 MB</td>
+          <td>-</td>
+          <td>Bảng đối chiếu khác biệt giữa bản công bố 28/10/2026 và bản 27/03/2026.</td>
+        </tr>
+        <tr>
+          <td><code>SCS-410</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-410-self-assess-guide-v1.0.1.pdf" target="_blank" rel="noopener noreferrer">★3・★4 自己評価等ガイド</a></td>
+          <td>v1.0.1 · PDF · 1,3 MB</td>
+          <td>01/12/2026</td>
+          <td>Hướng dẫn chọn đơn vị đăng ký, khoanh vùng phạm vi, self-assessment và xác nhận ★3.</td>
+        </tr>
+        <tr>
+          <td><code>SCS-410AP</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-410AP-self-assess-sheet-v1.0.1.xlsx" target="_blank" rel="noopener noreferrer">別紙_アセスメントシート</a></td>
+          <td>v1.0.1 · Excel · 104 KB</td>
+          <td>01/12/2026</td>
+          <td>Biểu mẫu spreadsheet đi kèm <code>SCS-410</code> dùng khi tự đánh giá.</td>
+        </tr>
+        <tr>
+          <td><code>SCS-420</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-420-3rdparty-assess-guide-v1.0.1.pdf" target="_blank" rel="noopener noreferrer">★4 第三者評価ガイド</a></td>
+          <td>v1.0.1 · PDF · 1,2 MB</td>
+          <td>01/12/2026</td>
+          <td>Quy trình third-party assessment ★4 dành cho tổ chức đánh giá được chỉ định.</td>
+        </tr>
+        <tr>
+          <td><code>SCS-430</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-430-vuln-assess-guide-v1.0.pdf" target="_blank" rel="noopener noreferrer">★4 技術検証ガイド</a></td>
+          <td>v1.0 · PDF · 739 KB</td>
+          <td>28/10/2026</td>
+          <td>Quy trình technical verification (kiểm thử lỗ hổng) cho ★4 và lưu ý với tổ chức được đánh giá.</td>
+        </tr>
+        <tr>
+          <td><code>SCS-620</code></td>
+          <td><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-620-handbook-v1.0.pdf" target="_blank" rel="noopener noreferrer">★3・★4 要求事項・評価基準 解説書</a></td>
+          <td>v1.0 · PDF · 2,0 MB</td>
+          <td>28/10/2026</td>
+          <td>Sổ tay giải thích khái niệm và lưu ý thực tiễn khi xác định phạm vi và self-assessment.</td>
+        </tr>
+        <tr>
+          <td><code>SCS-100</code></td>
+          <td>基本規程 (Basic Regulation)</td>
+          <td>PDF · 395 KB</td>
+          <td>01/12/2026</td>
+          <td>Nghĩa vụ tuân thủ cốt lõi cho tổ chức đăng ký, bên đánh giá và vận hành (xem trang <code>regulation.html</code>).</td>
+        </tr>
+        <tr>
+          <td>-</td>
+          <td><a href="https://www.jnsa.org/result/isms/2026/index.html" target="_blank" rel="noopener noreferrer">SCS評価制度とISMSとの対比表 (JNSA)</a></td>
+          <td>Web</td>
+          <td>-</td>
+          <td>Bảng đối chiếu yêu cầu SCS với ISMS (JNSA), được METI gắn nhãn <em>New!</em>.</td>
+        </tr>
+        <tr>
+          <td>-</td>
+          <td><a href="https://www.meti.go.jp/policy/netsecurity/docs/scs/scs_2_en.pdf" target="_blank" rel="noopener noreferrer">Development Policy for the SCS Program (EN)</a></td>
+          <td>PDF (tiếng Anh)</td>
+          <td>23/12/2026</td>
+          <td>Bản tiếng Anh chính thức do METI công bố cho tài liệu định hướng xây dựng chế độ (<em>scs_2_en.pdf</em>).</td>
+        </tr>
+        <tr>
+          <td>-</td>
+          <td><a href="https://www.meti.go.jp/policy/netsecurity/docs/scs/SCS-400-criteria-v1.1_en.xlsx" target="_blank" rel="noopener noreferrer">★3/★4 Requirements &amp; Evaluation Criteria v1.1 (EN)</a></td>
+          <td>Excel (tiếng Anh)</td>
+          <td>23/12/2026</td>
+          <td>Bản tiếng Anh chính thức do METI công bố cho bộ yêu cầu <code>SCS-400 Ver.1.1</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Lịch sử cập nhật bộ tài liệu yêu cầu &amp; guide (<code>requirements-criteria.html</code>)</h3>
+  <ul>
+    <li><strong>01/12/2026:</strong> Chỉnh sửa nhỏ và nâng phiên bản cho <code>SCS-410</code>, <code>SCS-410AP</code> và <code>SCS-420</code> (lên <code>v1.0.1</code>).</li>
+    <li><strong>29/10/2026:</strong> Chỉnh sửa nhỏ không đổi số phiên bản cho <code>SCS-400</code> (mục <code>4-4-4-1</code>), <code>SCS-410</code>, <code>SCS-410AP</code> và <code>SCS-420</code>.</li>
+    <li><strong>28/10/2026:</strong> Cập nhật <code>SCS-400</code> (<code>Ver.1.1</code>); phát hành lần đầu <code>SCS-410</code>, <code>SCS-420</code>, <code>SCS-430</code> và <code>SCS-620</code>.</li>
+    <li><strong>21/04/2026:</strong> Công bố lần đầu bộ yêu cầu &amp; tiêu chí đánh giá ★3/★4 (<code>SCS-400</code>).</li>
+  </ul>
+
+  <h3>Bối cảnh chính sách từ METI (đã xác minh trực tiếp ngày 23/12/2026)</h3>
+  <ul>
+    <li><strong>Quá trình hình thành:</strong> Báo cáo giữa kỳ công bố <strong>04/2025</strong>; dự thảo định hướng công bố <strong>26/12/2025</strong> và lấy ý kiến công chúng đến <strong>24/01/2026</strong> (thu nhận <strong>569 ý kiến từ 93 tổ chức/cá nhân</strong>); bản chính thức công bố <strong>27/03/2026</strong> (<a href="https://www.meti.go.jp/policy/netsecurity/docs/scs/scs_1.pdf" target="_blank" rel="noopener noreferrer">tóm tắt 637 KB</a> · <a href="https://www.meti.go.jp/policy/netsecurity/docs/scs/scs_2.pdf" target="_blank" rel="noopener noreferrer">toàn văn 2.831 KB</a>).</li>
+    <li><strong>Phạm vi chính thức:</strong> Áp dụng cho <strong>hạ tầng IT (bao gồm môi trường cloud)</strong>. Các hệ thống điều khiển sản xuất <strong>OT</strong> và <strong>sản phẩm bàn giao cho bên đặt hàng</strong> <em>không</em> nằm trực tiếp trong phạm vi (xử lý theo quy chuẩn/hướng dẫn khác).</li>
+    <li><strong>Không phải bảng xếp hạng cạnh tranh:</strong> METI nhấn mạnh chế độ chỉ nhằm trực quan hóa mức độ tuân thủ trong hợp đồng hai bên, <em>không phải hệ thống xếp hạng (格付け制度)</em> để các doanh nghiệp cạnh tranh lẫn nhau.</li>
+    <li><strong>Cảnh báo mời chào không phù hợp:</strong> METI đã phát hành <a href="https://www.meti.go.jp/policy/netsecurity/20260427_scs.html" target="_blank" rel="noopener noreferrer">lưu ý cảnh giác (27/04/2026)</a> về các hoạt động mời chào/chào mời tư vấn SCS không đúng quy định.</li>
+    <li><strong>Hỗ trợ SME &amp; hợp tác đối tác:</strong> Liên kết với <a href="https://www.meti.go.jp/policy/netsecurity/otasuketai_jissho.html" target="_blank" rel="noopener noreferrer">Cybersecurity Otasuketai Service (loại mới)</a> và sáng kiến <a href="https://www.meti.go.jp/policy/netsecurity/partnership2.html" target="_blank" rel="noopener noreferrer">đối tác chuỗi cung ứng</a> (trao đổi chi phí/giá hợp lý).</li>
+    <li><strong>Cập nhật mới ngày 23/12/2026:</strong> METI đã đăng tải <strong>2 tài liệu tiếng Anh chính thức</strong> (<code>scs_2_en.pdf</code> và <code>SCS-400-criteria-v1.1_en.xlsx</code>) sớm hơn mốc dự kiến 03/2027 trong FAQ của IPA.</li>
+  </ul>
+</section>
+
+<section class="an-sec" id="process">
+  <h2>4. Quy trình đánh giá ★3 vs ★4 &amp; Điều kiện đạt</h2>
+  <p>Cả hai cấp độ đều yêu cầu <strong>đáp ứng toàn bộ yêu cầu</strong> trong phạm vi đã khai báo. Riêng ★4 bổ sung audit tại chỗ/từ xa và kiểm thử kỹ thuật (vulnerability testing).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 210" role="img" aria-label="Sơ đồ so sánh quy trình đánh giá ★3 và ★4">
+      <defs>
+        <marker id="scs-flow-vi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.6"/>
+        </marker>
+      </defs>
+
+      <!-- Lane ★3 -->
+      <text x="12" y="28" font-size="13" font-weight="800" style="fill: var(--low);">★3 - Tự đánh giá có chuyên gia xác nhận (5 bước)</text>
+      <rect x="12" y="40" width="126" height="48" rx="7" class="box"/>
+      <text x="75" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">1. Self-assessment</text>
+      <text x="75" y="76" text-anchor="middle" font-size="10" class="mut">26 yêu cầu</text>
+
+      <line x1="138" y1="64" x2="156" y2="64" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-flow-vi)"/>
+
+      <rect x="158" y="40" width="134" height="48" rx="7" class="box" style="stroke: var(--low); stroke-width: 1.5;"/>
+      <text x="225" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">2. Chuyên gia duyệt</text>
+      <text x="225" y="76" text-anchor="middle" font-size="10" class="mut">★3確認責任者 ký</text>
+
+      <line x1="292" y1="64" x2="310" y2="64" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-flow-vi)"/>
+
+      <rect x="312" y="40" width="130" height="48" rx="7" class="box"/>
+      <text x="377" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">3. Tuyên bố tuân thủ</text>
+      <text x="377" y="76" text-anchor="middle" font-size="10" class="mut">Ban lãnh đạo ký</text>
+
+      <line x1="442" y1="64" x2="460" y2="64" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-flow-vi)"/>
+
+      <rect x="462" y="40" width="118" height="48" rx="7" class="box"/>
+      <text x="521" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">4. Nộp hồ sơ</text>
+      <text x="521" y="76" text-anchor="middle" font-size="10" class="mut">gửi lên IPA</text>
+
+      <line x1="580" y1="64" x2="598" y2="64" stroke="currentColor" opacity="0.6" stroke-width="1.3" marker-end="url(#scs-flow-vi)"/>
+
+      <rect x="600" y="40" width="128" height="48" rx="7" class="box" style="fill: var(--low-bg); stroke: var(--low); stroke-width: 1.5;"/>
+      <text x="664" y="61" text-anchor="middle" font-size="11" font-weight="800" style="fill: var(--low);">5. Đăng ký &amp; Logo</text>
+      <text x="664" y="76" text-anchor="middle" font-size="10" class="mut">Hiệu lực 1 năm</text>
+
+      <!-- Divider -->
+      <line x1="12" y1="108" x2="728" y2="108" style="stroke: var(--line); stroke-dasharray: 4,3;"/>
+
+      <!-- Lane ★4 -->
+      <text x="12" y="132" font-size="13" font-weight="800" style="fill: var(--high);">★4 - Third-party assessment &amp; technical verification (6 bước)</text>
+      <rect x="12" y="144" width="106" height="48" rx="7" class="box"/>
+      <text x="65" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">1. Tự đánh giá</text>
+      <text x="65" y="180" text-anchor="middle" font-size="9.5" class="mut">43 yêu cầu</text>
+
+      <line x1="118" y1="168" x2="132" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.2" marker-end="url(#scs-flow-vi)"/>
+
+      <rect x="134" y="144" width="106" height="48" rx="7" class="box"/>
+      <text x="187" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">2. Thuê tổ chức</text>
+      <text x="187" y="180" text-anchor="middle" font-size="9.5" class="mut">chỉ định SCS</text>
+
+      <line x1="240" y1="168" x2="254" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.2" marker-end="url(#scs-flow-vi)"/>
+
+      <rect x="256" y="144" width="124" height="48" rx="7" class="box" style="stroke: var(--high); stroke-width: 1.5;"/>
+      <text x="318" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">3. Audit &amp; Test KT</text>
+      <text x="318" y="180" text-anchor="middle" font-size="9" class="mut">phỏng vấn + test lỗ hổng</text>
+
+      <line x1="380" y1="168" x2="394" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.2" marker-end="url(#scs-flow-vi)"/>
+
+      <rect x="396" y="144" width="106" height="48" rx="7" class="box"/>
+      <text x="449" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">4. Tự tuyên bố</text>
+      <text x="449" y="180" text-anchor="middle" font-size="9.5" class="mut">Ban lãnh đạo ký</text>
+
+      <line x1="502" y1="168" x2="516" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.2" marker-end="url(#scs-flow-vi)"/>
+
+      <rect x="518" y="144" width="96" height="48" rx="7" class="box"/>
+      <text x="566" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">5. Nộp IPA</text>
+      <text x="566" y="180" text-anchor="middle" font-size="9.5" class="mut">kèm báo cáo</text>
+
+      <line x1="614" y1="168" x2="628" y2="168" stroke="currentColor" opacity="0.6" stroke-width="1.2" marker-end="url(#scs-flow-vi)"/>
+
+      <rect x="630" y="144" width="98" height="48" rx="7" class="box" style="fill: var(--high-bg); stroke: var(--high); stroke-width: 1.5;"/>
+      <text x="679" y="165" text-anchor="middle" font-size="10.5" font-weight="800" style="fill: var(--high);">6. Logo ★4</text>
+      <text x="679" y="180" text-anchor="middle" font-size="9.5" class="mut">Hiệu lực 3 năm</text>
+    </svg>
+    <figcaption>Hình 3: So sánh luồng thủ tục từ self-assessment đến khi được IPA công bố và cấp logo mark.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục thực thi</th>
+          <th>★3</th>
+          <th>★4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Rà soát tài liệu (Document review)</td>
+          <td>1-2 ngày</td>
+          <td>1-2 ngày</td>
+        </tr>
+        <tr>
+          <td>Audit tại chỗ / từ xa (phỏng vấn, xem log, màn hình)</td>
+          <td>Không</td>
+          <td>1-2 ngày</td>
+        </tr>
+        <tr>
+          <td>Technical verification (kiểm thử lỗ hổng hệ thống/thiết bị)</td>
+          <td>Không</td>
+          <td>1-2 ngày</td>
+        </tr>
+        <tr>
+          <td>Cơ chế khắc phục điểm chưa đạt</td>
+          <td>Khắc phục và được chuyên gia SCS phê duyệt</td>
+          <td>Nộp báo cáo khắc phục trong thời hạn quy định (ví dụ: 1 tháng)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="an-sec" id="timeline">
+  <h2>5. Lộ trình triển khai &amp; Chi phí đăng ký</h2>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 128" role="img" aria-label="Dòng thời gian triển khai SCS評価制度 từ tháng 04/2026 đến tháng 03/2028">
+      <line x1="40" y1="54" x2="700" y2="54" style="stroke: var(--line-strong); stroke-width: 3;"/>
+
+      <!-- 04/2026 -->
+      <circle cx="60" cy="54" r="7" style="fill: var(--pirago-blue);"/>
+      <text x="60" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">04/2026</text>
+      <text x="60" y="78" text-anchor="middle" font-size="10" class="mut">Mở portal IPA</text>
+
+      <!-- 12/2026 -->
+      <circle cx="195" cy="54" r="7" style="fill: var(--high);"/>
+      <text x="195" y="34" text-anchor="middle" font-size="11" font-weight="700" style="fill: var(--high);">12/2026</text>
+      <text x="195" y="78" text-anchor="middle" font-size="10" class="mut">Logo · Công bố</text>
+      <text x="195" y="92" text-anchor="middle" font-size="10" class="mut">tổ chức chỉ định</text>
+
+      <!-- 01/2027 -->
+      <circle cx="325" cy="54" r="7" style="fill: var(--med);"/>
+      <text x="325" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">01/2027+</text>
+      <text x="325" y="78" text-anchor="middle" font-size="10" class="mut">Mở đào tạo &amp;</text>
+      <text x="325" y="92" text-anchor="middle" font-size="10" class="mut">chuyên gia SCS</text>
+
+      <!-- 03/2027 -->
+      <circle cx="455" cy="54" r="8" style="fill: var(--crit);"/>
+      <text x="455" y="34" text-anchor="middle" font-size="11" font-weight="800" style="fill: var(--crit);">03/2027</text>
+      <text x="455" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Nhận hồ sơ ★3/★4</text>
+      <text x="455" y="92" text-anchor="middle" font-size="10" class="mut">Tài liệu tiếng Anh</text>
+
+      <!-- 04/2027 -->
+      <circle cx="575" cy="54" r="7" style="fill: var(--low);"/>
+      <text x="575" y="34" text-anchor="middle" font-size="11" font-weight="700" style="fill: var(--low);">04/2027+</text>
+      <text x="575" y="78" text-anchor="middle" font-size="10" class="mut">Công bố danh sách</text>
+      <text x="575" y="92" text-anchor="middle" font-size="10" class="mut">doanh nghiệp đạt</text>
+
+      <!-- 03/2028 -->
+      <circle cx="685" cy="54" r="7" style="fill: var(--text-muted);"/>
+      <text x="685" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">31/03/2028</text>
+      <text x="685" y="78" text-anchor="middle" font-size="10" class="mut">Hết ưu đãi phí</text>
+      <text x="685" y="92" text-anchor="middle" font-size="10" class="mut">★3 (10.000 JPY)</text>
+    </svg>
+    <figcaption>Hình 4: Các mốc chính từ khi IPA mở portal (21/04/2026) đến khi kết thúc ưu đãi phí đăng ký ★3.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Cấp độ</th>
+          <th>Phí đăng ký IPA (chính thức)</th>
+          <th>Chi phí đánh giá bên ngoài</th>
+          <th>Chu kỳ gia hạn</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge low">★3</span></td>
+          <td><strong>20.000 JPY</strong> / lần (giảm còn <strong>10.000 JPY</strong> đến 31/03/2028)</td>
+          <td>Chưa công bố trong FAQ (tùy chuyên gia SCS / đơn vị tư vấn)</td>
+          <td>Mỗi 1 năm</td>
+        </tr>
+        <tr>
+          <td><span class="badge high">★4</span></td>
+          <td><strong>60.000 JPY</strong> / lần</td>
+          <td>Chưa công bố trong FAQ (phí third-party audit &amp; technical verification)</td>
+          <td>Mỗi 3 năm</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="an-sec" id="pirago">
+  <h2>6. Đối với doanh nghiệp Offshore</h2>
+  <div class="callout">
+    <p><strong>Lưu ý phạm vi chính thức vs khuyến nghị thực thi:</strong> FAQ hiện tại của IPA (cập nhật 03/12/2026) <strong>chưa có quy định hay ngoại lệ riêng cho doanh nghiệp ngoài Nhật Bản / offshore vendor</strong>. Tuy nhiên, ngày <strong>23/12/2026</strong>, METI đã công bố bản tiếng Anh của hai tài liệu cốt lõi. Các bước dưới đây là khuyến nghị chủ động cho doanh nghiệp offshore làm việc với khách hàng Nhật.</p>
+  </div>
+
+  <h3>Phạm vi áp dụng &amp; Hướng thực thi</h3>
+  <ul>
+    <li><strong>Quy định chính thức (IPA FAQ &amp; METI):</strong> Chưa có điều khoản riêng hay miễn trừ cho doanh nghiệp nước ngoài / offshore vendor; chưa xác nhận cơ chế đăng ký độc lập ngoài Nhật Bản. Tuy nhiên, ngày <strong>23/12/2026</strong>, METI đã <strong>công bố bản tiếng Anh</strong> của tài liệu định hướng (<code>scs_2_en.pdf</code>) và bảng yêu cầu <code>SCS-400 Ver.1.1</code> (<code>SCS-400-criteria-v1.1_en.xlsx</code>), sớm hơn mốc dự kiến 03/2027 trong FAQ của IPA (Q1-9).</li>
+    <li><strong>Cách xác định phạm vi (<code>SCS-410</code>):</strong> Doanh nghiệp được linh hoạt chọn đơn vị đăng ký (<em>công ty đơn lẻ / nhóm công ty trong hoặc ngoài nước / bộ phận kinh doanh</em>). Nếu chi nhánh offshore hoặc nhà thầu phụ được <strong>tách biệt kỹ thuật rõ ràng</strong> (VLAN, firewall...) khỏi hạ tầng thuộc phạm vi đánh giá, có thể xem xét để ngoài ranh giới đánh giá.</li>
+    <li><strong>Hướng thực thi thực tế:</strong> Dù không bắt buộc theo luật, khách hàng Nhật có thể đưa ★3 / ★4 hoặc checklist tương đương <code>SCS-400</code> vào hợp đồng. Tùy yêu cầu từng khách hàng, doanh nghiệp offshore có thể chọn: (a) đăng ký theo pháp nhân Nhật Bản / toàn nhóm công ty; hoặc (b) dùng 26 yêu cầu ★3 làm checklist đối chiếu song song với ISO 27001 / ISMS nội bộ.</li>
+  </ul>
+
+  <h3>Lộ trình chuẩn bị khuyến nghị</h3>
+  <ol class="featured-steps">
+    <li><strong>Đối chiếu ISMS / ISO 27001 với checklist ★3:</strong> Tải bảng tiêu chí <code>SCS-400</code> (26 yêu cầu ★3) và sheet tự đánh giá <code>SCS-410</code> để lập gap analysis với hệ thống ISMS hiện tại.</li>
+    <li><strong>Xác nhận yêu cầu với khách hàng Nhật:</strong> Chủ động rà soát hợp đồng và hỏi đầu mối Nhật (đặc biệt mảng enterprise/tài chính/hạ tầng) xem có dự kiến yêu cầu ★3 hay ★4 từ năm tài khóa 2027 hay không.</li>
+    <li><strong>Rà soát các hạng mục kỹ thuật dễ hụt điểm:</strong> Kiểm tra quản lý tài sản IT, MFA, phân quyền tối thiểu, vá lỗ hổng định kỳ, tập trung log và quy trình ứng phó sự cố cho cả dự án khách hàng và hạ tầng nội bộ.</li>
+    <li><strong>Theo dõi bản cập nhật tháng 03/2027:</strong> Cập nhật quy định chi tiết về cách đăng ký, chi phí đánh giá thực tế và bản tiếng Anh ngay khi IPA công bố.</li>
+  </ol>
+</section>
+
+<section class="an-sec" id="sources">
+  <h2>7. Nguồn tham khảo chính thức</h2>
+  <ul>
+    <li><a href="https://www.ipa.go.jp/security/scs/details.html" target="_blank" rel="noopener noreferrer">IPA - SCS評価制度の詳細情報</a> (cập nhật 16/12/2026)</li>
+    <li><a href="https://www.ipa.go.jp/security/scs/index.html" target="_blank" rel="noopener noreferrer">IPA - SCS評価制度 Portal</a> (cập nhật 08/12/2026)</li>
+    <li><a href="https://www.ipa.go.jp/security/scs/requirements-criteria.html" target="_blank" rel="noopener noreferrer">IPA - 要求事項・評価基準・ガイド等 (SCS-400 / 410 / 420 / 430 / 620)</a> (cập nhật 01/12/2026)</li>
+    <li><a href="https://www.ipa.go.jp/security/scs/regulation.html" target="_blank" rel="noopener noreferrer">IPA - 制度規程・規則・基準・手順 (SCS-100..530)</a> (cập nhật 01/12/2026)</li>
+    <li><a href="https://www.ipa.go.jp/security/scs/faq.html" target="_blank" rel="noopener noreferrer">IPA - SCS評価制度 FAQ</a> (cập nhật 03/12/2026)</li>
+    <li><a href="https://www.meti.go.jp/policy/netsecurity/scs.html" target="_blank" rel="noopener noreferrer">METI - Trang chuyên đề SCS評価制度</a> (cập nhật 23/12/2026)</li>
+    <li><a href="https://www.meti.go.jp/press/2025/03/20260327001/20260327001.html" target="_blank" rel="noopener noreferrer">METI / NCO - Thông cáo định hướng xây dựng chế độ SCS (27/03/2026)</a></li>
+    <li><a href="https://www.meti.go.jp/policy/netsecurity/20260427_scs.html" target="_blank" rel="noopener noreferrer">METI - Cảnh báo mời chào không phù hợp liên quan đến SCS評価制度 (27/04/2026)</a></li>
+    <li><a href="https://www.jnsa.org/result/isms/2026/index.html" target="_blank" rel="noopener noreferrer">JNSA - Bảng đối chiếu yêu cầu SCS評価制度 và ISMS</a></li>
+  </ul>
+</section>

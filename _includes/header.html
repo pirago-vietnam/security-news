@@ -102,9 +102,9 @@
           </ul>
         </li>
         <li class="pirago-nav-item">
-          <a href="https://pirago.vn" target="_blank" rel="noopener noreferrer" class="pirago-nav-link external-link" title="{{ t.visit_pirago }}">
-            <span>pirago.vn</span>
-            <svg class="icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <a href="{{ home_url | append: 'scs/' | relative_url }}" class="pirago-nav-link {% if page.url contains '/scs/' %}active{% endif %}">
+            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            {{ t.scs_nav }}
           </a>
         </li>
       </ul>
