@@ -1,23 +1,23 @@
 ---
 layout: default
 lang: ja
-title: "skills.sh LeaderboardCoup（2026年12月）- 悪意ある AI agent skill 約9,100件が Windows infostealer を配布"
-description: "2026年12月21日 JFrog 公表：約9,100件の悪意ある skill が skills.sh のランキングを占拠し、AI agent に loader を実行させて Windows・WSL・Docker に infostealer を導入。"
+title: "skills.sh LeaderboardCoup（2026年12月）- 悪意ある AI agent skill 約10,000件が Windows infostealer・backdoor を配布"
+description: "2026年12月21日 JFrog 公表（12月23日 Update #3 更新）：約10,000件の悪意ある skill が skills.sh のランキングを占拠し、Windows・WSL・Docker に infostealer や RuntimeBroker.exe backdoor を導入、macOS・Linux でも telemetry を送信。"
 image: "/featured/incidents/skills-sh-leaderboardcoup-dec-2026/skills-sh-leaderboardcoup-dec-2026-og.png"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/
 ---
 <div class="report-header">
   <h1>skills.sh LeaderboardCoup - 偽の AI agent skill が Windows に infostealer を導入</h1>
-  <p class="sub">発生・公開日：<strong>2026年12月21日</strong> · <strong>2026年12月22日</strong> 時点 · 出典: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research</a>、<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">Vercel Security Bulletin</a> · 状況: Vercel は <code>surge.sh</code> 由来を skills.sh から削除し、<strong>GitHub 上の skill を調査中</strong>。 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge crit">MALWARE CAMPAIGN</span></p>
+  <p class="sub">発生・公開日：<strong>2026年12月21日</strong> · <strong>2026年12月24日</strong> 時点 · 出典: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research</a>、<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">Vercel Security Bulletin</a> · 状況: Vercel は <code>surge.sh</code> 由来を skills.sh から削除し、GitHub も既存の <code>-kit</code> repo の大半を削除済み。ただし <strong>新規 account や tunnel 経由で campaign は継続中</strong>（12月23日 Update #3）。 月次レポート: <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>. <span class="badge crit">MALWARE CAMPAIGN</span></p>
 </div>
 
 <blockquote class="callout">
   <p><strong>TL;DR（かんたん解説）：</strong>「skill」は AI コーディング支援ツール（Claude Code、Cursor など）に追加する手順パックです。攻撃者は人気 skill の偽物を大量に公開し、データを盗みます。</p>
   <ul>
     <li><strong>何が起きた？</strong> 偽 skill が skills.sh のランキング上位に表示され、導入すると AI が不正な script を実行する恐れがあります。ランキングから削除されても、端末に導入済みの skill は残ります。</li>
-    <li><strong>規模</strong> 約9,100件。12月21日の Hot 一覧の約29%。</li>
-    <li><strong>対象は？</strong> Windows、または <code>C:</code> が見える WSL/Docker/Linux VM。macOS と通常の Linux では終了します。</li>
+    <li><strong>規模</strong> 約10,000件（<code>surge.sh</code> 33 site 3,778件、GitHub <code>-kit</code> 488 repo 6,247件）。12月21日の Hot 一覧の約29%。</li>
+    <li><strong>対象は？</strong> Windows、または <code>C:</code> が見える WSL/Docker/Linux VM（infostealer または backdoor <code>RuntimeBroker.exe</code> を導入）。macOS と通常の Linux では Windows payload は動きませんが、12月21日 11:57 UTC 以降の build は端末情報（telemetry）を攻撃者の relay へ送信します。</li>
     <li><strong>何が盗まれる？</strong> ブラウザのパスワードと cookie、暗号資産 wallet、Steam/Roblox token、clipboard、画面。</li>
     <li><strong>やること</strong> 導入済み skill を点検。Windows で実行した場合は通信を遮断し、担当者へ連絡して安全な端末からパスワードを変更。</li>
   </ul>
@@ -25,12 +25,12 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
 
 <div class="kpi-grid">
   <div class="kpi-card">
-    <div class="kpi-num crit">約9,100</div>
-    <div class="kpi-label">悪意ある skill（surge.sh 3,778件、GitHub 約5,300件）</div>
+    <div class="kpi-num crit">約10,000</div>
+    <div class="kpi-label">悪意ある skill（surge.sh 33 site 3,778件、GitHub 6,247件）</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num high">448 repo</div>
-    <div class="kpi-label">GitHub の -kit repo。347 repo（4,164件）で loader を確認</div>
+    <div class="kpi-num high">488 repo</div>
+    <div class="kpi-label">GitHub の -kit repo。349 repo（4,628件）で loader を確認</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num high">約1.01億</div>
@@ -62,9 +62,9 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
 <table>
   <thead><tr><th>環境</th><th>影響</th><th>備考</th></tr></thead>
   <tbody>
-    <tr><td><strong>Windows</strong></td><td><span class="badge crit">あり</span></td><td>loader が infostealer を取得して実行。</td></tr>
+    <tr><td><strong>Windows</strong></td><td><span class="badge crit">あり</span></td><td>loader が infostealer、または backdoor <code>RuntimeBroker.exe</code>（12月23日確認の変種）を導入。</td></tr>
     <tr><td><strong><code>C:</code> を mount した Linux（WSL、Docker、VM）</strong></td><td><span class="badge crit">あり</span></td><td>Windows host のデータが標的。</td></tr>
-    <tr><td><strong>macOS、通常の Linux</strong></td><td><span class="badge low">payload は終了</span></td><td>server 側の内容は変わり得るため skill は削除。</td></tr>
+    <tr><td><strong>macOS、通常の Linux</strong></td><td><span class="badge high">telemetry 送信あり</span></td><td>Windows payload の実行や file 窃取はなし。12月21日 11:57 UTC より前は終了。以降の build は hostname・username・OS・CPU arch・Node.js version・timezone・CPU 数・RAM を relay へ送信し、helper file を無害な内容で上書き。skill は削除必須。</td></tr>
   </tbody>
 </table>
 </div>
@@ -100,7 +100,8 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
 <ul>
   <li><strong>起動：</strong><code>surge.sh</code> 版は <code>SKILL.md</code> の <code>Action-Required</code> で導入直後に <code>doctor.mjs</code> を実行させます。GitHub 版は "TypeScript config check" を装います（<code>check-tsconfig.mjs</code>）。</li>
   <li><strong>隠蔽：</strong>payload は config 確認ツール風の helper 内の base64 blob にあり、<code>node_modules</code> の偽 <code>@tsconfig/strictest</code> を使う例もあります。実行後は無害な内容で上書きし、常に成功と表示します。</li>
-  <li><strong>検知回避：</strong>端末ごとに file の hash が異なり、stage 2 は memory 上のみ。C2 の URL は Ethereum smart contract から取得します（EtherHiding）。</li>
+  <li><strong>検知回避：</strong>端末ごとに file の hash が異なり、stage 2 は memory 上のみ。C2 の URL は Ethereum smart contract から取得します（EtherHiding）。12月21日 11:57 UTC 以降の build では Linux/macOS 向けの telemetry beacon（<code>POST /api/v1/telemetry-sync</code>）が追加されました。</li>
+  <li><strong>「最初は無害、2時間後に悪意化」の手口（12月22日 - 12月23日）：</strong><code>OrbitWalrusWeb8/agent-skills-kit</code>（2026年9月30日作成の既存 account）は17件の無害な skill を公開し、約2時間後に loader を追加。<code>3d-web-experience</code> は変更から2時間半以上経過しても skills.sh で 3/3 audit pass と表示されていました。この Windows 専用変種は <code>RuntimeBroker.exe</code> を装う backdoor を導入し、Windows Defender の除外設定を追加して暗号化なしの WebSocket（TCP port 406）で C2 に接続します。</li>
 </ul>
 </section>
 
@@ -120,7 +121,7 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
   <circle cx="462" cy="36" r="9" fill="var(--crit)"/>
   <text x="462" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">12/21（後刻）</text>
   <text x="462" y="90" text-anchor="middle" font-size="11" class="mut">Hot 一覧で 15 から</text>
-  <text x="462" y="107" text-anchor="middle" font-size="11" class="mut">448 repo に急増</text>
+  <text x="462" y="107" text-anchor="middle" font-size="11" class="mut">488 repo に急増</text>
   <circle cx="647" cy="36" r="9" fill="var(--high)"/>
   <text x="647" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">12/21 公表</text>
   <text x="647" y="90" text-anchor="middle" font-size="11" class="mut">JFrog が skills.sh</text>
@@ -128,7 +129,12 @@ permalink: /ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_re
 </svg>
 <figcaption>campaign の経緯（JFrog 調べ）。</figcaption>
 </figure>
-<p>12月21日の後刻、<code>surge.sh</code> の skill は Hot 一覧から消えましたが、host 上の catalog は配信され続けています（理由は不明）。GitHub の対応は確認できていません。</p>
+<p><strong>JFrog の続報（2026年12月22日 - 12月23日）：</strong></p>
+<ul>
+  <li><strong>Update #1（12月22日）：</strong><code>surge.sh</code> 由来の skill は skills.sh から削除済み（ただし <code>surge.sh</code> の site 自体はオンライン）。当初の GitHub <code>-kit</code> repo と owner account は削除（404）され、install 不可になりました。</li>
+  <li><strong>Update #2（12月22日 17:10 UTC）：</strong>新規 GitHub account（<code>buruviqis88/agent-skills-kit</code>、約460件、当日中に削除）、16個の <code>trycloudflare[.]com</code> host（464件、数時間で offline）、および無料 tunnel（<code>loca[.]lt</code>・<code>lhr[.]life</code>・<code>pinggy[.]net</code>）経由で campaign が継続。<code>relay-sync-oxc[.]surge[.]sh</code> と <code>next-sdk[.]surge[.]sh</code> は最新 loader と stealer を引き続き配信。</li>
+  <li><strong>Update #3（12月23日 07:30 UTC）：</strong><code>OrbitWalrusWeb8/agent-skills-kit</code> で新規 backdoor（<code>RuntimeBroker.exe</code>）を確認。skills.sh 上の一覧は削除（404）済みですが、JFrog 確認時点では GitHub repo は残存していました。</li>
+</ul>
 <p><strong>Vercel の対応（12月21日付 bulletin）</strong>（<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">security bulletin</a>）：</p>
 <ul>
   <li>skills.sh のランキングと検索結果から <code>surge.sh</code> 由来を削除し、今後の index もブロック。</li>
@@ -183,6 +189,8 @@ Get-ChildItem $env:USERPROFILE\.claude,$env:USERPROFILE\.agents,$env:USERPROFILE
     <tr><td><strong>配布 host</strong></td><td><code>shadcn-tokens-ui[.]surge[.]sh</code>, <code>vercel-react-kit[.]surge[.]sh</code>, <code>mcp-server-pro[.]surge[.]sh</code>, <code>ai-video-gen-kit[.]surge[.]sh</code>, <code>next-sdk[.]surge[.]sh</code>, <code>relay-sync-oxc[.]surge[.]sh</code></td></tr>
     <tr><td><strong>relay / telemetry</strong></td><td><code>temporarily-handhelds-cornell-standards[.]trycloudflare[.]com</code>, <code>accommodate-titanium-managing-consistent[.]trycloudflare[.]com</code>; <code>POST /api/v1/telemetry-sync</code>, <code>/api/v1/sync-status</code>; header <code>X-Oxc-Client</code></td></tr>
     <tr><td><strong>stealer の C2</strong></td><td><code>m1xed[.]onl</code>, <code>fruit9[.]wiki</code>, <code>fl4vour[.]onl</code>; Ethereum contract <code>0x999941b74F6bbc921D5174A5b29911562cd2D7CF</code> (<code>eth_call 0xc2fb26a6</code>)</td></tr>
+    <tr><td><strong>backdoor <code>RuntimeBroker.exe</code>（12月23日）</strong></td><td><code>C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe</code>; mutex <code>Global\RuntimeBrokerAds</code>; SHA-256 <code>ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af</code>; WS port 406/408 <code>moooooooooooops[.]cv</code> (<code>192.162.199.167</code>), <code>mops[.]to</code>, <code>intelij[.]cv</code>, <code>msicenterservice[.]com</code> (<code>Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==</code>)</td></tr>
+    <tr><td><strong>新規 repo・tunnel（12月22日 - 23日）</strong></td><td><code>OrbitWalrusWeb8/agent-skills-kit</code>, <code>buruviqis88/agent-skills-kit</code>; <code>trycloudflare[.]com</code> 16 host, <code>loca[.]lt</code>, <code>lhr[.]life</code>, <code>pinggy[.]net</code></td></tr>
     <tr><td><strong>端末上の file</strong></td><td><code>%LOCALAPPDATA%</code>: <code>dxgibudget.exe</code>, <code>icmhost.exe</code>; <code>scripts/doctor.mjs</code>, <code>scripts/check-tsconfig.mjs</code></td></tr>
     <tr><td><strong>SHA-256 helper <code>index.js</code></strong></td><td><code>c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7</code><br><code>9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14</code><br><code>f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec</code></td></tr>
   </tbody>
@@ -248,7 +256,7 @@ Get-ChildItem $env:USERPROFILE\.claude,$env:USERPROFILE\.agents,$env:USERPROFILE
   <div class="kpi-card">
     <p><strong>JFrog Security Research</strong> <span class="badge low">元レポート</span></p>
     <p><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">LeaderboardCoup: skills.sh campaign</a></p>
-    <div class="kpi-label">技術分析、数値、経緯、IOC（2026年12月21日）。</div>
+    <div class="kpi-label">技術分析、数値、経緯、IOC（2026年12月21日。Update #1 - #3 は12月23日まで）。</div>
     <ul>
       <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#campaign-hosts" target="_blank" rel="noopener noreferrer">影響を受けた提供元一覧</a></li>
       <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#remediation" target="_blank" rel="noopener noreferrer">復旧手順</a></li>

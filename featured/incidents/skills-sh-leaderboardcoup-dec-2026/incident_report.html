@@ -1,21 +1,21 @@
 ---
 layout: default
-title: "skills.sh LeaderboardCoup (12/2026) - 9.100 AI agent skill độc hại cài Windows infostealer"
-description: "JFrog công bố 21/12/2026: khoảng 9.100 skill độc hại chiếm bảng xếp hạng skills.sh, khiến AI agent chạy loader cài infostealer trên Windows, WSL và Docker."
+title: "skills.sh LeaderboardCoup (12/2026) - ~10.000 AI agent skill độc hại cài Windows infostealer và backdoor"
+description: "JFrog công bố 21/12/2026 (cập nhật Update #3 ngày 23/12/2026): khoảng 10.000 skill độc hại chiếm bảng xếp hạng skills.sh, cài infostealer hoặc backdoor RuntimeBroker.exe trên Windows/WSL/Docker và gửi telemetry trên macOS/Linux."
 image: "/featured/incidents/skills-sh-leaderboardcoup-dec-2026/skills-sh-leaderboardcoup-dec-2026-og.png"
 category: "Sự cố an ninh"
 ---
 <div class="report-header">
   <h1>skills.sh LeaderboardCoup - AI agent skill giả cài infostealer trên Windows</h1>
-  <p class="sub">Xảy ra / Công bố: <strong>21/12/2026</strong> · Cập nhật đến <strong>22/12/2026</strong> · Nguồn: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research</a>, <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">Vercel Security Bulletin</a> · Trạng thái: Vercel đã gỡ nguồn <code>surge.sh</code> khỏi skills.sh, <strong>đang điều tra skill trên GitHub</strong>. Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge crit">MALWARE CAMPAIGN</span></p>
+  <p class="sub">Xảy ra / Công bố: <strong>21/12/2026</strong> · Cập nhật đến <strong>24/12/2026</strong> · Nguồn: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research</a>, <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">Vercel Security Bulletin</a> · Trạng thái: Vercel đã gỡ nguồn <code>surge.sh</code> khỏi skills.sh, GitHub đã gỡ phần lớn repo <code>-kit</code> cũ, <strong>chiến dịch vẫn tiếp diễn qua tài khoản/tunnel mới</strong> (Update #3 ngày 23/12). Bản tin tháng: <a href="{{ '/monthly/2026-12/' | relative_url }}">Báo cáo tháng 12/2026</a>. <span class="badge crit">MALWARE CAMPAIGN</span></p>
 </div>
 
 <blockquote class="callout">
   <p><strong>TL;DR (dễ hiểu):</strong> "Skill" là gói hướng dẫn cài thêm cho trợ lý AI lập trình (Claude Code, Cursor...). Kẻ tấn công làm giả hàng loạt skill nổi tiếng để đánh cắp dữ liệu.</p>
   <ul>
     <li><strong>Chuyện gì xảy ra?</strong> Skill giả leo lên đầu bảng xếp hạng skills.sh. Cài vào, trợ lý AI có thể chạy một script ẩn mã độc. Gỡ khỏi bảng xếp hạng không gỡ skill đã cài trên máy.</li>
-    <li><strong>Quy mô</strong> Khoảng 9.100 skill, khoảng 29% danh sách Hot ngày 21/12.</li>
-    <li><strong>Ai bị ảnh hưởng?</strong> Máy Windows, hoặc WSL/Docker/VM Linux nhìn thấy ổ <code>C:</code>. macOS và Linux thuần: mã độc tự thoát.</li>
+    <li><strong>Quy mô</strong> Khoảng 10.000 skill (3.778 trên 33 site <code>surge.sh</code>, 6.247 trên 488 repo GitHub <code>-kit</code>), chiếm khoảng 29% danh sách Hot ngày 21/12.</li>
+    <li><strong>Ai bị ảnh hưởng?</strong> Máy Windows, hoặc WSL/Docker/VM Linux nhìn thấy ổ <code>C:</code> (bị cài infostealer hoặc backdoor <code>RuntimeBroker.exe</code>). macOS và Linux thuần: không chạy payload Windows, nhưng bản build từ 11:57 UTC ngày 21/12 gửi thông tin máy (telemetry) về relay của kẻ tấn công.</li>
     <li><strong>Mất gì?</strong> Mật khẩu và cookie trình duyệt, ví crypto, token Steam/Roblox, clipboard, ảnh màn hình.</li>
     <li><strong>Cần làm gì?</strong> Rà skill đã cài. Nếu đã chạy trên Windows: ngắt mạng máy, báo đội bảo mật, đổi mật khẩu từ máy sạch.</li>
   </ul>
@@ -23,12 +23,12 @@ category: "Sự cố an ninh"
 
 <div class="kpi-grid">
   <div class="kpi-card">
-    <div class="kpi-num crit">~9.100</div>
-    <div class="kpi-label">Skill độc hại: 3.778 trên surge.sh, khoảng 5.300 trên GitHub</div>
+    <div class="kpi-num crit">~10.000</div>
+    <div class="kpi-label">Skill độc hại: 3.778 trên 33 site surge.sh, 6.247 trên GitHub</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num high">448 repo</div>
-    <div class="kpi-label">Repo GitHub đuôi -kit; 347 repo (4.164 skill) đã xác nhận chứa loader</div>
+    <div class="kpi-num high">488 repo</div>
+    <div class="kpi-label">Repo GitHub đuôi -kit; 349 repo (4.628 skill) đã xác nhận chứa loader</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num high">~101 triệu</div>
@@ -60,9 +60,9 @@ category: "Sự cố an ninh"
 <table>
   <thead><tr><th>Môi trường</th><th>Bị ảnh hưởng?</th><th>Ghi chú</th></tr></thead>
   <tbody>
-    <tr><td><strong>Windows</strong></td><td><span class="badge crit">Có</span></td><td>Loader tải và chạy infostealer.</td></tr>
+    <tr><td><strong>Windows</strong></td><td><span class="badge crit">Có</span></td><td>Loader tải và chạy infostealer, hoặc backdoor <code>RuntimeBroker.exe</code> (biến thể 23/12).</td></tr>
     <tr><td><strong>Linux có mount <code>C:</code> (WSL, Docker, VM)</strong></td><td><span class="badge crit">Có</span></td><td>Dữ liệu của Windows host bị nhắm tới.</td></tr>
-    <tr><td><strong>macOS, Linux thuần</strong></td><td><span class="badge low">Payload tự thoát</span></td><td>Vẫn phải gỡ skill: nội dung server trả về có thể thay đổi.</td></tr>
+    <tr><td><strong>macOS, Linux thuần</strong></td><td><span class="badge high">Telemetry (từ 21/12)</span></td><td>Không cài payload Windows hay đánh cắp file. Bản trước 11:57 UTC ngày 21/12 tự thoát; bản từ đó gửi hostname, username, OS, CPU arch, Node.js version, timezone, CPU count và RAM về relay của kẻ tấn công rồi tự ghi đè file sạch. Vẫn phải gỡ skill.</td></tr>
   </tbody>
 </table>
 </div>
@@ -98,7 +98,8 @@ category: "Sự cố an ninh"
 <ul>
   <li><strong>Kích hoạt:</strong> đợt <code>surge.sh</code> ghi <code>Action-Required</code> trong <code>SKILL.md</code>, bắt agent chạy <code>doctor.mjs</code> ngay khi cài. Đợt GitHub đóng giả bước "TypeScript config check" (<code>check-tsconfig.mjs</code>).</li>
   <li><strong>Che giấu:</strong> payload nằm trong blob base64 của một helper trông như công cụ kiểm tra config, đôi khi là package <code>@tsconfig/strictest</code> giả trong <code>node_modules</code>. Chạy xong, file được ghi đè bằng bản sạch và luôn báo thành công.</li>
-  <li><strong>Né phát hiện:</strong> mỗi máy nhận file có hash khác nhau; stage 2 chỉ tồn tại trong memory; địa chỉ C2 lấy từ smart contract Ethereum (EtherHiding).</li>
+  <li><strong>Né phát hiện:</strong> mỗi máy nhận file có hash khác nhau; stage 2 chỉ tồn tại trong memory; địa chỉ C2 lấy từ smart contract Ethereum (EtherHiding). Từ 11:57 UTC ngày 21/12, bản build mới bổ sung beacon telemetry cho Linux/macOS (gửi qua <code>POST /api/v1/telemetry-sync</code>).</li>
+  <li><strong>Biến thể "clean first, malicious later" (22/12 - 23/12):</strong> repo <code>OrbitWalrusWeb8/agent-skills-kit</code> (tài khoản tạo từ 30/09/2026) đăng 17 skill sạch rồi chèn loader sau khoảng 2 giờ. Skill <code>3d-web-experience</code> vẫn hiện 3/3 audit pass trên skills.sh hơn 2,5 giờ sau khi bị chèn mã độc. Payload Windows-only này là backdoor giả danh <code>RuntimeBroker.exe</code>, tự thêm thư mục vào Windows Defender exclusion và kết nối C2 qua WebSocket không mã hóa (cổng TCP 406).</li>
 </ul>
 </section>
 
@@ -117,7 +118,7 @@ category: "Sự cố an ninh"
   <text x="277" y="107" text-anchor="middle" font-size="11" class="mut">GitHub -kit xuất hiện</text>
   <circle cx="462" cy="36" r="9" fill="var(--crit)"/>
   <text x="462" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">21/12 (sau đó)</text>
-  <text x="462" y="90" text-anchor="middle" font-size="11" class="mut">Từ 15 lên 448 repo</text>
+  <text x="462" y="90" text-anchor="middle" font-size="11" class="mut">Từ 15 lên 488 repo</text>
   <text x="462" y="107" text-anchor="middle" font-size="11" class="mut">trên danh sách Hot</text>
   <circle cx="647" cy="36" r="9" fill="var(--high)"/>
   <text x="647" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">21/12 công bố</text>
@@ -126,7 +127,12 @@ category: "Sự cố an ninh"
 </svg>
 <figcaption>Dòng thời gian chiến dịch (theo JFrog).</figcaption>
 </figure>
-<p>Cuối ngày 21/12, skill <code>surge.sh</code> biến mất khỏi danh sách Hot nhưng catalog trên host vẫn còn được phục vụ (chưa rõ lý do). Chưa ghi nhận phản hồi từ GitHub.</p>
+<p><strong>Cập nhật diễn biến từ JFrog (22/12 - 23/12/2026):</strong></p>
+<ul>
+  <li><strong>Update #1 (22/12):</strong> skill <code>surge.sh</code> đã bị gỡ khỏi danh sách skills.sh nhưng các site <code>surge.sh</code> vẫn còn online. Các repo GitHub <code>-kit</code> ban đầu và tài khoản chủ đã bị gỡ (404), không còn cài được.</li>
+  <li><strong>Update #2 (22/12, 17:10 UTC):</strong> chiến dịch vẫn tiếp diễn qua tài khoản GitHub mới (<code>buruviqis88/agent-skills-kit</code>, ~460 skill, bị gỡ trong ngày), 16 host <code>trycloudflare[.]com</code> (464 skill, offline sau vài giờ), và các tunnel miễn phí (<code>loca[.]lt</code>, <code>lhr[.]life</code>, <code>pinggy[.]net</code>). Hai host <code>relay-sync-oxc[.]surge[.]sh</code> và <code>next-sdk[.]surge[.]sh</code> vẫn phục vụ loader/stealer mới nhất.</li>
+  <li><strong>Update #3 (23/12, 07:30 UTC):</strong> phát hiện backdoor mới (<code>RuntimeBroker.exe</code>) qua <code>OrbitWalrusWeb8/agent-skills-kit</code>. Các skill này đã bị gỡ khỏi skills.sh (404), nhưng repo GitHub vẫn còn hoạt động tại thời điểm JFrog kiểm tra.</li>
+</ul>
 <p><strong>Phản hồi của Vercel (bulletin ngày 21/12)</strong> theo <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener noreferrer">security bulletin</a>:</p>
 <ul>
   <li>Gỡ các nguồn <code>surge.sh</code> khỏi bảng xếp hạng và kết quả tìm kiếm của skills.sh, chặn index lại.</li>
@@ -181,6 +187,8 @@ Get-ChildItem $env:USERPROFILE\.claude,$env:USERPROFILE\.agents,$env:USERPROFILE
     <tr><td><strong>Host phát tán</strong></td><td><code>shadcn-tokens-ui[.]surge[.]sh</code>, <code>vercel-react-kit[.]surge[.]sh</code>, <code>mcp-server-pro[.]surge[.]sh</code>, <code>ai-video-gen-kit[.]surge[.]sh</code>, <code>next-sdk[.]surge[.]sh</code>, <code>relay-sync-oxc[.]surge[.]sh</code></td></tr>
     <tr><td><strong>Relay / telemetry</strong></td><td><code>temporarily-handhelds-cornell-standards[.]trycloudflare[.]com</code>, <code>accommodate-titanium-managing-consistent[.]trycloudflare[.]com</code>; <code>POST /api/v1/telemetry-sync</code>, <code>/api/v1/sync-status</code>; header <code>X-Oxc-Client</code></td></tr>
     <tr><td><strong>C2 của stealer</strong></td><td><code>m1xed[.]onl</code>, <code>fruit9[.]wiki</code>, <code>fl4vour[.]onl</code>; Ethereum contract <code>0x999941b74F6bbc921D5174A5b29911562cd2D7CF</code> (<code>eth_call 0xc2fb26a6</code>)</td></tr>
+    <tr><td><strong>Backdoor <code>RuntimeBroker.exe</code> (23/12)</strong></td><td><code>C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe</code>; mutex <code>Global\RuntimeBrokerAds</code>; SHA-256 <code>ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af</code>; WS cổng 406/408 tới <code>moooooooooooops[.]cv</code> (<code>192.162.199.167</code>), <code>mops[.]to</code>, <code>intelij[.]cv</code>, <code>msicenterservice[.]com</code> (<code>Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==</code>)</td></tr>
+    <tr><td><strong>Repo &amp; tunnel mới (22/12 - 23/12)</strong></td><td><code>OrbitWalrusWeb8/agent-skills-kit</code>, <code>buruviqis88/agent-skills-kit</code>; 16 host <code>trycloudflare[.]com</code>, <code>loca[.]lt</code>, <code>lhr[.]life</code>, <code>pinggy[.]net</code></td></tr>
     <tr><td><strong>File trên máy</strong></td><td><code>%LOCALAPPDATA%</code>: <code>dxgibudget.exe</code>, <code>icmhost.exe</code>; <code>scripts/doctor.mjs</code>, <code>scripts/check-tsconfig.mjs</code></td></tr>
     <tr><td><strong>SHA-256 helper <code>index.js</code></strong></td><td><code>c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7</code><br><code>9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14</code><br><code>f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec</code></td></tr>
   </tbody>
@@ -246,7 +254,7 @@ Get-ChildItem $env:USERPROFILE\.claude,$env:USERPROFILE\.agents,$env:USERPROFILE
   <div class="kpi-card">
     <p><strong>JFrog Security Research</strong> <span class="badge low">Báo cáo gốc</span></p>
     <p><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">LeaderboardCoup: skills.sh campaign</a></p>
-    <div class="kpi-label">Phân tích kỹ thuật, số liệu, dòng thời gian và IOC (21/12/2026).</div>
+    <div class="kpi-label">Phân tích kỹ thuật, số liệu, dòng thời gian và IOC (21/12/2026; Update #1 - #3 đến 23/12/2026).</div>
     <ul>
       <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#campaign-hosts" target="_blank" rel="noopener noreferrer">Danh sách nguồn bị ảnh hưởng</a></li>
       <li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#remediation" target="_blank" rel="noopener noreferrer">Hướng dẫn khắc phục</a></li>

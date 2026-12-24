@@ -9,11 +9,11 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 ---
 <div class="report-header">
   <h1>HashiCorp インシデント（HCSEC-2026-64）- GitHub 12リポジトリ CI/CD 侵害と HCP Terraform 停止</h1>
-  <p class="sub">発生・公開日：<strong>2026年12月7日</strong>（CI 侵入は <strong>2026年12月5日</strong>）· <strong>2026年12月15日（05:33 UTC）</strong>更新 · 出典：HashiCorp（HCSEC-2026-64）、HashiCorp Status、Aikido Security、StepSecurity、SafeDep · 状況：<strong>HCP Terraform・HCP Waypoint は完全復旧済み（Resolved、全 run/workspace の <code>auto-apply</code> を自動無効化）、Audit Log を 11月26日 まで遡及延長（12月28日 まで）、署名鍵・16公式チャネルのバイナリ完全性検証完了</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月 月次レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
+  <p class="sub">発生・公開日：<strong>2026年12月7日</strong>（CI 侵入は <strong>2026年12月5日</strong>）· <strong>2026年12月17日（20:22 UTC）</strong>更新 · 出典：HashiCorp（HCSEC-2026-64）、HashiCorp Status、Aikido Security、StepSecurity、SafeDep · 状況：<strong>HCP Terraform・HCP Waypoint は完全復旧済み（Resolved、全 run/workspace の <code>auto-apply</code> を自動無効化）、顧客データアクセス調査完了（12月17日 - platform・暗号基盤侵害の証拠なし）、Audit Log を 11月26日 まで遡及延長（12月28日 まで）、署名鍵・16公式チャネルのバイナリ完全性検証完了</strong>。月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月 月次レポート</a>。<span class="badge crit">CRITICAL INCIDENT</span></p>
 </div>
 
 <blockquote class="callout">
-  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月5日</strong>、攻撃者が <strong>HashiCorp</strong> の GitHub 自動化ボット2アカウントを侵害し、<strong>公開12リポジトリ</strong>（Vault、Terraform プロバイダ、Packer、Consul 等）から CI/CD シークレットを窃取しました。<strong>12月9日</strong>には <strong>HCP Terraform（SaaS）環境内での不正アクセス</strong>が確認されサービスを一時停止し、<strong>12月11日</strong>に<strong>影響を受けた少数の顧客へ直接通知済み</strong>と公表されました。<strong>12月15日（05:33 UTC）</strong>の最新更新で、ホスティング／デプロイ基盤の再構築、ネットワーク分離・信頼ポリシーの更新、内部クラウド／SCM／サービス間認証情報および暗号鍵のローテーション、さらに <strong><code>hashicorp</code> GitHub 組織からの全ボット削除</strong>を完了し、<strong>HCP Terraform・HCP Waypoint が完全復旧（<code>Resolved</code>）</strong>しました。再開時の安全措置として <strong>全 run・workspace の <code>auto-apply</code> が無効化</strong>されており、Standard/Premium 顧客向け <strong>Audit Log も 11月26日 まで遡及延長</strong>（12月28日 まで）されています。</p>
+  <p><strong>TL;DR（かんたん解説）：</strong> <strong>2026年12月5日</strong>、攻撃者が <strong>HashiCorp</strong> の GitHub 自動化ボット2アカウントを侵害し、<strong>公開12リポジトリ</strong>（Vault、Terraform プロバイダ、Packer、Consul 等）から CI/CD シークレットを窃取しました。<strong>12月9日</strong>には <strong>HCP Terraform（SaaS）環境内での不正アクセス</strong>が確認されサービスを一時停止し、<strong>12月11日</strong>に<strong>影響を受けた少数の顧客へ直接通知済み</strong>と公表されました。<strong>12月15日（05:33 UTC）</strong>に、ホスティング／デプロイ基盤の再構築、ネットワーク分離・信頼ポリシーの更新、内部クラウド／SCM／サービス間認証情報および暗号鍵のローテーション、さらに <strong><code>hashicorp</code> GitHub 組織からの全ボット削除</strong>を完了し、<strong>HCP Terraform・HCP Waypoint が完全復旧（<code>Resolved</code>）</strong>しました。<strong>12月17日（20:22 UTC）</strong>の最新更新で <strong>全 HCP Terraform region における顧客データアクセス調査の完了</strong>を発表し、platform や暗号基盤の侵害による顧客データアクセスの<strong>証拠なし</strong>、一部組織で悪用が疑われた customer API token も既存権限の範囲内での利用であったことを明らかにしました（HCP Terraform は <strong>plaintext の API token を保存せず</strong>、一方向の <code>HMAC-SHA512</code> hash のみ保持）。2026年12月24日時点で、12月17日更新以降の新規公式アドバイザリ／PIR は公開情報上で確認されていません。全 run・workspace の <strong><code>auto-apply</code> 自動無効化</strong>および Standard/Premium 顧客向け <strong>Audit Log の 11月26日〜12月28日 延長</strong>は継続中です。</p>
   <ul>
     <li><strong>公開バイナリ・Self-Hosted 製品は安全か？</strong> HashiCorp は調査を完了し、<strong><code>main</code>／リリースブランチへの不正マージなし</strong>、署名鍵 <code>Signore1</code> の流出・不正署名の証拠なし、<strong>12月4日〜12日</strong>のリリース署名ログに不正活動なし、<strong>16の公式配布チャネル</strong>（<code>releases.hashicorp.com</code>、Terraform Registry、Docker Hub、IBM Passport Advantage 等）の完全性を確認済みとしています。また <strong>Vault/Terraform Self Hosted、Packer、Boundary、Consul、Nomad</strong> は HCP Terraform 事案の対象外です。</li>
     <li><strong>今すぐやること：</strong> <strong>HCP Terraform</strong> 利用者は 11月26日 まで遡及延長された Audit Log を監査し、静的認証情報の更新・OIDC/VCS 連携の再点検・<code>TFC_AGENT_TOKEN</code> ローテーションを完了してから <code>auto-apply</code> と <code>tfc-agent</code> を手動で有効化してください。社内 CI/CD では <code>-lockfile=readonly</code>、GitHub Actions のコミット SHA 固定、公式 IoC 5件の監査を継続してください。</li>
@@ -22,8 +22,8 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 
 <div class="kpi-grid">
   <div class="kpi-card">
-    <div class="kpi-num low">完全復旧（12月15日）</div>
-    <div class="kpi-label">HCP Terraform・Waypoint 復旧（05:33 UTC）；auto-apply 全停止</div>
+    <div class="kpi-num low">調査完了（12月17日）</div>
+    <div class="kpi-label">HCP Terraform・Waypoint 復旧（12月15日）；platform・暗号基盤侵害の証拠なし</div>
   </div>
   <div class="kpi-card">
     <div class="kpi-num high">12 Repo / 7波</div>
@@ -42,7 +42,7 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 <nav class="an-nav" aria-label="目次">
   <a href="#summary">1. 概要・影響範囲</a>
   <a href="#root-cause">2. 侵入手法とエスカレーション</a>
-  <a href="#timeline">3. タイムライン（12月5日-15日）</a>
+  <a href="#timeline">3. タイムライン（12月5日-17日）</a>
   <a href="#iocs">4. 侵害指標（IoC）</a>
   <a href="#recommendations">5. 利用企業向け対策</a>
   <a href="#sources">6. 参考情報</a>
@@ -52,9 +52,9 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 <h2 id="summary">1. 概要・影響範囲</h2>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>対象コンポーネント / サービス</th><th>状況（12月15日時点）</th><th>影響範囲の詳細</th></tr></thead>
+  <thead><tr><th>対象コンポーネント / サービス</th><th>状況（12月17日時点）</th><th>影響範囲の詳細</th></tr></thead>
   <tbody>
-    <tr><td><strong>HCP Terraform・HCP Waypoint（SaaS）</strong></td><td><span class="badge low">完全復旧（Resolved）</span></td><td>12月9日（16:13 UTC）〜 <strong>12月15日（05:33 UTC）</strong>まで停止（インシデント <code>01M9DS6RZCX399J3JDHHHVJ65W</code>）。12月11日に影響を受けた少数の顧客へ通知済み。復旧に際し基盤再構築・内部鍵ローテーションを実施し、<strong>全 run/workspace の <code>auto-apply</code> を自動無効化</strong>、Standard/Premium 顧客向け Audit Log を <strong>11月26日〜12月28日</strong> へ延長。</td></tr>
+    <tr><td><strong>HCP Terraform・HCP Waypoint（SaaS）</strong></td><td><span class="badge low">完全復旧（Resolved）</span></td><td>12月9日（16:13 UTC）〜 <strong>12月15日（05:33 UTC）</strong>まで停止（インシデント <code>01M9DS6RZCX399J3JDHHHVJ65W</code>）。12月11日に影響を受けた少数の顧客へ通知済み。<strong>12月17日（20:22 UTC）</strong>に全 region の顧客データアクセス調査完了を発表し、platform・暗号基盤侵害の証拠なし、API token は一方向 <code>HMAC-SHA512</code> hash のみ保存と説明。復旧に際し <strong>全 run/workspace の <code>auto-apply</code> を自動無効化</strong>し、Standard/Premium 顧客向け Audit Log を <strong>11月26日〜12月28日</strong> へ延長。</td></tr>
     <tr><td><strong>公開 GitHub 12リポジトリ</strong></td><td><span class="badge high">CI シークレット流出</span></td><td><code>vault</code>、<code>consul</code>、<code>packer</code>、<code>enos</code>、<code>go-discover</code>、<code>hcp</code>、<code>dev-portal</code>（12月9日時点で404）、および Terraform プロバイダ5種（<code>aws</code>、<code>google</code>、<code>google-beta</code>、<code>azurerm</code>、<code>hcp</code>）。12月15日までに <strong><code>hashicorp</code> GitHub 組織から全ボットを削除済み</strong>。</td></tr>
     <tr><td><strong>窃取された CI 認証情報</strong></td><td><span class="badge high">ログ・Artifact 経由で露出</span></td><td>AWS/Azure/GCP テスト鍵、Artifactory、Vercel/CloudIDP、GitHub App/PAT、OIDC JWT、Signore/Registry 同期関連変数（ローテーション実施済み・継続中）。</td></tr>
     <tr><td><strong>公開バイナリ・プロバイダ</strong></td><td><span class="badge low">完全性を検証完了（12月4日-12日）</span></td><td><code>Signore1</code> 署名鍵の調査完了（流出・侵害の証拠なし）、<strong>12月4日-12日</strong>のリリース署名ログに不正活動なし、<code>main</code>/リリースブランチおよび <strong>16の公式配布チャネル</strong>の完全性を確認済み。</td></tr>
@@ -135,7 +135,7 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
 </section>
 
 <section class="an-sec">
-<h2 id="timeline">3. タイムライン（2026年12月5日〜15日）</h2>
+<h2 id="timeline">3. タイムライン（2026年12月5日〜17日）</h2>
 <div class="table-wrap">
 <table>
   <thead><tr><th>日時（UTC）</th><th>主な出来事</th><th>情報源</th></tr></thead>
@@ -148,6 +148,7 @@ permalink: /ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/
     <tr><td><strong>12月11日 · 18:25 &amp; 20:33</strong></td><td><strong>HCSEC-2026-64</strong>（18:25 UTC）および Status Page（20:33 UTC）を更新：<strong>影響を受けた少数の顧客へ直接通知済み</strong>と公表。復旧に向けたセキュリティ強化（hardening）のため、<strong>HCP Terraform・HCP Waypoint</strong> のサービス停止を継続。</td><td><span class="badge crit">HashiCorp Status / HCSEC-2026-64</span></td></tr>
     <tr><td><strong>12月14日 · 19:31</strong></td><td><strong>HCSEC-2026-64</strong> および Status Page を更新：<strong>HCP Terraform の復旧準備中</strong>（米国東部時間14日20時＝<strong>12月15日 01:00 UTC</strong> 復旧目標）とし、顧客による tenant 再有効化（re-enable）制御の導入を予告。</td><td><span class="badge high">HashiCorp Status / HCSEC-2026-64</span></td></tr>
     <tr><td><strong>12月15日 · 05:33</strong></td><td><strong>HCSEC-2026-64</strong> 更新および Status Page を <strong>Resolved</strong> へ変更：ホスティング／デプロイ基盤の再構築、ネットワーク分離・信頼ポリシー更新、全内部／クラウド／SCM 認証情報と暗号鍵のローテーション、<strong><code>hashicorp</code> GitHub 組織からの全ボット削除</strong>を完了し <strong>HCP Terraform・HCP Waypoint を完全復旧</strong>。全 run/workspace の <code>auto-apply</code> を自動無効化し、Audit Log を 11月26日〜12月28日 へ延長、さらに 12月4日-12日 の署名ログおよび 16公式チャネルの完全性を最終確認。</td><td><span class="badge low">HashiCorp Status / HCSEC-2026-64</span></td></tr>
+    <tr><td><strong>12月17日 · 20:22</strong></td><td><strong>HCSEC-2026-64</strong> 更新：全 HCP Terraform region の<strong>顧客データアクセス調査を完了</strong>。platform や暗号基盤の侵害による顧客データアクセスの<strong>証拠なし</strong>と確認。一部顧客組織で悪用が疑われた customer API token（直接通知済み）は既存権限の範囲内での利用であり、HCP Terraform は API token をメモリ上で生成し <strong>plaintext で保存しない</strong>（一方向 <code>HMAC-SHA512</code> hash のみ保存）ことを明確化。<em>（2026年12月24日時点で、これ以降の公式更新／PIR は公開情報上で未確認。）</em></td><td><span class="badge low">HashiCorp（HCSEC-2026-64）</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -316,7 +317,7 @@ timestamp &gt;= "2026-12-05T00:00:00Z" AND (
 <section class="an-sec">
 <h2 id="sources">6. 参考情報</h2>
 <ul>
-  <li><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844" target="_blank" rel="noopener noreferrer">HashiCorp 公式アドバイザリ - HCSEC-2026-64（2026年12月7日公開、12月8日・9日・11日・14日・15日更新）</a></li>
+  <li><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844" target="_blank" rel="noopener noreferrer">HashiCorp 公式アドバイザリ - HCSEC-2026-64（2026年12月7日公開、12月8日・9日・11日・14日・15日・17日更新）</a></li>
   <li><a href="https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W" target="_blank" rel="noopener noreferrer">HashiCorp Services Status - HCP Terraform・HCP Waypoint サービス一時停止（2026年12月9日、12月15日 05:33 UTC Resolved）</a></li>
   <li><a href="https://developer.hashicorp.com/well-architected-framework/verify-hashicorp-binary" target="_blank" rel="noopener noreferrer">HashiCorp 公式ドキュメント - バイナリ署名検証（PGP &amp; SHA256SUMS）</a> / <a href="https://developer.hashicorp.com/terraform/language/files/dependency-lock" target="_blank" rel="noopener noreferrer">Dependency Lock File（.terraform.lock.hcl）</a></li>
   <li><a href="https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk" target="_blank" rel="noopener noreferrer">Aikido Security - Stolen HashiCorp Release Keys Put Users at Risk（12月7日、12月9日更新）</a></li>

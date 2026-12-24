@@ -12,19 +12,19 @@
   accent: true
   badge: {sev: crit, text: "CRITICAL · AI agent skills · Windows infostealer"}
   nav: {vi: "skills.sh LeaderboardCoup (12/2026)", ja: "skills.sh LeaderboardCoup（2026年12月）"}
-  title: {vi: "skills.sh LeaderboardCoup - 9.100 AI agent skill độc hại cài infostealer", ja: "skills.sh LeaderboardCoup - 悪意ある AI agent skill 約9,100件が infostealer を配布"}
-  date: {vi: "Công bố 21/12/2026 · Cập nhật đến 22/12/2026", ja: "2026年12月21日公開 · 2026年12月22日 時点"}
+  title: {vi: "skills.sh LeaderboardCoup - ~10.000 AI agent skill độc hại cài infostealer & backdoor", ja: "skills.sh LeaderboardCoup - 悪意ある AI agent skill 約10,000件が infostealer・backdoor を配布"}
+  date: {vi: "Công bố 21/12/2026 · Cập nhật đến 24/12/2026", ja: "2026年12月21日公開 · 2026年12月24日 時点"}
   link: {vi: "Xem phân tích & hướng dẫn xử lý →", ja: "分析・対応ガイドを見る →"}
   items:
     - sev: crit
       label: {vi: "Nguy cơ", ja: "リスク"}
-      text: {vi: "Skill giả chiếm bảng xếp hạng <strong>skills.sh</strong> khiến agent tự chạy loader, đánh cắp mật khẩu, cookie, ví crypto.", ja: "偽 skill が <strong>skills.sh</strong> のランキングを占拠し、agent に loader を実行させて password・cookie・wallet を窃取。"}
+      text: {vi: "Cập nhật 24/12/2026: ~10.000 skill độc hại (33 site <code>surge.sh</code> + 488 repo GitHub <code>-kit</code>). Update #3 (23/12) phát hiện backdoor <code>RuntimeBroker.exe</code> qua <code>OrbitWalrusWeb8/agent-skills-kit</code>; đánh cắp mật khẩu, cookie, ví crypto.", ja: "2026年12月24日更新：悪意ある skill 約10,000件（<code>surge.sh</code> 33 site・GitHub <code>-kit</code> 488 repo）。12月23日 Update #3 で <code>OrbitWalrusWeb8/agent-skills-kit</code> 由来の <code>RuntimeBroker.exe</code> backdoor を確認。password・cookie・wallet を窃取。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "対象"}
-      text: {vi: "Windows và WSL/Docker/VM có mount ổ <code>C:</code>.", ja: "Windows、および <code>C:</code> を mount した WSL/Docker/VM。"}
+      text: {vi: "Windows và WSL/Docker/VM có mount ổ <code>C:</code>; bản macOS/Linux từ 21/12 không thả payload nhưng gửi telemetry về relay (<code>POST /api/v1/telemetry-sync</code>).", ja: "Windows、および <code>C:</code> を mount した WSL/Docker/VM。12月21日以降の build は macOS・Linux でも payload は落とさず telemetry を送信（<code>POST /api/v1/telemetry-sync</code>）。"}
     - sev: low
       label: {vi: "Khắc phục", ja: "対策"}
-      text: {vi: "Gỡ skill lạ, cách ly máy đã chạy, rotate secret, cài lại Windows.", ja: "不審な skill を削除し、実行端末を隔離、secret を rotate、Windows を再導入。"}
+      text: {vi: "Vercel đã gỡ listing <code>surge.sh</code> &amp; hiện cảnh báo chưa scan; gỡ skill lạ, cách ly máy đã chạy, rotate secret, cài lại Windows.", ja: "Vercel は <code>surge.sh</code> を非掲載化し未 scan 警告を表示。不審な skill を削除し、実行端末を隔離、secret を rotate、Windows を再導入。"}
 
 # disclosed: 2026-12-17
 - id: nodejs-cve-2026-143945
@@ -33,15 +33,15 @@
   path: "featured/vulnerabilities/nodejs-cve-2026-143945/analysis/"
   icon: "⬢"
   accent: true
-  badge: {sev: crit, text: "CRITICAL · Node.js 26 ≤ 26.15.0 → 26.15.1"}
+  badge: {sev: crit, text: "CRITICAL · 9.8 · Node.js 26 ≤ 26.15.0 → 26.15.1"}
   nav: {vi: "Node.js 26 JSON.parse (CVE-2026-143945)", ja: "Node.js 26 JSON.parse（CVE-2026-143945）"}
   title: {vi: "Node.js 26 JSON.parse (CVE-2026-143945) - Hỏng bộ nhớ sau SyntaxError, có thể dẫn đến RCE", ja: "Node.js 26 JSON.parse（CVE-2026-143945）- SyntaxError 後のメモリ破損、RCE の可能性"}
-  date: {vi: "Công bố 17/12/2026 · Đã phát hành · 26.15.1 / 27.0.0-alpha.0.4.0", ja: "2026年12月17日公開 · 公開済み · 26.15.1 / 27.0.0-alpha.0.4.0"}
+  date: {vi: "Công bố 17/12/2026 · Cập nhật 24/12/2026 · 26.15.1 / RHSA 8-10", ja: "2026年12月17日公開 · 2026年12月24日更新 · 26.15.1 / RHSA 8-10"}
   link: {vi: "Xem phân tích & hướng dẫn vá →", ja: "分析・対策ガイドを見る →"}
   items:
     - sev: crit
       label: {vi: "Nguy cơ", ja: "リスク"}
-      text: {vi: "V8 JSON parser để lại trạng thái hỏng khi <code>JSON.parse()</code> từ chối JSON lồng sâu sai cú pháp: <strong>DoS</strong> và <strong>RCE</strong> đã được tái hiện; <code>try/catch</code> không chặn được.", ja: "深くネストした不正な JSON を <code>JSON.parse()</code> が拒否した際に V8 JSON parser が状態を破損：<strong>DoS</strong> と <strong>RCE</strong> が再現済み。<code>try/catch</code> では防げません。"}
+      text: {vi: "V8 JSON parser bị <strong>CWE-416 (Use-After-Free)</strong> khi <code>JSON.parse()</code> từ chối JSON lồng sâu sai cú pháp: đã có PoC DoS công khai; RCE đã tái hiện; <code>try/catch</code> không chặn được.", ja: "深くネストした不正な JSON を <code>JSON.parse()</code> が拒否する際に V8 JSON parser で <strong>CWE-416（Use-After-Free）</strong> が発生：公開 DoS PoC あり、RCE 再現済み。<code>try/catch</code> では防げません。"}
     - sev: high
       label: {vi: "Phạm vi", ja: "対象"}
       text: {vi: "Chỉ <strong>Node.js 26 ≤ 26.15.0</strong> (gồm bản vá 09/12) và <strong>27 alpha ≤ alpha.0.3.0</strong>. Node.js 22 / 24 không bị ảnh hưởng.", ja: "<strong>Node.js 26 ≤ 26.15.0</strong>（12月9日の修正版を含む）と <strong>27 alpha ≤ alpha.0.3.0</strong> のみ。Node.js 22 / 24 は影響なし。"}
@@ -404,18 +404,18 @@
   badge: {sev: crit, text: "CRITICAL INCIDENT"}
   nav: {vi: "Sự cố HashiCorp (HCSEC-2026-64)", ja: "HashiCorp インシデント"}
   title: {vi: "HashiCorp (HCSEC-2026-64) - Xâm nhập CI/CD trên 12 repo GitHub & tạm ngưng HCP Terraform", ja: "HashiCorp（HCSEC-2026-64）- GitHub 12リポジトリ CI/CD 侵害と HCP Terraform 停止"}
-  date: {vi: "Công bố 07/12/2026 (CI 05/12) · Cập nhật 15/12/2026 (05:33 UTC) · HCP Terraform đã khôi phục", ja: "2026年12月7日公開（CI侵入12月5日）· 12月15日（05:33 UTC）更新 · HCP Terraform 完全復旧"}
+  date: {vi: "Công bố 07/12/2026 (CI 05/12) · Cập nhật 17/12/2026 (20:22 UTC) · Hoàn tất điều tra dữ liệu HCP", ja: "2026年12月7日公開（CI侵入12月5日）· 12月17日（20:22 UTC）更新 · HCP データ調査完了"}
   link: {vi: "Xem báo cáo sự cố & IoC →", ja: "インシデント詳細・IoC を見る →"}
   items:
     - sev: low
-      label: {vi: "Khôi phục (15/12)", ja: "復旧状況（12月15日）"}
-      text: {vi: "<strong>HCP Terraform &amp; HCP Waypoint đã khôi phục hoàn toàn</strong> lúc <strong>05:33 UTC 15/12</strong> (<code>Resolved</code>, kết thúc tạm ngưng từ 09/12). HashiCorp đã dựng lại hạ tầng, xoay toàn bộ khóa nội bộ, <strong>gỡ bỏ toàn bộ bot khỏi GitHub org</strong>, tự tắt <code>auto-apply</code> toàn bộ run/workspace và mở rộng Audit Log từ <strong>26/11 đến 28/12</strong>.", ja: "<strong>12月15日 05:33 UTC に HCP Terraform・HCP Waypoint が完全復旧</strong>（<code>Resolved</code>）。基盤再構築・内部鍵ローテーション・<strong>GitHub 組織の全ボット削除</strong>を実施し、全 run/workspace の <code>auto-apply</code> を無効化、Audit Log を <strong>11月26日〜12月28日</strong> へ延長。"}
+      label: {vi: "Cập nhật (17/12)", ja: "更新状況（12月17日）"}
+      text: {vi: "<strong>Hoàn tất điều tra truy cập dữ liệu khách hàng HCP Terraform</strong> (mọi region): không có bằng chứng xâm nhập platform/hệ mật mã; API token chỉ lưu hash <code>HMAC-SHA512</code> (lạm dụng tiềm ẩn giới hạn trong quyền sẵn có). <strong>HCP Terraform &amp; HCP Waypoint duy trì <code>Resolved</code></strong> (từ 15/12 05:33 UTC), <code>auto-apply</code> vẫn tắt, Audit Log mở rộng <strong>26/11 - 28/12/2026</strong>.", ja: "<strong>HCP Terraform 全 region の顧客データアクセス調査完了</strong>：platform・暗号基盤侵害の証拠なし、API token は <code>HMAC-SHA512</code> hash のみ保存（権限範囲内での悪用リスクのみ）。<strong>HCP Terraform・HCP Waypoint は <code>Resolved</code> 維持</strong>（12月15日 05:33 UTC 復旧）、<code>auto-apply</code> 無効化継続、Audit Log を <strong>11月26日〜12月28日</strong> へ延長。"}
     - sev: high
       label: {vi: "Nguồn gốc CI", ja: "CI 侵害"}
-      text: {vi: "2 bot GitHub (<code>hc-github-team-secure-vault-core</code>, <code>hashibot-web</code>) bị chiếm quyền ngày 05/12, đẩy 7 đợt workflow/PR lấy secret trên <strong>12 repo công khai</strong>; 11/12 thông báo nhóm nhỏ khách hàng HCP bị ảnh hưởng.", ja: "12月5日 に GitHub ボット2件が侵害され、<strong>公開12リポジトリ</strong>で計7波のシークレット窃取を実施。12月11日に一部 HCP 顧客へ通知済み。"}
+      text: {vi: "2 bot GitHub (<code>hc-github-team-secure-vault-core</code>, <code>hashibot-web</code>) bị chiếm quyền ngày 05/12, đẩy 7 đợt workflow/PR lấy secret trên <strong>12 repo công khai</strong>; 11/12 thông báo nhóm nhỏ tổ chức HCP bị ảnh hưởng.", ja: "12月5日 に GitHub ボット2件が侵害され、<strong>公開12リポジトリ</strong>で計7波のシークレット窃取を実施。12月11日に一部 HCP 組織へ通知済み。"}
     - sev: low
       label: {vi: "Toàn vẹn &amp; Ứng phó", ja: "完全性・対策"}
-      text: {vi: "Hoàn tất xác minh khóa <code>Signore1</code>, nhật ký ký <strong>04-12/12</strong> và <strong>16 kênh phát hành</strong> đều nguyên vẹn; sản phẩm <strong>Self-Hosted</strong> ngoài phạm vi. Rà Audit Log, giữ <code>-lockfile=readonly</code> &amp; SHA, quét 5 IoC.", ja: "<code>Signore1</code> 鍵・<strong>12月4日-12日</strong>の署名ログ・<strong>16公式チャネル</strong>の完全性を検証完了（<strong>Self-Hosted</strong> は対象外）。Audit Log 監査、<code>-lockfile=readonly</code>・SHA 固定、IoC 5件監査を実施。"}
+      text: {vi: "Khóa <code>Signore1</code>, nhật ký ký <strong>04-12/12</strong> và <strong>16 kênh phát hành</strong> đều nguyên vẹn; sản phẩm <strong>Self-Hosted</strong> ngoài phạm vi. Rà Audit Log, giữ <code>-lockfile=readonly</code> &amp; SHA, quét 5 IoC.", ja: "<code>Signore1</code> 鍵・<strong>12月4日-12日</strong>の署名ログ・<strong>16公式チャネル</strong>の完全性を検証完了（<strong>Self-Hosted</strong> は対象外）。Audit Log 監査、<code>-lockfile=readonly</code>・SHA 固定、IoC 5件監査を実施。"}
 
 # disclosed: 2026-12-07
 - id: linux-cve-2026-143532
@@ -611,7 +611,7 @@
   badge: {sev: high, text: "INCIDENTS · JAPAN"}
   nav: {vi: "Sự cố Nhật Bản 12/2026", ja: "国内インシデント 2026年12月"}
   title: {vi: "Sự cố CNTT tại Nhật Bản tháng 12/2026 - 109 Cinemas, NTT DATA và Trung tâm Tín dụng Ngân hàng", ja: "2026年12月の国内ITインシデント - 109シネマズ・NTTデータ・全国銀行個人信用情報センター"}
-  date: {vi: "Công bố 02/12/2026 · Cập nhật đến 17/12/2026 · Tổng hợp nguồn chính thức", ja: "2026年12月2日公表 · 12月17日時点 · 公式発表まとめ"}
+  date: {vi: "Công bố 02/12/2026 · Cập nhật đến 24/12/2026 · Tổng hợp nguồn chính thức", ja: "2026年12月2日公表 · 12月24日時点 · 公式発表まとめ"}
   link: {vi: "Xem tổng hợp sự cố →", ja: "インシデント一覧を見る →"}
   items:
     - sev: crit
@@ -619,16 +619,16 @@
       text: {vi: "Nguy cơ lộ ~1,7 triệu hội viên, ~15.000 người đã hủy &amp; 91.364 hồ sơ chiến dịch (0 thẻ tín dụng); đã mở lại rạp (11/12) &amp; lịch bán thường lệ từ 14/12.", ja: "会員約170万件・退会者約1.5万件・応募91,364件が流出の恐れ（カード情報なし）。12月11日に再開し、12月14日以降通常販売へ。"}
     - sev: high
       label: {vi: "Zenginkyo (10/12)", ja: "全銀協 (12月10日)"}
-      text: {vi: "Cổng web khai báo/công bố tín dụng tạm ngừng từ 09/12 đến 17/12: ~124.000 người có nguy cơ ảnh hưởng (~8.000 báo cáo vay).", ja: "ネット本人申告・開示システムを12月9日停止（12月17日時点も継続）：約12万4,000人（開示報告書約8,000人）に流出の恐れ。"}
+      text: {vi: "Cổng web khai báo/công bố tín dụng vẫn tạm ngừng đến 24/12 (nhận hồ sơ qua bưu điện): ~124.000 người có nguy cơ ảnh hưởng (~8.000 báo cáo vay).", ja: "ネット本人申告・開示システムは12月24日時点も停止継続（郵送代替）：約12万4,000人（開示報告書約8,000人）に流出の恐れ。"}
     - sev: crit
       label: {vi: "NTT DATA", ja: "NTTデータ"}
-      text: {vi: "Nền tảng vay của Kyoto Bank: 10.638 người và 26 ảnh giấy tờ KYC bị lộ; 7 ngân hàng khác vẫn tạm ngừng phòng ngừa đến 17/12.", ja: "京都銀行のローン申込基盤：10,638人の情報と26人の書類画像が流出。他7行も12月17日時点で予防的停止継続。"}
+      text: {vi: "Nền tảng vay của Kyoto Bank: 10.638 người và 26 ảnh giấy tờ KYC bị lộ; 7 ngân hàng khác vẫn tạm ngừng phòng ngừa đến 24/12.", ja: "京都銀行のローン申込基盤：10,638人の情報と26人の書類画像が流出。他7行も12月24日時点で予防的停止継続。"}
     - sev: high
       label: {vi: "Hatena &amp; NTA", ja: "はてな・国税庁"}
-      text: {vi: "Hatena Blog vá 08/12 (tối đa 18.835 người). Văn bản NTA (12/12) xác nhận 6 web mở lại 12/12 nhưng đấu giá điện tử vẫn ngừng đến 17/12 (232 người theo báo chí).", ja: "はてなブログは12月8日修正済（最大18,835人）。国税庁公式通知で6サイト再開・電子入札は12月17日時点も停止継続（232人は報道ベース）。"}
+      text: {vi: "Hatena Blog vá 08/12 (tối đa 18.835 người). NTA tạm ngừng lần 2 (17 - 18/12) để vá lỗ hổng PHP trên 6 site; đấu giá điện tử vẫn ngừng đến 24/12 (232 người theo báo chí).", ja: "はてなブログは12月8日修正済（最大18,835人）。国税庁がPHP脆弱性対応で2回目停止（12月17日〜18日、電子入札は12月24日時点も停止継続、232人は報道ベース）。"}
     - sev: crit
-      label: {vi: "Làn sóng 14 - 17/12", ja: "12月14日〜17日拡大"}
-      text: {vi: "Ehime Bank (17/12, qua SBI Neo Banking), Resona (~30K), Trend Micro &amp; Obayashi (NemesIIS), CTC StageCrew, Nippon RAD, Yodobashi (10,43M), Goldwin (7,44M), Pizza Hut (4,07M), Meitetsu Kanko (~4M), Sourcenext (22,52M), PPC Times Car &amp; thu hồi chứng chỉ SECOM 19/12.", ja: "愛媛銀行（12月17日・SBIネオバンキング経由）、りそな（約3万件）、トレンドマイクロ・大林組（NemesIIS）、CTC、日本ラッド、ヨドバシ（1,043万件）、ゴールドウイン（744万件）、ピザハット（407万件）、名鉄観光（約400万件）、ソースネクスト（2,252万件）、SECOM証明書12月19日失効。"}
+      label: {vi: "Làn sóng 14 - 24/12", ja: "12月14日〜24日拡大"}
+      text: {vi: "Yodobashi gửi xong ~10,43M email (19/12) &amp; bật BIMI (24/12); Goldwin mở lại Online Store &amp; hạ dự báo (17/12); GMO phục hồi (20/12) nhưng phát hiện xâm nhập mới (21/12); SBI Neo Banking / Volt MX (13 ngân hàng); SECOM thu hồi chứng chỉ (19/12); Resona, Pizza Hut JP &amp; Sourcenext không đổi.", ja: "ヨドバシが約1,043万件の通知完了（12月19日）＆BIMI開始（12月24日）。ゴールドウイン再開＆下方修正（12月17日）。GMO全面復旧（12月20日）も別サーバで新規侵害（12月21日）。SBIネオバンキング（Volt MX）は13行に影響。SECOM証明書12月19日失効。りそな・ピザハット・ソースネクストは変更なし。"}
 
 # disclosed: 2026-12-02
 - id: laravel-security-advisories-2026-12

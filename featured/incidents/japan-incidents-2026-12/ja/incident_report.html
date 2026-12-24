@@ -2,7 +2,7 @@
 layout: default
 lang: ja
 title: "2026年12月の国内ITインシデント - 109シネマズ・NTTデータ・全国銀行個人信用情報センター"
-description: "2026年12月17日時点の公式発表まとめ：109シネマズ（12月14日以降通常販売）、NTTデータ / 京都銀行（停止継続）、全銀協（ネット窓口停止継続）、国税庁（電子入札停止継続）、および12月14日〜17日の新事案（愛媛銀行、りそな銀行、トレンドマイクロ・大林組 NemesIIS、ゴールドウイン744万件、ヨドバシ1,043万件、名鉄観光約400万件等）。"
+description: "2026年12月24日時点の公式発表まとめ：国税庁の2回目停止（12月17日〜18日、PHP脆弱性対応・電子入札は停止継続）、ヨドバシ通知完了（12月19日）＆BIMI導入（12月24日）、ゴールドウイン再開＆下方修正（12月17日）、GMO全面復旧（12月20日）と別サーバ新規侵害（12月21日）、SBIネオバンキング（13行・Volt MX）、および109シネマズ・NTTデータ/京都銀行・全銀協。"
 image: "/featured/incidents/japan-incidents-2026-12/japan-incidents-2026-12-og.png"
 category: "セキュリティインシデント"
 permalink: /ja/featured/incidents/japan-incidents-2026-12/incident_report/
@@ -11,18 +11,18 @@ redirect_from:
 ---
 <div class="report-header">
   <h1>2026年12月の国内ITインシデント - 109シネマズ・NTTデータ・全国銀行個人信用情報センター</h1>
-  <p class="sub">発生・公開日：<strong>2026年12月2日</strong> · 更新日：<strong>2026年12月17日</strong> · 出典：NTTデータ、東急レクリエーション、全銀協、国税庁、関係各社公式発表・個人情報保護委員会 · 月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。<span class="badge high">INCIDENTS · JAPAN</span></p>
+  <p class="sub">発生・公開日：<strong>2026年12月2日</strong> · 更新日：<strong>2026年12月24日</strong> · 出典：NTTデータ、東急レクリエーション、全銀協、国税庁、関係各社公式発表・個人情報保護委員会 · 月次レポート：<a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a>。<span class="badge high">INCIDENTS · JAPAN</span></p>
 </div>
 
 <blockquote class="callout">
   <p><strong>TL;DR（かんたん解説）：</strong><strong>2026年12月上旬</strong>に、国内3組織でそれぞれ<strong>独立した不正アクセス事案</strong>と個人情報流出（またはその可能性）およびオンラインサービス停止が公表されました。</p>
   <ul>
-    <li><strong><a href="{{ '/ja/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109シネマズ（東急レクリエーション）</a>：</strong>12月1日未明に侵害を検知し同日夕方に全Webサービスを停止。<strong>シネマポイント会員約170万件</strong>（鑑賞履歴含む）、<strong>退会者約1万5千件</strong>、<strong>Webキャンペーン応募最大91,364件</strong>が流出の恐れ（<strong>クレジットカード情報等は含まれず</strong>）。12月11日に全19劇場とオンライン販売を再開し、<strong>12月14日以降の上映回から通常スケジュール</strong>へ復帰（12月17日時点で新たな第4報等なし）。</li>
-    <li><strong><a href="{{ '/ja/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTTデータ（京都銀行向けローン基盤）</a>：</strong>11月30日に不審なアクセスを検知し同日遮断・停止。12月2日公表で申込情報等<strong>10,638名</strong>と本人確認書類画像<strong>26名</strong>の流出を確認。同基盤を利用する他7行も安全確認のため一時停止中（他行での流出は未確認）。<strong>12月17日時点でも再開時期は未公表</strong>（なお12月17日公表の愛媛銀行事案は SBI ネオバンキングシステム経由の別事案）。</li>
-    <li><strong><a href="{{ '/ja/featured/incidents/zenginkyo-dec-2026/incident_report/' | relative_url }}">全国銀行個人信用情報センター（全銀協・12月10日公表）</a>：</strong>12月9日にインターネット本人申告・本人開示システム（本体・全銀システムとは独立）への不正アクセスを検知・停止。2026年9月14日以降の申込者<strong>約12万4,000人</strong>（うち開示報告書約8,000人、一部本人確認書類画像）が流出の恐れ。<strong>12月17日時点でもオンライン受付停止継続</strong>（郵送対応）。</li>
-    <li><strong><a href="{{ '/ja/featured/incidents/hatena-blog-dec-2026/incident_report/' | relative_url }}">はてなブログ</a>・<a href="{{ '/ja/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">国税庁</a>：</strong>はてなブログは12月8日に脆弱性を修正済み（最大<strong>18,835人</strong>、128アカウントなりすまし）。国税庁は12月12日付の公式通知（PDF・公売サイト）により6サイトが12月12日19時頃に再開した一方、<strong>電子入札システムは12月17日時点でも停止継続</strong>（書面入札へ切替）を一次情報で確認済み（232人の流出規模は報道ベースのみ）。</li>
-    <li><strong>12月14日〜17日の新たな大型事案・続報：</strong><strong>NemesIIS</strong>（<code>CVE-2026-142748</code>）悪用や委託先・SaaS 経由の事案が急増。金融・インフラでは<strong>愛媛銀行</strong>（12月17日、SBI ネオバンキングシステム経由でアプリ・外部連携10社停止）、<strong>りそな銀行</strong>（12月16日、振込承認サービス約3万件）、<strong>トレンドマイクロ</strong>（12月15日）＆<strong>大林組・大林道路</strong>（12月16日、NemesIIS 疑い）、<strong>CTC StageCrew</strong>（12月16日）、<strong>日本ラッド</strong>（12月16日、Azure 上で ransomware）、<strong>GMO お名前.com / ConoHa WING</strong>（12月16日更新）。EC・会員では<strong>ソースネクスト</strong>（2,252万件）、<strong>ヨドバシカメラ</strong>（1,043万件）、<strong>ゴールドウイン</strong>（744万件）、<strong>日本ピザハット</strong>（407万件）、<strong>名鉄観光</strong>（約400万件）、<strong>西松屋</strong>（約214万件）、<strong>NHK文化センター</strong>（約121万件）、<strong>名鉄ミューズポイント</strong>（約60万件）等。詳細は<a href="#wave-dec14-17">2.6</a>を参照。</li>
-    <li><strong>やること：</strong>影響サービスの会員はパスワード変更（他サービスでの使い回しも変更）を実施。運用・開発チームは <strong>.NET / IIS</strong>（<code>CVE-2026-142748</code>・<code>CVE-2026-105519</code>）の緊急適用、<strong>SECOM / NII UPKI / JPRS</strong> 証明書の12月19日一斉失効前入替、委託先・SaaS 権限の点検を優先してください。</li>
+    <li><strong><a href="{{ '/ja/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109シネマズ（東急レクリエーション）</a>：</strong>12月1日未明に侵害を検知し同日夕方に全Webサービスを停止。<strong>シネマポイント会員約170万件</strong>（鑑賞履歴含む）、<strong>退会者約1万5千件</strong>、<strong>Webキャンペーン応募最大91,364件</strong>が流出の恐れ（<strong>クレジットカード情報等は含まれず</strong>）。12月11日に全19劇場とオンライン販売を再開し、<strong>12月14日以降の上映回から通常スケジュール</strong>へ復帰（12月24日時点で新たな第4報等なし）。</li>
+    <li><strong><a href="{{ '/ja/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTTデータ（京都銀行向けローン基盤）</a>：</strong>11月30日に不審なアクセスを検知し同日遮断・停止。12月2日公表で申込情報等<strong>10,638名</strong>と本人確認書類画像<strong>26名</strong>の流出を確認。同基盤を利用する他7行も安全確認のため一時停止中（他行での流出は未確認）。<strong>12月24日時点でも再開時期は未公表</strong>（なお愛媛銀行事案は SBI ネオバンキングシステム / Volt MX 経由の別事案）。</li>
+    <li><strong><a href="{{ '/ja/featured/incidents/zenginkyo-dec-2026/incident_report/' | relative_url }}">全国銀行個人信用情報センター（全銀協・12月10日公表）</a>：</strong>12月9日にインターネット本人申告・本人開示システム（本体・全銀システムとは独立）への不正アクセスを検知・停止。2026年9月14日以降の申込者<strong>約12万4,000人</strong>（うち開示報告書約8,000人、一部本人確認書類画像）が流出の恐れ。<strong>12月24日時点でもオンライン受付停止継続</strong>（郵送対応）。</li>
+    <li><strong><a href="{{ '/ja/featured/incidents/hatena-blog-dec-2026/incident_report/' | relative_url }}">はてなブログ</a>・<a href="{{ '/ja/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">国税庁</a>：</strong>はてなブログは12月8日に脆弱性を修正済み（最大<strong>18,835人</strong>、128アカウントなりすまし；12月24日時点で続報なし）。国税庁は12月12日の再開後、<strong>12月17日 22:30〜12月18日 05:30に2回目の一時停止</strong>を実施し6サイトで <strong>PHP</strong> の深刻な脆弱性を緊急点検・修正。一方、<strong>電子入札システムは12月24日時点でも停止継続</strong>（書面入札へ切替）。232人の流出規模は報道ベースのみ。</li>
+    <li><strong>12月14日〜24日の新たな大型事案・続報：</strong><strong>ゴールドウイン</strong>は<strong>12月17日 10:00</strong>にオンラインストアを再開し、同日にサイバー攻撃の影響も含め通期業績予想を下方修正。<strong>ヨドバシカメラ</strong>は<strong>12月19日まで</strong>に<strong>約1,043万件</strong>の個別メール通知を完了し、<strong>12月24日</strong>より正規メールに公式ロゴ・認証チェックマーク（<strong>BIMI</strong>）を表示開始。<strong>GMO お名前.com / ConoHa WING</strong> は<strong>12月20日 15:30</strong>に全面復旧したものの、<strong>12月21日 12:30頃</strong>に別のWebサーバーで新たな不正アクセスを検知（12月23日〜24日時点で FTP・Webmail 等は制限継続）。<strong>SBIネオバンキングシステム</strong>（<strong>Volt MX</strong> 脆弱性）は愛媛銀行等<strong>全13行</strong>に影響。<strong>SECOM / NII UPKI / JPRS</strong> 証明書の一斉失効は<strong>12月19日</strong>に実施済み。詳細は<a href="#wave-dec14-17">2.6</a>を参照。</li>
+    <li><strong>やること：</strong>影響サービスの会員はパスワード変更（他サービスでの使い回しも変更）とフィッシング警戒（ヨドバシは12月24日以降の BIMI 認証表示を確認）を実施。運用・開発チームは <strong>PHP</strong>、<strong>.NET / IIS</strong>（<code>CVE-2026-142748</code>・<code>CVE-2026-105519</code>）、<strong>Volt MX</strong> の緊急適用、12月19日失効後の証明書点検、委託先・SaaS 権限の確認を優先してください。</li>
   </ul>
 </blockquote>
 
@@ -40,8 +40,8 @@ redirect_from:
     <div class="kpi-label">NTTデータ / 京都銀行：申込情報10,638名・本人確認書類画像26名が流出</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-num">12月14日〜17日拡大</div>
-    <div class="kpi-label">愛媛銀行・りそな・トレンドマイクロ/大林組（NemesIIS）・ゴールドウイン744万件・ヨドバシ1,043万件；109シネマズは通常販売へ</div>
+    <div class="kpi-num">12月17日〜24日更新</div>
+    <div class="kpi-label">国税庁PHP緊急停止（12月17日〜18日）・ゴールドウイン再開＆下方修正（12月17日）・ヨドバシ通知完了（12月19日）・GMO新規侵害（12月21日）</div>
   </div>
 </div>
 
@@ -51,7 +51,7 @@ redirect_from:
   <a href="#credit-center">2.3. 全銀協（12月10日）</a>
   <a href="#hatena">2.4. はてなブログ</a>
   <a href="#nta">2.5. 国税庁</a>
-  <a href="#wave-dec14-17">2.6. 12月14日〜17日の事案</a>
+  <a href="#wave-dec14-17">2.6. 12月14日〜24日の事案</a>
   <a href="#timeline">3. 発生・対応の経緯</a>
   <a href="#secondary-risk">4. 二次被害・関連レポート</a>
   <a href="#recommendations">5. 実務上の推奨対策</a>
@@ -59,8 +59,8 @@ redirect_from:
 </nav>
 
 <section class="an-sec">
-<h2 id="summary">1. 概要・影響範囲（2026年12月17日時点）</h2>
-<p>下表は、初期の主要5事案について公式発表から確認できる最新の影響範囲とサービス状況（<strong>2026年12月17日時点</strong>）を整理したまとめです（12月14日〜17日の新規事案・大型続報は<a href="#wave-dec14-17">2.6</a>に整理）。</p>
+<h2 id="summary">1. 概要・影響範囲（2026年12月24日時点）</h2>
+<p>下表は、初期の主要5事案について公式発表から確認できる最新の影響範囲とサービス状況（<strong>2026年12月24日時点</strong>）を整理したまとめです（12月14日〜24日の新規事案・大型続報は<a href="#wave-dec14-17">2.6</a>に整理）。</p>
 
 <div class="table-wrap">
 <table>
@@ -68,8 +68,8 @@ redirect_from:
     <tr>
       <th>事案（独立）</th>
       <th>対象システム</th>
-      <th>規模・対象情報（2026年12月17日時点）</th>
-      <th>サービス状況（2026年12月17日時点）</th>
+      <th>規模・対象情報（2026年12月24日時点）</th>
+      <th>サービス状況（2026年12月24日時点）</th>
     </tr>
   </thead>
   <tbody>
@@ -77,31 +77,31 @@ redirect_from:
       <td><strong><a href="{{ '/ja/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">109シネマズ / 東急レクリエーション</a></strong><br><span class="badge high">12月2日〜12月11日</span></td>
       <td>109シネマズ公式ウェブサイト関連システム（映画情報・販売・会員・旧キャンペーンフォーム）</td>
       <td><strong>流出の恐れ：</strong>シネマポイント会員<strong>約170万件</strong>（鑑賞履歴含む・一部暗号化）、退会者<strong>約1万5千件</strong>（暗号化）、Webキャンペーン応募<strong>最大91,364件</strong>（2014〜2024年）。<strong>カード・決済情報は含まれず。</strong></td>
-      <td>12月1日に全Web停止、12月8〜9日に全19劇場休館。<strong>12月11日に全19劇場の営業とオンラインチケット販売を再開</strong>し、<strong>12月14日以降の上映回から通常スケジュール</strong>（12月17日時点で新たな第4報等なし）。</td>
+      <td>12月1日に全Web停止、12月8〜9日に全19劇場休館。<strong>12月11日に全19劇場の営業とオンラインチケット販売を再開</strong>し、<strong>12月14日以降の上映回から通常スケジュール</strong>（12月24日時点で新たな第4報等なし）。</td>
     </tr>
     <tr>
       <td><strong><a href="{{ '/ja/featured/incidents/kyoto-bank-ntt-data-dec-2026/incident_report/' | relative_url }}">NTTデータ / 京都銀行</a></strong><br><span class="badge crit">12月2日公表</span></td>
       <td>NTTデータが提供する<strong>ローンデジタルプラットフォーム（LDPf）</strong></td>
       <td><strong>流出確認：</strong>京都銀行<strong>10,638名</strong>（氏名、住所、電話番号、申込情報）および<strong>26名</strong>（運転免許証、マイナンバーカード、健康保険資格確認書の画像データ）。</td>
-      <td>11月30日に外部遮断・<strong>一時停止中</strong>。同基盤利用の他7行も安全確認のため一時停止中（流出未確認）。<strong>12月17日時点でも再開時期は未定</strong>。</td>
+      <td>11月30日に外部遮断・<strong>一時停止中</strong>。同基盤利用の他7行も安全確認のため一時停止中（流出未確認）。<strong>12月24日時点でも再開時期は未定</strong>。</td>
     </tr>
     <tr>
       <td><strong><a href="{{ '/ja/featured/incidents/zenginkyo-dec-2026/incident_report/' | relative_url }}">全国銀行個人信用情報センター（全銀協）</a></strong><br><span class="badge high">12月10日公表</span></td>
       <td>インターネット本人申告・本人開示システム（本体・全銀システムとは独立）</td>
       <td><strong>流出の恐れ：</strong>2026年9月14日以降の申込者<strong>約12万4,000人</strong>（申告約11万2,000人・開示約1万2,000人）。うち開示報告書<strong>約8,000人</strong>、一部本人確認書類画像（確認中）。</td>
-      <td>12月9日にアクセス遮断・<strong>12月17日時点でもオンライン受付停止継続</strong>（本体・全銀システムに影響なし）。郵送手続きで代替対応。</td>
+      <td>12月9日にアクセス遮断・<strong>12月24日時点でもオンライン受付停止継続</strong>（本体・全銀システムに影響なし）。郵送手続きで代替対応。</td>
     </tr>
     <tr>
       <td><strong><a href="{{ '/ja/featured/incidents/hatena-blog-dec-2026/incident_report/' | relative_url }}">はてなブログ（株式会社はてな）</a></strong><br><span class="badge high">12月11日公表</span></td>
       <td>はてなブログの外部URL取得機能（ブログカード）、ログイン維持情報・下書き・社内管理画面</td>
       <td><strong>最大：</strong>通信情報の閲覧18,835人（確認不能4,102人含む）、なりすまし利用128アカウント、下書き閲覧2,170人、管理画面での閲覧92人。<strong>パスワード・クレジットカード番号は含まれない。</strong></td>
-      <td>12月8日に脆弱性を修正、予防的に79,574アカウントをログアウト。12月11日に所管機関へ報告済み（12月17日時点で追加公表なし）。</td>
+      <td>12月8日に脆弱性を修正、予防的に79,574アカウントをログアウト。12月11日に所管機関へ報告済み（12月24日時点で追加公表なし）。</td>
     </tr>
     <tr>
-      <td><strong><a href="{{ '/ja/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">国税庁</a></strong><br><span class="badge high">12月10日〜14日</span></td>
-      <td>国税庁各サイトおよびインターネット公売（電子入札）システム。e-Taxのログイン・申告は利用可能</td>
+      <td><strong><a href="{{ '/ja/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">国税庁</a></strong><br><span class="badge high">12月10日〜18日</span></td>
+      <td>国税庁6サイト（国税庁・e-Tax・路線価・公売・審判所・税大）および電子入札システム</td>
       <td><strong>報道ベース（国税庁の公式発表未確認）：</strong>232人。5人は氏名・住所・生年月日・電話番号、227人はメールアドレス。</td>
-      <td>12月12日付の国税庁公式PDFで6サイトの12月12日19時頃再開と<strong>電子入札システムの停止継続（12月17日時点も継続・書面入札）</strong>を確認。12月14日に e-Tax 期限延長案内を公表。</td>
+      <td>12月12日に再開後、<strong>12月17日 22:30〜12月18日 05:30に2回目の一時停止</strong>を実施し6サイトで <strong>PHP</strong> の深刻な脆弱性を緊急点検・修正。<strong>電子入札システムは12月24日時点でも停止継続（書面入札）</strong>。</td>
     </tr>
   </tbody>
 </table>
@@ -117,7 +117,7 @@ redirect_from:
   <li><strong>検知と封じ込め（11月30日）：</strong>京都銀行向けの個人ローン申込受付サイトで不審なアクセスを検知。第三者による不正アクセスで一部利用者の個人情報が外部に流出したことが判明し、同日中に外部アクセスを遮断してサービスを一時停止しました。</li>
   <li><strong>確認済みの流出範囲（12月2日公表）：</strong>（1）対象利用者<strong>10,638名</strong>（氏名・住所・電話番号・申込に関する情報、項目は利用者ごとに異なる）、（2）対象利用者<strong>26名</strong>（運転免許証・マイナンバーカード・健康保険資格確認書の画像データ）。</li>
   <li><strong>他7行への影響：</strong>安全確認のため、同基盤を利用するりそなグループ4行（りそな銀行・埼玉りそな銀行・関西みらい銀行・みなと銀行）、三十三銀行、愛媛銀行、北洋銀行でもサービスを一時停止しています。他行での流出は確認されていません。</li>
-  <li><strong>再開状況：</strong>必要なセキュリティ対策と有効性・安全性を十分に確認したうえで再開を判断するとしており、<strong>2026年12月17日時点でも</strong>京都銀行および他7行の再開時期は未公表です（なお12月17日公表の愛媛銀行事案は SBI ネオバンキングシステム経由の別事案）。</li>
+  <li><strong>再開状況：</strong>必要なセキュリティ対策と有効性・安全性を十分に確認したうえで再開を判断するとしており、<strong>2026年12月24日時点でも</strong>京都銀行および他7行の再開時期は未公表です（なお愛媛銀行事案は SBI ネオバンキングシステム / Volt MX 経由の別事案）。</li>
 </ul>
 
 <h3>2.2. <a href="{{ '/ja/featured/incidents/109-cinemas-dec-2026/incident_report/' | relative_url }}">東急レクリエーション - 109シネマズ公式ウェブサイト</a></h3>
@@ -138,7 +138,7 @@ redirect_from:
 <ul>
   <li><strong>流出の可能性：</strong>2026年9月14日以降の申込者<strong>約12万4,000人</strong>（本人申告約11万2,000人、本人開示約1万2,000人）。氏名、住所、生年月日、電話番号、メールアドレス、入力された場合の勤務先名・勤務先電話番号が対象で、流出が確定した人数ではありません。</li>
   <li><strong>機微情報：</strong>登録情報開示報告書を受け取っていた<strong>約8,000人</strong>の借入・返済状況等の報告書や、旧姓・旧住所での開示申込に伴う一部の本人確認書類画像も流出した可能性があり、画像の対象人数は調査中です。</li>
-  <li><strong>代替手続き：</strong><strong>2026年12月17日時点でも</strong>オンライン受付は停止継続中で、急ぎの本人申告は郵送が案内され、開示請求の郵送受付は相続の場合に限られます（12月10日の発表）。</li>
+  <li><strong>代替手続き：</strong><strong>2026年12月24日時点でも</strong>オンライン受付は停止継続中で、急ぎの本人申告は郵送が案内され、開示請求の郵送受付は相続の場合に限られます（12月10日の発表）。</li>
 </ul>
 
 <h3 id="hatena">2.4. <a href="{{ '/ja/featured/incidents/hatena-blog-dec-2026/incident_report/' | relative_url }}">はてなブログ - 外部URL取得機能の脆弱性を悪用した不正アクセス（12月11日公表）</a></h3>
@@ -148,41 +148,41 @@ redirect_from:
   <li><strong>範囲（最大・重複あり）：</strong>(1) 通信情報の閲覧18,835人（確認不能4,102人含む）、(2) なりすまし利用128アカウント、(3) 社内管理画面での閲覧92人（うち2人は契約・決済履歴）、(4) 下書き閲覧2,170人。12月8日までに79,574アカウントを予防的にログアウト。</li>
   <li><strong>情報の種類：</strong>ログイン維持情報、IPアドレス、アクセスURL、アカウント登録情報、下書き本文。<strong>パスワードおよびクレジットカード番号は含まれないと発表されています。</strong></li>
   <li><strong>利用者の対応：</strong>再ログイン（パスワード変更は必須ではない）、投稿・プロフィール・外部リンク・メール通知設定の確認、なりすましメールへの警戒（正規の送信元はcs@hatena.ne.jpのみ。パスワードやカード情報を尋ねることはない）。</li>
-  <li><strong>状況：</strong>脆弱性は12月8日に修正済み。管理画面の追加認証・監査ログ確認は対応中。<strong>2026年12月17日時点で</strong>12月11日以降の新たな公式更新はありません。</li>
+  <li><strong>状況：</strong>脆弱性は12月8日に修正済み。管理画面の追加認証・監査ログ確認は対応中。<strong>2026年12月24日時点で</strong>12月11日以降の新たな公式更新はありません。</li>
 </ul>
 
-<h3 id="nta">2.5. <a href="{{ '/ja/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">国税庁 - インターネット公売システム（12月10日〜17日）</a></h3>
+<h3 id="nta">2.5. <a href="{{ '/ja/featured/incidents/nta-koubai-dec-2026/incident_report/' | relative_url }}">国税庁 - インターネット公売システム（12月10日〜24日）</a></h3>
 <ul>
-  <li><strong>公式確認済み（12月10日〜14日）：</strong>国税庁は12月9日 23時頃に「不審な通信」を検知し6サイト（国税庁・e-Tax・路線価・公売・審判所・税大）を停止。12月12日付の公式通知（<code>000047321.pdf</code>・公売サイト告知）により<strong>6サイトは12月12日 19時頃に再開</strong>した一方、<strong>公売の「電子入札システム」は12月17日時点でも停止継続</strong>（書面による入札を案内）であることが一次情報で確認されています。12月14日には e-Tax 上で12月10日の源泉所得税徴収高計算書等の提出困難に伴う個別期限延長案内が掲載されました。</li>
+  <li><strong>公式確認済み（12月10日〜18日）：</strong>国税庁は12月9日 23時頃に「不審な通信」を検知し6サイト（国税庁・e-Tax・路線価・公売・審判所・税大）を停止、12月12日 19時頃に再開しました。12月14日には e-Tax 上で12月10日の提出困難に伴う個別期限延長案内を掲載。続いて<strong>12月17日 22:30頃〜12月18日 05:30頃に2回目の一時停止</strong>を実施し、6サイトにおいてプログラミング言語 <strong>PHP</strong> の深刻な脆弱性への緊急点検・修正プログラム適用を行いました。6サイトは12月18日 05:30頃に再開したものの、<strong>「電子入札システム」は12月24日時点でも運用停止を継続</strong>（書面入札へ切替）しています。</li>
   <li><strong>流出の規模（国税庁の公式発表未確認・報道のみ、12月11日〜14日）：</strong>公売参加者232人（うち5人は氏名・住所・生年月日・電話番号、227人はメールアドレス）。e-Tax経由の納税者情報の流出はなく、悪用も確認されていないと報じられています。</li>
-  <li><strong>注記：</strong>技術的な原因および232人流出に関する国税庁の公式プレスリリースは12月17日時点でも未確認です。</li>
+  <li><strong>注記：</strong>技術的な原因および232人流出に関する国税庁の公式プレスリリースは12月24日時点でも未確認です。</li>
 </ul>
 
-<h3 id="wave-dec14-17">2.6. 12月14日〜17日の新規事案・大型続報</h3>
-<p><strong>2026年12月14日〜17日</strong>にかけて、<strong>.NET Framework / IIS の脆弱性（NemesIIS、<code>CVE-2026-142748</code>）</strong>の悪用や委託先・SaaS 経由の侵害、大規模 EC・会員基盤での情報流出発表が相次ぎました。</p>
+<h3 id="wave-dec14-17">2.6. 12月14日〜24日の新規事案・大型続報</h3>
+<p><strong>2026年12月14日〜24日</strong>にかけて、<strong>.NET Framework / IIS の脆弱性（NemesIIS、<code>CVE-2026-142748</code>）</strong>や <strong>Volt MX</strong> の悪用、委託先・SaaS 経由の侵害、大規模 EC・会員基盤の続報が相次ぎました。</p>
 
 <div class="table-wrap">
 <table>
   <thead>
     <tr>
       <th>組織・サービス</th>
-      <th>公表日</th>
+      <th>公表日・更新日</th>
       <th>原因・対象システム</th>
-      <th>規模・状況（2026年12月17日時点）</th>
+      <th>規模・状況（2026年12月24日時点）</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>愛媛銀行</strong><br><span class="badge crit">12月17日</span></td>
-      <td>2026年12月17日</td>
-      <td>委託先 <strong>SBI ネオバンキングシステム</strong>への不正アクセス</td>
-      <td>メールアドレス、振込先情報（銀行・支店・口座番号・金額）、取引メモ、access token 等が流出対象（件数調査中）。<code>ひめぎんアプリ</code>、ビジネスポータル、外部連携10社を緊急停止中。</td>
+      <td><strong>愛媛銀行・SBIネオバンキングシステム（全13行）</strong><br><span class="badge crit">12月17日</span></td>
+      <td>2026年12月16日〜17日</td>
+      <td>委託先 <strong>SBIネオバンキングシステム</strong>（<strong>Volt MX Development Platform</strong> 未適用脆弱性）</td>
+      <td>愛媛・宮崎・南都・山口・もみじ・北九州など<strong>全13行</strong>のアプリが予防的措置を含め利用停止。愛媛銀行ではメール・振込先・取引メモ・access token 等が流出対象（資金流出は未確認）。<strong>12月24日時点でも調査・安全性検証を継続中。</strong></td>
     </tr>
     <tr>
       <td><strong>りそな銀行</strong><br><span class="badge crit">12月16日</span></td>
       <td>2026年12月16日</td>
       <td><code>りそな振込承認サービス</code>への不正アクセス（勘定系とは独立）</td>
-      <td>マンション管理会社<strong>10社</strong>・管理組合<strong>4,077組合</strong>・振込先<strong>約3万件</strong>が閲覧された可能性。不正送金は未確認、サービス停止継続中。</td>
+      <td>マンション管理会社<strong>10社</strong>・管理組合<strong>4,077組合</strong>・振込先<strong>約3万件</strong>が閲覧された可能性。不正送金は未確認、<strong>12月24日時点でもサービス停止継続（再開時期未定）</strong>。</td>
     </tr>
     <tr>
       <td><strong>トレンドマイクロ・大林組 / 大林道路</strong><br><span class="badge crit">12月15日〜16日</span></td>
@@ -197,22 +197,22 @@ redirect_from:
       <td><strong>CTC StageCrew：</strong>顧客ログイン情報流出、同一IPから顧客別環境へ不正アクセス試行；12月14日より全サービス停止。<strong>日本ラッド：</strong>顧客2社の Azure 環境で全データ利用不可；復旧中。</td>
     </tr>
     <tr>
-      <td><strong>GMOインターネット（お名前.com / ConoHa WING）</strong><br><span class="badge high">12月17日更新</span></td>
-      <td>2026年12月13日〜17日</td>
-      <td>共用レンタルサーバーへの不正アクセス</td>
-      <td>12月16日朝に一部顧客データ閲覧の可能性を公表；<strong>12月17日 08:00より</strong>12月12日 19:50以前のバックアップを用い新環境で Web・SSH・FTP・DB を順次復旧開始（メールは12月14日再開済）。</td>
+      <td><strong>GMOインターネット（お名前.com / ConoHa WING）</strong><br><span class="badge crit">12月21日〜24日更新</span></td>
+      <td>2026年12月13日〜24日</td>
+      <td>共用レンタルサーバーへの不正アクセス（2つの別事案）</td>
+      <td><strong>第1事案：</strong>12月12日 19:50以前のバックアップから新環境へ復元し、<strong>12月20日 15:30頃に全Webサーバーが全面復旧</strong>。<strong>第2事案（12月21日 12:30頃）：</strong>別のWebサーバー（共用サーバーSD・ホームページエディター・お名前メール一部）で新たな不正アクセスの可能性を検知しパスワードを無効化。<strong>12月23日〜24日時点</strong>で Web・メールは復旧済だが <strong>FTP・Webmail・ファイルマネージャー・アクセス解析は制限継続</strong>（PW再設定が必要）。</td>
     </tr>
     <tr>
-      <td><strong>ヨドバシカメラ</strong><br><span class="badge crit">12月14日</span></td>
-      <td>2026年12月14日</td>
+      <td><strong>ヨドバシカメラ</strong><br><span class="badge crit">12月24日更新</span></td>
+      <td>2026年12月14日〜24日</td>
       <td>外部サービス連携システム侵害（11月18日〜12月6日）</td>
-      <td><strong>メールアドレス 10,432,119件</strong>の流出を確認（メールアドレスのみ、PW・カード情報なし）。</td>
+      <td><strong>メールアドレス 10,432,119件</strong>の流出を確認（メールのみ、PW・カード情報なし）。<strong>12月19日まで</strong>に個別メール通知を完了。<strong>12月24日</strong>より正規メールに<strong>公式ロゴ・青色認証チェックマーク（BIMI）</strong>の表示を開始。</td>
     </tr>
     <tr>
-      <td><strong>ゴールドウイン（第3報）</strong><br><span class="badge crit">12月16日</span></td>
-      <td>2026年12月16日</td>
+      <td><strong>ゴールドウイン</strong><br><span class="badge crit">12月17日更新</span></td>
+      <td>2026年12月16日〜17日</td>
       <td>Goldwin Online Store 連携システム</td>
-      <td>最大 <strong>7,443,198件</strong>（購入者・退会者・配送先、hash 化 PW、一部注文のカード下4桁；16桁番号・CVV なし）。オンラインストア等は停止継続。</td>
+      <td>最大 <strong>7,443,198件</strong>（hash 化 PW、一部注文のカード下4桁；16桁番号・CVV なし）。<strong>12月17日 10:00</strong>にオンラインストアを再開し、同日に2027年3月期通期業績予想を下方修正（売上高 1,415億円 → 1,350億円、営業利益 238億円 → 210億円、当期純利益 243億円 → 210億円；暖冬・卸売不振に加え<strong>不正アクセスによる停止の販売機会損失</strong>を反映）し、中期経営計画の数値目標も取り下げ。</td>
     </tr>
     <tr>
       <td><strong>日本ピザハット（第2報）</strong><br><span class="badge crit">12月16日</span></td>
@@ -242,7 +242,7 @@ redirect_from:
       <td><strong>行政指導・証明書失効・摘発</strong><br><span class="badge med">12月14日〜16日</span></td>
       <td>2026年12月14日〜16日</td>
       <td>PPC 指導・証明書シリアル予測可能性・国際捜査</td>
-      <td><strong>PPC - タイムズカー / パーク24（12月16日）：</strong>行政指導（EOL 4年放置・免許証画像7年保管）。<strong>SECOM / NII UPKI / JPRS：</strong>12月19日に <strong>TLS 141,218件・S/MIME 1,961件</strong>を一斉失効予定。<strong>警察庁（12月15日）：</strong><code>AKIRA</code> 悪用インフラ摘発（国内被害49件以上）。</td>
+      <td><strong>PPC - タイムズカー / パーク24（12月16日）：</strong>行政指導（EOL 4年放置・免許証画像7年保管）。<strong>SECOM / NII UPKI / JPRS：</strong>12月19日にシリアル番号予測可能性の不備による証明書一斉失効を実施済み。<strong>警察庁（12月15日）：</strong><code>AKIRA</code> 悪用インフラ摘発（国内被害49件以上）。</td>
     </tr>
   </tbody>
 </table>
@@ -277,7 +277,7 @@ redirect_from:
   <line x1="478" y1="61" x2="516" y2="61" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ja-ah1)"/>
 
   <rect x="520" y="30" width="208" height="62" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
-  <text x="624" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">2026/12/17時点</text>
+  <text x="624" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">2026/12/24時点</text>
   <text x="624" y="67" text-anchor="middle" font-size="10.5" fill="currentColor">原因調査・安全確認を継続、</text>
   <text x="624" y="82" text-anchor="middle" font-size="10.5" class="mut">サービス再開時期は未公表</text>
 
@@ -321,13 +321,13 @@ redirect_from:
   <line x1="478" y1="281" x2="516" y2="281" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#jp12-ja-ah1)"/>
 
   <rect x="520" y="250" width="208" height="62" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5"/>
-  <text x="624" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">12/11〜12/17</text>
-  <text x="624" y="287" text-anchor="middle" font-size="10.5" fill="currentColor">12/11記者会見・12/17時点も</text>
+  <text x="624" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="var(--high)">12/11〜12/24</text>
+  <text x="624" y="287" text-anchor="middle" font-size="10.5" fill="currentColor">12/11記者会見・12/24時点も</text>
   <text x="624" y="302" text-anchor="middle" font-size="10.5" class="mut">ネット停止継続・郵送対応</text>
 
-  <text x="12" y="332" font-size="11" class="mut">3つの独立した事案を12/17時点の公式発表で並記しています。共通の原因や関連性を示すものではありません。</text>
+  <text x="12" y="332" font-size="11" class="mut">3つの独立した事案を12/24時点の公式発表で並記しています。共通の原因や関連性を示すものではありません。</text>
 </svg>
-<figcaption>2026年12月17日時点の公式発表に基づく、3件の独立した検知・停止・再開の経緯。</figcaption>
+<figcaption>2026年12月24日時点の公式発表に基づく、3件の独立した検知・停止・再開の経緯。</figcaption>
 </figure>
 </section>
 
@@ -382,7 +382,7 @@ redirect_from:
 
 <ol class="featured-steps">
   <li><strong>影響を受けた可能性のある利用者：</strong>NTTデータ、京都銀行、愛媛銀行、りそな銀行、109シネマズ、全銀協、ゴールドウイン、名鉄、ヨドバシ等を名乗る不審な連絡に警戒し、記載URLのクリックや添付ファイルの開封は避けてください。対象サービスのパスワード変更と使い回し解消を行ってください。</li>
-  <li><strong>Web開発・インフラ・データ管理チーム：</strong><strong>.NET Framework / IIS（<code>CVE-2026-142748</code> NemesIIS・<code>CVE-2026-105519</code>）</strong>の緊急パッチを即時適用し、<strong>SECOM / NII UPKI / JPRS</strong> 証明書の<strong>12月19日</strong>一斉失効前に置換を完了してください。タイムズカー行政指導を踏まえ、EOL 環境の放置や本人確認画像の長期保管を廃止してください。</li>
+  <li><strong>Web開発・インフラ・データ管理チーム：</strong><strong>PHP</strong>（国税庁の12月17日〜18日緊急停止対応）、<strong>.NET Framework / IIS（<code>CVE-2026-142748</code> NemesIIS・<code>CVE-2026-105519</code>）</strong>および <strong>Volt MX</strong> の緊急パッチを即時適用し、<strong>SECOM / NII UPKI / JPRS</strong> 証明書の<strong>12月19日</strong>一斉失効後の置換状況を確認してください。タイムズカー行政指導を踏まえ、EOL 環境の放置や本人確認画像の長期保管を廃止してください。</li>
   <li><strong>サービス設計・委託先管理（PM / Ops）：</strong>委託先・外部 SaaS（SBI ネオバンキングシステム、<code>KARTE</code>、<code>eventos</code>、<code>Josys</code>、<code>StageCrew</code>）の権限分離・解約後データ削除・token ローテーションを徹底し、停止時の代替導線をあらかじめ整備してください。</li>
 </ol>
 </section>
