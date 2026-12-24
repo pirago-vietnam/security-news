@@ -48,7 +48,15 @@ When creating or modifying security reports, strictly follow `monthly/RULES.md`:
 
 ## Fetching Public Sources
 
-Do NOT use Playwright or Chrome DevTools (browser automation) to **search** - use WebSearch only. They ARE allowed to **fetch** a specific public URL when a normal fetch (WebFetch) fails for any reason (HTTP `403`/`503`, timeout, empty or truncated content, error) or requires browser rendering: discover and activate the browser tool (always in **headless** mode, never a visible browser window), then verify the output contains the expected content, not an error, login, or challenge page. If access is still blocked or requires authentication, use another public source (do not bypass the restriction) and mark the item "chưa xác minh trực tiếp".
+Do NOT use Playwright or Chrome DevTools (browser automation) to **search** - use WebSearch only.
+
+To **fetch** a specific public URL, use this order, moving to the next step only when the previous one fails for any reason (HTTP `403`/`503`, timeout, empty or truncated content, error, login or challenge page) or the page requires browser rendering:
+
+1. **WebFetch** (default).
+2. **`sharp-search` MCP** (`mcp__sharp-search__fetch`); for long pages, continue with the `offset` given at the end of each chunk.
+3. **Playwright**: discover and activate the browser tool (always in **headless** mode, never a visible browser window).
+
+Verify that the output contains the expected content, not an error, login, or challenge page. If access is still blocked or requires authentication, use another public source (do not bypass the restriction) and mark the item "chưa xác minh trực tiếp".
 
 ## Deployment & Common Commands
 
