@@ -71,7 +71,7 @@ vi:
   scs_sub: "Chuyên mục tổng hợp chế độ đánh giá bảo mật chuỗi cung ứng của IPA Nhật Bản (★3 / ★4 / ★5)"
   scs_card_badge: "CHÍNH SÁCH · IPA · ★3 / ★4 / ★5"
   scs_card_title: "SCS評価制度 - Chế độ đánh giá bảo mật chuỗi cung ứng của IPA (METI / NCO)"
-  scs_card_date: "Công bố 21/04/2026 · Cập nhật 23/12/2026 (METI đã đăng bản tiếng Anh) · Nhận hồ sơ từ 03/2027"
+  scs_card_date: "Công bố 21/04/2026 · Cập nhật 25/12/2026 (IPA công bố đợt 1 tổ chức được chỉ định) · Nhận hồ sơ từ 03/2027"
   scs_card_link: "Xem chuyên mục SCS評価制度 →"
   scs_card_items:
     - sev: low
@@ -82,7 +82,7 @@ vi:
       text: "<strong>★3</strong> (26 yêu cầu, tự đánh giá có chuyên gia xác nhận, hiệu lực 1 năm) và <strong>★4</strong> (43 yêu cầu, third-party assessment + technical verification, 3 năm); <strong>★5</strong> đang xem xét."
     - sev: med
       label: "Lộ trình"
-      text: "Công bố tổ chức đánh giá/đào tạo tháng 12/2026, nhận hồ sơ từ 03/2027, ưu đãi phí đăng ký ★3 (10.000 JPY/năm) đến 31/03/2028."
+      text: "Ngày 24/12/2026 công bố đợt 1 (76 評価機関, 13 研修事業者), bổ sung 01/2027; nhận hồ sơ từ 03/2027, ưu đãi phí đăng ký ★3 (10.000 JPY/năm) đến 31/03/2028."
   not_found:
     badge: "HTTP 404 · NOT FOUND"
     heading: "Không tìm thấy trang bạn yêu cầu"
@@ -164,7 +164,7 @@ ja:
   scs_sub: "IPA「サプライチェーン強化に向けたセキュリティ対策評価制度」の解説・対応ガイド（★3 / ★4 / ★5）"
   scs_card_badge: "制度ガイド · IPA · ★3 / ★4 / ★5"
   scs_card_title: "SCS評価制度 - サプライチェーン強化に向けたセキュリティ対策評価制度（IPA / 経産省）"
-  scs_card_date: "2026年4月21日公開 · 2026年12月23日更新（経産省が英語版公開） · 2027年3月申請受付開始"
+  scs_card_date: "2026年4月21日公開 · 2026年12月25日更新（IPAが指定事業者の第1回一覧を公表） · 2027年3月申請受付開始"
   scs_card_link: "SCS評価制度の特集ページを見る →"
   scs_card_items:
     - sev: low
@@ -175,7 +175,7 @@ ja:
       text: "<strong>★3</strong>（26要求事項、専門家確認付き自己評価、有効期限1年）と <strong>★4</strong>（43要求事項、第三者評価＋技術検証、有効期限3年）。<strong>★5</strong> は検討中。"
     - sev: med
       label: "スケジュール"
-      text: "2026年12月に評価・研修事業者等を公表、2027年3月から申請受付開始。★3登録料の減額措置（年1万円）は2028年3月31日まで。"
+      text: "2026年12月24日に評価機関76・研修事業者13等を公表（2027年1月に追加）、2027年3月から申請受付開始。★3登録料の減額措置（年1万円）は2028年3月31日まで。"
   not_found:
     badge: "HTTP 404 · NOT FOUND"
     heading: "お探しのページが見つかりませんでした"

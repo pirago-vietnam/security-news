@@ -40,6 +40,16 @@ html[data-theme="dark"] :is(.an-sec, .guide-sec) pre {
 .featured-steps > li::marker { font-weight: 700; }
 :is(.an-sec, .guide-sec) :not(pre) > code { overflow-wrap: anywhere; }
 :is(.an-sec, .guide-sec) .table-wrap { overflow-x: auto; margin: 14px 0 20px; }
+/* Source lists: same column widths across grouped tables */
+.an-sec .src-table { table-layout: fixed; width: 100%; min-width: 0; }
+.an-sec .src-table th:first-child { width: 34%; }
+.an-sec .src-table th:last-child { width: 150px; }
+.an-sec .src-table td { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .an-sec .src-table th, .an-sec .src-table td { padding-inline: 8px; }
+  .an-sec .src-table th:last-child { width: 124px; }
+  .an-sec .src-table { min-width: 0 !important; }
+}
 .an-sec :is(th, td) { overflow-wrap: normal; word-break: normal; }
 .callout > :last-child { margin-bottom: 0; }
 
