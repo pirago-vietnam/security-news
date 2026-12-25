@@ -2,8 +2,8 @@ title:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 description:
-  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 22/12/2026) theo nhóm công nghệ trọng tâm: Keycloak IdP Account Takeover (CVE-2026-127227, 9.6), Oracle24Shell (CVE-2026-127507, 9.8 RCE), Linux Dirty Wrap (CVE-2026-145930), GitLab 19.6.4 (15/12 RCE), Microsoft 365 SoftSeal (ADV260002), Vite RCE (CVE-2026-140097 KEV), Microsoft IIS OOB &amp; NemesIIS (CVE-2026-105519, CVE-2026-142748 KEV), pnpm RCE (10.0), undici 14 CVE, Node.js (17 CVE + 26.15.1), Chrome 159 (273 bản vá) &amp; CA P-256, Laravel &amp; Carbon, mustache Ruby RCE, Apache CXF (9.8) / Tika (8.3) / 2.4.72, AWS (2026-204..216-AWS), GCP (GCP-2026-092..097), Linux (KEV &amp; Use-After-Rebirth), HashiCorp HCSEC-2026-64 (khôi phục 15/12), chiến dịch skill độc hại LeaderboardCoup trên skills.sh, cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu.'
-  ja: '2026年12月 セキュリティレポート（2026年12月22日時点）：Keycloak IdP Account Takeover（CVE-2026-127227、9.6）、Oracle24Shell（CVE-2026-127507、9.8 RCE）、Linux Dirty Wrap（CVE-2026-145930）、GitLab 19.6.4（12月15日 RCE）、M365 SoftSeal（ADV260002）、Vite RCE（CVE-2026-140097 KEV）、Microsoft IIS OOB・NemesIIS（KEV）、pnpm RCE（10.0）、undici 14件、Node.js（17件＋26.15.1）、Chrome 159（273件修正）＆ P-256 CA、Laravel ＆ Carbon、Ruby mustache RCE、Apache CXF（9.8）/ Tika（8.3）/ 2.4.72、AWS（2026-204〜216-AWS）、GCP（GCP-2026-092〜097）、Linux（KEV ＆ Use-After-Rebirth）、HashiCorp HCSEC-2026-64（12月15日復旧）、skills.sh の LeaderboardCoup campaign、国内・海外インシデントを網羅。'
+  vi: 'Tổng hợp các lỗ hổng, bản vá và sự cố an ninh mạng tháng 12/2026 (cập nhật đến 25/12/2026) theo nhóm công nghệ trọng tâm: CISA KEV 23/12 (Movable Type, Quantum CatDV), Microsoft SMB 3.1.1 (CVE-2026-126983, ADV260003), W3C Nu HTML Checker (GHSA-h42g-x9f9-rgvr, 9.8), Click OAuth/Entra ID, MongoDB Ops Manager (CVE-2026-159612), sự cố Nhật Bản 23-25/12 (KFC Japan, JKA/Keirin, Suntory ~137k, GMO Desktop Cloud, Onamae SD, Wemex, J-Stream), Keycloak (CVE-2026-127227, 9.6), Oracle24Shell (9.8), Linux Dirty Wrap, GitLab 19.6.4, Vite/pnpm/undici/Node.js/PHP/Next.js, Chrome 159, AWS, GCP và leaderboard skills.sh.'
+  ja: '2026年12月 セキュリティレポート（2026年12月25日時点）：12月23日 CISA KEV（Movable Type・Quantum CatDV）、Microsoft SMB 3.1.1（CVE-2026-126983、ADV260003）、W3C Nu HTML Checker（GHSA-h42g-x9f9-rgvr、9.8）、Click OAuth/Entra ID、MongoDB Ops Manager（CVE-2026-159612）、12月23日〜25日の国内事案（日本KFC・JKA/競輪・サントリー約13.7万件・お名前.com Desktop Cloud・SD・Wemex・J-Stream）、Keycloak、Oracle24Shell、Linux Dirty Wrap、GitLab 19.6.4、Vite/pnpm/undici/Node.js/PHP/Next.js、Chrome 159、AWS・GCP、skills.sh を網羅。'
 nav:
   vi: Tháng 12/2026
   ja: 2026年12月
@@ -14,8 +14,8 @@ h1:
   vi: Báo cáo bảo mật tháng 12/2026
   ja: 2026年12月 セキュリティレポート
 sub:
-  vi: 'Số liệu tính đến <strong>22/12/2026</strong> - Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30/11 đến 22/12/2026.'
-  ja: '<strong>2026年12月22日</strong>時点の情報です - 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月22日の国内・海外インシデントを統合。'
+  vi: 'Số liệu tính đến <strong>25/12/2026</strong> - Rà soát theo nhóm công nghệ trọng tâm (AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven) và các sự cố Nhật Bản &amp; Toàn cầu từ 30/11 đến 25/12/2026.'
+  ja: '<strong>2026年12月25日</strong>時点の情報です - 重点対象技術（AWS, GCP, NodeJS, PHP, Java, Ruby, JavaScript, Next.js, Nuxt, Quasar, Laravel, Spring Boot, Chrome/V8, npm, Composer, Maven）および 2026年11月30日〜12月25日の国内・海外インシデントを統合。'
 placeholder:
   vi: '🔍 Tìm kiếm CVE, framework, sự cố (vd: Oracle24Shell, Dirty Wrap, SoftSeal, Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET, skills.sh)...'
   ja: '🔍 CVE、フレームワーク、インシデントで検索（例: Oracle24Shell, Dirty Wrap, SoftSeal, Vite, pnpm, undici, Laravel, mysql2, mustache, Chrome, AWS, GCP, Exchange, PAL CLOSET, skills.sh）...'
@@ -25,11 +25,11 @@ scope:
 
 tldr:
   title:
-    vi: 'TL;DR - Đánh giá chung tháng 12/2026 (cập nhật 22/12)'
-    ja: 'TL;DR - 2026年12月 総括評価（12月22日更新）'
+    vi: 'TL;DR - Đánh giá chung tháng 12/2026 (cập nhật 25/12)'
+    ja: 'TL;DR - 2026年12月 総括評価（12月25日更新）'
   summary:
-    vi: 'Từ 30/11 đến 22/12/2026, tình hình ở mức <strong>rủi ro rất cao</strong>: bùng phát lỗ hổng zero-day &amp; spoofing bị khai thác thực tế (<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/">M365 SoftSeal</a>, <a href="@home@featured/vulnerabilities/vite-cve-2026-140097/analysis/">Vite</a>, <a href="@home@featured/vulnerabilities/iis-cve-2026-105519/analysis/">IIS</a>/<a href="@home@featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/">NemesIIS</a>, <a href="@home@featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/">Exchange OWA</a>, <a href="@home@featured/vulnerabilities/linux-bpf-cve-2026-52910/analysis/">Linux BPF</a>, Cisco, Fortinet), lỗ hổng 24 năm tuổi <strong><a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/">Oracle24Shell</a></strong> (<code>CVE-2026-127507</code>, 9.8 RCE), <strong><a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/">Linux Dirty Wrap</a></strong> (<code>CVE-2026-145930</code>, 7.8 LPE kèm Public PoC), đợt vá khẩn <strong><a href="@home@featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/">GitLab 19.6.4</a></strong> (15/12), <strong>Apache CXF/Tika/<a href="@home@featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisory/">2.4.72</a></strong>, <a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/">Chrome 159</a>, Node.js, <a href="@home@featured/vulnerabilities/k8s-gcp-cve-2026-124275-126533/analysis/">K8s/GCP</a>, AWS, cùng làn sóng sự cố Nhật Bản &amp; Toàn cầu. Mới 16-21/12: <strong><a href="@home@featured/vulnerabilities/php-security-2026-12/advisory/">PHP</a></strong> 5 Critical, KEV <strong>Cisco ASA/F5/FortiWeb/Mitel</strong>, <strong>ScyllaDB Cloud</strong> bị xâm nhập, chiến dịch skill độc hại trên <strong><a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">skills.sh</a></strong> (21/12). Các team cần ưu tiên 4 nhóm hành động:'
-    ja: '2026年11月30日〜12月22日は<strong>極めて高いリスク水準</strong>です。実悪用中のゼロデイ・なりすまし（<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/">M365 SoftSeal</a>・<a href="@home@featured/vulnerabilities/vite-cve-2026-140097/analysis/">Vite</a>・<a href="@home@featured/vulnerabilities/iis-cve-2026-105519/analysis/">IIS</a>/<a href="@home@featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/">NemesIIS</a>・<a href="@home@featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/">Exchange OWA</a>・<a href="@home@featured/vulnerabilities/linux-bpf-cve-2026-52910/analysis/">Linux BPF</a>・Cisco・Fortinet）、24年間潜伏の <strong><a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/">Oracle24Shell</a></strong>（<code>CVE-2026-127507</code>、9.8 RCE）、<strong><a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/">Linux Dirty Wrap</a></strong>（<code>CVE-2026-145930</code>、7.8 LPE、Public PoC 公開）、<strong><a href="@home@featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/">GitLab 19.6.4</a></strong>（12月15日緊急修正）、<strong>Apache CXF/Tika/<a href="@home@featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisory/">2.4.72</a></strong>、<a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/">Chrome 159</a>・Node.js・<a href="@home@featured/vulnerabilities/k8s-gcp-cve-2026-124275-126533/analysis/">K8s/GCP</a>・AWS の大規模修正、さらに国内外の障害が集中しました。16日-21日には <strong><a href="@home@featured/vulnerabilities/php-security-2026-12/advisory/">PHP</a></strong> Critical 5件、<strong>Cisco ASA/F5/FortiWeb/Mitel</strong> の KEV 追加、<strong>ScyllaDB Cloud</strong> 侵害、<strong><a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">skills.sh</a></strong> の悪意ある skill campaign（12月21日）も発生。以下4領域を優先対応してください：'
+    vi: 'Từ 30/11 đến 25/12/2026, tình hình ở mức <strong>rủi ro rất cao</strong>: mới nhất 23-25/12 có <strong>CISA KEV</strong> (Movable Type, Quantum CatDV, hạn BOD 26/12), <strong>Microsoft SMB 3.1.1</strong> (<code>CVE-2026-126983</code>, chưa vá trên Windows), <strong>W3C</strong> (<code>Nu HTML Checker</code> 9.8), <strong>Click</strong> (lạm dụng OAuth secret), <strong>KFC Japan</strong> (~17,45M bản ghi), <strong>JKA/Keirin</strong>, <strong>Suntory</strong> (~137k), <strong>GMO Desktop Cloud</strong> (chấm dứt vĩnh viễn) và <strong>Onamae SD</strong>. Trước đó: zero-day (<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/">M365 SoftSeal</a>, <a href="@home@featured/vulnerabilities/vite-cve-2026-140097/analysis/">Vite</a>, <a href="@home@featured/vulnerabilities/iis-cve-2026-105519/analysis/">IIS</a>/<a href="@home@featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/">NemesIIS</a>, <a href="@home@featured/vulnerabilities/linux-bpf-cve-2026-52910/analysis/">Linux BPF</a>), <strong><a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/">Oracle24Shell</a></strong>, <strong><a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/">Dirty Wrap</a></strong>, <strong><a href="@home@featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/">GitLab 19.6.4</a></strong>, <strong><a href="@home@featured/vulnerabilities/php-security-2026-12/advisory/">PHP</a></strong>, <strong>ScyllaDB Cloud</strong> &amp; <strong><a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">skills.sh</a></strong>. Ưu tiên 4 nhóm hành động:'
+    ja: '2026年11月30日〜12月25日は<strong>極めて高いリスク水準</strong>です。12月23日〜25日は <strong>CISA KEV</strong>（Movable Type・Quantum CatDV、期限 12月26日）、<strong>Microsoft SMB 3.1.1</strong>（<code>CVE-2026-126983</code>、Windows 未修正）、<strong>W3C</strong>（<code>Nu HTML Checker</code> 9.8）、<strong>Click</strong>（OAuth secret 悪用）、<strong>日本KFC</strong>（約1,745万件調査中）、<strong>JKA/競輪</strong>、<strong>サントリー</strong>（約13.7万件）、<strong>お名前.com Desktop Cloud</strong>（終了決定）・<strong>SD</strong> が集中。既報のゼロデイ（<a href="@home@featured/vulnerabilities/m365-softseal-adv260002/analysis/">M365 SoftSeal</a>・<a href="@home@featured/vulnerabilities/vite-cve-2026-140097/analysis/">Vite</a>・<a href="@home@featured/vulnerabilities/iis-cve-2026-105519/analysis/">IIS</a>/<a href="@home@featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/">NemesIIS</a>・<a href="@home@featured/vulnerabilities/linux-bpf-cve-2026-52910/analysis/">Linux BPF</a>）・<strong><a href="@home@featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/">Oracle24Shell</a></strong>・<strong><a href="@home@featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/">Dirty Wrap</a></strong>・<strong><a href="@home@featured/vulnerabilities/gitlab-security-release-2026-12-09/advisory/">GitLab 19.6.4</a></strong>・<strong><a href="@home@featured/vulnerabilities/php-security-2026-12/advisory/">PHP</a></strong>・<strong>ScyllaDB Cloud</strong>・<strong><a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">skills.sh</a></strong> と合わせ、以下4領域を優先対応してください：'
   points:
   - vi: '<strong>Trình duyệt &amp; Package:</strong> Cập nhật khẩn <strong><a href="@home@featured/vulnerabilities/vite-cve-2026-140097/analysis/">Vite</a></strong> (<code>CVE-2026-140097</code> KEV), <strong><a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/">Chrome 159</a></strong>, <strong><a href="@home@featured/vulnerabilities/pnpm-cve-2026-145650/analysis/">pnpm</a></strong> (10.0), <strong><a href="@home@featured/vulnerabilities/undici-advisories-2026-12/advisory/">undici</a></strong> (14 CVE), <strong><a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">mysql2</a></strong>, <strong>cross-spawn</strong>, <strong><a href="@home@featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/">Ruby mustache</a></strong> (9.8) &amp; <strong>Apache CXF/Tika</strong> (14/12). Rà soát <strong><a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">AI agent skill</a></strong> từ skills.sh (21/12).'
     ja: '<strong>ブラウザ・パッケージ：</strong> <strong><a href="@home@featured/vulnerabilities/vite-cve-2026-140097/analysis/">Vite</a></strong>（<code>CVE-2026-140097</code> KEV）、<strong><a href="@home@featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/">Chrome 159</a></strong>、<strong><a href="@home@featured/vulnerabilities/pnpm-cve-2026-145650/analysis/">pnpm</a></strong>（10.0）、<strong><a href="@home@featured/vulnerabilities/undici-advisories-2026-12/advisory/">undici</a></strong>（14件）、<strong><a href="@home@featured/vulnerabilities/mysql2-cve-2026-139877/analysis/">mysql2</a></strong>、<strong>cross-spawn</strong>、<strong><a href="@home@featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/">Ruby mustache</a></strong>（9.8）、<strong>Apache CXF/Tika</strong>（12月14日）を即時更新。<a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">skills.sh</a> 由来の <strong>AI agent skill</strong> も点検（12月21日）。'
@@ -45,9 +45,14 @@ card:
     vi: Báo cáo tháng 12/2026
     ja: 2026年12月レポート
   date:
-    vi: Cập nhật đến 22/12/2026 · Định kỳ hàng tháng
-    ja: 2026年12月22日 時点 · 月次定期レポート
+    vi: Cập nhật đến 25/12/2026 · Định kỳ hàng tháng
+    ja: 2026年12月25日 時点 · 月次定期レポート
   items:
+  - sev: crit
+    label: KEV 23/12, SMB 3.1.1, W3C &amp; JP (23-25/12)
+    text:
+      vi: 'KEV 23/12 (hạn 26/12): <strong>Movable Type</strong> (9.8 RCE) &amp; <strong>CatDV</strong> (9.1). <strong>SMB 3.1.1</strong> <code>CVE-2026-126983</code> (chưa vá Win). <strong>W3C</strong> (<code>Nu HTML Checker</code> 9.8), <strong>Click</strong> (OAuth secret), <strong>KFC Japan</strong> (~17,45M), <strong>JKA/Keirin</strong>, <strong>Suntory</strong> (~137k), <strong>GMO Desktop Cloud</strong> (đóng cửa).'
+      ja: '12月23日 KEV（期限 12月26日）：<strong>Movable Type</strong>（9.8 RCE）・<strong>CatDV</strong>（9.1）。<strong>SMB 3.1.1</strong> <code>CVE-2026-126983</code>（Win 未修正）。<strong>W3C</strong>（<code>Nu HTML Checker</code> 9.8）・<strong>Click</strong>（OAuth secret）・<strong>日本KFC</strong>（約1,745万件）・<strong>JKA/競輪</strong>・<strong>サントリー</strong>（約13.7万件）・<strong>お名前.com Desktop Cloud</strong>（終了）。'
   - sev: crit
     label: AI agent skills (21/12)
     text:
@@ -100,6 +105,34 @@ sections:
     ja: 1. 今すぐ対応すべき事項
   type: actions
   rows:
+  - task:
+      vi: 'Vá khẩn CISA KEV 23/12: <strong>Movable Type</strong> (<code>CVE-2026-125615</code>, 9.8 RCE; <code>CVE-2026-144980</code>, 8.7) &amp; <strong>Quantum CatDV</strong> (<code>CVE-2026-156441</code>, 9.1; <code>CVE-2026-156442</code>, 7.7) lên bản vá hoặc gỡ/chặn <code>mt-wizard.cgi</code>, <code>mt-data-api.cgi</code>.'
+      ja: '12月23日追加 CISA KEV を即時更新：<strong>Movable Type</strong>（<code>CVE-2026-125615</code> 9.8 RCE・<code>CVE-2026-144980</code> 8.7）と <strong>Quantum CatDV</strong>（<code>CVE-2026-156441</code> 9.1・<code>CVE-2026-156442</code> 7.7）。暫定で <code>mt-wizard.cgi</code> / <code>mt-data-api.cgi</code> を制限。'
+    sev: crit
+    due:
+      vi: 'Trước 26/12/2026 (BOD 26-04)'
+      ja: '2026年12月26日 まで（BOD 26-04）'
+  - task:
+      vi: 'Áp dụng biện pháp giảm thiểu <strong>Microsoft SMB 3.1.1</strong> (<code>CVE-2026-126983</code>, <code>ADV260003</code>, chưa vá trên Windows): bắt buộc SMB encryption, tắt SMB Multichannel, giới hạn TCP 445; vá <strong>Samba</strong> lên <code>4.25.3/4.24.10/4.23.14</code>.'
+      ja: '<strong>Microsoft SMB 3.1.1</strong>（<code>CVE-2026-126983</code>・<code>ADV260003</code>・Windows 未修正）緩和策を適用：SMB encryption 強制・Multichannel 無効化・TCP 445 制限。<strong>Samba</strong> は <code>4.25.3/4.24.10/4.23.14</code> へ更新。'
+    sev: high
+    due:
+      vi: 'Ngay lập tức'
+      ja: '即時'
+  - task:
+      vi: '<strong>W3C:</strong> đổi mật khẩu tài khoản W3C (và nơi dùng lại), vá self-hosted <strong>Nu HTML Checker</strong> (<code>GHSA-h42g-x9f9-rgvr</code>, 9.8) lên <code>26.12.22+</code>. <strong>Click:</strong> xóa ngay OAuth client secret trong Entra ID (chưa tạo lại) và audit sign-in log từ 18/12.'
+      ja: '<strong>W3C：</strong>アカウント PW（使い回し含む）を変更し、self-hosted <strong>Nu HTML Checker</strong>（<code>GHSA-h42g-x9f9-rgvr</code>・9.8）を <code>26.12.22+</code> へ更新。<strong>Click：</strong>Entra ID の OAuth client secret を即時削除し 12月18日以降の sign-in log を監査。'
+    sev: crit
+    due:
+      vi: 'Ngay lập tức'
+      ja: '即時'
+  - task:
+      vi: 'Theo dõi sự cố JP 23-25/12: cảnh giác phishing/SMS giả mạo <strong>KFC Japan</strong> (~17,45M bản ghi), <strong>JKA/KEIRIN.JP</strong> &amp; <strong>Suntory</strong> (~3k xác nhận + ~134k nghi ngờ); kiểm tra số dư KFC Card, đổi PW cổng <strong>Wemex</strong> nếu dùng lại.'
+      ja: '12月23日〜25日の国内事案を監視：<strong>日本KFC</strong>（約1,745万件）・<strong>JKA/KEIRIN.JP</strong>・<strong>サントリー</strong>（確定約3千＋可能性約13.4万）を装う phishing/SMS に警戒し、KFC Card 残高確認や <strong>Wemex</strong> 再利用 PW の変更を実施。'
+    sev: high
+    due:
+      vi: 'Ngay lập tức'
+      ja: '即時'
   - task:
       vi: 'Rà <strong><a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">AI agent skill</a></strong> cài từ skills.sh (<code>.claude</code>, <code>.agents</code>, <code>.cursor</code>): đối chiếu nguồn cài với danh sách JFrog và gỡ skill khớp; chặn <code>m1xed[.]onl</code>, <code>fruit9[.]wiki</code>, <code>fl4vour[.]onl</code> (<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">IOC đầy đủ</a>).'
       ja: '<a href="@home@featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/">skills.sh</a> から導入した <strong>AI agent skill</strong>（<code>.claude</code>・<code>.agents</code>・<code>.cursor</code>）を点検し、導入元を JFrog の一覧と照合し、該当 skill を削除。<code>m1xed[.]onl</code>・<code>fruit9[.]wiki</code>・<code>fl4vour[.]onl</code> を遮断（<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">IOC 一覧</a>）。'
@@ -420,8 +453,8 @@ sections:
       vi: '<code>laravel/framework</code> <code>12.x &lt; 12.74.0</code>, <code>13.x &lt; 13.44.1</code>, <code>&le; 11.x</code> &amp; <code>carbon &lt; 3.15.2</code>.'
       ja: '<code>laravel/framework</code> <code>12.x &lt; 12.74.0</code>・<code>13.x &lt; 13.44.1</code>・<code>carbon &lt; 3.15.2</code>。'
     fix:
-      vi: 'Nâng lên <strong>12.74.0+ / 13.44.1+</strong> &amp; <strong>Carbon 3.15.2+</strong>, chạy <code>optimize:clear</code> (<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">chi tiết</a>).'
-      ja: '<strong>12.74.0+ / 13.44.1+</strong> ＆ <strong>Carbon 3.15.2+</strong> へ更新（<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">詳細</a>）。'
+      vi: 'Nâng lên <strong>12.74.0+ / 13.44.1+</strong> &amp; <strong>Carbon 3.15.2+</strong>, chạy <code>optimize:clear</code> (<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">chi tiết</a>). Lưu ý: đợt tích lũy tháng 12 đã lên <code>12.77.0 / 13.46.0</code> (chưa xác minh ngày phát hành riêng).'
+      ja: '<strong>12.74.0+ / 13.44.1+</strong> ＆ <strong>Carbon 3.15.2+</strong> へ更新（<a href="@home@featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/">詳細</a>）。なお12月累計版は <code>12.77.0 / 13.46.0</code>（個別公開日は未確認）。'
   - name:
       vi: 'Next.js 16.5.2 / 15.5.31'
       ja: 'Next.js 16.5.2 / 15.5.31'
@@ -485,6 +518,39 @@ sections:
     ja: '5. クラウド・企業インフラ（AWS, GCP, CI/CD ＆ ゼロデイ）'
   type: provider
   rows:
+  - name: 'CISA KEV 23/12: Movable Type &amp; Quantum CatDV'
+    sev: crit
+    summary:
+      vi: '<strong>23/12 (BOD 26-04):</strong> <strong>Movable Type</strong> có <code>CVE-2026-125615</code> (9.8, OS command injection trong <code>mt-wizard.cgi</code>) &amp; <code>CVE-2026-144980</code> (8.7, Data API). <strong>Quantum CatDV</strong> có <code>CVE-2026-156441</code> (9.1, tạo admin không auth) &amp; <code>156442</code> (7.7, SQLi).'
+      ja: '<strong>12月23日（BOD 26-04）：</strong><strong>Movable Type</strong> は <code>CVE-2026-125615</code>（9.8、<code>mt-wizard.cgi</code> の OS command injection）・<code>144980</code>（8.7）。<strong>Quantum CatDV</strong> は <code>CVE-2026-156441</code>（9.1、認証なし管理者作成）・<code>156442</code>（7.7、SQLi）。'
+    impact:
+      vi: 'Movable Type / Advanced / Premium &amp; Quantum CatDV Server &lt; <code>10.8.1</code>.'
+      ja: 'Movable Type / Advanced / Premium および Quantum CatDV Server <code>10.8.1</code> 未満。'
+    fix:
+      vi: 'MT <code>9.3.3/9.0.13/8.8.9+</code> (Premium <code>2.21+</code>), CatDV <code>10.8.1+</code> trước <strong>26/12</strong>; chặn <code>mt-wizard.cgi</code>.'
+      ja: 'MT <code>9.3.3/9.0.13/8.8.9+</code>（Premium <code>2.21+</code>）・CatDV <code>10.8.1+</code> へ <strong>12月26日</strong> までに更新。'
+  - name: 'Microsoft SMB 3.1.1 (CVE-2026-126983, ADV260003)'
+    sev: high
+    summary:
+      vi: '<strong>24/12:</strong> Lỗi AES-GMAC nonce-reuse spoofing trong SMB 3.1.1 signing (CVSS <strong>7.4</strong>) cho phép MitM giả mạo lưu lượng chia sẻ file. Windows hiện <strong>chưa có bản vá</strong>; Samba đã vá.'
+      ja: '<strong>12月24日：</strong>SMB 3.1.1 signing の AES-GMAC nonce-reuse spoofing（CVSS <strong>7.4</strong>）により MitM でファイル共有通信を偽装可能。Windows は<strong>未修正</strong>、Samba は修正済。'
+    impact:
+      vi: 'Windows SMB 3.1.1 (đặc biệt RDMA / SMB Direct) và Samba chưa vá.'
+      ja: 'Windows SMB 3.1.1（特に RDMA / SMB Direct）および未修正の Samba。'
+    fix:
+      vi: 'Bắt buộc SMB encryption (không gỡ AES-GMAC trên RDMA tránh BSOD <code>0x27</code>), tắt Multichannel, chặn TCP 445; Samba <code>4.25.3/4.24.10/4.23.14</code>.'
+      ja: 'SMB encryption 強制（RDMA では BSOD <code>0x27</code> 回避のため AES-GMAC 削除不可）・Multichannel 無効・TCP 445 制限。Samba <code>4.25.3/4.24.10/4.23.14</code>。'
+  - name: 'MongoDB Ops Manager (CVE-2026-159612) &amp; Milvus'
+    sev: high
+    summary:
+      vi: '<strong>24/12:</strong> <strong>MongoDB Ops Manager</strong> <code>CVE-2026-159612</code> (CVSS v4.0 <strong>7.6</strong>): public admin backup API lộ cleartext credential cho user Global Read Only. Đáng chú ý từ <strong>22/12</strong>: <strong>Milvus</strong> <code>CVE-2026-158813</code> (9.8, thiếu auth ở <code>/management/config/alter</code>).'
+      ja: '<strong>12月24日：</strong><strong>MongoDB Ops Manager</strong> <code>CVE-2026-159612</code>（CVSS v4.0 <strong>7.6</strong>）：backup API が Global Read Only に平文 credential を露出。<strong>12月22日</strong> 既報：<strong>Milvus</strong> <code>CVE-2026-158813</code>（9.8、認証欠如）。'
+    impact:
+      vi: 'Ops Manager &lt; <code>7.0.23 / 8.0.25</code>; Milvus &lt; <code>2.6.25 / 3.0.3</code>.'
+      ja: 'Ops Manager <code>7.0.23 / 8.0.25</code> 未満、Milvus <code>2.6.25 / 3.0.3</code> 未満。'
+    fix:
+      vi: 'Nâng Ops Manager <code>7.0.23+ / 8.0.25+</code>; nâng Milvus <code>2.6.25+ / 3.0.3+</code> &amp; hạn chế truy cập management API.'
+      ja: 'Ops Manager <code>7.0.23+ / 8.0.25+</code>、Milvus <code>2.6.25+ / 3.0.3+</code> へ更新し管理 API を制限。'
   - name: 'Edge &amp; KEV mới (16-18/12)'
     sev: crit
     summary:
@@ -625,6 +691,61 @@ sections:
     ja: '6. インフラ・アプリ関連インシデント（Incidents - 国内＆海外）'
   type: provider
   rows:
+  - name: 'W3C (Nu HTML Checker) &amp; Click (OAuth/Entra ID)'
+    sev: crit
+    summary:
+      vi: '<strong>W3C</strong> (công bố 23-24/12, xâm nhập 19-20/12 ~32h): RCE trong <strong>Nu HTML Checker</strong> (<code>GHSA-h42g-x9f9-rgvr</code>, 9.8); lộ hash PW, DB nội bộ, email; tiêu chuẩn web không bị sửa. <strong>Click</strong>: lạm dụng Entra ID OAuth client secret vượt MFA truy cập Dataverse/Graph/ARM, nền tảng toàn cầu offline từ 21/12.'
+      ja: '<strong>W3C</strong>（12月23日〜24日報道、19日〜20日約32時間侵入）：<strong>Nu HTML Checker</strong> の RCE（<code>GHSA-h42g-x9f9-rgvr</code>・9.8）で PW hash・内部 DB 等を窃取（標準文書は改ざんなし）。<strong>Click</strong>：Entra ID OAuth secret 悪用で MFA を回避、12月21日から全面停止中。'
+    impact:
+      vi: 'Tài khoản W3C, bản self-hosted Nu HTML Checker &lt; <code>26.12.22</code>; tenant Dynamics 365/Entra ID dùng Click.'
+      ja: 'W3C アカウント、self-hosted Nu HTML Checker <code>26.12.22</code> 未満、Click 連携の Dynamics 365/Entra ID tenant。'
+    fix:
+      vi: 'Reset PW W3C, nâng Checker <code>26.12.22+</code>; xóa client secret Click, audit log từ 18/12, rotate key BulkSMS/Cvent.'
+      ja: 'W3C PW リセット・Checker <code>26.12.22+</code> 更新。Click secret 削除、12月18日以降の log 監査、連携鍵 rotate。'
+  - name: 'Nhật Bản mới (23-25/12): KFC Japan &amp; JKA/Keirin'
+    sev: crit
+    summary:
+      vi: '<strong>KFC Japan</strong> (23/12): truy cập trái phép đối tác phân tích cloud, điều tra tối đa <strong>~17,45M</strong> bản ghi (ID, tên, SĐT, số/PIN KFC Card, Ponta/V-Point; không gồm thẻ tín dụng/PW). <strong>JKA/Keirin</strong> (24-25/12): xâm nhập hệ thống <code>2022VIS</code>, dừng <code>KEIRIN.JP</code>, hủy/hoãn toàn bộ 8 trường ngày 24/12.'
+      ja: '<strong>日本KFC</strong>（12月23日）：外部クラウド分析委託先への不正アクセス、最大 <strong>約1,745万件</strong>（氏名・電話・KFC Card 番号/PIN・Ponta/V-Point 等、クレカ/PW 除く）調査中。<strong>JKA/競輪</strong>（12月24日〜25日）：<code>2022VIS</code> 侵害で <code>KEIRIN.JP</code> 停止、24日は全8場中止・順延。'
+    impact:
+      vi: 'Người dùng app KFC Japan/nhân viên (tạm khóa một phần KFC Card) và hội viên KEIRIN.JP/CTC.'
+      ja: '日本KFC アプリ利用者・従業員（KFC Card 一部停止）および KEIRIN.JP/CTC 会員。'
+    fix:
+      vi: 'Cảnh giác phishing/SMS giả mạo, kiểm tra số dư KFC Card; rà soát quyền truy cập &amp; giảm thiểu dữ liệu gửi SaaS phân tích.'
+      ja: 'phishing/SMS 警戒と KFC Card 残高確認。外部 SaaS へのアクセス権限・送信データの最小化を見直し。'
+  - name: 'Nhật Bản mới (23-24/12): Wemex &amp; J-Stream'
+    sev: high
+    summary:
+      vi: '<strong>Wemex (PHC)</strong> (23/12): truy cập trái phép hệ thống quản lý nội bộ (nguồn thứ cấp nêu có đổi phần mở rộng file), nghi nhắm ID/PW customer portal. <strong>J-Stream</strong> (24/12): xâm nhập &amp; rò dữ liệu <code>Webinar Stream</code> (thông tin người tham dự/khảo sát), tạm dừng một phần dịch vụ.'
+      ja: '<strong>Wemex（PHC）</strong>（12月23日）：社内管理システムへ不正アクセス（拡張子変更との二次報道あり）、customer portal ID/PW 漏洩の可能性。<strong>J-Stream</strong>（12月24日）：<code>Webinar Stream</code> でデータ外部流出、一部サービス停止中。'
+    impact:
+      vi: 'Tài khoản customer portal Wemex và đơn vị tổ chức/người tham dự sự kiện trên Webinar Stream.'
+      ja: 'Wemex customer portal 利用者および Webinar Stream の主催者・参加者情報。'
+    fix:
+      vi: 'Đổi PW nếu dùng lại trên portal Wemex; rà phạm vi dữ liệu sự kiện &amp; chuẩn bị cảnh báo phishing nếu dùng J-Stream.'
+      ja: 'Wemex と同一 PW の再利用を変更。J-Stream 利用時は影響範囲を確認し phishing 注意喚起を準備。'
+  - name: 'Cập nhật sự cố 23-24/12: Suntory, GMO, Montbell'
+    sev: high
+    summary:
+      vi: '<strong>Suntory</strong> (23/12): xác nhận rò ~3k tài xế, nghi ngờ thêm <strong>~134k</strong> nhân viên/gia đình (tổng <strong>~137k</strong>). <strong>GMO Onamae Desktop Cloud</strong> (24/12): <strong>chấm dứt vĩnh viễn</strong>, không trả dữ liệu, tặng 6 tháng ConoHa RDS. <strong>Onamae SD</strong> (23/12): công bố chính thức, khóa credential chờ reset. <strong>Montbell</strong> (24/12): khôi phục từng phần.'
+      ja: '<strong>サントリー</strong>（12月23日）：運転手約3千件流出確定、社員・家族 <strong>約13.4万件</strong> に可能性（計 <strong>約13.7万件</strong>）。<strong>お名前.com Desktop Cloud</strong>（12月24日）：<strong>サービス終了決定</strong>、データ返却不可、ConoHa RDS 6か月無償提供。<strong>お名前.com SD</strong>（12月23日）：正式公表。<strong>モンベル</strong>（12月24日）：段階的再開。'
+    impact:
+      vi: 'Đối tác/nhân viên Suntory (gồm một phần STK lương Dynac) và khách thuê FX VPS Desktop Cloud/Onamae SD.'
+      ja: 'サントリー関係者（Dynac 一部給与口座含む）、お名前.com Desktop Cloud/SD 契約者。'
+    fix:
+      vi: 'Desktop Cloud: di chuyển hệ thống, không chờ khôi phục dữ liệu cũ; Onamae SD: reset toàn bộ mật khẩu FTP/mail/panel.'
+      ja: 'Desktop Cloud は旧データ復旧を待たず移行。Onamae SD は FTP/mail/panel の PW を全面リセット。'
+  - name: 'Cập nhật Cloud SaaS (22-24/12): Ivanti &amp; ScyllaDB'
+    sev: crit
+    summary:
+      vi: '<strong>Ivanti Cloud ITSM</strong> (22-24/12): vẫn đang khống chế sự cố; điều tra xác nhận kẻ tấn công dùng secret đánh cắp để vào <strong>Microsoft Entra ID</strong> khách hàng, tạo rogue secret/cert (hạn đến 2028). <strong>ScyllaDB Cloud</strong> (23-24/12): nguyên nhân gốc là 0-day + SSRF ở build-monitoring &rarr; lấy token Jenkins &rarr; GitHub &rarr; sửa firewall 11 cluster.'
+      ja: '<strong>Ivanti Cloud ITSM</strong>（12月22日〜24日）：停止・封じ込め継続。窃取 secret で顧客 <strong>Microsoft Entra ID</strong> に侵入し rogue secret/cert（2028年期限）で永続化を確認。<strong>ScyllaDB Cloud</strong>（12月23日〜24日）：原因は build-monitoring の 0-day+SSRF → Jenkins token → GitHub → 11 cluster firewall 改ざん。'
+    impact:
+      vi: 'Khách hàng tích hợp Ivanti Cloud với Entra ID/Azure/K8s và khách ScyllaDB Cloud.'
+      ja: 'Ivanti Cloud と Entra ID/Azure/K8s を連携する顧客および ScyllaDB Cloud 利用者。'
+    fix:
+      vi: 'Coi credential cloud/tích hợp Ivanti là đã lộ, rà soát rogue app secret/cert trong Entra ID; rotate key ScyllaDB.'
+      ja: 'Ivanti 連携の cloud credential を侵害前提で再発行し Entra ID の不審な secret/cert を監査。ScyllaDB も鍵 rotate。'
   - name: 'Nhật Bản mới (12-21/12): GMO Onamae, Trend Micro, Impress'
     sev: crit
     summary:
@@ -675,6 +796,8 @@ sections:
     ja: 7. 情報の信頼性に関する注記 &amp; 参考情報
   type: list
   items:
+  - vi: '<strong>Cập nhật 25/12/2026:</strong> Đối chiếu từ CISA KEV (23/12, BOD 26-04), w3.org, suntory.co.jp, montbell.jp, stream.co.jp, wemex.com, JKA, clickdimensions.com, eSentire, BleepingComputer, The Hacker News, ITmedia, Impress. Chi tiết đổi phần mở rộng file ở Wemex, số liệu KFC Japan (nguồn tóm tắt JP), ngày phát hành riêng của MongoDB/Laravel <code>12.77.0/13.46.0</code> cần tiếp tục đối chiếu nguồn gốc vendor.'
+    ja: '<strong>2026年12月25日更新：</strong>CISA KEV（12月23日・BOD 26-04）、w3.org、suntory.co.jp、montbell.jp、stream.co.jp、wemex.com、JKA、clickdimensions.com、eSentire、BleepingComputer、The Hacker News、ITmedia、Impress と照合。Wemex の拡張子変更詳細、日本KFC の要約報道、MongoDB/Laravel <code>12.77.0/13.46.0</code> の個別公開日はベンダー一次情報で継続確認が必要。'
   - vi: '<strong>skills.sh / LeaderboardCoup (21/12/2026):</strong> Theo <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">báo cáo JFrog</a>. Số lượt cài hiển thị (tổng khoảng 101 triệu) trông giả tạo, nhưng JFrog cho biết chưa thể chứng minh vì không xem được telemetry và chưa rõ cơ chế. <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener">Vercel</a> (bulletin 21/12) đã gỡ nguồn <code>surge.sh</code> khỏi skills.sh và đang điều tra skill trên GitHub.'
     ja: '<strong>skills.sh / LeaderboardCoup（2026年12月21日）：</strong><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">JFrog の報告</a>に基づく。表示上の install 数（合計約1.01億）は不自然ですが、JFrog は telemetry を確認できず仕組みも不明なため、偽装とは証明できないとしています。<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noopener">Vercel</a>（12月21日付 bulletin）は <code>surge.sh</code> 由来を skills.sh から削除し、GitHub 上の skill を調査中。'
   - vi: '<strong>Cập nhật 22/12/2026:</strong> Đối chiếu nextjs.org, chromereleases.googleblog.com, CISA KEV, GCP/AWS bulletin, internet.gmo, scylladb.com. Sự cố Redis và thông số F5/ASA lấy từ nguồn thứ cấp, cần kiểm tra lại với vendor.'
