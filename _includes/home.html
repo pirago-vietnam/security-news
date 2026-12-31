@@ -1,5 +1,17 @@
 {% assign lang = page.lang | default: "vi" %}{% assign t = site.data.i18n[lang] %}{% if lang == 'ja' %}{% assign home_url = '/ja/' %}{% else %}{% assign home_url = '/' %}{% endif %}{% assign home = home_url | relative_url %}
 
+<section class="yir-banner" aria-label="{{ t.yir_banner_title }}">
+  <img src="{{ '/assets/images/new-year-2027-banner.jpg' | relative_url }}" alt="" class="yir-banner-bg" aria-hidden="true" loading="eager">
+  <div class="yir-banner-scrim" aria-hidden="true"></div>
+  <div class="yir-banner-content">
+    <span class="yir-banner-badge">{{ t.yir_banner_badge }}</span>
+    <h2 class="yir-banner-title">{{ t.yir_banner_title }}</h2>
+    <p class="yir-banner-sub">{{ t.yir_banner_sub }}</p>
+    <p class="yir-banner-stats">{{ t.yir_banner_stats }}</p>
+    <a href="{{ home_url | append: '2026/' | relative_url }}" class="yir-banner-cta">{{ t.yir_banner_cta }}</a>
+  </div>
+</section>
+
 <div class="hero-section" style="margin-bottom: 32px;">
   <h1>{{ t.hero_title }}</h1>
   <p class="sub">{{ t.hero_sub }}</p>

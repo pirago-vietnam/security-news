@@ -1,0 +1,510 @@
+---
+layout: default
+lang: ja
+title: "2026年 セキュリティ総括レポート"
+description: "PiraGo Security News 2026年 年間総括：注目記事64件（脆弱性49件・インシデント15件）、月次レポート4号（2026年9月〜12月・計223項目）、主要RCE脆弱性、SaaS/AI サプライチェーン侵害、PQC移行と2027年優先事項。"
+image: "/2026/2026-og.png"
+category: "年間総括"
+permalink: /ja/2026/
+---
+
+<div class="report-header">
+  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+    <span class="badge crit">YEAR IN REVIEW · 2026</span>
+    <span class="badge high">2026年9月 - 12月</span>
+    <span class="badge low">CISA KEV · PQC · SCS</span>
+  </div>
+  <h1>2026年 セキュリティ総括レポート</h1>
+  <p class="sub">集計基準日：<strong>2026年12月31日</strong> · <strong>PiraGo Security News</strong> に掲載した 2026年9月〜12月の月次レポート・脆弱性分析・主要インシデントを総括</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num">64</div>
+    <div class="kpi-label">注目分析・インシデント記事数（うち Critical 42件）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">49</div>
+    <div class="kpi-label">脆弱性・CVE 分析記事（Critical 31・High 15・Medium 3）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">15</div>
+    <div class="kpi-label">主要セキュリティインシデント報告（Critical 11・High 4）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">223</div>
+    <div class="kpi-label">月次レポート掲載項目数（9月・10月・11月・12月）</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="目次">
+  <a href="#tldr">TL;DR</a>
+  <a href="#stats">1. 月別統計サマリー</a>
+  <a href="#themes">2. 5つの主要トレンド</a>
+  <a href="#incidents">3. 主要インシデント</a>
+  <a href="#vulnerabilities">4. 技術別主要脆弱性</a>
+  <a href="#monthly">5. 月次レポート一覧</a>
+  <a href="#roadmap">6. 2027年への優先対応</a>
+  <a href="#scope">7. 集計対象範囲</a>
+</nav>
+
+<section class="an-sec" id="tldr">
+  <h2>TL;DR - 2026年セキュリティの全体像</h2>
+  <ul>
+    <li><strong>年末にかけて脆弱性密度が急増：</strong> 2026年9月から12月にかけて月次確認項目数は3倍超（25件→87件）に拡大。11月と12月だけで <strong>注目記事 57/64件（89%）</strong> を占め、CISA KEV 追加も相次ぎました。</li>
+    <li><strong>Web スタック・DB・Linux カーネルで RCE/UAF が集中：</strong> PHP（<code>PHP2Shell</code>・11月19日の17 CVE・12月の15 CVE）、Next.js、Laravel、Spring Boot/Security、Apache、nginx、IIS（<code>NemesIIS</code>）、Oracle24Shell、Keycloak、Node.js、Ruby（<code>ruby2ßhell</code>）、Linux kernel（<code>CVE-2026-98432</code>・<code>99676</code>・<code>99362</code>・<code>99312</code>・<code>Dirty Wrap</code>）で重大な脆弱性が発生しました。</li>
+    <li><strong>サプライチェーンと AI agent が新たな主戦場に：</strong> package（npm・Maven・pnpm・Vite）だけでなく、大手ベンダーの GitHub/CI 侵害（HashiCorp・SAP・1Password）、SaaS 経由の連鎖流出（PLAID KARTE・Ymirlink Cuenote FC）、<code>skills.sh</code> 上の <strong>悪意ある AI agent skill 約10,000件</strong> が大きな教訓となりました。</li>
+    <li><strong>2027年に向けた暗号移行・制度対応：</strong> Anthropic/OpenAI 共同声明（12月5日）と米5機関共同声明（12月30日）により <strong>PQC</strong> 移行が前倒しされ、Chrome は <strong>2027年3月15日</strong> に <strong>ECDSA P-256</strong> CA の信頼を停止。日本国内では IPA の <strong>SCS評価制度</strong> が <strong>2027年3月</strong> に申請受付を開始します。</li>
+  </ul>
+</section>
+
+<section class="an-sec" id="stats">
+  <h2>1. 月別統計サマリー</h2>
+  <p>数値は <strong>2026年12月31日</strong> 時点で <strong>PiraGo Security News</strong> に公開済みの全レポートから集計しています。複数事案をまとめた特集記事（<em>国内ITインシデント 2026年12月</em> や <em>タワーレコード/ピーチ/Payどん</em> 等）は1記事として計上しています。</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 250" role="img" aria-label="2026年9月から12月までの月別注目記事数と月次レポート項目数のグラフ">
+      <text x="20" y="26" font-size="14" font-weight="700" fill="currentColor">月別 注目記事数の推移（2026年9月 - 12月）</text>
+      <!-- Legend -->
+      <rect x="430" y="14" width="12" height="12" rx="2" fill="var(--crit)"/>
+      <text x="448" y="24" font-size="12" fill="currentColor">脆弱性・CVE (49)</text>
+      <rect x="576" y="14" width="12" height="12" rx="2" fill="var(--high)"/>
+      <text x="594" y="24" font-size="12" fill="currentColor">インシデント (15)</text>
+
+      <!-- Baseline & gridlines -->
+      <line x1="60" y1="205" x2="700" y2="205" stroke="var(--line)" stroke-width="1.5"/>
+      <line x1="60" y1="155" x2="700" y2="155" stroke="var(--line)" stroke-dasharray="4 4"/>
+      <line x1="60" y1="105" x2="700" y2="105" stroke="var(--line)" stroke-dasharray="4 4"/>
+      <line x1="60" y1="55" x2="700" y2="55" stroke="var(--line)" stroke-dasharray="4 4"/>
+      <text x="50" y="209" font-size="11" text-anchor="end" class="mut">0</text>
+      <text x="50" y="159" font-size="11" text-anchor="end" class="mut">10</text>
+      <text x="50" y="109" font-size="11" text-anchor="end" class="mut">20</text>
+      <text x="50" y="59" font-size="11" text-anchor="end" class="mut">30</text>
+
+      <!-- 09/2026: vuln=0, inc=1 -->
+      <rect x="108" y="205" width="38" height="0" rx="3" fill="var(--crit)"/>
+      <rect x="152" y="200" width="38" height="5" rx="2" fill="var(--high)"/>
+      <text x="127" y="199" font-size="11" text-anchor="middle" class="mut">0</text>
+      <text x="171" y="194" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">1</text>
+      <text x="149" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">2026/09</text>
+      <text x="149" y="243" font-size="11" text-anchor="middle" class="mut">月次 25項目</text>
+
+      <!-- 10/2026: vuln=2, inc=3 -->
+      <rect x="262" y="195" width="38" height="10" rx="2" fill="var(--crit)"/>
+      <rect x="306" y="190" width="38" height="15" rx="2" fill="var(--high)"/>
+      <text x="281" y="189" font-size="11" text-anchor="middle" fill="var(--crit)" font-weight="700">2</text>
+      <text x="325" y="184" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">3</text>
+      <text x="303" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">2026/10</text>
+      <text x="303" y="243" font-size="11" text-anchor="middle" class="mut">月次 33項目</text>
+
+      <!-- 11/2026: vuln=21, inc=8 -->
+      <rect x="416" y="100" width="38" height="105" rx="3" fill="var(--crit)"/>
+      <rect x="460" y="165" width="38" height="40" rx="3" fill="var(--high)"/>
+      <text x="435" y="94" font-size="11" text-anchor="middle" fill="var(--crit)" font-weight="700">21</text>
+      <text x="479" y="159" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">8</text>
+      <text x="457" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">2026/11</text>
+      <text x="457" y="243" font-size="11" text-anchor="middle" class="mut">月次 78項目</text>
+
+      <!-- 12/2026: vuln=26, inc=3 -->
+      <rect x="570" y="75" width="38" height="130" rx="3" fill="var(--crit)"/>
+      <rect x="614" y="190" width="38" height="15" rx="2" fill="var(--high)"/>
+      <text x="589" y="69" font-size="11" text-anchor="middle" fill="var(--crit)" font-weight="700">26</text>
+      <text x="633" y="184" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">3</text>
+      <text x="611" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">2026/12</text>
+      <text x="611" y="243" font-size="11" text-anchor="middle" class="mut">月次 87項目</text>
+    </svg>
+    <figcaption>2026年9月〜12月の注目記事64件（脆弱性・インシデント）および各月次レポートの掲載項目数。</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>対象月</th>
+          <th>脆弱性・CVE</th>
+          <th>インシデント</th>
+          <th>注目記事計</th>
+          <th>月次項目数</th>
+          <th>主なトピック</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="{{ '/ja/monthly/2026-09/' | relative_url }}">2026年9月</a></strong></td>
+          <td>0</td>
+          <td>1</td>
+          <td>1</td>
+          <td>25</td>
+          <td>Next.js <code>next/og</code> RCE、Chrome V8 0-day、Tomcat WebSocket、京王グループ事案</td>
+        </tr>
+        <tr>
+          <td><strong><a href="{{ '/ja/monthly/2026-10/' | relative_url }}">2026年10月</a></strong></td>
+          <td>2</td>
+          <td>3</td>
+          <td>5</td>
+          <td>33</td>
+          <td>PHP2Shell、Laravel 認証回避、eMudhra CA、お名前.com、無印良品、Binance</td>
+        </tr>
+        <tr>
+          <td><strong><a href="{{ '/ja/monthly/2026-11/' | relative_url }}">2026年11月</a></strong></td>
+          <td>21</td>
+          <td>8</td>
+          <td>29</td>
+          <td>78</td>
+          <td>Apache/nginx/PHP/Ruby/Java、Linux kernel（4 CVE）、PLAID KARTE、SAP、1Password、ZOZOTOWN</td>
+        </tr>
+        <tr>
+          <td><strong><a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月</a></strong></td>
+          <td>26</td>
+          <td>3</td>
+          <td>29</td>
+          <td>87</td>
+          <td>Oracle24Shell、Keycloak、NemesIIS、Dirty Wrap、skills.sh、HashiCorp、PQC 声明・年末 KEV 15件</td>
+        </tr>
+        <tr>
+          <td><strong>合計</strong></td>
+          <td><strong>49</strong></td>
+          <td><strong>15</strong></td>
+          <td><strong>64</strong></td>
+          <td><strong>223</strong></td>
+          <td><strong>Critical 42件</strong> · <strong>High 19件</strong> · <strong>Medium 3件</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="an-sec" id="themes">
+  <h2>2. 2026年の5大セキュリティトレンド</h2>
+  <div class="trend-grid">
+    <article class="trend-card trend-card--crit">
+      <div class="trend-head">
+        <span class="trend-icon" aria-hidden="true">💥</span>
+        <span class="trend-num">01 · RCE / UAF</span>
+      </div>
+      <h3>主要スタックでの広範囲な脆弱性</h3>
+      <ul class="trend-list">
+        <li><span class="ti" aria-hidden="true">🧩</span><span><strong>Runtime:</strong> PHP（<code>PHP2Shell</code>＋32 CVE）、Node.js 26、Ruby（<code>ruby2ßhell</code>）。</span></li>
+        <li><span class="ti" aria-hidden="true">🌐</span><span><strong>Web / DB:</strong> Apache <code>2.4.72</code>、nginx、IIS（<code>NemesIIS</code>）、Oracle24Shell。</span></li>
+        <li><span class="ti" aria-hidden="true">🐧</span><span><strong>Kernel:</strong> <code>Dirty Wrap</code>・<code>BPF</code> 等 5件超の重大 Linux CVE。</span></li>
+      </ul>
+    </article>
+
+    <article class="trend-card trend-card--high">
+      <div class="trend-head">
+        <span class="trend-icon" aria-hidden="true">🔗</span>
+        <span class="trend-num">02 · CI/CD</span>
+      </div>
+      <h3>GitHub・CI/CD サプライチェーン侵害</h3>
+      <ul class="trend-list">
+        <li><span class="ti" aria-hidden="true">🔑</span><span><strong>標的:</strong> 従業員 token 窃取とビルド基盤の権限乗っ取り。</span></li>
+        <li><span class="ti" aria-hidden="true">🏢</span><span><strong>事例:</strong> <strong>HashiCorp</strong>・<strong>SAP</strong>・<strong>1Password</strong> が相次ぎ公表。</span></li>
+        <li><span class="ti" aria-hidden="true">🛡️</span><span><strong>対策:</strong> FIDO2/passkey 必須化、長期 PAT 廃止、最小権限。</span></li>
+      </ul>
+    </article>
+
+    <article class="trend-card trend-card--med">
+      <div class="trend-head">
+        <span class="trend-icon" aria-hidden="true">🤖</span>
+        <span class="trend-num">03 · AI AGENT</span>
+      </div>
+      <h3>AI Agent という新たな攻撃面</h3>
+      <ul class="trend-list">
+        <li><span class="ti" aria-hidden="true">🦠</span><span><strong><code>skills.sh</code>:</strong> 悪意ある約10,000件が infostealer 等を配布。</span></li>
+        <li><span class="ti" aria-hidden="true">🧪</span><span><strong>隠し指示:</strong> HTML 内非表示指示（<strong>GitLab AI Context</strong>）。</span></li>
+        <li><span class="ti" aria-hidden="true">✅</span><span><strong>原則:</strong> AI skill・MCP を通常の dependency と同様に審査。</span></li>
+      </ul>
+    </article>
+
+    <article class="trend-card trend-card--blue">
+      <div class="trend-head">
+        <span class="trend-icon" aria-hidden="true">🇯🇵</span>
+        <span class="trend-num">04 · SAAS</span>
+      </div>
+      <h3>国内 SaaS 経由の連鎖データ流出</h3>
+      <ul class="trend-list">
+        <li><span class="ti" aria-hidden="true">📦</span><span><strong>主な基盤:</strong> <strong>PLAID KARTE</strong>（1,900万件超）・<strong>Cuenote FC</strong>（約4,786万）。</span></li>
+        <li><span class="ti" aria-hidden="true">⏳</span><span><strong>盲点:</strong> 解約済み企業のデータ未削除が被害を拡大。</span></li>
+        <li><span class="ti" aria-hidden="true">📝</span><span><strong>教訓:</strong> 解約時の削除証明書取得と PII 連携の最小化。</span></li>
+      </ul>
+    </article>
+
+    <article class="trend-card trend-card--low">
+      <div class="trend-head">
+        <span class="trend-icon" aria-hidden="true">🔐</span>
+        <span class="trend-num">05 · PQC &amp; SCS</span>
+      </div>
+      <h3>PQC 移行加速と供給網評価の標準化</h3>
+      <ul class="trend-list">
+        <li><span class="ti" aria-hidden="true">⚛️</span><span><strong>PQC:</strong> <strong>Anthropic/OpenAI</strong>・<strong>米5機関</strong>が ECC/DSA/DH を警告。</span></li>
+        <li><span class="ti" aria-hidden="true">🌐</span><span><strong>Chrome:</strong> <strong>2027年3月15日</strong>に <code>ECDSA P-256</code> CA を信頼停止。</span></li>
+        <li><span class="ti" aria-hidden="true">⭐</span><span><strong>国内制度:</strong> <strong><a href="{{ '/ja/scs/' | relative_url }}">SCS評価制度</a></strong>（IPA）が <strong>2027年3月</strong>受付開始。</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="an-sec" id="incidents">
+  <h2>3. 主要セキュリティインシデント（全15報告）</h2>
+  <p>2026年に詳細分析を公開した主要インシデントの一覧です（公開時期の新しい順）：</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>月</th>
+          <th>インシデント</th>
+          <th>深刻度</th>
+          <th>概要・主な教訓</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026年12月</td>
+          <td><a href="{{ '/ja/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/' | relative_url }}"><strong>skills.sh LeaderboardCoup</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>悪意ある AI agent skill 約10,000件（<code>surge.sh</code> 33 site・GitHub 488 repo）が infostealer と backdoor を配布。</td>
+        </tr>
+        <tr>
+          <td>2026年12月</td>
+          <td><a href="{{ '/ja/featured/incidents/hashicorp-hcsec-2026-64/incident_report/' | relative_url }}"><strong>HashiCorp（HCSEC-2026-64）</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>GitHub 12リポジトリの CI/CD 侵害と HCP Terraform 停止。12月17日調査完了で暗号基盤侵害の証拠なし。</td>
+        </tr>
+        <tr>
+          <td>2026年12月</td>
+          <td><a href="{{ '/ja/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}"><strong>国内インシデント 2026年12月</strong></a></td>
+          <td><span class="badge high">HIGH</span></td>
+          <td>109シネマズ（約170万件）・全銀協（約12.4万）・NTTデータ（京都銀行）・はてな・国税庁・ヨドバシ・ゴールドウイン等を総括。</td>
+        </tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><a href="{{ '/ja/featured/incidents/plaid-karte-2026-11/incident_report/' | relative_url }}"><strong>プレイド KARTE</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>ピーチ（約944万）・日経（540万）・RIZAP（431万）・オートバックス（約137万）等 1,900万件超の連鎖流出。解約後データ残存が問題化。</td>
+        </tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><a href="{{ '/ja/featured/incidents/zozotown-nov-2026/incident_report/' | relative_url }}"><strong>ZOZOTOWN / WEAR</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>開発環境経由で本番へ横展開。マスク済み約594万人分・ギフト画像約45.6万人分に流出の恐れ。</td>
+        </tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><a href="{{ '/ja/featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/' | relative_url }}"><strong>GMOペパボ / ロリポップ！</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>データ分析基盤経由で 516,564件と平文パスワード 118,100件が流出の恐れ。全件強制リセットを実施。</td>
+        </tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><a href="{{ '/ja/featured/incidents/japan-data-breaches-2026-11/incident_report/' | relative_url }}"><strong>タワレコ / ピーチ / Payどん</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>タワーレコード（最大約1,100万）・ピーチ（Cuenote FC 経由約900万、全体約4,786万）・Payどん（25.1万）。</td>
+        </tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><a href="{{ '/ja/featured/incidents/sap-github-nov-2026/incident_report/' | relative_url }}"><strong>SAP GitHub（Project Granite）</strong></a></td>
+          <td><span class="badge high">HIGH</span></td>
+          <td>従業員 GitHub token 悪用で開発環境に侵入し、コード署名鍵ローテーション等を実施。</td>
+        </tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><a href="{{ '/ja/featured/incidents/1password-nov-2026/incident_report/' | relative_url }}"><strong>1Password</strong></a></td>
+          <td><span class="badge high">HIGH</span></td>
+          <td>従業員 GitHub 侵害と backend への悪性コード投入。クライアント側暗号化により顧客 Vault は完全無傷。</td>
+        </tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><a href="{{ '/ja/featured/incidents/rakuten-sec/' | relative_url }}"><strong>楽天証券</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>検証環境に関わる情報流出事案。開発・検証環境での本番データ利用禁止を再確認。</td>
+        </tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><a href="{{ '/ja/featured/incidents/microsoft-365-outage-2026-11/' | relative_url }}"><strong>Microsoft 365（EX1550543）</strong></a></td>
+          <td><span class="badge high">HIGH</span></td>
+          <td>Exchange Online の大規模障害。SLA クレジット申請期限は <strong>2026年12月31日</strong>。</td>
+        </tr>
+        <tr>
+          <td>2026年10月</td>
+          <td><a href="{{ '/ja/featured/incidents/gmo/gmo_onamae_security_incident_report/' | relative_url }}"><strong>GMO お名前.com / ConoHa</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>国内ホスティング・ドメイン基盤の大規模インシデント。影響・復旧対応は12月まで継続。</td>
+        </tr>
+        <tr>
+          <td>2026年10月</td>
+          <td><a href="{{ '/ja/featured/incidents/muji/' | relative_url }}"><strong>無印良品</strong></a> · <a href="{{ '/ja/featured/incidents/binance/' | relative_url }}"><strong>Binance</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>2026年10月に発生した国内小売および暗号資産取引所の主要インシデント。</td>
+        </tr>
+        <tr>
+          <td>2026年9月</td>
+          <td><a href="{{ '/ja/featured/incidents/keio-group-2026/' | relative_url }}"><strong>京王グループ</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>2026年 Q3〜Q4 の主要国内インシデント分析の端緒となった事案。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>月別の全インシデント一覧は <a href="{{ '/ja/incidents/' | relative_url }}"><strong>セキュリティインシデント アーカイブ →</strong></a> をご覧ください。</p>
+</section>
+
+<section class="an-sec" id="vulnerabilities">
+  <h2>4. 技術分野別の主要脆弱性・CVE（全49記事）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>技術分野</th>
+          <th>2026年の主な脆弱性・CVE</th>
+          <th>主な修正版・対応</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>PHP・Laravel</strong></td>
+          <td>
+            <a href="{{ '/ja/featured/vulnerabilities/php-cve-2026-109618-109619/' | relative_url }}">PHP2Shell</a>（<code>CVE-2026-109618/-109619</code>）、
+            <a href="{{ '/ja/featured/vulnerabilities/php-security-release-2026-11-19/advisory/' | relative_url }}">PHP 11月19日</a>（17 CVE）、
+            <a href="{{ '/ja/featured/vulnerabilities/php-security-2026-12/advisory/' | relative_url }}">PHP 12月</a>（15 CVE・Critical 5）、
+            <a href="{{ '/ja/featured/vulnerabilities/laravel-cve-2026-114509/' | relative_url }}">Laravel 認証回避</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/' | relative_url }}">Laravel 5 CVE</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/symfony-cve-2026-133755/analysis/' | relative_url }}">Symfony Mailer</a>
+          </td>
+          <td>PHP <code>8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1</code>（8.2 は12月31日 EOL）；Laravel <code>12.74.0+ / 13.44.1+</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>Node.js・JS・Package</strong></td>
+          <td>
+            <a href="{{ '/ja/featured/vulnerabilities/nodejs-cve-2026-143945/analysis/' | relative_url }}">Node.js 26 JSON.parse</a>（CVSS 9.8 UAF）、
+            <a href="{{ '/ja/featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/' | relative_url }}">Node.js 12月9日</a>（17 CVE）、
+            <a href="{{ '/ja/featured/vulnerabilities/vite-cve-2026-140097/analysis/' | relative_url }}">Vite</a>（KEV）、
+            <a href="{{ '/ja/featured/vulnerabilities/pnpm-cve-2026-145650/analysis/' | relative_url }}">pnpm</a>（10.0）、
+            <a href="{{ '/ja/featured/vulnerabilities/mysql2-cve-2026-139877/analysis/' | relative_url }}">mysql2</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/undici-advisories-2026-12/advisory/' | relative_url }}">undici</a>（14 CVE）
+          </td>
+          <td>Node.js <code>26.15.1 / 24.24.0 / 22.24.0</code>；Vite <code>6.4.6 / 7.3.8 / 8.3.7+</code>；pnpm <code>12.10.0+</code>；mysql2 <code>3.25.0+</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>Java・Spring・Ruby</strong></td>
+          <td>
+            <a href="{{ '/ja/featured/vulnerabilities/spring-security-cve-2026-59273/analysis/' | relative_url }}">Spring Security</a>（<code>CVE-2026-59273</code>・9.8）、
+            <a href="{{ '/ja/featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/' | relative_url }}">Spring Boot</a>（9.1）、
+            <a href="{{ '/ja/featured/vulnerabilities/java-cve-2026-114938/' | relative_url }}">Java4Shell</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis/' | relative_url }}">Maven Supply Chain</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/' | relative_url }}">Ruby ruby2ßhell</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/' | relative_url }}">mustache</a>（9.8）
+          </td>
+          <td>Spring Boot <code>4.1.3 / 4.0.10 / 4.2.0</code>；Ruby <code>3.3.14 / 3.4.13 / 4.0.10</code>；mustache <code>1.1.3+</code>；<code>osv-scanner</code> 点検。</td>
+        </tr>
+        <tr>
+          <td><strong>Web・DB・認証基盤</strong></td>
+          <td>
+            <a href="{{ '/ja/featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisory/' | relative_url }}">Apache 2.4.72</a>（14 CVE・9.8）、
+            <a href="{{ '/ja/featured/vulnerabilities/nginx-cve-2026-123007/' | relative_url }}">nginx2root</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/' | relative_url }}">NemesIIS・IIS2Bleed</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/iis-cve-2026-105519/analysis/' | relative_url }}">IIS OOB</a>（KEV）、
+            <a href="{{ '/ja/featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/' | relative_url }}">Oracle24Shell</a>（9.8）、
+            <a href="{{ '/ja/featured/vulnerabilities/keycloak-cve-2026-127227/analysis/' | relative_url }}">Keycloak</a>（9.6）、
+            <a href="{{ '/ja/featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/' | relative_url }}">RabbitMQ OAuth2</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/postgresql-cve-2026-6460/' | relative_url }}">PostgreSQL</a>（52 CVE）
+          </td>
+          <td>Apache <code>2.4.72</code>；Keycloak <code>26.8.4</code>；Oracle 12月 CPU；.NET＋Windows OOB 適用・再起動；RabbitMQ <code>4.4.1/4.3.8/4.2.13+</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>Linux Kernel・Cloud</strong></td>
+          <td>
+            <a href="{{ '/ja/featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/' | relative_url }}">Dirty Wrap</a>（kTLS LPE）、
+            <a href="{{ '/ja/featured/vulnerabilities/linux-bpf-cve-2026-52910/analysis/' | relative_url }}">Linux BPF</a>（KEV）、
+            <a href="{{ '/ja/featured/vulnerabilities/linux-cve-2026-143532/analysis/' | relative_url }}">TCP ポート乗っ取り</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/linux-cve-2026-99676/analysis/' | relative_url }}">Net ARM64 UAF</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/linux-cve-2026-99362/analysis/' | relative_url }}">NFSD</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/linux-cve-2026-99312/analysis/' | relative_url }}">KVM AMD</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/k8s-gcp-cve-2026-124275-126533/analysis/' | relative_url }}">K8s・GKE 094/095</a>
+          </td>
+          <td>修正済み LTS カーネル（<code>6.18.68 / 6.12.122 / 6.6.165 / 6.1.195</code>）へ更新・再起動；GKE <code>v1.37.4 / v1.36.8 / v1.35.12</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>Browser・Email・PQC</strong></td>
+          <td>
+            <a href="{{ '/ja/featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/' | relative_url }}">Chrome 159</a>（273件修正）、
+            <a href="{{ '/ja/featured/vulnerabilities/chrome-cve-2026-134401/analysis/' | relative_url }}">Chrome 134401</a>（9.6）、
+            <a href="{{ '/ja/featured/vulnerabilities/m365-softseal-adv260002/analysis/' | relative_url }}">M365 SoftSeal</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/' | relative_url }}">Exchange OWA 0-day</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">Chrome CA P-256</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">Anthropic/OpenAI PQC</a>、
+            <a href="{{ '/ja/featured/vulnerabilities/nsa-ecc-dsa-dh-pqc-2026-12/analysis/' | relative_url }}">NSA/CISA/NIST ECC/DSA/DH</a>
+          </td>
+          <td>Chrome <code>159.0.8154.58/.59+</code> で Relaunch；DKIM/DMARC 強化；ECC/DSA/DH・P-256 CA の棚卸し。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>全49記事の月別一覧は <a href="{{ '/ja/vulnerabilities/' | relative_url }}"><strong>脆弱性・CVE アーカイブ →</strong></a> をご覧ください。</p>
+</section>
+
+<section class="an-sec" id="monthly">
+  <h2>5. 2026年 月次レポート一覧</h2>
+  <ul>
+    <li><a href="{{ '/ja/monthly/2026-12/' | relative_url }}"><strong>2026年12月 セキュリティレポート</strong></a>（87項目・12月31日更新）- 年末 CISA KEV 15件追加（BOD 26-04）、米5機関共同声明、AWS 239-241、Ansible Galaxy、skills.sh、国内大型流出事案。</li>
+    <li><a href="{{ '/ja/monthly/2026-11/' | relative_url }}"><strong>2026年11月 セキュリティレポート</strong></a>（78項目・11月30日時点）- RabbitMQ、Ruby、Vite、Apache、nginx、PHP 17 CVE、PostgreSQL 52 CVE、PLAID KARTE、SAP Project Granite、1Password、Microsoft 365。</li>
+    <li><a href="{{ '/ja/monthly/2026-10/' | relative_url }}"><strong>2026年10月 セキュリティレポート</strong></a>（33項目・11月3日更新）- PHP2Shell、Next.js RCE、Laravel、eMudhra CA、Linux kernel <code>CVE-2026-98432</code>、お名前.com、無印良品、Binance。</li>
+    <li><a href="{{ '/ja/monthly/2026-09/' | relative_url }}"><strong>2026年9月 セキュリティレポート</strong></a>（25項目・10月23日追補）- Next.js <code>next/og</code> RCE、Chrome V8 0-day、Spring Boot/Tomcat、GCP GKE Multi-Cloud、京王グループ。</li>
+  </ul>
+</section>
+
+<section class="an-sec" id="roadmap">
+  <h2>6. 2027年に向けた重要期限と優先対応</h2>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 165" role="img" aria-label="2026年末から2027年上半期の主要セキュリティ期限タイムライン">
+      <defs>
+        <marker id="yir-arrow-2026-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+        </marker>
+      </defs>
+      <line x1="40" y1="62" x2="700" y2="62" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#yir-arrow-2026-ja)"/>
+
+      <circle cx="95" cy="62" r="9" fill="var(--crit)"/>
+      <rect x="20" y="84" width="150" height="68" rx="8" class="box" style="stroke: var(--crit);"/>
+      <text x="95" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="var(--crit)">2026/12/31</text>
+      <text x="95" y="122" font-size="11.5" text-anchor="middle" fill="currentColor">PHP 8.2 EOL ＆</text>
+      <text x="95" y="138" font-size="11.5" text-anchor="middle" fill="currentColor">M365 SLA 申請期限</text>
+
+      <circle cx="275" cy="62" r="9" fill="var(--high)"/>
+      <rect x="195" y="84" width="160" height="68" rx="8" class="box" style="stroke: var(--high);"/>
+      <text x="275" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="var(--high)">2027/01</text>
+      <text x="275" y="122" font-size="11.5" text-anchor="middle" fill="currentColor">新規 KEV 15件点検</text>
+      <text x="275" y="138" font-size="11.5" text-anchor="middle" fill="currentColor">ECC/DSA/DH 棚卸し</text>
+
+      <circle cx="460" cy="62" r="9" fill="var(--crit)"/>
+      <rect x="380" y="84" width="160" height="68" rx="8" class="box" style="stroke: var(--crit);"/>
+      <text x="460" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="var(--crit)">2027/03/15</text>
+      <text x="460" y="122" font-size="11.5" text-anchor="middle" fill="currentColor">Chrome が P-256 CA</text>
+      <text x="460" y="138" font-size="11.5" text-anchor="middle" fill="currentColor">の信頼を停止</text>
+
+      <circle cx="635" cy="62" r="9" fill="var(--low)"/>
+      <rect x="560" y="84" width="155" height="68" rx="8" class="box" style="stroke: var(--low);"/>
+      <text x="637" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="var(--low)">2027/03 - H1</text>
+      <text x="637" y="122" font-size="11.5" text-anchor="middle" fill="currentColor">SCS ★3/★4 受付開始</text>
+      <text x="637" y="138" font-size="11.5" text-anchor="middle" fill="currentColor">＆ PQC 移行加速</text>
+    </svg>
+    <figcaption>2026年12月31日から2027年上半期にかけて運用計画に組み込むべき主要マイルストーン。</figcaption>
+  </figure>
+
+  <ol class="featured-steps">
+    <li><strong>Q4/2026 未対応パッチの解消：</strong> 12月末の CISA KEV 15件（BOD 26-04）、Linux kernel（<code>Dirty Wrap</code>・<code>BPF</code>）、Node.js <code>26.15.1</code>、PHP（8.2 EOL から 8.3/8.4/8.5 へ）、Apache <code>2.4.72</code>、Keycloak <code>26.8.4</code>、Chrome <code>159+</code> を最優先で完了する。</li>
+    <li><strong>サプライチェーン・AI agent 統制の強化：</strong> 組織 GitHub でのハードウェア 2FA（FIDO2/passkey）必須化、長期 PAT 廃止、<code>osv-scanner</code> による定期監査、および審査済み AI agent skill / MCP server のみ許可する運用へ移行する。</li>
+    <li><strong>検証環境の本番データ禁止と SaaS 契約終了管理：</strong> 国内流出事案（ZOZOTOWN・PLAID KARTE・楽天証券）を教訓に、非本番環境でのマスク徹底と SaaS 解約時の削除証明書取得を標準化する。</li>
+    <li><strong>PQC 移行と P-256 CA 対応：</strong> <strong>2027年3月15日</strong> までに公開 TLS 証明書を <code>ECDSA P-256</code> CA から移行し、DSA・旧 DH（IKE 22-24）・Ed25519/P-256 利用箇所を棚卸しして <code>X25519MLKEM768</code> 有効化を進める。</li>
+    <li><strong>SCS評価制度（IPA）への事前準備：</strong> <strong>2027年3月</strong> の受付開始に向け、社内の ISO 27001/ISMS と <strong>★3</strong> の26要求事項のギャップ確認に着手する（詳細は <a href="{{ '/ja/scs/' | relative_url }}">SCS評価制度 特集ページ</a>）。</li>
+  </ol>
+</section>
+
+<section class="an-sec" id="scope">
+  <h2>7. 集計対象範囲</h2>
+  <ul>
+    <li>本ページは <strong>PiraGo Security News</strong> が 2026年（<strong>2026年9月〜12月31日</strong>）に公開した全データを集計しています。</li>
+    <li>記事数（注目記事64件＝脆弱性49件＋インシデント15件）および月次項目数（4号合計223項目）は <strong>2026年12月31日</strong> 時点の公開済みレポート全体から算出しています。</li>
+    <li>重点対象領域：<strong>AWS・GCP</strong> · <strong>NodeJS・PHP・Java・.NET・JavaScript・Ruby</strong> · <strong>Next.js・Nuxt・Quasar・Laravel・Spring Boot</strong> · <strong>Chrome/V8・npm・Composer・Maven</strong>・国内外の主要インシデント。</li>
+  </ul>
+</section>

@@ -1917,3 +1917,137 @@ html[data-theme="dark"] .pirago-404-btn--primary:hover {
     line-height: 1.4;
   }
 }
+
+/* Homepage 2026 Year in Review & New Year 2027 Banner */
+.yir-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  margin: 0 0 28px;
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #071022 0%, #0f1f40 60%, #172554 100%);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 14px 34px -10px rgba(7, 16, 34, 0.45);
+}
+
+.yir-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+}
+
+.yir-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 16, 34, 0.92) 0%,
+    rgba(7, 16, 34, 0.78) 46%,
+    rgba(7, 16, 34, 0.25) 100%
+  );
+  pointer-events: none;
+}
+
+.yir-banner-content {
+  position: relative;
+  z-index: 1;
+  padding: 34px 36px;
+  max-width: 680px;
+  color: #f8fafc;
+}
+
+.yir-banner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  margin-bottom: 14px;
+}
+
+.yir-banner-title {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.24;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.yir-banner-sub {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+.yir-banner-stats {
+  margin: 0 0 20px;
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+  color: #fcd34d;
+  font-weight: 600;
+}
+
+.yir-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.55);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.yir-banner-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.65);
+}
+
+@media (max-width: 768px) {
+  .yir-banner {
+    min-height: 240px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+  }
+
+  .yir-banner-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 16, 34, 0.86) 0%,
+      rgba(7, 16, 34, 0.78) 65%,
+      rgba(7, 16, 34, 0.62) 100%
+    );
+  }
+
+  .yir-banner-content {
+    padding: 24px 20px;
+  }
+
+  .yir-banner-title {
+    font-size: 21px;
+  }
+
+  .yir-banner-sub {
+    font-size: 13.5px;
+  }
+}
+

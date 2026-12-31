@@ -1,0 +1,515 @@
+---
+layout: default
+title: "Tổng kết An ninh mạng 2026"
+description: "Báo cáo tổng kết năm 2026 của PiraGo Security News: 64 bài phân tích & sự cố nổi bật, 223 mục rà soát qua 4 báo cáo tháng (09-12/2026), các lỗ hổng Critical/RCE trọng điểm, chuỗi cung ứng SaaS/AI, PQC và ưu tiên phòng thủ 2027."
+image: "/2026/2026-og.png"
+category: "Tổng kết năm"
+permalink: /2026/
+---
+
+<div class="report-header">
+  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+    <span class="badge crit">YEAR IN REVIEW · 2026</span>
+    <span class="badge high">09/2026 - 12/2026</span>
+    <span class="badge low">CISA KEV · PQC · SCS</span>
+  </div>
+  <h1>Tổng kết An ninh mạng năm 2026</h1>
+  <p class="sub">Chốt số liệu: <strong>31/12/2026</strong> · Tổng hợp toàn bộ báo cáo tháng, phân tích lỗ hổng và sự cố lớn đã đăng trên <strong>PiraGo Security News</strong> giai đoạn 09/2026 - 12/2026</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num">64</div>
+    <div class="kpi-label">Bài phân tích &amp; báo cáo sự cố nổi bật (gồm 42 mục mức Critical)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num crit">49</div>
+    <div class="kpi-label">Phân tích lỗ hổng &amp; CVE (31 Critical · 15 High · 3 Medium)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num high">15</div>
+    <div class="kpi-label">Báo cáo sự cố an ninh lớn (11 Critical · 4 High)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num low">223</div>
+    <div class="kpi-label">Mục rà soát qua 4 báo cáo tháng (09, 10, 11 và 12/2026)</div>
+  </div>
+</div>
+
+<nav class="an-nav" aria-label="Mục lục">
+  <a href="#tldr">TL;DR</a>
+  <a href="#stats">1. Thống kê tổng quan</a>
+  <a href="#themes">2. 5 xu hướng nổi bật</a>
+  <a href="#incidents">3. Sự cố lớn 2026</a>
+  <a href="#vulnerabilities">4. Lỗ hổng trọng điểm</a>
+  <a href="#monthly">5. Báo cáo theo tháng</a>
+  <a href="#roadmap">6. Ưu tiên bước sang 2027</a>
+  <a href="#scope">7. Phạm vi số liệu</a>
+</nav>
+
+<section class="an-sec" id="tldr">
+  <h2>TL;DR - Bức tranh an ninh mạng 2026</h2>
+  <ul>
+    <li><strong>Mật độ lỗ hổng tăng mạnh vào cuối năm:</strong> Từ 09/2026 đến 12/2026, khối lượng theo dõi tăng gấp hơn 3 lần (từ 25 lên 87 mục/tháng). Riêng tháng 11 và 12 chiếm <strong>57/64 bài nổi bật</strong> (89%) và liên tục xuất hiện chuỗi CISA KEV mới.</li>
+    <li><strong>Web stack, DB và nhân Linux đồng loạt chịu lỗ hổng RCE/UAF:</strong> PHP (<code>PHP2Shell</code>, 17 CVE 19/11, 15 CVE 12/2026), Next.js, Laravel, Spring Boot/Security, Apache, nginx, IIS (<code>NemesIIS</code>), Oracle24Shell, Keycloak, Node.js, Ruby (<code>ruby2ßhell</code>) và Linux kernel (<code>CVE-2026-98432</code>, <code>99676</code>, <code>99362</code>, <code>99312</code>, <code>Dirty Wrap</code>) đều ghi nhận lỗi nghiêm trọng.</li>
+    <li><strong>Chuỗi cung ứng trở thành mũi tấn công chính:</strong> Không chỉ package (npm, Maven, pnpm, Vite), năm 2026 chứng kiến xâm nhập tài khoản GitHub/CI của nhà cung cấp lớn (HashiCorp, SAP, 1Password), rò rỉ dữ liệu dây chuyền qua SaaS (PLAID KARTE, Ymirlink Cuenote FC) và <strong>~10.000 AI agent skill độc hại</strong> trên <code>skills.sh</code>.</li>
+    <li><strong>Cột mốc mật mã &amp; quản trị cho năm 2027:</strong> Tuyên bố chung Anthropic/OpenAI (05/12) và 5 cơ quan Mỹ ODNI/ONCD/NSA/CISA/NIST (30/12) đẩy nhanh lộ trình <strong>PQC</strong>; Chrome ngừng tin cậy CA <strong>ECDSA P-256</strong> từ <strong>15/03/2027</strong>; IPA mở đăng ký <strong>SCS評価制度</strong> từ <strong>03/2027</strong>.</li>
+  </ul>
+</section>
+
+<section class="an-sec" id="stats">
+  <h2>1. Thống kê tổng quan theo tháng</h2>
+  <p>Số liệu tổng hợp trực tiếp từ các báo cáo đã xuất bản trên <strong>PiraGo Security News</strong> tính đến ngày <strong>31/12/2026</strong>. Lưu ý rằng các bài tổng hợp nhiều sự cố (như <em>Sự cố Nhật Bản 12/2026</em> hoặc <em>Rò rỉ Tower/Peach/Payどん</em>) được tính là 1 bài báo cáo nổi bật.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 250" role="img" aria-label="Biểu đồ số lượng bài lỗ hổng, sự cố nổi bật và mục rà soát theo tháng từ 09/2026 đến 12/2026">
+      <text x="20" y="26" font-size="14" font-weight="700" fill="currentColor">Khối lượng bài nổi bật theo tháng (09/2026 - 12/2026)</text>
+      <!-- Legend -->
+      <rect x="440" y="14" width="12" height="12" rx="2" fill="var(--crit)"/>
+      <text x="458" y="24" font-size="12" fill="currentColor">Lỗ hổng &amp; CVE (49)</text>
+      <rect x="592" y="14" width="12" height="12" rx="2" fill="var(--high)"/>
+      <text x="610" y="24" font-size="12" fill="currentColor">Sự cố lớn (15)</text>
+
+      <!-- Baseline & gridlines (max = 28 -> height 150px, y from 55 to 205) -->
+      <line x1="60" y1="205" x2="700" y2="205" stroke="var(--line)" stroke-width="1.5"/>
+      <line x1="60" y1="155" x2="700" y2="155" stroke="var(--line)" stroke-dasharray="4 4"/>
+      <line x1="60" y1="105" x2="700" y2="105" stroke="var(--line)" stroke-dasharray="4 4"/>
+      <line x1="60" y1="55" x2="700" y2="55" stroke="var(--line)" stroke-dasharray="4 4"/>
+      <text x="50" y="209" font-size="11" text-anchor="end" class="mut">0</text>
+      <text x="50" y="159" font-size="11" text-anchor="end" class="mut">10</text>
+      <text x="50" y="109" font-size="11" text-anchor="end" class="mut">20</text>
+      <text x="50" y="59" font-size="11" text-anchor="end" class="mut">30</text>
+
+      <!-- Scale: 5px per item -->
+      <!-- 09/2026: vuln=0, inc=1 -->
+      <rect x="108" y="205" width="38" height="0" rx="3" fill="var(--crit)"/>
+      <rect x="152" y="200" width="38" height="5" rx="2" fill="var(--high)"/>
+      <text x="127" y="199" font-size="11" text-anchor="middle" class="mut">0</text>
+      <text x="171" y="194" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">1</text>
+      <text x="149" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">09/2026</text>
+      <text x="149" y="243" font-size="11" text-anchor="middle" class="mut">25 mục tháng</text>
+
+      <!-- 10/2026: vuln=2, inc=3 -->
+      <rect x="262" y="195" width="38" height="10" rx="2" fill="var(--crit)"/>
+      <rect x="306" y="190" width="38" height="15" rx="2" fill="var(--high)"/>
+      <text x="281" y="189" font-size="11" text-anchor="middle" fill="var(--crit)" font-weight="700">2</text>
+      <text x="325" y="184" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">3</text>
+      <text x="303" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">10/2026</text>
+      <text x="303" y="243" font-size="11" text-anchor="middle" class="mut">33 mục tháng</text>
+
+      <!-- 11/2026: vuln=21, inc=8 -->
+      <rect x="416" y="100" width="38" height="105" rx="3" fill="var(--crit)"/>
+      <rect x="460" y="165" width="38" height="40" rx="3" fill="var(--high)"/>
+      <text x="435" y="94" font-size="11" text-anchor="middle" fill="var(--crit)" font-weight="700">21</text>
+      <text x="479" y="159" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">8</text>
+      <text x="457" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">11/2026</text>
+      <text x="457" y="243" font-size="11" text-anchor="middle" class="mut">78 mục tháng</text>
+
+      <!-- 12/2026: vuln=26, inc=3 -->
+      <rect x="570" y="75" width="38" height="130" rx="3" fill="var(--crit)"/>
+      <rect x="614" y="190" width="38" height="15" rx="2" fill="var(--high)"/>
+      <text x="589" y="69" font-size="11" text-anchor="middle" fill="var(--crit)" font-weight="700">26</text>
+      <text x="633" y="184" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">3</text>
+      <text x="611" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">12/2026</text>
+      <text x="611" y="243" font-size="11" text-anchor="middle" class="mut">87 mục tháng</text>
+    </svg>
+    <figcaption>Phân bố 64 bài nổi bật (lỗ hổng và sự cố) cùng tổng số mục rà soát trong báo cáo tháng từ 09/2026 đến 12/2026.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tháng</th>
+          <th>Lỗ hổng &amp; CVE</th>
+          <th>Sự cố lớn</th>
+          <th>Tổng bài nổi bật</th>
+          <th>Mục báo cáo tháng</th>
+          <th>Điểm nhấn chính</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="{{ '/monthly/2026-09/' | relative_url }}">09/2026</a></strong></td>
+          <td>0</td>
+          <td>1</td>
+          <td>1</td>
+          <td>25</td>
+          <td>Next.js <code>next/og</code> RCE, Chrome V8 0-day, Tomcat WebSocket, sự cố Keio Group</td>
+        </tr>
+        <tr>
+          <td><strong><a href="{{ '/monthly/2026-10/' | relative_url }}">10/2026</a></strong></td>
+          <td>2</td>
+          <td>3</td>
+          <td>5</td>
+          <td>33</td>
+          <td>PHP2Shell, Laravel Auth Bypass, eMudhra CA, GMO Onamae, MUJI, Binance</td>
+        </tr>
+        <tr>
+          <td><strong><a href="{{ '/monthly/2026-11/' | relative_url }}">11/2026</a></strong></td>
+          <td>21</td>
+          <td>8</td>
+          <td>29</td>
+          <td>78</td>
+          <td>Apache/nginx/PHP/Ruby/Java, Linux kernel (4 CVE), PLAID KARTE, SAP, 1Password, ZOZOTOWN</td>
+        </tr>
+        <tr>
+          <td><strong><a href="{{ '/monthly/2026-12/' | relative_url }}">12/2026</a></strong></td>
+          <td>26</td>
+          <td>3</td>
+          <td>29</td>
+          <td>87</td>
+          <td>Oracle24Shell, Keycloak, NemesIIS, Dirty Wrap, skills.sh, HashiCorp, cảnh báo PQC &amp; 15 KEV cuối năm</td>
+        </tr>
+        <tr>
+          <td><strong>Tổng cộng</strong></td>
+          <td><strong>49</strong></td>
+          <td><strong>15</strong></td>
+          <td><strong>64</strong></td>
+          <td><strong>223</strong></td>
+          <td><strong>42 Critical</strong> · <strong>19 High</strong> · <strong>3 Medium</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="an-sec" id="themes">
+  <h2>2. 5 xu hướng an ninh mạng nổi bật năm 2026</h2>
+  <div class="trend-grid">
+    <article class="trend-card trend-card--crit">
+      <div class="trend-head">
+        <span class="trend-icon" aria-hidden="true">💥</span>
+        <span class="trend-num">01 · RCE / UAF</span>
+      </div>
+      <h3>Lỗ hổng diện rộng trên stack lõi</h3>
+      <ul class="trend-list">
+        <li><span class="ti" aria-hidden="true">🧩</span><span><strong>Runtime:</strong> PHP (<code>PHP2Shell</code> + 32 CVE), Node.js 26, Ruby (<code>ruby2ßhell</code>).</span></li>
+        <li><span class="ti" aria-hidden="true">🌐</span><span><strong>Web / DB:</strong> Apache <code>2.4.72</code>, nginx, IIS (<code>NemesIIS</code>), Oracle24Shell.</span></li>
+        <li><span class="ti" aria-hidden="true">🐧</span><span><strong>Kernel:</strong> 5+ CVE Linux nghiêm trọng (gồm <code>Dirty Wrap</code>, <code>BPF</code>).</span></li>
+      </ul>
+    </article>
+
+    <article class="trend-card trend-card--high">
+      <div class="trend-head">
+        <span class="trend-icon" aria-hidden="true">🔗</span>
+        <span class="trend-num">02 · CI/CD</span>
+      </div>
+      <h3>Chuỗi cung ứng GitHub &amp; CI/CD</h3>
+      <ul class="trend-list">
+        <li><span class="ti" aria-hidden="true">🔑</span><span><strong>Mục tiêu:</strong> Đánh cắp token nhân viên &amp; chiếm quyền build pipeline.</span></li>
+        <li><span class="ti" aria-hidden="true">🏢</span><span><strong>Tiêu biểu:</strong> <strong>HashiCorp</strong>, <strong>SAP</strong>, <strong>1Password</strong> đều bị xâm nhập.</span></li>
+        <li><span class="ti" aria-hidden="true">🛡️</span><span><strong>Phòng thủ:</strong> Bắt buộc FIDO2/passkey, bỏ PAT dài hạn, quyền tối thiểu.</span></li>
+      </ul>
+    </article>
+
+    <article class="trend-card trend-card--med">
+      <div class="trend-head">
+        <span class="trend-icon" aria-hidden="true">🤖</span>
+        <span class="trend-num">03 · AI AGENT</span>
+      </div>
+      <h3>Bề mặt tấn công mới từ AI Agent</h3>
+      <ul class="trend-list">
+        <li><span class="ti" aria-hidden="true">🦠</span><span><strong><code>skills.sh</code>:</strong> ~10.000 skill độc hại phát tán infostealer &amp; backdoor.</span></li>
+        <li><span class="ti" aria-hidden="true">🧪</span><span><strong>Prompt ẩn:</strong> Chỉ thị ẩn trong HTML (<strong>GitLab AI Context</strong>).</span></li>
+        <li><span class="ti" aria-hidden="true">✅</span><span><strong>Nguyên tắc:</strong> Kiểm duyệt AI skill / MCP như dependency thực thụ.</span></li>
+      </ul>
+    </article>
+
+    <article class="trend-card trend-card--blue">
+      <div class="trend-head">
+        <span class="trend-icon" aria-hidden="true">🇯🇵</span>
+        <span class="trend-num">04 · SAAS</span>
+      </div>
+      <h3>Rò rỉ dây chuyền qua SaaS tại Nhật</h3>
+      <ul class="trend-list">
+        <li><span class="ti" aria-hidden="true">📦</span><span><strong>Tâm chấn:</strong> <strong>PLAID KARTE</strong> (&gt;19M) &amp; <strong>Ymirlink Cuenote FC</strong> (~47,9M).</span></li>
+        <li><span class="ti" aria-hidden="true">⏳</span><span><strong>Lỗ hổng:</strong> Nhiều công ty đã hủy hợp đồng nhưng chưa bị xóa dữ liệu.</span></li>
+        <li><span class="ti" aria-hidden="true">📝</span><span><strong>Bài học:</strong> Lấy xác nhận hủy dữ liệu &amp; tối thiểu hóa PII gửi SaaS.</span></li>
+      </ul>
+    </article>
+
+    <article class="trend-card trend-card--low">
+      <div class="trend-head">
+        <span class="trend-icon" aria-hidden="true">🔐</span>
+        <span class="trend-num">05 · PQC &amp; SCS</span>
+      </div>
+      <h3>Tăng tốc PQC &amp; chuẩn hóa chuỗi cung ứng</h3>
+      <ul class="trend-list">
+        <li><span class="ti" aria-hidden="true">⚛️</span><span><strong>PQC:</strong> Cảnh báo <strong>Anthropic/OpenAI</strong> &amp; <strong>5 cơ quan Mỹ</strong> (ECC/DSA/DH).</span></li>
+        <li><span class="ti" aria-hidden="true">🌐</span><span><strong>Chrome:</strong> Ngừng tin cậy CA <code>ECDSA P-256</code> từ <strong>15/03/2027</strong>.</span></li>
+        <li><span class="ti" aria-hidden="true">⭐</span><span><strong>Nhật Bản:</strong> <strong><a href="{{ '/scs/' | relative_url }}">SCS評価制度</a></strong> (IPA) mở đăng ký từ <strong>03/2027</strong>.</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="an-sec" id="incidents">
+  <h2>3. Các sự cố an ninh lớn tiêu biểu (15 báo cáo)</h2>
+  <p>Danh sách các sự cố nổi bật đã được phân tích chi tiết trong năm 2026, sắp xếp theo thời gian công bố mới nhất lên trên:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tháng</th>
+          <th>Sự cố</th>
+          <th>Mức độ</th>
+          <th>Tóm tắt &amp; Bài học cốt lõi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>12/2026</td>
+          <td><a href="{{ '/featured/incidents/skills-sh-leaderboardcoup-dec-2026/incident_report/' | relative_url }}"><strong>skills.sh LeaderboardCoup</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>~10.000 AI agent skill độc hại (33 site <code>surge.sh</code>, 488 repo GitHub) cài infostealer &amp; backdoor <code>RuntimeBroker.exe</code>.</td>
+        </tr>
+        <tr>
+          <td>12/2026</td>
+          <td><a href="{{ '/featured/incidents/hashicorp-hcsec-2026-64/incident_report/' | relative_url }}"><strong>HashiCorp (HCSEC-2026-64)</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>Xâm nhập CI/CD trên 12 repo GitHub, tạm ngưng HCP Terraform; hoàn tất điều tra ngày 17/12 không lộ hệ mật mã.</td>
+        </tr>
+        <tr>
+          <td>12/2026</td>
+          <td><a href="{{ '/featured/incidents/japan-incidents-2026-12/incident_report/' | relative_url }}"><strong>Sự cố Nhật Bản 12/2026</strong></a></td>
+          <td><span class="badge high">HIGH</span></td>
+          <td>Tổng hợp 109 Cinemas (~1,7M hội viên), Zenginkyo (~124K), NTT DATA (Kyoto Bank), Hatena Blog, NTA, Yodobashi, Goldwin, SBI Neo Banking.</td>
+        </tr>
+        <tr>
+          <td>11/2026</td>
+          <td><a href="{{ '/featured/incidents/plaid-karte-2026-11/incident_report/' | relative_url }}"><strong>PLAID KARTE</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>Rò rỉ dây chuyền &gt;19 triệu bản ghi (Peach ~9,44M, Nikkei 5,40M, RIZAP 4,31M, Autobacs ~1,37M); dữ liệu sau hủy HĐ không bị xóa.</td>
+        </tr>
+        <tr>
+          <td>11/2026</td>
+          <td><a href="{{ '/featured/incidents/zozotown-nov-2026/incident_report/' | relative_url }}"><strong>ZOZOTOWN / WEAR</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>Xâm nhập từ môi trường dev sang production; nguy cơ lộ ~5,94M hồ sơ (đã mask) và ~456K ảnh thiệp quà tặng.</td>
+        </tr>
+        <tr>
+          <td>11/2026</td>
+          <td><a href="{{ '/featured/incidents/gmo-pepabo-lolipop-nov-2026/incident_report/' | relative_url }}"><strong>GMO Pepabo / Lolipop!</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>Rút dữ liệu qua nền tảng phân tích: 516.564 hồ sơ và 118.100 mật khẩu plaintext; buộc reset khẩn cấp.</td>
+        </tr>
+        <tr>
+          <td>11/2026</td>
+          <td><a href="{{ '/featured/incidents/japan-data-breaches-2026-11/incident_report/' | relative_url }}"><strong>Tower / Peach / Payどん</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>Tower Records (~11M), Peach qua Ymirlink Cuenote FC (~9M; tổng ~47,9M) và Infcurion / Payどん (251K).</td>
+        </tr>
+        <tr>
+          <td>11/2026</td>
+          <td><a href="{{ '/featured/incidents/sap-github-nov-2026/incident_report/' | relative_url }}"><strong>SAP GitHub (Project Granite)</strong></a></td>
+          <td><span class="badge high">HIGH</span></td>
+          <td>Chiếm token GitHub nhân viên xâm nhập môi trường phát triển, buộc xoay vòng khóa ký mã nguồn.</td>
+        </tr>
+        <tr>
+          <td>11/2026</td>
+          <td><a href="{{ '/featured/incidents/1password-nov-2026/incident_report/' | relative_url }}"><strong>1Password</strong></a></td>
+          <td><span class="badge high">HIGH</span></td>
+          <td>Xâm nhập GitHub nhân viên &amp; đẩy mã độc backend; dữ liệu vault mã hóa phía client an toàn hoàn toàn.</td>
+        </tr>
+        <tr>
+          <td>11/2026</td>
+          <td><a href="{{ '/featured/incidents/rakuten-sec/' | relative_url }}"><strong>Rakuten Securities</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>Rò rỉ liên quan môi trường kiểm thử - nhắc nhở cấm sử dụng dữ liệu thật chưa che ở dev/staging.</td>
+        </tr>
+        <tr>
+          <td>11/2026</td>
+          <td><a href="{{ '/featured/incidents/microsoft-365-outage-2026-11/' | relative_url }}"><strong>Microsoft 365 (EX1550543)</strong></a></td>
+          <td><span class="badge high">HIGH</span></td>
+          <td>Sự cố gián đoạn diện rộng Exchange Online; hạn nộp yêu cầu SLA credit trước <strong>31/12/2026</strong>.</td>
+        </tr>
+        <tr>
+          <td>10/2026</td>
+          <td><a href="{{ '/featured/incidents/gmo/gmo_onamae_security_incident_report/' | relative_url }}"><strong>GMO Onamae / ConoHa</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>Khủng hoảng bảo mật quy mô lớn trên hạ tầng hosting/domain Nhật Bản; ảnh hưởng kéo dài đến tháng 12/2026.</td>
+        </tr>
+        <tr>
+          <td>10/2026</td>
+          <td><a href="{{ '/featured/incidents/muji/' | relative_url }}"><strong>MUJI</strong></a> · <a href="{{ '/featured/incidents/binance/' | relative_url }}"><strong>Binance</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>Sự cố an ninh mạng lớn tháng 10/2026 trên mảng bán lẻ Nhật Bản và sàn giao dịch tài sản số.</td>
+        </tr>
+        <tr>
+          <td>09/2026</td>
+          <td><a href="{{ '/featured/incidents/keio-group-2026/' | relative_url }}"><strong>Keio Group</strong></a></td>
+          <td><span class="badge crit">CRITICAL</span></td>
+          <td>Sự cố an ninh lớn mở màn giai đoạn Q3-Q4/2026 tại Nhật Bản.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Xem toàn bộ danh sách lưu trữ theo tháng tại <a href="{{ '/incidents/' | relative_url }}"><strong>Trang lưu trữ Sự cố an ninh →</strong></a></p>
+</section>
+
+<section class="an-sec" id="vulnerabilities">
+  <h2>4. Lỗ hổng &amp; CVE trọng điểm theo nhóm công nghệ (49 bài)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nhóm công nghệ</th>
+          <th>Các lỗ hổng &amp; CVE tiêu biểu năm 2026</th>
+          <th>Bản vá / Hành động chính</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>PHP &amp; Laravel</strong></td>
+          <td>
+            <a href="{{ '/featured/vulnerabilities/php-cve-2026-109618-109619/' | relative_url }}">PHP2Shell</a> (<code>CVE-2026-109618/-109619</code>),
+            <a href="{{ '/featured/vulnerabilities/php-security-release-2026-11-19/advisory/' | relative_url }}">PHP 19/11</a> (17 CVE),
+            <a href="{{ '/featured/vulnerabilities/php-security-2026-12/advisory/' | relative_url }}">PHP 12/2026</a> (15 CVE, 5 Critical),
+            <a href="{{ '/featured/vulnerabilities/laravel-cve-2026-114509/' | relative_url }}">Laravel Auth Bypass</a>,
+            <a href="{{ '/featured/vulnerabilities/laravel-security-advisories-2026-12/advisory/' | relative_url }}">Laravel 5 CVE</a>,
+            <a href="{{ '/featured/vulnerabilities/symfony-cve-2026-133755/analysis/' | relative_url }}">Symfony Mailer</a>
+          </td>
+          <td>PHP <code>8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1</code> (lên kế hoạch rời 8.2 EOL 31/12); Laravel <code>12.74.0+ / 13.44.1+</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Node.js, JS &amp; Package</strong></td>
+          <td>
+            <a href="{{ '/featured/vulnerabilities/nodejs-cve-2026-143945/analysis/' | relative_url }}">Node.js 26 JSON.parse</a> (CVSS 9.8 UAF),
+            <a href="{{ '/featured/vulnerabilities/nodejs-security-release-2026-12-09/advisory/' | relative_url }}">Node.js 09/12</a> (17 CVE),
+            <a href="{{ '/featured/vulnerabilities/vite-cve-2026-140097/analysis/' | relative_url }}">Vite</a> (KEV),
+            <a href="{{ '/featured/vulnerabilities/pnpm-cve-2026-145650/analysis/' | relative_url }}">pnpm</a> (10.0),
+            <a href="{{ '/featured/vulnerabilities/mysql2-cve-2026-139877/analysis/' | relative_url }}">mysql2</a>,
+            <a href="{{ '/featured/vulnerabilities/undici-advisories-2026-12/advisory/' | relative_url }}">undici</a> (14 CVE)
+          </td>
+          <td>Node.js <code>26.15.1 / 24.24.0 / 22.24.0</code>; Vite <code>6.4.6 / 7.3.8 / 8.3.7+</code>; pnpm <code>12.10.0+</code>; mysql2 <code>3.25.0+</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Java, Spring &amp; Ruby</strong></td>
+          <td>
+            <a href="{{ '/featured/vulnerabilities/spring-security-cve-2026-59273/analysis/' | relative_url }}">Spring Security</a> (<code>CVE-2026-59273</code>, 9.8),
+            <a href="{{ '/featured/vulnerabilities/spring-boot-cve-2026-59414/analysis/' | relative_url }}">Spring Boot</a> (9.1),
+            <a href="{{ '/featured/vulnerabilities/java-cve-2026-114938/' | relative_url }}">Java4Shell</a>,
+            <a href="{{ '/featured/vulnerabilities/java-maven-supply-chain-2026-11/analysis/' | relative_url }}">Maven Supply Chain</a>,
+            <a href="{{ '/featured/vulnerabilities/ruby-ghsa-34m4-m9fh-gqp5/analysis/' | relative_url }}">Ruby ruby2ßhell</a>,
+            <a href="{{ '/featured/vulnerabilities/ruby-mustache-cve-2026-130001/analysis/' | relative_url }}">mustache</a> (9.8)
+          </td>
+          <td>Spring Boot <code>4.1.3 / 4.0.10 / 4.2.0</code>; Ruby <code>3.3.14 / 3.4.13 / 4.0.10</code>; mustache <code>1.1.3+</code>; chạy <code>osv-scanner</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Web Server, DB &amp; Auth</strong></td>
+          <td>
+            <a href="{{ '/featured/vulnerabilities/apache-2-4-72-advisories-2026-12/advisory/' | relative_url }}">Apache 2.4.72</a> (14 CVE, 9.8),
+            <a href="{{ '/featured/vulnerabilities/nginx-cve-2026-123007/' | relative_url }}">nginx2root</a>,
+            <a href="{{ '/featured/vulnerabilities/iis-nemesiis-cve-2026-142748/analysis/' | relative_url }}">NemesIIS &amp; IIS2Bleed</a>,
+            <a href="{{ '/featured/vulnerabilities/iis-cve-2026-105519/analysis/' | relative_url }}">IIS OOB</a> (KEV),
+            <a href="{{ '/featured/vulnerabilities/oracle24shell-cve-2026-127507/analysis/' | relative_url }}">Oracle24Shell</a> (9.8),
+            <a href="{{ '/featured/vulnerabilities/keycloak-cve-2026-127227/analysis/' | relative_url }}">Keycloak</a> (9.6),
+            <a href="{{ '/featured/vulnerabilities/rabbitmq-ghsa-cfvg-5q96-8mhm/analysis/' | relative_url }}">RabbitMQ OAuth2</a>,
+            <a href="{{ '/featured/vulnerabilities/postgresql-cve-2026-6460/' | relative_url }}">PostgreSQL</a> (52 CVE)
+          </td>
+          <td>Apache <code>2.4.72</code>; Keycloak <code>26.8.4</code>; Oracle CPU 12/2026; cài cả .NET + Windows OOB &amp; reboot; RabbitMQ <code>4.4.1/4.3.8/4.2.13+</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Linux Kernel &amp; Cloud</strong></td>
+          <td>
+            <a href="{{ '/featured/vulnerabilities/linux-dirty-wrap-cve-2026-145930/analysis/' | relative_url }}">Dirty Wrap</a> (kTLS LPE),
+            <a href="{{ '/featured/vulnerabilities/linux-bpf-cve-2026-52910/analysis/' | relative_url }}">Linux BPF</a> (KEV),
+            <a href="{{ '/featured/vulnerabilities/linux-cve-2026-143532/analysis/' | relative_url }}">TCP Port Hijack</a>,
+            <a href="{{ '/featured/vulnerabilities/linux-cve-2026-99676/analysis/' | relative_url }}">Net ARM64 UAF</a>,
+            <a href="{{ '/featured/vulnerabilities/linux-cve-2026-99362/analysis/' | relative_url }}">NFSD</a>,
+            <a href="{{ '/featured/vulnerabilities/linux-cve-2026-99312/analysis/' | relative_url }}">KVM AMD</a>,
+            <a href="{{ '/featured/vulnerabilities/k8s-gcp-cve-2026-124275-126533/analysis/' | relative_url }}">K8s &amp; GKE 094/095</a>
+          </td>
+          <td>Nâng kernel LTS distro (<code>6.18.68 / 6.12.122 / 6.6.165 / 6.1.195</code>) &amp; reboot; GKE <code>v1.37.4 / v1.36.8 / v1.35.12</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Browser, Email &amp; PQC</strong></td>
+          <td>
+            <a href="{{ '/featured/vulnerabilities/chrome-159-security-release-2026-12/advisory/' | relative_url }}">Chrome 159</a> (273 bản vá),
+            <a href="{{ '/featured/vulnerabilities/chrome-cve-2026-134401/analysis/' | relative_url }}">Chrome 134401</a> (9.6),
+            <a href="{{ '/featured/vulnerabilities/m365-softseal-adv260002/analysis/' | relative_url }}">M365 SoftSeal</a>,
+            <a href="{{ '/featured/vulnerabilities/exchange-owa-cve-2026-145693/analysis/' | relative_url }}">Exchange OWA 0-day</a>,
+            <a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">Chrome CA P-256</a>,
+            <a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">Anthropic/OpenAI PQC</a>,
+            <a href="{{ '/featured/vulnerabilities/nsa-ecc-dsa-dh-pqc-2026-12/analysis/' | relative_url }}">NSA/CISA/NIST ECC/DSA/DH</a>
+          </td>
+          <td>Chrome <code>159.0.8154.58/.59+</code> + Relaunch; bật DKIM/DMARC reject; kiểm kê khóa ECC/DSA/DH &amp; CA P-256.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Xem toàn bộ 49 bài phân tích tại <a href="{{ '/vulnerabilities/' | relative_url }}"><strong>Trang lưu trữ Lỗ hổng &amp; CVE →</strong></a></p>
+</section>
+
+<section class="an-sec" id="monthly">
+  <h2>5. Truy cập nhanh báo cáo tháng 2026</h2>
+  <ul>
+    <li><a href="{{ '/monthly/2026-12/' | relative_url }}"><strong>Báo cáo bảo mật tháng 12/2026</strong></a> (87 mục, cập nhật 31/12/2026) - 15 CVE CISA KEV mới cuối tháng (BOD 26-04), cảnh báo NSA/CISA/NIST 30/12, AWS 239-241, Ansible Galaxy, skills.sh, làn sóng Nhật Bản.</li>
+    <li><a href="{{ '/monthly/2026-11/' | relative_url }}"><strong>Báo cáo bảo mật tháng 11/2026</strong></a> (78 mục, chốt 30/11/2026) - RabbitMQ, Ruby, Vite, Apache, nginx, PHP 17 CVE, PostgreSQL 52 CVE, PLAID KARTE, SAP Project Granite, 1Password, Microsoft 365.</li>
+    <li><a href="{{ '/monthly/2026-10/' | relative_url }}"><strong>Báo cáo bảo mật tháng 10/2026</strong></a> (33 mục, cập nhật 03/11/2026) - PHP2Shell, Next.js RCE, Laravel, eMudhra CA, Linux kernel <code>CVE-2026-98432</code>, GMO Onamae, MUJI, Binance.</li>
+    <li><a href="{{ '/monthly/2026-09/' | relative_url }}"><strong>Báo cáo bảo mật tháng 09/2026</strong></a> (25 mục, bổ sung 23/10/2026) - Next.js <code>next/og</code> RCE, Chrome V8 0-day, Spring Boot/Tomcat, GCP GKE Multi-Cloud, Keio Group.</li>
+  </ul>
+</section>
+
+<section class="an-sec" id="roadmap">
+  <h2>6. Mốc hành động &amp; ưu tiên bước sang năm 2027</h2>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 165" role="img" aria-label="Sơ đồ các mốc bảo mật trọng điểm cuối năm 2026 và nửa đầu năm 2027">
+      <defs>
+        <marker id="yir-arrow-2026" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+        </marker>
+      </defs>
+      <!-- Timeline track -->
+      <line x1="40" y1="62" x2="700" y2="62" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#yir-arrow-2026)"/>
+
+      <!-- Node 1: 31/12/2026 -->
+      <circle cx="95" cy="62" r="9" fill="var(--crit)"/>
+      <rect x="20" y="84" width="150" height="68" rx="8" class="box" style="stroke: var(--crit);"/>
+      <text x="95" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="var(--crit)">31/12/2026</text>
+      <text x="95" y="122" font-size="11.5" text-anchor="middle" fill="currentColor">PHP 8.2 EOL &amp;</text>
+      <text x="95" y="138" font-size="11.5" text-anchor="middle" fill="currentColor">hạn SLA M365 EX1550543</text>
+
+      <!-- Node 2: 01/2027 -->
+      <circle cx="275" cy="62" r="9" fill="var(--high)"/>
+      <rect x="195" y="84" width="160" height="68" rx="8" class="box" style="stroke: var(--high);"/>
+      <text x="275" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="var(--high)">01/2027</text>
+      <text x="275" y="122" font-size="11.5" text-anchor="middle" fill="currentColor">Rà soát 15 KEV mới</text>
+      <text x="275" y="138" font-size="11.5" text-anchor="middle" fill="currentColor">Kiểm kê ECC/DSA/DH</text>
+
+      <!-- Node 3: 15/03/2027 -->
+      <circle cx="460" cy="62" r="9" fill="var(--crit)"/>
+      <rect x="380" y="84" width="160" height="68" rx="8" class="box" style="stroke: var(--crit);"/>
+      <text x="460" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="var(--crit)">15/03/2027</text>
+      <text x="460" y="122" font-size="11.5" text-anchor="middle" fill="currentColor">Chrome ngừng tin cậy</text>
+      <text x="460" y="138" font-size="11.5" text-anchor="middle" fill="currentColor">CA ECDSA P-256</text>
+
+      <!-- Node 4: 03/2027 - H1 2027 -->
+      <circle cx="635" cy="62" r="9" fill="var(--low)"/>
+      <rect x="560" y="84" width="155" height="68" rx="8" class="box" style="stroke: var(--low);"/>
+      <text x="637" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="var(--low)">03/2027 - H1/2027</text>
+      <text x="637" y="122" font-size="11.5" text-anchor="middle" fill="currentColor">Mở đăng ký SCS ★3/★4</text>
+      <text x="637" y="138" font-size="11.5" text-anchor="middle" fill="currentColor">&amp; tăng tốc PQC</text>
+    </svg>
+    <figcaption>Các mốc thời gian then chốt từ 31/12/2026 đến nửa đầu năm 2027 cần theo dõi trong kế hoạch vận hành.</figcaption>
+  </figure>
+
+  <ol class="featured-steps">
+    <li><strong>Hoàn tất vá khẩn cấp tồn đọng Q4/2026:</strong> Ưu tiên 15 CVE CISA KEV mới cuối tháng 12 (BOD 26-04), kernel Linux (<code>Dirty Wrap</code> / <code>BPF</code>), Node.js <code>26.15.1</code>, PHP (rời 8.2 EOL sang 8.3/8.4/8.5), Apache <code>2.4.72</code>, Keycloak <code>26.8.4</code> và Chrome <code>159+</code>.</li>
+    <li><strong>Siết chặt bảo mật chuỗi cung ứng &amp; AI agent:</strong> Áp dụng 2FA cứng (FIDO2/passkey) cho GitHub tổ chức, loại bỏ PAT dài hạn, quét dependency định kỳ bằng <code>osv-scanner</code> và chỉ cho phép cài AI agent skill / MCP server đã được kiểm duyệt.</li>
+    <li><strong>Cấm dữ liệu thật trên môi trường dev/staging &amp; kiểm soát SaaS:</strong> Rút kinh nghiệm từ các vụ rò rỉ tại Nhật Bản (ZOZOTOWN, PLAID KARTE, Rakuten Securities): bắt buộc masking dữ liệu test và yêu cầu xác nhận xóa dữ liệu khi chấm dứt hợp đồng SaaS.</li>
+    <li><strong>Chuẩn bị lộ trình mật mã PQC &amp; CA P-256:</strong> Kiểm kê chứng chỉ TLS công khai để đổi khỏi CA <code>ECDSA P-256</code> trước <strong>15/03/2027</strong>; rà soát hệ thống đang dùng DSA, DH cũ (IKE 22-24), Ed25519/P-256 và bật <code>X25519MLKEM768</code> khi hạ tầng hỗ trợ.</li>
+    <li><strong>Sẵn sàng cho SCS評価制度 (IPA):</strong> Đối chiếu hiện trạng ISO 27001/ISMS nội bộ với 26 yêu cầu <strong>★3</strong> trước mốc mở nhận hồ sơ <strong>03/2027</strong> (xem <a href="{{ '/scs/' | relative_url }}">chuyên mục SCS評価制度</a>).</li>
+  </ol>
+</section>
+
+<section class="an-sec" id="scope">
+  <h2>7. Phạm vi số liệu</h2>
+  <ul>
+    <li>Trang tổng kết này tổng hợp toàn bộ dữ liệu đã xuất bản trên <strong>PiraGo Security News</strong> trong năm 2026 (giai đoạn từ <strong>09/2026</strong> đến <strong>31/12/2026</strong>).</li>
+    <li>Tất cả số lượng bài viết (64 bài nổi bật = 49 lỗ hổng + 15 sự cố) và mục rà soát (223 dòng trong 4 báo cáo tháng) được thống kê từ toàn bộ nội dung đã đăng trên cổng thông tin tính đến <strong>31/12/2026</strong>.</li>
+    <li>Phạm vi công nghệ trọng tâm: <strong>AWS, GCP</strong> · <strong>NodeJS, PHP, Java, .NET, JavaScript, Ruby</strong> · <strong>Next.js, Nuxt, Quasar, Laravel, Spring Boot</strong> · <strong>Chrome/V8, npm, Composer, Maven</strong> · các sự cố an ninh mạng lớn tại Nhật Bản và toàn cầu.</li>
+  </ul>
+</section>
