@@ -1,0 +1,267 @@
+---
+layout: default
+title: "Cảnh báo chung ODNI/ONCD/NSA/CISA/NIST (30/12/2026) - Xác nhận điểm yếu trong ECC (P-256, Ed25519), DSA và Diffie-Hellman"
+description: "Phân tích thông cáo chung ngày 30/12/2026 của 5 cơ quan Mỹ (ODNI, ONCD, NSA, CISA, NIST) nêu tên cụ thể các thuật toán mật mã khóa công khai cần đẩy nhanh chuyển đổi sang Post-Quantum (PQC): DSA, Diffie-Hellman cũ (IKE 22-24), pairing-based ECC, ECDH/ECDSA P-256 và Ed25519."
+image: "/featured/vulnerabilities/nsa-ecc-dsa-dh-pqc-2026-12/nsa-ecc-dsa-dh-pqc-2026-12-og.png"
+category: "Phân tích lỗ hổng"
+---
+<div class="report-header">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="sub">Công bố: <strong>30/12/2026</strong> · Nguồn: ODNI / ONCD / NSA / CISA / NIST Joint Statement, BleepingComputer · <a href="{{ '/monthly/2026-12/' | relative_url }}">Bản tin 12/2026</a> · <span class="badge high">KHUYẾN CÁO KHẨN · PQC</span></p>
+</div>
+
+<blockquote class="callout"><strong>Đọc trước:</strong> Chưa có báo cáo khai thác thực tế và thông cáo ngày 30/12/2026 không tiết lộ chi tiết kỹ thuật của điểm yếu. Đánh giá <strong>chưa phải mối đe dọa rộng rãi tức thời</strong> không thay đổi, nhưng 5 cơ quan Mỹ yêu cầu <strong>giảm thiểu ngay</strong> nhóm <strong>DSA, Diffie-Hellman cũ (IKE groups 22, 23, 24), pairing-based ECC</strong> và <strong>đẩy nhanh chuyển đổi</strong> các đường cong <strong>Prime Field ECC ngoài P-384/P-521</strong> (như <strong>ECDH P-256, ECDSA P-256, Ed25519</strong>). Thông cáo <strong>không nhắc đến RSA</strong>; chuẩn <strong>NIST PQC</strong> không bị ảnh hưởng. Trang này không chứa mã khai thác.</blockquote>
+
+<dl class="kpi-grid kpi-grid--terms">
+  <div class="kpi-card"><dt class="kpi-label">Yếu nhất (xử lý ngay)</dt><dd class="kpi-num crit">DSA / IKE 22-24 / Pairing</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Ảnh hưởng rộng nhất</dt><dd class="kpi-num high">P-256 &amp; Ed25519</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Tình trạng RSA</dt><dd class="kpi-num med">Không được nhắc đến</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Hạn Chrome CA P-256</dt><dd class="kpi-num crit">15/03/2027</dd></div>
+</dl>
+
+<nav class="an-nav" aria-label="Mục lục"><a href="#tldr">Đọc nhanh</a><a href="#summary">Tóm tắt &amp; bối cảnh</a><a href="#scope">Phạm vi thuật toán</a><a href="#check">Kiểm kê nhanh</a><a href="#remediation">Khắc phục &amp; lộ trình</a><a href="#confidence">Độ tin cậy</a><a href="#sources">Nguồn</a></nav>
+
+<section class="an-sec">
+  <h2 id="tldr">TL;DR (dễ hiểu)</h2>
+  <ul>
+    <li><strong>Chuyện gì xảy ra?</strong> Ngày 30/12/2026, 5 cơ quan an ninh và tiêu chuẩn của Chính phủ Mỹ (ODNI, ONCD, NSA, CISA, NIST) ra thông cáo chung chỉ đích danh các thuật toán mã hóa khóa công khai bị ảnh hưởng bởi các phát hiện toán học mới từ phòng lab AI.</li>
+    <li><strong>Nguy hiểm ra sao?</strong> Nếu kẻ tấn công có thể đảo ngược phép toán nền tảng của khóa mật mã, họ có nguy cơ khôi phục khóa riêng, giải mã dữ liệu đã lưu trữ, giả mạo website hoặc làm giả chữ ký số. Hiện <strong>chưa ghi nhận tấn công thực tế</strong>.</li>
+    <li><strong>Dự án có bị ảnh hưởng không?</strong> Rất có thể có. <strong>P-256</strong> đang dùng cho phần lớn kết nối web (TLS) và chứng chỉ số, còn <strong>Ed25519</strong> rất phổ biến cho SSH key đăng nhập server và ký phần mềm.</li>
+    <li><strong>PM &amp; Tech Lead cần làm gì?</strong> Kiểm kê ngay các hệ thống còn dùng <strong>DSA</strong> hoặc <strong>VPN/IKE cũ (groups 22, 23, 24)</strong> để tắt hoặc thay thế trước; kiểm tra chứng chỉ CA <strong>ECDSA P-256</strong> trước hạn Chrome <strong>15/03/2027</strong>; và lập lộ trình chuyển sang <strong>PQC</strong> hoặc tạm dùng <strong>P-384/P-521</strong>.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="summary">1. Tóm tắt kỹ thuật &amp; chuỗi sự kiện</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 166" role="img" aria-label="Chuỗi công bố cảnh báo mật mã từ 02/12 đến 30/12/2026">
+      <defs>
+        <marker id="nsa-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="14" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="83.5" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">02/12/2026</text>
+      <text x="83.5" y="61" text-anchor="middle" font-size="10.5" class="mut">Cảnh báo sớm ONCD/NSA/CISA</text>
+      <line x1="167" y1="50" x2="189" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-1)"/>
+
+      <rect class="box" x="191" y="14" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="274.5" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">05/12/2026</text>
+      <text x="274.5" y="61" text-anchor="middle" font-size="10.5" class="mut">Anthropic &amp; OpenAI xác nhận</text>
+      <line x1="358" y1="50" x2="380" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-1)"/>
+
+      <rect class="box" x="382" y="14" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="465.5" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">30/12/2026</text>
+      <text x="465.5" y="61" text-anchor="middle" font-size="10.5" class="mut">ODNI/ONCD/NSA/CISA/NIST</text>
+      <line x1="549" y1="50" x2="571" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-1)"/>
+
+      <rect class="box" x="573" y="14" width="167" height="72" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="656.5" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2027+</text>
+      <text x="656.5" y="61" text-anchor="middle" font-size="10.5" class="mut">Chuyển PQC / CNSA 2.0</text>
+
+      <rect x="0" y="108" width="740" height="40" rx="8" fill="var(--crit)" opacity=".12"/>
+      <text x="370" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Chưa ghi nhận khai thác thực tế - nhưng 5 cơ quan Mỹ yêu cầu tăng tốc chuyển đổi khỏi ECC, DSA và DH cũ</text>
+    </svg>
+    <figcaption>Diễn biến từ cảnh báo ban đầu (02/12/2026) đến thông cáo nêu tên cụ thể thuật toán (30/12/2026).</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Bản chất điểm yếu:</strong> Các phòng lab AI (Anthropic và OpenAI) độc lập phát hiện khiếm khuyết trong nền tảng toán học của mật mã khóa công khai truyền thống khi kiểm thử mô hình AI chưa phát hành. Đây không phải lỗi phần mềm thông thường nên không thể vá bằng một bản cập nhật thư viện đơn lẻ.</li>
+    <li><strong>Chênh lệch so với thông cáo 02/12/2026:</strong> Thông cáo ngày 02/12 chỉ cảnh báo chung và chưa gọi tên thuật toán. Thông cáo nối tiếp ngày 30/12/2026 của <strong>ODNI, ONCD, NSA, CISA và NIST</strong> chính thức liệt kê 4 nhóm thuật toán cần ưu tiên thay thế theo lộ trình tăng tốc.</li>
+    <li><strong>Tác động nếu bị khai thác:</strong> Nếu một phương pháp tấn công thực tế xuất hiện, kẻ tấn công có thể khôi phục private key, giải mã lưu lượng đã thu thập trước đó (<em>Harvest Now, Decrypt Later</em>), giả mạo website hoặc ký giả phần mềm/chứng chỉ.</li>
+    <li><strong>Quan điểm rủi ro hiện tại:</strong> Chính phủ Mỹ khẳng định chưa có mối đe dọa rộng rãi tức thời và chưa có bằng chứng khai thác, nhưng yêu cầu đặt ưu tiên chuyển đổi PQC ở mức cao hơn.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="scope">2. Phạm vi thuật toán &amp; phân loại mức độ ưu tiên</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 218" role="img" aria-label="Phân loại mức độ rủi ro và ưu tiên chuyển đổi theo thông cáo 30/12/2026">
+      <text x="0" y="14" font-size="11" font-weight="700" class="mut">Nhóm thuật toán</text>
+      <text x="330" y="14" font-size="11" font-weight="700" class="mut">Đánh giá của 5 cơ quan Mỹ (30/12/2026)</text>
+
+      <rect class="box" x="0" y="24" width="740" height="36" rx="6"/>
+      <rect x="0" y="24" width="6" height="36" rx="3" fill="var(--crit)"/>
+      <text x="16" y="46" font-size="12" font-weight="700" fill="currentColor">DSA, DH cũ (IKE 22-24), Pairing ECC</text>
+      <text x="330" y="46" font-size="12" font-weight="700" fill="var(--crit)">Yếu nhất - cần giảm thiểu hoặc thay thế ngay</text>
+
+      <rect class="box" x="0" y="68" width="740" height="36" rx="6"/>
+      <rect x="0" y="68" width="6" height="36" rx="3" fill="var(--high)"/>
+      <text x="16" y="90" font-size="12" font-weight="700" fill="currentColor">ECC ngoài P-384/P-521 (P-256, Ed25519)</text>
+      <text x="330" y="90" font-size="12" font-weight="700" fill="var(--high)">Ảnh hưởng rộng nhất - chuyển đổi nhanh</text>
+
+      <rect class="box" x="0" y="112" width="740" height="36" rx="6"/>
+      <rect x="0" y="112" width="6" height="36" rx="3" fill="var(--med)"/>
+      <text x="16" y="134" font-size="12" font-weight="700" fill="currentColor">P-384 / P-521 &amp; thuật toán NIST còn duyệt</text>
+      <text x="330" y="134" font-size="12" font-weight="700" fill="var(--med)">Bước đệm tạm thời trước khi lên PQC</text>
+
+      <rect class="box" x="0" y="156" width="740" height="36" rx="6"/>
+      <rect x="0" y="156" width="6" height="36" rx="3" fill="var(--low)"/>
+      <text x="16" y="178" font-size="12" font-weight="700" fill="currentColor">Chuẩn NIST PQC (NIST.IR.8547)</text>
+      <text x="330" y="178" font-size="12" font-weight="700" fill="var(--low)">Không bị ảnh hưởng - đích đến an toàn</text>
+
+      <text x="0" y="210" font-size="11" class="mut">Lưu ý: Thông cáo ngày 30/12/2026 không nhắc đến RSA (nhưng RSA vẫn nằm trong lộ trình chuyển đổi PQC dài hạn).</text>
+    </svg>
+    <figcaption>Phân tầng ưu tiên thay thế thuật toán dựa trên thông cáo chung ngày 30/12/2026.</figcaption>
+  </figure>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Thuật toán / Nhóm</th><th scope="col">Mức độ</th><th scope="col">Nơi thường gặp</th><th scope="col">Khuyến nghị chính thức</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">DSA (Digital Signature Algorithm)</th><td><span class="badge crit">NGAY LẬP TỨC</span></td><td>SSH legacy, chứng chỉ/chữ ký cũ</td><td>Vô hiệu hóa hoặc thay ngay; dùng compensating controls nếu chưa đổi được</td></tr>
+      <tr><th scope="row">Deprecated Diffie-Hellman (IKE groups 22, 23, 24)</th><td><span class="badge crit">NGAY LẬP TỨC</span></td><td>VPN IPsec, firewall, gateway cũ</td><td>Ngừng dùng nhóm 22-24; chuyển sang thuật toán/nhóm còn được duyệt</td></tr>
+      <tr><th scope="row">Elliptic Curve Pairing-based cryptography</th><td><span class="badge crit">NGAY LẬP TỨC</span></td><td>Giao thức xác thực/mã hóa đặc thù, blockchain</td><td>Giảm thiểu ngay và thêm lớp bảo vệ cho đến khi thay thế</td></tr>
+      <tr><th scope="row">ECDH P-256 &amp; ECDSA P-256</th><td><span class="badge high">NHANH</span></td><td>TLS web, chứng chỉ CA/leaf, JWT (<code>ES256</code>)</td><td>Thay CA P-256 trước 15/03/2027 (Chrome); chuyển sang PQC hoặc P-384/P-521</td></tr>
+      <tr><th scope="row">Ed25519</th><td><span class="badge high">NHANH</span></td><td>SSH key, git commit signing, software signing</td><td>Kiểm kê &amp; lên kế hoạch chuyển đổi theo hướng dẫn NSA/NIST/CISA</td></tr>
+      <tr><th scope="row">P-384 / P-521 &amp; chuẩn NIST còn duyệt</th><td><span class="badge med">TẠM THỜI</span></td><td>TLS, PKI doanh nghiệp, CNSA 1.0</td><td>Dùng làm bước đệm (interim) khi chưa hỗ trợ PQC đầy đủ</td></tr>
+      <tr><th scope="row">NIST PQC (<code>NIST.IR.8547</code>)</th><td><span class="badge low">AN TOÀN</span></td><td>ML-KEM (<code>X25519MLKEM768</code>), ML-DSA</td><td>Không bị ảnh hưởng theo Anthropic/OpenAI; ưu tiên đích đến</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="an-sec">
+  <h2 id="check">3. Kiểm tra nhanh trên hệ thống &amp; mã nguồn</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 220" role="img" aria-label="Cây quyết định xử lý thuật toán mật mã bị nêu tên">
+      <defs>
+        <marker id="nsa-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="80" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">DSA, IKE 22-24</text>
+      <text x="80" y="66" text-anchor="middle" font-size="10.5" class="mut">hoặc pairing ECC?</text>
+      <line x1="80" y1="94" x2="80" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="102" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+      <line x1="160" y1="56" x2="198" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="179" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">Không</text>
+
+      <rect class="box" x="200" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="280" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Dùng P-256</text>
+      <text x="280" y="66" text-anchor="middle" font-size="10.5" class="mut">hoặc Ed25519?</text>
+      <line x1="280" y1="94" x2="280" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="306" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">Không</text>
+      <line x1="360" y1="56" x2="398" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="379" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+
+      <rect class="box" x="400" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="480" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">CA P-256 nối</text>
+      <text x="480" y="66" text-anchor="middle" font-size="10.5" class="mut">Chrome Root Store?</text>
+      <line x1="480" y1="94" x2="480" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="502" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">Có</text>
+      <line x1="560" y1="56" x2="598" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="579" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">Không</text>
+
+      <rect class="box" x="0" y="148" width="160" height="52" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="80" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">Giảm thiểu ngay</text>
+      <text x="80" y="189" text-anchor="middle" font-size="10.5" class="mut">Thay thế / thêm lớp bảo vệ</text>
+
+      <rect class="box" x="200" y="148" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="280" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Rủi ro thấp hơn</text>
+      <text x="280" y="189" text-anchor="middle" font-size="10.5" class="mut">Theo dõi lộ trình PQC</text>
+
+      <rect class="box" x="400" y="148" width="160" height="52" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="480" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">Trước 15/03/2027</text>
+      <text x="480" y="189" text-anchor="middle" font-size="10.5" class="mut">Thay CA chuẩn CNSA 1.0</text>
+
+      <rect class="box" x="600" y="18" width="140" height="182" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="670" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">Chuyển đổi nhanh</text>
+      <text x="670" y="112" text-anchor="middle" font-size="10.5" class="mut">Ưu tiên hệ thống</text>
+      <text x="670" y="128" text-anchor="middle" font-size="10.5" class="mut">internet-facing &amp;</text>
+      <text x="670" y="144" text-anchor="middle" font-size="10.5" class="mut">dữ liệu dài hạn</text>
+    </svg>
+    <figcaption>Cây quyết định phân loại mức độ khẩn khi rà soát hệ thống nội bộ và sản phẩm.</figcaption>
+  </figure>
+
+  <pre><code class="language-bash"># 1. Kiểm tra chuỗi chứng chỉ TLS có dùng ECDSA P-256 (prime256v1 / secp256r1) không
+openssl s_client -showcerts -connect "$HOST:443" -servername "$HOST" &lt;/dev/null 2&gt;/dev/null \
+  | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{ if(/BEGIN CERTIFICATE/){a++}; out="/tmp/cert_"a".pem"; print &gt; out }' \
+  &amp;&amp; for f in /tmp/cert_*.pem; do echo "=== $f ==="; openssl x509 -in "$f" -noout -subject -issuer -text | grep -E "Subject:|Issuer:|Public Key Algorithm|ASN1 OID"; done; rm -f /tmp/cert_*.pem
+
+# 2. Kiểm tra cấu hình SSH server / client và key trên máy chủ
+sshd -T 2&gt;/dev/null | grep -iE "kexalgorithms|hostkeyalgorithms|pubkeyaccepted"
+ls -la ~/.ssh/ /etc/ssh/ssh_host_*_key 2&gt;/dev/null
+
+# 3. Quét mã nguồn &amp; hạ tầng tìm DSA, IKE group 22-24, P-256 (ES256/prime256v1) và Ed25519
+rg -n "ES256|prime256v1|secp256r1|Ed25519|ed25519|BEGIN (DSA|EC) PRIVATE KEY|ssh-(dss|ed25519)|modp|group(22|23|24)" src/ config/ infra/
+
+# 4. Trong Kubernetes / container: kiểm tra secret TLS và cert-manager
+kubectl get certificates -A -o custom-columns="NS:.metadata.namespace,NAME:.metadata.name,ISSUER:.spec.issuerRef.name,ALG:.spec.privateKey.algorithm,SIZE:.spec.privateKey.size"</code></pre>
+</section>
+
+<section class="an-sec">
+  <h2 id="remediation">4. Khắc phục triệt để &amp; Biện pháp tạm thời</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 198" role="img" aria-label="Quy trình 4 bước giảm thiểu rủi ro mật mã ECC, DSA và Diffie-Hellman">
+      <defs>
+        <marker id="nsa-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="83.5" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Kiểm kê mật mã</text>
+      <text x="83.5" y="66" text-anchor="middle" font-size="10.5" class="mut">TLS, SSH, VPN/IKE, code</text>
+      <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+
+      <line x1="167" y1="52" x2="189" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-4)"/>
+      <rect class="box" x="191" y="16" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="274.5" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Xử lý nhóm yếu</text>
+      <text x="274.5" y="66" text-anchor="middle" font-size="10.5" class="mut">DSA, IKE 22-24, pairing</text>
+      <circle cx="207" cy="16" r="12" fill="var(--crit)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+
+      <line x1="358" y1="52" x2="380" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-4)"/>
+      <rect class="box" x="382" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="465.5" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Thay P-256 / Ed25519</text>
+      <text x="465.5" y="66" text-anchor="middle" font-size="10.5" class="mut">CA trước 15/03/2027</text>
+      <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+
+      <line x1="549" y1="52" x2="571" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-4)"/>
+      <rect class="box" x="573" y="16" width="167" height="72" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="656.5" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Chuyển sang PQC</text>
+      <text x="656.5" y="66" text-anchor="middle" font-size="10.5" class="mut">NIST.IR.8547 / CNSA 2.0</text>
+      <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+      <rect x="0" y="114" width="740" height="70" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="370" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">Biện pháp tạm thời (khi chưa thay thế ngay được):</text>
+      <text x="370" y="163" text-anchor="middle" font-size="11.5" fill="currentColor">Áp dụng compensating controls, hạn chế truy cập public, thêm lớp bảo vệ &amp; rút ngắn vòng đời khóa/chứng chỉ</text>
+    </svg>
+    <figcaption>Quy trình 4 bước kiểm kê, giảm thiểu ngay nhóm yếu nhất và chuyển đổi PQC theo hướng dẫn ODNI/ONCD/NSA/CISA/NIST.</figcaption>
+  </figure>
+
+  <h3>Quy trình xử lý triệt để</h3>
+  <ol class="featured-steps">
+    <li><strong>Kiểm kê mật mã (CBOM) &amp; xếp hạng ưu tiên:</strong> Lập danh sách toàn bộ điểm dùng DSA, DH cũ (IKE 22/23/24), pairing-based ECC, P-256 và Ed25519. Theo khuyến cáo ngày 30/12/2026, ưu tiên theo: giá trị tài sản, khả năng tiếp xúc Internet, thời gian cần giữ bí mật dữ liệu và khóa nền tảng xác thực/tin cậy.</li>
+    <li><strong>Loại bỏ ngay nhóm yếu nhất (DSA, IKE 22-24, pairing ECC):</strong> Trên máy chủ Linux/OpenSSH, đảm bảo không còn chấp nhận <code>ssh-dss</code>; trên thiết bị VPN/IPsec (AWS VPN, GCP HA VPN, firewall nội bộ), gỡ bỏ DH groups 22, 23, 24 và chuyển sang cấu hình được NIST phê duyệt.
+      <pre><code class="language-bash"># Kiểm tra cấu hình nginx/OpenSSL có hỗ trợ nhóm P-384 hoặc Hybrid PQC X25519MLKEM768
+openssl version -a
+openssl s_client -connect "$HOST:443" -groups X25519MLKEM768 &lt;/dev/null 2&gt;/dev/null \
+  | grep -E "Protocol|Cipher|Server Temp Key"</code></pre>
+    </li>
+    <li><strong>Rời P-256 / Ed25519 &amp; thay CA P-256 trước 15/03/2027:</strong> Kiểm tra và thay thế toàn bộ chứng chỉ TLS có CA dùng khóa <code>ECDSA P-256</code> nối tới Chrome Root Store trước ngày <strong>15/03/2027</strong> (xem <a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">hướng dẫn chi tiết CA P-256</a>). Với kết nối chưa thể lên PQC ngay, tạm thời chuyển sang <strong>P-384</strong> hoặc <strong>P-521</strong> (phù hợp khuyến cáo CNSA 1.0 làm bước đệm).</li>
+    <li><strong>Chuyển đổi sang chuẩn NIST PQC &amp; xác minh:</strong> Cập nhật runtime/container base image (OpenSSL 3.5+, Go, Java, Node.js), rebuild image và rolling update để hỗ trợ <code>ML-KEM</code> / <code>ML-DSA</code> (<code>NIST.IR.8547</code>); xác minh lại sau triển khai bằng <code>openssl s_client</code> và kiểm kê định kỳ.</li>
+  </ol>
+
+  <h3>Biện pháp tạm thời (Interim Mitigation)</h3>
+  <blockquote class="callout"><strong>Phân tách nguồn khuyến nghị:</strong> Khuyến cáo chính thức từ 5 cơ quan Mỹ yêu cầu dùng <em>compensating controls</em> và thêm lớp bảo vệ (layering) cho các thuật toán yếu nhất khi chưa cấu hình lại ngay được. Các đề xuất cấu hình bên dưới là biện pháp phòng thủ theo chiều sâu (<em>defense-in-depth</em>) của PiraGo.</blockquote>
+  <ul>
+    <li><strong>Giới hạn bề mặt phơi nhiễm:</strong> Đặt các endpoint VPN/SSH/API nội bộ sau bastion, WireGuard/VPN hiện đại hoặc allowlist IP; không mở trực tiếp ra Internet nếu còn dùng thuật toán cũ.</li>
+    <li><strong>Tăng cường xác thực &amp; rút ngắn vòng đời khóa:</strong> Bắt buộc MFA/phishing-resistant auth, rút ngắn thời hạn sống của token/cert/API key và chuẩn bị khả năng xoay vòng nhanh (crypto-agility).</li>
+    <li><strong>Giám sát phát hiện:</strong> Theo dõi log bắt tay TLS/SSH/IKE để phát hiện client hoặc gateway còn đàm phán <code>DSA</code>, <code>group 22/23/24</code> hoặc các đường cong yếu.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="confidence">5. Độ tin cậy &amp; các điểm cần theo dõi</h2>
+  <ul>
+    <li><strong>Đã xác minh trực tiếp:</strong> Toàn bộ nội dung thông cáo chung ngày 30/12/2026 trên <code>nsa.gov</code> và bài tổng hợp của <code>BleepingComputer</code> cùng ngày.</li>
+    <li><strong>Chưa công bố:</strong> Chi tiết toán học của điểm yếu, mức độ khả thi thực tế của tấn công và lý do vì sao RSA không được nêu tên trong thông cáo 30/12/2026.</li>
+    <li><strong>Liên kết tài liệu liên quan:</strong> Xem thêm <a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">phân tích tuyên bố chung Anthropic &amp; OpenAI (05/12/2026)</a> và <a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">phân tích mốc Google Chrome ngừng tin cậy CA ECDSA P-256 (15/03/2027)</a>.</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="sources">6. Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" target="_blank" rel="noopener noreferrer">NSA / ODNI / ONCD / CISA / NIST - USG Follow-Up Joint Statement on Post-Quantum Cryptography (30/12/2026)</a></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" target="_blank" rel="noopener noreferrer">BleepingComputer - NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography (30/12/2026)</a></li>
+    <li><a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" target="_blank" rel="noopener noreferrer">NSA CSA - Immediate Actions to Push Toward Post-Quantum Cryptography (PDF)</a></li>
+    <li><a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener noreferrer">NIST - Cryptographic Algorithm Transitions</a></li>
+    <li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" target="_blank" rel="noopener noreferrer">NIST.IR.8547 - Transition to Post-Quantum Cryptography Standards (PDF)</a></li>
+    <li><a href="{{ '/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">PiraGo Security News - Tuyên bố chung Anthropic &amp; OpenAI (05/12/2026)</a></li>
+    <li><a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">PiraGo Security News - Kế hoạch Chrome ngừng tin cậy CA ECDSA P-256 (15/03/2027)</a></li>
+  </ul>
+</section>

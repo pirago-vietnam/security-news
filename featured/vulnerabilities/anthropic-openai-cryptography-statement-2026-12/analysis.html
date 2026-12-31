@@ -7,7 +7,7 @@ category: "Phân tích lỗ hổng"
 ---
 <div class="report-header">
   <h1>{{ page.title | escape }}</h1>
-  <p class="sub">Công bố: <strong>05/12/2026</strong> · Cập nhật đến <strong>10/12/2026</strong> · Nguồn: Anthropic &amp; OpenAI Joint Statement, Anthropic Changelog/AUP (<strong>08/12/2026</strong>), NSA/CISA (<strong>02/12/2026</strong>), NIST (<strong>03/12/2026</strong>) · <a href="{{ '/monthly/2026-12/' | relative_url }}">Bản tin 12/2026</a> · <span class="badge high">KHUYẾN CÁO CHIẾN LƯỢC</span></p>
+  <p class="sub">Công bố: <strong>05/12/2026</strong> · Cập nhật đến <strong>30/12/2026</strong> · Nguồn: ODNI/ONCD/NSA/CISA/NIST (<strong>30/12/2026</strong>), Anthropic &amp; OpenAI Joint Statement, Anthropic Changelog/AUP (<strong>08/12/2026</strong>), NSA/CISA (<strong>02/12/2026</strong>), NIST (<strong>03/12/2026</strong>) · <a href="{{ '/monthly/2026-12/' | relative_url }}">Bản tin 12/2026</a> · <span class="badge high">KHUYẾN CÁO CHIẾN LƯỢC</span></p>
 </div>
 
 <blockquote class="callout"><strong>Đọc trước:</strong> Chưa có lỗ hổng khai thác tức thời nào nhắm vào công chúng, và <strong>chuẩn mật mã hậu lượng tử của NIST (PQC) không bị ảnh hưởng</strong>. Tuy nhiên, đây là tín hiệu cảnh báo chiến lược: cả Anthropic và OpenAI đều kéo lịch chuyển đổi nội bộ sang PQC từ vài năm tới về <strong>nửa đầu năm 2027 (H1 2027)</strong>, và ngày <strong>08/12/2026</strong> Anthropic đã chính thức cập nhật <em>Usage Policy</em> cấm dùng Claude phát triển tấn công phân tích mã (<em>cryptanalysis</em>) kèm rào chắn thời gian thực (không miễn trừ <strong>Cyber Verification Program</strong>). Đội ngũ kỹ sư cần bắt đầu kiểm kê thuật toán mật mã truyền thống (RSA/ECC/TLS/SSH/JWT/KMS) và chuẩn bị kiến trúc linh hoạt mật mã (<em>crypto-agility</em>). Xem thêm phân tích riêng về <a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">mốc Chrome ngừng tin cậy CA ECDSA P-256 từ 15/03/2027</a>. Trang này chỉ phân tích tuyên bố công khai và không chứa chi tiết kỹ thuật hay mã khai thác.</blockquote>
@@ -19,7 +19,7 @@ category: "Phân tích lỗ hổng"
   <div class="kpi-card"><dt class="kpi-label">Mốc chuyển đổi PQC (Labs)</dt><dd class="kpi-num high">H1 2027</dd></div>
 </dl>
 
-<nav class="an-nav" aria-label="Mục lục"><a href="#tldr">Đọc nhanh</a><a href="#summary">Tóm tắt tuyên bố</a><a href="#safeguards">Cập nhật 08/12 (AUP)</a><a href="#scope">Phạm vi &amp; đối chiếu</a><a href="#check">Kiểm kê hệ thống</a><a href="#remediation">Lộ trình PQC</a><a href="#confidence">Độ tin cậy</a><a href="#sources">Nguồn</a></nav>
+<nav class="an-nav" aria-label="Mục lục"><a href="#tldr">Đọc nhanh</a><a href="#usg-2026-12-30">Cập nhật 30/12 (NSA)</a><a href="#summary">Tóm tắt tuyên bố</a><a href="#safeguards">Cập nhật 08/12 (AUP)</a><a href="#scope">Phạm vi &amp; đối chiếu</a><a href="#check">Kiểm kê hệ thống</a><a href="#remediation">Lộ trình PQC</a><a href="#confidence">Độ tin cậy</a><a href="#sources">Nguồn</a></nav>
 
 <section class="an-sec">
   <h2 id="tldr">TL;DR (dễ hiểu)</h2>
@@ -28,6 +28,17 @@ category: "Phân tích lỗ hổng"
     <li><strong>Có nguy hiểm ngay lúc này không?</strong> <strong>Chưa phải mối đe dọa tức thời</strong> cho người dùng phổ thông. Các điểm yếu này nằm ở nền tảng toán học truyền thống, không phải lỗi mới bị AI tạo ra, và <strong>không ảnh hưởng đến chuẩn mật mã hậu lượng tử (PQC) của NIST</strong>.</li>
     <li><strong>Vì sao đáng chú ý với dự án?</strong> Nếu dữ liệu hiện tại bị thu thập và lưu trữ chờ giải mã sau này (<em>Harvest Now, Decrypt Later</em>), hoặc nếu tốc độ nghiên cứu AI tiếp tục tăng nhanh, thời gian an toàn của mật mã truyền thống (RSA/ECC) sẽ bị rút ngắn. Cả hai hãng AI đã đẩy mốc chuyển sang PQC lên <strong>nửa đầu năm 2027</strong>.</li>
     <li><strong>PM &amp; Tech Lead cần làm gì?</strong> Chưa cần dừng hệ thống hay vá khẩn cấp trong đêm, nhưng cần đưa việc <strong>kiểm kê nơi đang dùng RSA/ECC</strong> (TLS, SSH, chữ ký số, JWT, mã hóa dữ liệu dài hạn) và kế hoạch hỗ trợ <strong>Hybrid PQC / Crypto-agility</strong> vào lộ trình kỹ thuật 2027 (kết hợp kiểm tra riêng <a href="{{ '/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">yêu cầu CA P-256 của Chrome trước 15/03/2027</a>).</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="usg-2026-12-30">Cập nhật 30/12/2026: 5 cơ quan Mỹ (ODNI, ONCD, NSA, CISA, NIST) nêu tên cụ thể nhóm thuật toán bị ảnh hưởng</h2>
+  <blockquote class="callout"><strong>Điểm mới ngày 30/12/2026:</strong> Nối tiếp tuyên bố 02/12, Chính phủ Mỹ chính thức công bố danh sách các thuật toán mật mã khóa công khai cần đẩy nhanh chuyển đổi sang PQC (<a href="{{ '/featured/vulnerabilities/nsa-ecc-dsa-dh-pqc-2026-12/analysis/' | relative_url }}">xem trang phân tích riêng</a>). Đánh giá rủi ro <strong>chưa có mối đe dọa rộng rãi tức thời</strong> không thay đổi và <strong>chưa ghi nhận khai thác thực tế</strong>, nhưng mức độ ưu tiên và tính cấp bách được nâng lên cao hơn. Thông cáo <strong>không nhắc đến RSA</strong>.</blockquote>
+  <ul>
+    <li><strong>Nhóm yếu nhất - cần giảm thiểu ngay:</strong> <strong>DSA</strong> (Digital Signature Algorithm), các nhóm <strong>Diffie-Hellman đã lỗi thời</strong> (như IKE groups <strong>22, 23, 24</strong>), và <strong>Elliptic Curve Pairing-based cryptography</strong>. Nếu chưa thay thế ngay được, cần áp dụng biện pháp bù đắp (compensating controls) hoặc thêm lớp bảo vệ.</li>
+    <li><strong>Nhóm ảnh hưởng rộng nhất - cần chuyển đổi nhanh:</strong> Mật mã dựa trên <strong>Prime Field Elliptic Curves ngoài P-384 hoặc P-521</strong> - bao gồm <strong>ECDH P-256</strong>, <strong>ECDSA P-256</strong> (nền tảng nhiều kết nối TLS &amp; chứng chỉ số) và <strong>Ed25519</strong> (phổ biến cho SSH key &amp; software signing).</li>
+    <li><strong>Bước đệm tạm thời &amp; ưu tiên triển khai:</strong> Khi chưa thể lên thẳng chuẩn PQC của NIST (<code>NIST.IR.8547</code>), chuyển sang thuật toán còn được phê duyệt theo hướng dẫn sửa đổi của NIST (với hệ thống an ninh quốc gia Mỹ là CNSA 2.0, hoặc tạm CNSA 1.0). Ưu tiên tài sản giá trị cao, hệ thống mở ra Internet, dữ liệu cần bảo mật dài hạn và khóa nền tảng của xác thực/tin cậy.</li>
+    <li><strong>Mốc Google Chrome:</strong> Google nhắc lại từ <strong>15/03/2027</strong> Chrome sẽ chặn chứng chỉ website có bất kỳ CA nào trong chuỗi dùng khóa <strong>ECDSA P-256</strong> nối tới Chrome Root Store (khoảng 25% chứng chỉ TLS còn hạn tính đến 02/12/2026, nhưng hơn 99% sẽ hết hạn trước mốc này; private PKI nội bộ không bị ảnh hưởng).</li>
   </ul>
 </section>
 
@@ -175,8 +186,8 @@ openssl s_client -showcerts -connect "$HOST:443" -servername "$HOST" &lt;/dev/nu
   | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{ if(/BEGIN CERTIFICATE/){a++}; out="/tmp/cert_"a".pem"; print &gt; out }' \
   &amp;&amp; for f in /tmp/cert_*.pem; do echo "=== $f ==="; openssl x509 -in "$f" -noout -subject -issuer -text | grep -E "Subject:|Issuer:|Public Key Algorithm|ASN1 OID"; done; rm -f /tmp/cert_*.pem
 
-# 3. Rà nhanh mã nguồn tìm khóa bất đối xứng hoặc cấu hình JWT/SSH cứng (hardcoded)
-rg -n "RS256|ES256|BEGIN RSA PRIVATE KEY|ssh-rsa" src/ config/ infra/</code></pre>
+# 3. Rà nhanh mã nguồn tìm khóa bất đối xứng hoặc cấu hình JWT/SSH/IKE cứng (hardcoded)
+rg -n "RS256|ES256|Ed25519|ed25519|BEGIN (RSA|DSA|EC) PRIVATE KEY|ssh-(rsa|dss|ed25519)|modp|group(22|23|24)" src/ config/ infra/</code></pre>
   <p>Mục tiêu kiểm kê là lập danh sách đầy đủ nơi đang dùng mật mã bất đối xứng (đặc biệt là <strong>chuỗi chứng chỉ CA dùng ECDSA P-256 / <code>prime256v1</code></strong> cho deadline 15/03/2027 của Chrome, cùng các điểm ký JWT, SSH, KMS) và xác định thư viện nào chưa hỗ trợ thuật toán mới.</p>
 </section>
 
@@ -246,6 +257,8 @@ openssl s_client -connect "$STAGING_HOST:443" -groups X25519MLKEM768 &lt;/dev/nu
 <section class="an-sec">
   <h2 id="sources">6. Nguồn tham khảo</h2>
   <ul>
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" target="_blank" rel="noopener noreferrer">NSA / ODNI / ONCD / CISA / NIST - USG Follow-Up Joint Statement on Post-Quantum Cryptography (30/12/2026)</a></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" target="_blank" rel="noopener noreferrer">BleepingComputer - NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography (30/12/2026)</a></li>
     <li><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic / Claude Changelog - Updates to our Usage Policy and cyber safeguards for cryptanalysis (08/12/2026)</a></li>
     <li><a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic - Usage Policy / Acceptable Use Policy (hiệu lực 08/12/2026)</a></li>
     <li><a href="https://support.claude.com/en/articles/14604842-cyber-verification-program" target="_blank" rel="noopener noreferrer">Claude Help Center - Cyber Verification Program (cập nhật 09/12/2026)</a></li>

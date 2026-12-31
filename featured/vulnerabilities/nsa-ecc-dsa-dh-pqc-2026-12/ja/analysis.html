@@ -1,0 +1,269 @@
+---
+layout: default
+lang: ja
+title: "米5機関（ODNI/ONCD/NSA/CISA/NIST）共同声明（2026年12月30日）- ECC（P-256・Ed25519）・DSA・Diffie-Hellman の弱点を確認し PQC 移行加速を要請"
+description: "2026年12月30日に発表された米5機関（ODNI・ONCD・NSA・CISA・NIST）のフォローアップ共同声明の分析。DSA、旧 Diffie-Hellman（IKE 22〜24）、pairing-based ECC、P-384/P-521 以外の Prime Field ECC（ECDH/ECDSA P-256・Ed25519）を名指しし PQC 移行加速を要請。"
+image: "/featured/vulnerabilities/nsa-ecc-dsa-dh-pqc-2026-12/nsa-ecc-dsa-dh-pqc-2026-12-og.png"
+category: "脆弱性分析"
+permalink: /ja/featured/vulnerabilities/nsa-ecc-dsa-dh-pqc-2026-12/analysis/
+---
+<div class="report-header">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="sub">公開日：<strong>2026年12月30日</strong> · 出典：ODNI / ONCD / NSA / CISA / NIST 共同声明、BleepingComputer · <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a> · <span class="badge high">緊急勧告 · PQC</span></p>
+</div>
+
+<blockquote class="callout"><strong>最初に：</strong> 現時点で実悪用は報告されておらず、2026年12月30日の声明にも弱点の技術的詳細は含まれていません。<strong>差し迫った広範な脅威ではない</strong>という評価は変わっていませんが、米5機関は <strong>DSA・旧 Diffie-Hellman（IKE group 22・23・24）・pairing-based ECC</strong> の<strong>即時緩和</strong>と、<strong>P-384/P-521 以外の Prime Field ECC</strong>（<strong>ECDH P-256・ECDSA P-256・Ed25519</strong> など）の<strong>迅速な移行</strong>を強く求めています。声明内に <strong>RSA への言及はなく</strong>、<strong>NIST PQC 標準</strong>は影響を受けません。本ページには攻撃コードは含まれません。</blockquote>
+
+<dl class="kpi-grid kpi-grid--terms">
+  <div class="kpi-card"><dt class="kpi-label">最脆弱（即時緩和）</dt><dd class="kpi-num crit">DSA / IKE 22-24 / Pairing</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">影響が最も広範</dt><dd class="kpi-num high">P-256・Ed25519</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">RSA の扱い</dt><dd class="kpi-num med">声明で言及なし</dd></div>
+  <div class="kpi-card"><dt class="kpi-label">Chrome P-256 CA 期限</dt><dd class="kpi-num crit">2027年3月15日</dd></div>
+</dl>
+
+<nav class="an-nav" aria-label="目次"><a href="#tldr">かんたん解説</a><a href="#summary">概要と経緯</a><a href="#scope">対象アルゴリズム</a><a href="#check">棚卸し点検</a><a href="#remediation">対策・移行計画</a><a href="#confidence">確度・非公開事項</a><a href="#sources">参考情報</a></nav>
+
+<section class="an-sec">
+  <h2 id="tldr">TL;DR（かんたん解説）</h2>
+  <ul>
+    <li><strong>何が起きた？</strong> 2026年12月30日、米国政府の5機関（ODNI・ONCD・NSA・CISA・NIST）が共同声明を出し、AI ラボによる新たな数学的発見を踏まえて、耐量子暗号（PQC）へ早期移行すべき公開鍵暗号アルゴリズムを具体的に名指ししました。</li>
+    <li><strong>何が危険？</strong> もし暗号の数学的基盤が破られやすくなると、攻撃者が秘密鍵を復元し、保存済み通信の解読・ウェブサイトなりすまし・電子署名の偽造を行う恐れがあります。現時点で<strong>実悪用は確認されていません</strong>。</li>
+    <li><strong>プロジェクトに影響する？</strong> 影響する可能性が高いです。<strong>P-256</strong> は多くの TLS 通信や証明書で使われており、<strong>Ed25519</strong> はサーバーログイン用の SSH 鍵やソフトウェア署名で広く利用されています。</li>
+    <li><strong>PM・テックリードがやることは？</strong> <strong>DSA</strong> や古い <strong>VPN/IKE（group 22・23・24）</strong>を最優先で棚卸し・停止し、<strong>2027年3月15日</strong>までに Chrome 信頼対象の <strong>ECDSA P-256 CA</strong> 証明書を確認・入替、あわせて <strong>PQC</strong> または暫定の <strong>P-384/P-521</strong> への移行計画を立ててください。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="summary">1. 技術概要と公表までの経緯</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 166" role="img" aria-label="2026/12/02から12/30までの暗号警告公表フロー">
+      <defs>
+        <marker id="nsa-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="14" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="83.5" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2026/12/02</text>
+      <text x="83.5" y="61" text-anchor="middle" font-size="10.5" class="mut">ONCD/NSA/CISA 初期警告</text>
+      <line x1="167" y1="50" x2="189" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-1)"/>
+
+      <rect class="box" x="191" y="14" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="274.5" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2026/12/05</text>
+      <text x="274.5" y="61" text-anchor="middle" font-size="10.5" class="mut">Anthropic・OpenAI 声明</text>
+      <line x1="358" y1="50" x2="380" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-1)"/>
+
+      <rect class="box" x="382" y="14" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="465.5" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2026/12/30</text>
+      <text x="465.5" y="61" text-anchor="middle" font-size="10.5" class="mut">ODNI/ONCD/NSA/CISA/NIST</text>
+      <line x1="549" y1="50" x2="571" y2="50" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-1)"/>
+
+      <rect class="box" x="573" y="14" width="167" height="72" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="656.5" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2027年以降</text>
+      <text x="656.5" y="61" text-anchor="middle" font-size="10.5" class="mut">PQC / CNSA 2.0 移行</text>
+
+      <rect x="0" y="108" width="740" height="40" rx="8" fill="var(--crit)" opacity=".12"/>
+      <text x="370" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">実悪用は未確認だが、米5機関は ECC・DSA・旧 DH からの迅速な移行と優先順位付けを要請</text>
+    </svg>
+    <figcaption>2026年12月2日の初期警告から、12月30日の対象アルゴリズム名指し声明までの流れ。</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>弱点の本質：</strong> Anthropic と OpenAI が未公開 AI モデルの検証中に、従来の公開鍵暗号の基礎数学に潜む弱点をそれぞれ独自に発見しました。実装バグではないため、通常のライブラリパッチだけでは解決しません。</li>
+    <li><strong>12月2日声明との違い：</strong> 12月2日の発表では対象アルゴリズムが伏せられていましたが、12月30日のフォローアップ声明で <strong>ODNI・ONCD・NSA・CISA・NIST</strong> が 4 つの対象グループを明示しました。</li>
+    <li><strong>想定される影響：</strong> 攻撃手法が実用化された場合、秘密鍵の復元、事前収集した通信の復号（<em>Harvest Now, Decrypt Later</em>）、サイトのなりすまし、ソフトウェア・証明書の署名偽造につながる可能性があります。</li>
+    <li><strong>現時点の評価：</strong> 差し迫った広範な脅威ではないとの見解は維持されていますが、PQC 移行をこれまで以上に高い優先度で進めるよう呼びかけています。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="scope">2. 対象アルゴリズムと優先度の分類</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 218" role="img" aria-label="2026/12/30声明に基づくアルゴリズムのリスク分類">
+      <text x="0" y="14" font-size="11" font-weight="700" class="mut">アルゴリズム群</text>
+      <text x="330" y="14" font-size="11" font-weight="700" class="mut">米5機関の評価（2026年12月30日）</text>
+
+      <rect class="box" x="0" y="24" width="740" height="36" rx="6"/>
+      <rect x="0" y="24" width="6" height="36" rx="3" fill="var(--crit)"/>
+      <text x="16" y="46" font-size="12" font-weight="700" fill="currentColor">DSA・旧 DH（IKE 22-24）・Pairing ECC</text>
+      <text x="330" y="46" font-size="12" font-weight="700" fill="var(--crit)">最も脆弱 - 即時緩和または置換が必要</text>
+
+      <rect class="box" x="0" y="68" width="740" height="36" rx="6"/>
+      <rect x="0" y="68" width="6" height="36" rx="3" fill="var(--high)"/>
+      <text x="16" y="90" font-size="12" font-weight="700" fill="currentColor">P-384/P-521 以外の ECC（P-256・Ed25519）</text>
+      <text x="330" y="90" font-size="12" font-weight="700" fill="var(--high)">影響が最も広範 - 迅速な移行が必要</text>
+
+      <rect class="box" x="0" y="112" width="740" height="36" rx="6"/>
+      <rect x="0" y="112" width="6" height="36" rx="3" fill="var(--med)"/>
+      <text x="16" y="134" font-size="12" font-weight="700" fill="currentColor">P-384 / P-521・NIST 承認維持アルゴリズム</text>
+      <text x="330" y="134" font-size="12" font-weight="700" fill="var(--med)">PQC 移行前の暫定ステップとして利用</text>
+
+      <rect class="box" x="0" y="156" width="740" height="36" rx="6"/>
+      <rect x="0" y="156" width="6" height="36" rx="3" fill="var(--low)"/>
+      <text x="16" y="178" font-size="12" font-weight="700" fill="currentColor">NIST PQC 標準（NIST.IR.8547）</text>
+      <text x="330" y="178" font-size="12" font-weight="700" fill="var(--low)">影響なし - 推奨される最終移行先</text>
+
+      <text x="0" y="210" font-size="11" class="mut">注記：2026年12月30日の声明は RSA に言及していません（長期的な PQC 移行対象としては引き続き検討が必要）。</text>
+    </svg>
+    <figcaption>2026年12月30日共同声明に基づくアルゴリズム別の移行優先度。</figcaption>
+  </figure>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">アルゴリズム・グループ</th><th scope="col">緊急度</th><th scope="col">主な利用箇所</th><th scope="col">公式推奨アクション</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">DSA（Digital Signature Algorithm）</th><td><span class="badge crit">即時対応</span></td><td>旧 SSH、レガシー署名・証明書</td><td>即時無効化・置換。困難な場合は補償統制（compensating controls）を適用</td></tr>
+      <tr><th scope="row">非推奨 Diffie-Hellman（IKE group 22・23・24）</th><td><span class="badge crit">即時対応</span></td><td>VPN IPsec、ファイアウォール、旧ゲートウェイ</td><td>group 22〜24 の利用を停止し、承認済み方式へ切替</td></tr>
+      <tr><th scope="row">Elliptic Curve Pairing-based cryptography</th><td><span class="badge crit">即時対応</span></td><td>特殊認証プロトコル、一部ブロックチェーン</td><td>即時緩和および多層防御を適用し、移行を計画</td></tr>
+      <tr><th scope="row">ECDH P-256 / ECDSA P-256</th><td><span class="badge high">迅速移行</span></td><td>Web TLS、CA/リーフ証明書、JWT（<code>ES256</code>）</td><td>2027年3月15日前に Chrome 対象 P-256 CA を置換、PQC または P-384/P-521 へ</td></tr>
+      <tr><th scope="row">Ed25519</th><td><span class="badge high">迅速移行</span></td><td>SSH 鍵、Git 署名、ソフトウェア署名</td><td>利用箇所を棚卸しし、NSA/NIST/CISA 指針に沿い移行計画を策定</td></tr>
+      <tr><th scope="row">P-384 / P-521・NIST 承認維持アルゴリズム</th><td><span class="badge med">暫定利用</span></td><td>TLS、企業 PKI、CNSA 1.0</td><td>PQC 完全対応までの暫定ステップ（interim）として利用</td></tr>
+      <tr><th scope="row">NIST PQC（<code>NIST.IR.8547</code>）</th><td><span class="badge low">安全</span></td><td>ML-KEM（<code>X25519MLKEM768</code>）、ML-DSA</td><td>Anthropic/OpenAI によれば影響なし。最終移行先として推進</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="an-sec">
+  <h2 id="check">3. システム・ソースコードの簡易点検</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 220" role="img" aria-label="名指しアルゴリズムの対応優先度判定フロー">
+      <defs>
+        <marker id="nsa-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="80" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">DSA・IKE 22-24</text>
+      <text x="80" y="66" text-anchor="middle" font-size="10.5" class="mut">または pairing ECC？</text>
+      <line x1="80" y1="94" x2="80" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="104" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+      <line x1="160" y1="56" x2="198" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="179" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">いいえ</text>
+
+      <rect class="box" x="200" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="280" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">P-256 または</text>
+      <text x="280" y="66" text-anchor="middle" font-size="10.5" class="mut">Ed25519 を使用？</text>
+      <line x1="280" y1="94" x2="280" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="306" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">いいえ</text>
+      <line x1="360" y1="56" x2="398" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="379" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+
+      <rect class="box" x="400" y="18" width="160" height="76" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="480" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Chrome Root 連鎖</text>
+      <text x="480" y="66" text-anchor="middle" font-size="10.5" class="mut">の P-256 CA？</text>
+      <line x1="480" y1="94" x2="480" y2="146" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="504" y="124" text-anchor="middle" font-size="11" font-weight="700" class="mut">はい</text>
+      <line x1="560" y1="56" x2="598" y2="56" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-3)"/>
+      <text x="580" y="48" text-anchor="middle" font-size="11" font-weight="700" class="mut">いいえ</text>
+
+      <rect class="box" x="0" y="148" width="160" height="52" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="80" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">即時緩和</text>
+      <text x="80" y="189" text-anchor="middle" font-size="10.5" class="mut">置換・多層防御を追加</text>
+
+      <rect class="box" x="200" y="148" width="160" height="52" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="280" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">リスク相対的に低</text>
+      <text x="280" y="189" text-anchor="middle" font-size="10.5" class="mut">PQC 移行計画で追従</text>
+
+      <rect class="box" x="400" y="148" width="160" height="52" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="480" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crit)">2027/03/15 迄</text>
+      <text x="480" y="189" text-anchor="middle" font-size="10.5" class="mut">CNSA 1.0 CA へ置換</text>
+
+      <rect class="box" x="600" y="18" width="140" height="182" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="670" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">迅速に移行</text>
+      <text x="670" y="112" text-anchor="middle" font-size="10.5" class="mut">公開システムと</text>
+      <text x="670" y="128" text-anchor="middle" font-size="10.5" class="mut">長期機密データを</text>
+      <text x="670" y="144" text-anchor="middle" font-size="10.5" class="mut">最優先に対応</text>
+    </svg>
+    <figcaption>社内・プロダクト環境の棚卸し時に使う優先順位判定フロー。</figcaption>
+  </figure>
+
+  <pre><code class="language-bash"># 1. TLS 証明書チェーンに ECDSA P-256（prime256v1 / secp256r1）が含まれるか確認
+openssl s_client -showcerts -connect "$HOST:443" -servername "$HOST" &lt;/dev/null 2&gt;/dev/null \
+  | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{ if(/BEGIN CERTIFICATE/){a++}; out="/tmp/cert_"a".pem"; print &gt; out }' \
+  &amp;&amp; for f in /tmp/cert_*.pem; do echo "=== $f ==="; openssl x509 -in "$f" -noout -subject -issuer -text | grep -E "Subject:|Issuer:|Public Key Algorithm|ASN1 OID"; done; rm -f /tmp/cert_*.pem
+
+# 2. SSH サーバー設定およびホスト鍵を確認
+sshd -T 2&gt;/dev/null | grep -iE "kexalgorithms|hostkeyalgorithms|pubkeyaccepted"
+ls -la ~/.ssh/ /etc/ssh/ssh_host_*_key 2&gt;/dev/null
+
+# 3. ソースコード・インフラ設定内の DSA・IKE group 22-24・P-256・Ed25519 を検索
+rg -n "ES256|prime256v1|secp256r1|Ed25519|ed25519|BEGIN (DSA|EC) PRIVATE KEY|ssh-(dss|ed25519)|modp|group(22|23|24)" src/ config/ infra/
+
+# 4. Kubernetes 環境で cert-manager 管理の証明書アルゴリズムを確認
+kubectl get certificates -A -o custom-columns="NS:.metadata.namespace,NAME:.metadata.name,ISSUER:.spec.issuerRef.name,ALG:.spec.privateKey.algorithm,SIZE:.spec.privateKey.size"</code></pre>
+</section>
+
+<section class="an-sec">
+  <h2 id="remediation">4. 恒久対策・暫定対策</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 740 198" role="img" aria-label="ECC・DSA・Diffie-Hellman リスク低減の 4 ステップ">
+      <defs>
+        <marker id="nsa-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-muted)"/></marker>
+      </defs>
+      <rect class="box" x="0" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="83.5" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">暗号資産の棚卸し</text>
+      <text x="83.5" y="66" text-anchor="middle" font-size="10.5" class="mut">TLS・SSH・IKE・code</text>
+      <circle cx="16" cy="16" r="12" fill="var(--high)"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+
+      <line x1="167" y1="52" x2="189" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-4)"/>
+      <rect class="box" x="191" y="16" width="167" height="72" rx="8" style="stroke:var(--crit);stroke-width:1.6"/>
+      <text x="274.5" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">最脆弱群を対処</text>
+      <text x="274.5" y="66" text-anchor="middle" font-size="10.5" class="mut">DSA・IKE 22-24・pairing</text>
+      <circle cx="207" cy="16" r="12" fill="var(--crit)"/><text x="207" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+
+      <line x1="358" y1="52" x2="380" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-4)"/>
+      <rect class="box" x="382" y="16" width="167" height="72" rx="8" style="stroke:var(--high);stroke-width:1.6"/>
+      <text x="465.5" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">P-256 / Ed25519 置換</text>
+      <text x="465.5" y="66" text-anchor="middle" font-size="10.5" class="mut">CA は 2027/03/15 迄</text>
+      <circle cx="398" cy="16" r="12" fill="var(--high)"/><text x="398" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+
+      <line x1="549" y1="52" x2="571" y2="52" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#nsa-4)"/>
+      <rect class="box" x="573" y="16" width="167" height="72" rx="8" style="stroke:var(--low);stroke-width:1.6"/>
+      <text x="656.5" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">PQC 移行完了</text>
+      <text x="656.5" y="66" text-anchor="middle" font-size="10.5" class="mut">NIST.IR.8547 / CNSA 2.0</text>
+      <circle cx="589" cy="16" r="12" fill="var(--low)"/><text x="589" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+
+      <rect x="0" y="114" width="740" height="70" rx="8" fill="none" stroke="var(--high)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="370" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="var(--high)">暫定対策（直ちに置換できない場合）：</text>
+      <text x="370" y="163" text-anchor="middle" font-size="11.5" fill="currentColor">補償統制（compensating controls）の適用、外部公開制限、多層防御、鍵・証明書の有効期限短縮</text>
+    </svg>
+    <figcaption>ODNI/ONCD/NSA/CISA/NIST 勧告に基づく 4 ステップの移行・緩和手順。</figcaption>
+  </figure>
+
+  <h3>恒久対策の手順</h3>
+  <ol class="featured-steps">
+    <li><strong>暗号資産の棚卸し（CBOM）と優先順位付け：</strong> DSA・旧 DH（IKE 22/23/24）・pairing-based ECC・P-256・Ed25519 の利用箇所を洗い出し、資産価値・インターネット公開有無・長期機密保持期間・認証基盤への影響度で優先度を決定します。</li>
+    <li><strong>最脆弱アルゴリズム（DSA・IKE 22-24・pairing ECC）の排除：</strong> Linux/OpenSSH で <code>ssh-dss</code> を無効化し、VPN/IPsec（AWS VPN・GCP HA VPN・ファイアウォール等）から DH group 22・23・24 を削除して NIST 承認済み方式へ切り替えます。
+      <pre><code class="language-bash"># OpenSSL 3.5+ でハイブリッド PQC（X25519MLKEM768）のネゴシエーションを確認
+openssl version -a
+openssl s_client -connect "$HOST:443" -groups X25519MLKEM768 &lt;/dev/null 2&gt;/dev/null \
+  | grep -E "Protocol|Cipher|Server Temp Key"</code></pre>
+    </li>
+    <li><strong>P-256 / Ed25519 の移行と 2027年3月15日前の CA 証明書入替：</strong> Chrome Root Store に連鎖する <code>ECDSA P-256</code> CA 証明書を <strong>2027年3月15日</strong>までに差し替えます（<a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">P-256 CA 停止の詳細分析</a>）。直ちに PQC へ移行できない環境は暫定ステップとして <strong>P-384</strong> または <strong>P-521</strong>（CNSA 1.0 準拠）へ切り替えます。</li>
+    <li><strong>NIST PQC 標準への移行と検証：</strong> ランタイムおよび container base image（OpenSSL 3.5+・Go・Java・Node.js）を更新・rebuild・rolling update し、<code>ML-KEM</code> / <code>ML-DSA</code>（<code>NIST.IR.8547</code>）を有効化します。適用後に <code>openssl s_client</code> 等で再確認します。</li>
+  </ol>
+
+  <h3>暫定対策（Interim Mitigation）</h3>
+  <blockquote class="callout"><strong>推奨元の区別：</strong> 米5機関の公式声明は、即時置換が困難な最脆弱アルゴリズムに対して<em>補償統制（compensating controls）</em>と多層防御を推奨しています。以下の設定・運用は PiraGo による多層防御（<em>defense-in-depth</em>）の推奨事項です。</blockquote>
+  <ul>
+    <li><strong>公開面の制限：</strong> VPN/SSH/管理用 API を bastion や現代的 VPN・IP allowlist の背後に配置し、旧方式のままでインターネットへ直接公開しないこと。</li>
+    <li><strong>認証強化と鍵ライフサイクル短縮：</strong> MFA（phishing-resistant）を必須化し、証明書・token・API key の有効期限を短縮して暗号アジリティを高めます。</li>
+    <li><strong>ログ監視：</strong> TLS/SSH/IKE のハンドシェイクログを監視し、<code>DSA</code> や <code>group 22/23/24</code> が依然として利用されている接続元を特定します。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="confidence">5. 情報の確度と確認事項</h2>
+  <ul>
+    <li><strong>一次情報で確認済み：</strong> 2026年12月30日付の <code>nsa.gov</code> 共同声明および同日付の <code>BleepingComputer</code> 報道を直接確認しています。</li>
+    <li><strong>未公開事項：</strong> 弱点の具体的な数学的詳細、実用攻撃の実現性、および RSA が声明内に記載されていない理由は明らかにされていません。</li>
+    <li><strong>関連ページ：</strong> <a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">Anthropic・OpenAI 共同声明（2026年12月5日）の分析</a>、および <a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">Google Chrome ECDSA P-256 CA 信頼停止（2027年3月15日）の分析</a>もあわせて参照してください。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="sources">6. 参考情報</h2>
+  <ul>
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" target="_blank" rel="noopener noreferrer">NSA / ODNI / ONCD / CISA / NIST - USG Follow-Up Joint Statement on Post-Quantum Cryptography（2026年12月30日）</a></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" target="_blank" rel="noopener noreferrer">BleepingComputer - NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography（2026年12月30日）</a></li>
+    <li><a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" target="_blank" rel="noopener noreferrer">NSA CSA - Immediate Actions to Push Toward Post-Quantum Cryptography（PDF）</a></li>
+    <li><a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener noreferrer">NIST - Cryptographic Algorithm Transitions</a></li>
+    <li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" target="_blank" rel="noopener noreferrer">NIST.IR.8547 - Transition to Post-Quantum Cryptography Standards（PDF）</a></li>
+    <li><a href="{{ '/ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-2026-12/analysis/' | relative_url }}">PiraGo Security News - Anthropic・OpenAI 共同声明（2026年12月5日）</a></li>
+    <li><a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">PiraGo Security News - Chrome ECDSA P-256 CA 信頼停止（2027年3月15日）</a></li>
+  </ul>
+</section>

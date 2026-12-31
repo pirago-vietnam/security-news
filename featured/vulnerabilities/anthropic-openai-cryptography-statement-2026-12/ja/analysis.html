@@ -9,7 +9,7 @@ permalink: /ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-
 ---
 <div class="report-header">
   <h1>{{ page.title | escape }}</h1>
-  <p class="sub">公開日：<strong>2026年12月5日</strong> · <strong>2026年12月10日</strong> 時点 · 出典：Anthropic &amp; OpenAI 共同声明、Anthropic Changelog/AUP（<strong>2026年12月8日</strong>）、NSA/CISA（<strong>2026年12月2日</strong>）、NIST（<strong>2026年12月3日</strong>） · <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a> · <span class="badge high">戦略的勧告</span></p>
+  <p class="sub">公開日：<strong>2026年12月5日</strong> · <strong>2026年12月30日</strong> 時点 · 出典：ODNI/ONCD/NSA/CISA/NIST（<strong>2026年12月30日</strong>）、Anthropic &amp; OpenAI 共同声明、Anthropic Changelog/AUP（<strong>2026年12月8日</strong>）、NSA/CISA（<strong>2026年12月2日</strong>）、NIST（<strong>2026年12月3日</strong>） · <a href="{{ '/ja/monthly/2026-12/' | relative_url }}">2026年12月レポート</a> · <span class="badge high">戦略的勧告</span></p>
 </div>
 
 <blockquote class="callout"><strong>最初に：</strong> 一般公開されているシステムへの<strong>差し迫った脅威はなく、NIST の耐量子暗号（PQC）標準にも影響はありません</strong>。ただし戦略的な転換点として、Anthropic と OpenAI の両社は自社システムの PQC 移行計画を数年先から <strong>2027年上半期（H1 2027）</strong>へ前倒しし、<strong>2026年12月8日</strong>には Anthropic が利用規約（<em>Usage Policy</em>）を改定して Claude による暗号解析攻撃の開発を禁止・リアルタイム保護を導入しました（<strong>Cyber Verification Program</strong> も例外なし）。エンジニアチームは従来型暗号（RSA/ECC/TLS/SSH/JWT/KMS）の棚卸しと暗号アジリティ（<em>crypto-agility</em>）への備えを開始してください。Chrome 側の <strong>2027年3月15日</strong>期限については別記事「<a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">Google Chrome ECDSA P-256 CA 信頼停止の分析</a>」も参照してください。本ページには攻撃コードは含まれません。</blockquote>
@@ -21,7 +21,7 @@ permalink: /ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-
   <div class="kpi-card"><dt class="kpi-label">PQC 移行目標（両社）</dt><dd class="kpi-num high">2027年上半期</dd></div>
 </dl>
 
-<nav class="an-nav" aria-label="目次"><a href="#tldr">かんたん解説</a><a href="#summary">声明の要旨</a><a href="#safeguards">12月8日 規約改定</a><a href="#scope">影響範囲と対比</a><a href="#check">棚卸し点検</a><a href="#remediation">PQC 移行計画</a><a href="#confidence">確度・非公開情報</a><a href="#sources">参考情報</a></nav>
+<nav class="an-nav" aria-label="目次"><a href="#tldr">かんたん解説</a><a href="#usg-2026-12-30">12月30日更新（NSA）</a><a href="#summary">声明の要旨</a><a href="#safeguards">12月8日 規約改定</a><a href="#scope">影響範囲と対比</a><a href="#check">棚卸し点検</a><a href="#remediation">PQC 移行計画</a><a href="#confidence">確度・非公開情報</a><a href="#sources">参考情報</a></nav>
 
 <section class="an-sec">
   <h2 id="tldr">TL;DR（かんたん解説）</h2>
@@ -30,6 +30,17 @@ permalink: /ja/featured/vulnerabilities/anthropic-openai-cryptography-statement-
     <li><strong>今すぐ危険はある？</strong> 一般利用者に対する<strong>差し迫った脅威ではありません</strong>。この弱点は AI が新たに生み出したバグではなく、基礎数学に元々存在していたものであり、<strong>NIST の耐量子暗号（PQC）標準には影響しません</strong>。</li>
     <li><strong>なぜプロジェクトにとって重要？</strong> 現在傍受・保存された暗号化データが将来解読されるリスク（<em>Harvest Now, Decrypt Later</em>）や AI による暗号解析の加速を踏まえ、従来型暗号（RSA/ECC）の安全寿命が縮まる可能性があります。両社は自社の PQC 移行を <strong>2027年上半期</strong>へ大幅に前倒ししました。</li>
     <li><strong>PM・テックリードがやることは？</strong> 緊急停止や深夜パッチ適用は不要ですが、<strong>RSA/ECC を使用している箇所の棚卸し</strong>（TLS、SSH、署名、JWT、長期保存データ暗号化）と <strong>Hybrid PQC / 暗号アジリティ</strong>対応を 2027年の技術ロードマップに組み込んでください（<a href="{{ '/ja/featured/vulnerabilities/chrome-p256-ca-distrust-pqc-2026-12/analysis/' | relative_url }}">Chrome の 2027年3月15日 P-256 CA 要件</a>もあわせて確認）。</li>
+  </ul>
+</section>
+
+<section class="an-sec">
+  <h2 id="usg-2026-12-30">2026年12月30日更新：米5機関（ODNI・ONCD・NSA・CISA・NIST）が影響アルゴリズムを名指し</h2>
+  <blockquote class="callout"><strong>2026年12月30日の新情報：</strong> 12月2日の共同声明に続き、米国政府は PQC への移行加速が必要な公開鍵暗号アルゴリズムを具体的に公表しました（<a href="{{ '/ja/featured/vulnerabilities/nsa-ecc-dsa-dh-pqc-2026-12/analysis/' | relative_url }}">詳細ページを見る</a>）。<strong>差し迫った広範な脅威ではない</strong>という評価自体は変わらず<strong>実悪用も確認されていません</strong>が、優先度と緊急性は引き上げられています。声明内に <strong>RSA への言及はありません</strong>。</blockquote>
+  <ul>
+    <li><strong>最も脆弱（即時緩和を要請）：</strong> <strong>DSA</strong>（Digital Signature Algorithm）、非推奨の <strong>Diffie-Hellman group</strong>（IKE group <strong>22・23・24</strong> など）、および <strong>Elliptic Curve Pairing-based cryptography</strong>。直ちに設定変更・更新できない場合は、補償統制（compensating controls）や多層防御を適用します。</li>
+    <li><strong>影響が最も広範（迅速な移行を要請）：</strong> <strong>P-384 / P-521 以外の Prime Field Elliptic Curves</strong>（<strong>ECDH P-256</strong>・<strong>ECDSA P-256</strong>・<strong>Ed25519</strong> など）。P-256 は多数の TLS 接続・証明書、Ed25519 は SSH 鍵・ソフトウェア署名で広く使われています。</li>
+    <li><strong>暫定ステップと優先順位：</strong> NIST PQC 標準（<code>NIST.IR.8547</code>）への即時移行が難しい場合は、NIST の改訂ガイドラインで引き続き承認されているアルゴリズムへ移行（米国家安全保障システムは CNSA 2.0、または暫定で CNSA 1.0）。高価値資産・インターネット公開システム・長期機密データ・認証や信頼基盤の鍵を優先します。</li>
+    <li><strong>Google Chrome の期限：</strong> <strong>2027年3月15日</strong>より、Chrome Root Store に連鎖する <strong>ECDSA P-256</strong> 鍵の CA 証明書を含むウェブサイト証明書がブロックされます（2026年12月2日時点で有効期限内の Chrome 信頼 TLS 証明書の約 25% が該当しますが、99%超は期限前に失効予定。プライベート PKI は対象外）。</li>
   </ul>
 </section>
 
@@ -177,8 +188,8 @@ openssl s_client -showcerts -connect "$HOST:443" -servername "$HOST" &lt;/dev/nu
   | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{ if(/BEGIN CERTIFICATE/){a++}; out="/tmp/cert_"a".pem"; print &gt; out }' \
   &amp;&amp; for f in /tmp/cert_*.pem; do echo "=== $f ==="; openssl x509 -in "$f" -noout -subject -issuer -text | grep -E "Subject:|Issuer:|Public Key Algorithm|ASN1 OID"; done; rm -f /tmp/cert_*.pem
 
-# 3. ソースコード・設定内のハードコードされた非対称暗号や JWT/SSH 設定を横断検索
-rg -n "RS256|ES256|BEGIN RSA PRIVATE KEY|ssh-rsa" src/ config/ infra/</code></pre>
+# 3. ソースコード・設定内のハードコードされた非対称暗号や JWT/SSH/IKE 設定を横断検索
+rg -n "RS256|ES256|Ed25519|ed25519|BEGIN (RSA|DSA|EC) PRIVATE KEY|ssh-(rsa|dss|ed25519)|modp|group(22|23|24)" src/ config/ infra/</code></pre>
   <p>棚卸しの目的は、非対称暗号が使われている全箇所（特に Chrome の 2027年3月15日締切に関わる <strong>ECDSA P-256 / <code>prime256v1</code> CA チェーン</strong>、JWT 署名、SSH、KMS 経由の鍵ラップ）を可視化し、新アルゴリズム非対応の古い依存ライブラリを特定することです。</p>
 </section>
 
@@ -248,6 +259,8 @@ openssl s_client -connect "$STAGING_HOST:443" -groups X25519MLKEM768 &lt;/dev/nu
 <section class="an-sec">
   <h2 id="sources">6. 参考情報</h2>
   <ul>
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" target="_blank" rel="noopener noreferrer">NSA / ODNI / ONCD / CISA / NIST - USG Follow-Up Joint Statement on Post-Quantum Cryptography（2026年12月30日）</a></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" target="_blank" rel="noopener noreferrer">BleepingComputer - NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography（2026年12月30日）</a></li>
     <li><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic / Claude Changelog - Updates to our Usage Policy and cyber safeguards for cryptanalysis（2026年12月8日）</a></li>
     <li><a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic - Usage Policy / Acceptable Use Policy（2026年12月8日 発効）</a></li>
     <li><a href="https://support.claude.com/en/articles/14604842-cyber-verification-program" target="_blank" rel="noopener noreferrer">Claude Help Center - Cyber Verification Program（2026年12月9日 更新）</a></li>
