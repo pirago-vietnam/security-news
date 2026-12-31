@@ -115,7 +115,7 @@ html[data-theme="dark"] .rmq-step { --rmq-step-ink: var(--bg); }
 .nontech-box :is(p, li) { font-size: 14.5px; color: var(--text-muted); }
 .nontech-box > :last-child { margin-bottom: 0; }
 
-/* Year-in-review trend cards */
+/* Year-in-review trend cards (distinct palette for both light & dark mode) */
 .trend-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
@@ -130,7 +130,7 @@ html[data-theme="dark"] .rmq-step { --rmq-step-ink: var(--bg); }
   padding: 18px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--trend-accent, var(--pirago-blue));
+  border-top: 4px solid var(--trend-accent);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   transition: transform 0.16s ease, box-shadow 0.16s ease;
@@ -139,11 +139,38 @@ html[data-theme="dark"] .rmq-step { --rmq-step-ink: var(--bg); }
   transform: translateY(-2px);
   box-shadow: var(--shadow-md, 0 8px 20px -8px rgba(15, 23, 42, 0.2));
 }
-.trend-card--crit { --trend-accent: var(--crit); }
-.trend-card--high { --trend-accent: var(--high); }
-.trend-card--med { --trend-accent: var(--med); }
-.trend-card--low { --trend-accent: var(--low); }
-.trend-card--blue { --trend-accent: var(--pirago-blue); }
+.trend-card--crit { --trend-accent: #dc2626; --trend-bg: #fef2f2; --trend-border: #fecaca; }
+.trend-card--high { --trend-accent: #ea580c; --trend-bg: #fff7ed; --trend-border: #fed7aa; }
+.trend-card--med  { --trend-accent: #7c3aed; --trend-bg: #f5f3ff; --trend-border: #ddd6fe; }
+.trend-card--blue { --trend-accent: #2563eb; --trend-bg: #eff6ff; --trend-border: #bfdbfe; }
+.trend-card--low  { --trend-accent: #059669; --trend-bg: #ecfdf5; --trend-border: #a7f3d0; }
+
+html[data-theme="dark"] .trend-card--crit { --trend-accent: #f87171; --trend-bg: rgba(239, 68, 68, 0.16); --trend-border: rgba(248, 113, 113, 0.38); }
+html[data-theme="dark"] .trend-card--high { --trend-accent: #fb923c; --trend-bg: rgba(249, 115, 22, 0.16); --trend-border: rgba(251, 146, 60, 0.38); }
+html[data-theme="dark"] .trend-card--med  { --trend-accent: #a78bfa; --trend-bg: rgba(139, 92, 246, 0.18); --trend-border: rgba(167, 139, 250, 0.38); }
+html[data-theme="dark"] .trend-card--blue { --trend-accent: #60a5fa; --trend-bg: rgba(59, 130, 246, 0.16); --trend-border: rgba(96, 165, 250, 0.38); }
+html[data-theme="dark"] .trend-card--low  { --trend-accent: #34d399; --trend-bg: rgba(16, 185, 129, 0.16); --trend-border: rgba(52, 211, 153, 0.38); }
+
+/* Distinct KPI & SVG chart palette for 2026 Year-in-Review */
+.yir-2026 {
+  --yir-vuln: #dc2626;
+  --yir-inc: #2563eb;
+  --yir-total: #2563eb;
+  --yir-low: #059669;
+  --yir-high: #ea580c;
+}
+html[data-theme="dark"] .yir-2026 {
+  --yir-vuln: #f87171;
+  --yir-inc: #60a5fa;
+  --yir-total: #60a5fa;
+  --yir-low: #34d399;
+  --yir-high: #fb923c;
+}
+.yir-2026 .kpi-num.yir-blue { color: var(--yir-total); }
+.yir-2026 .kpi-num.crit { color: var(--yir-vuln); }
+.yir-2026 .kpi-num.high { color: var(--yir-high); }
+.yir-2026 .kpi-num.low { color: var(--yir-low); }
+
 .trend-head {
   display: flex;
   align-items: center;
@@ -157,19 +184,19 @@ html[data-theme="dark"] .rmq-step { --rmq-step-ink: var(--bg); }
   height: 38px;
   border-radius: 10px;
   font-size: 20px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--line);
+  background: var(--trend-bg);
+  border: 1px solid var(--trend-border);
   flex-shrink: 0;
 }
 .trend-num {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--trend-accent, var(--text-muted));
-  padding: 2px 8px;
+  color: var(--trend-accent);
+  padding: 2px 9px;
   border-radius: 999px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--line);
+  background: var(--trend-bg);
+  border: 1px solid var(--trend-border);
 }
 .trend-card h3 {
   margin: 0;

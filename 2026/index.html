@@ -7,6 +7,7 @@ category: "Tổng kết năm"
 permalink: /2026/
 ---
 
+<div class="yir-2026">
 <div class="report-header">
   <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
     <span class="badge crit">YEAR IN REVIEW · 2026</span>
@@ -19,7 +20,7 @@ permalink: /2026/
 
 <div class="kpi-grid">
   <div class="kpi-card">
-    <div class="kpi-num">64</div>
+    <div class="kpi-num yir-blue">64</div>
     <div class="kpi-label">Bài phân tích &amp; báo cáo sự cố nổi bật (gồm 42 mục mức Critical)</div>
   </div>
   <div class="kpi-card">
@@ -65,9 +66,9 @@ permalink: /2026/
     <svg viewBox="0 0 740 250" role="img" aria-label="Biểu đồ số lượng bài lỗ hổng, sự cố nổi bật và mục rà soát theo tháng từ 09/2026 đến 12/2026">
       <text x="20" y="26" font-size="14" font-weight="700" fill="currentColor">Khối lượng bài nổi bật theo tháng (09/2026 - 12/2026)</text>
       <!-- Legend -->
-      <rect x="440" y="14" width="12" height="12" rx="2" fill="var(--crit)"/>
+      <rect x="440" y="14" width="12" height="12" rx="2" fill="var(--yir-vuln)"/>
       <text x="458" y="24" font-size="12" fill="currentColor">Lỗ hổng &amp; CVE (49)</text>
-      <rect x="592" y="14" width="12" height="12" rx="2" fill="var(--high)"/>
+      <rect x="592" y="14" width="12" height="12" rx="2" fill="var(--yir-inc)"/>
       <text x="610" y="24" font-size="12" fill="currentColor">Sự cố lớn (15)</text>
 
       <!-- Baseline & gridlines (max = 28 -> height 150px, y from 55 to 205) -->
@@ -82,34 +83,34 @@ permalink: /2026/
 
       <!-- Scale: 5px per item -->
       <!-- 09/2026: vuln=0, inc=1 -->
-      <rect x="108" y="205" width="38" height="0" rx="3" fill="var(--crit)"/>
-      <rect x="152" y="200" width="38" height="5" rx="2" fill="var(--high)"/>
+      <rect x="108" y="205" width="38" height="0" rx="3" fill="var(--yir-vuln)"/>
+      <rect x="152" y="200" width="38" height="5" rx="2" fill="var(--yir-inc)"/>
       <text x="127" y="199" font-size="11" text-anchor="middle" class="mut">0</text>
-      <text x="171" y="194" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">1</text>
+      <text x="171" y="194" font-size="11" text-anchor="middle" fill="var(--yir-inc)" font-weight="700">1</text>
       <text x="149" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">09/2026</text>
       <text x="149" y="243" font-size="11" text-anchor="middle" class="mut">25 mục tháng</text>
 
       <!-- 10/2026: vuln=2, inc=3 -->
-      <rect x="262" y="195" width="38" height="10" rx="2" fill="var(--crit)"/>
-      <rect x="306" y="190" width="38" height="15" rx="2" fill="var(--high)"/>
-      <text x="281" y="189" font-size="11" text-anchor="middle" fill="var(--crit)" font-weight="700">2</text>
-      <text x="325" y="184" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">3</text>
+      <rect x="262" y="195" width="38" height="10" rx="2" fill="var(--yir-vuln)"/>
+      <rect x="306" y="190" width="38" height="15" rx="2" fill="var(--yir-inc)"/>
+      <text x="281" y="189" font-size="11" text-anchor="middle" fill="var(--yir-vuln)" font-weight="700">2</text>
+      <text x="325" y="184" font-size="11" text-anchor="middle" fill="var(--yir-inc)" font-weight="700">3</text>
       <text x="303" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">10/2026</text>
       <text x="303" y="243" font-size="11" text-anchor="middle" class="mut">33 mục tháng</text>
 
       <!-- 11/2026: vuln=21, inc=8 -->
-      <rect x="416" y="100" width="38" height="105" rx="3" fill="var(--crit)"/>
-      <rect x="460" y="165" width="38" height="40" rx="3" fill="var(--high)"/>
-      <text x="435" y="94" font-size="11" text-anchor="middle" fill="var(--crit)" font-weight="700">21</text>
-      <text x="479" y="159" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">8</text>
+      <rect x="416" y="100" width="38" height="105" rx="3" fill="var(--yir-vuln)"/>
+      <rect x="460" y="165" width="38" height="40" rx="3" fill="var(--yir-inc)"/>
+      <text x="435" y="94" font-size="11" text-anchor="middle" fill="var(--yir-vuln)" font-weight="700">21</text>
+      <text x="479" y="159" font-size="11" text-anchor="middle" fill="var(--yir-inc)" font-weight="700">8</text>
       <text x="457" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">11/2026</text>
       <text x="457" y="243" font-size="11" text-anchor="middle" class="mut">78 mục tháng</text>
 
       <!-- 12/2026: vuln=26, inc=3 -->
-      <rect x="570" y="75" width="38" height="130" rx="3" fill="var(--crit)"/>
-      <rect x="614" y="190" width="38" height="15" rx="2" fill="var(--high)"/>
-      <text x="589" y="69" font-size="11" text-anchor="middle" fill="var(--crit)" font-weight="700">26</text>
-      <text x="633" y="184" font-size="11" text-anchor="middle" fill="var(--high)" font-weight="700">3</text>
+      <rect x="570" y="75" width="38" height="130" rx="3" fill="var(--yir-vuln)"/>
+      <rect x="614" y="190" width="38" height="15" rx="2" fill="var(--yir-inc)"/>
+      <text x="589" y="69" font-size="11" text-anchor="middle" fill="var(--yir-vuln)" font-weight="700">26</text>
+      <text x="633" y="184" font-size="11" text-anchor="middle" fill="var(--yir-inc)" font-weight="700">3</text>
       <text x="611" y="228" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">12/2026</text>
       <text x="611" y="243" font-size="11" text-anchor="middle" class="mut">87 mục tháng</text>
     </svg>
@@ -513,3 +514,4 @@ permalink: /2026/
     <li>Phạm vi công nghệ trọng tâm: <strong>AWS, GCP</strong> · <strong>NodeJS, PHP, Java, .NET, JavaScript, Ruby</strong> · <strong>Next.js, Nuxt, Quasar, Laravel, Spring Boot</strong> · <strong>Chrome/V8, npm, Composer, Maven</strong> · các sự cố an ninh mạng lớn tại Nhật Bản và toàn cầu.</li>
   </ul>
 </section>
+</div>
